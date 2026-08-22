@@ -84,7 +84,9 @@ test("NFL Pick'em renders weekly picks and the shared leaderboard", async () => 
   assert.match(html, /Choose each winner before kickoff/);
   assert.match(html, /Weekly matchups/);
   assert.match(html, /Shared leaderboard/);
-  assert.match(html, /No email is required/);
+  assert.match(html, /Save Week 1 Picks/);
+  assert.match(html, /Your choices are official only after you save them/);
+  assert.match(html, /You can select teams first/);
 });
 
 test("legacy Activities link redirects to the working exercise library", async () => {

@@ -51,9 +51,10 @@ export default function NflPickem() {
   const [week, setWeek] = useState(1);
   const [playerName, setPlayerName] = useState("");
   const [picks, setPicks] = useState<Record<number, string>>({});
+  const [savedPicks, setSavedPicks] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("Loading the 2026 schedule…");
-  const [savingGame, setSavingGame] = useState<number | null>(null);
+  const [saving, setSaving] = useState(false);
   const [now, setNow] = useState(0);
 
   const loadLeaderboard = useCallback(async () => {
@@ -72,8 +73,10 @@ export default function NflPickem() {
     queueMicrotask(() => {
       if (!active) return;
       const savedName = localStorage.getItem(PLAYER_KEY) || "";
+      const storedPicks = readPicks(savedName);
       setPlayerName(savedName);
-      setPicks(readPicks(savedName));
+      setPicks(storedPicks);
+      setSavedPicks(storedPicks);
       setNow(Date.now());
     });
 
@@ -89,7 +92,7 @@ export default function NflPickem() {
         const nextGame = data.find((game: Game) => new Date(game.kickoff).getTime() > Date.now());
         if (nextGame) setWeek(nextGame.week);
         await loadLeaderboard();
-        setMessage("Choose the winners before kickoff. Every correct pick earns one point.");
+        setMessage("Select your teams now. Enter your student name before saving.");
       } catch (error) {
         setMessage(error instanceof Error ? error.message : "The schedule could not be loaded.");
       } finally {
@@ -105,46 +108,65 @@ export default function NflPickem() {
 
   const weeks = useMemo(() => [...new Set(games.map((game) => game.week))].sort((a, b) => a - b), [games]);
   const weeklyGames = useMemo(() => games.filter((game) => game.week === week), [games, week]);
+  const unsavedGames = useMemo(() => weeklyGames.filter((game) => {
+    const selectedTeam = picks[game.id];
+    return selectedTeam && selectedTeam !== savedPicks[game.id] && now < new Date(game.kickoff).getTime();
+  }), [now, picks, savedPicks, weeklyGames]);
 
   function rememberPlayer() {
     const cleanName = playerName.trim();
     setPlayerName(cleanName);
     if (cleanName) localStorage.setItem(PLAYER_KEY, cleanName);
-    setPicks(readPicks(cleanName));
+    const storedPicks = readPicks(cleanName);
+    setPicks(storedPicks);
+    setSavedPicks(storedPicks);
   }
 
-  async function savePick(game: Game, selectedTeam: string) {
+  function selectPick(game: Game, selectedTeam: string) {
+    if (now >= new Date(game.kickoff).getTime()) {
+      setMessage("That game is locked because kickoff has passed.");
+      return;
+    }
+    setPicks((current) => ({ ...current, [game.id]: selectedTeam }));
+    setMessage(`Selection ready: ${selectedTeam}. Use the Save Week ${game.week} Picks button above the games.`);
+  }
+
+  async function saveWeekPicks() {
     const cleanName = playerName.trim();
     if (cleanName.length < 2 || cleanName.length > 40) {
       setMessage("Enter a student name between 2 and 40 characters first.");
       return;
     }
-    if (now >= new Date(game.kickoff).getTime()) {
-      setMessage("That game is locked because kickoff has passed.");
+    if (unsavedGames.length === 0) {
+      setMessage(`Choose at least one team for Week ${week} before saving.`);
       return;
     }
 
-    setSavingGame(game.id);
-    setMessage(`Saving ${selectedTeam}…`);
+    setSaving(true);
+    setMessage(`Saving ${unsavedGames.length} Week ${week} ${unsavedGames.length === 1 ? "pick" : "picks"}…`);
+    let nextSaved = { ...savedPicks };
     try {
-      const response = await fetch(`${SUPABASE_URL}/functions/v1/save-pick`, {
-        method: "POST",
-        headers: { apikey: SUPABASE_PUBLIC_KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({ playerName: cleanName, gameId: game.id, selectedTeam }),
-      });
-      const data = await readJson(response);
-      if (!response.ok || !data.ok) throw new Error(data.error || "Pick could not be saved");
-      const next = { ...picks, [game.id]: selectedTeam };
+      for (const game of unsavedGames) {
+        const selectedTeam = picks[game.id]!;
+        const response = await fetch(`${SUPABASE_URL}/functions/v1/save-pick`, {
+          method: "POST",
+          headers: { apikey: SUPABASE_PUBLIC_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ playerName: cleanName, gameId: game.id, selectedTeam }),
+        });
+        const data = await readJson(response);
+        if (!response.ok || !data.ok) throw new Error(data.error || "Picks could not be saved");
+        nextSaved = { ...nextSaved, [game.id]: selectedTeam };
+        setSavedPicks(nextSaved);
+        localStorage.setItem(pickKey(cleanName), JSON.stringify(nextSaved));
+      }
       setPlayerName(cleanName);
-      setPicks(next);
       localStorage.setItem(PLAYER_KEY, cleanName);
-      localStorage.setItem(pickKey(cleanName), JSON.stringify(next));
-      setMessage(`✓ ${selectedTeam} saved for Week ${game.week}.`);
+      setMessage(`✓ ${unsavedGames.length} Week ${week} ${unsavedGames.length === 1 ? "pick" : "picks"} saved successfully.`);
       await loadLeaderboard();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Pick could not be saved.");
+      setMessage(error instanceof Error ? error.message : "Picks could not be saved.");
     } finally {
-      setSavingGame(null);
+      setSaving(false);
     }
   }
 
@@ -164,7 +186,7 @@ export default function NflPickem() {
       <div className="shell pickem-layout">
         <div className="pickem-main">
           <section className="pickem-card pickem-player" aria-labelledby="player-title">
-            <div><p className="pickem-kicker">Your entry</p><h2 id="player-title">Choose your student name</h2><p>No email is required. Use the same name every week so your score stays together.</p></div>
+            <div><p className="pickem-kicker">Your entry</p><h2 id="player-title">Choose your student name</h2><p>You can select teams first. Enter your name before saving so your picks appear on the leaderboard.</p></div>
             <label><span>Student name</span><input value={playerName} maxLength={40} autoComplete="nickname" placeholder="Example: Luiz" onChange={(event) => setPlayerName(event.target.value)} onBlur={rememberPlayer} /></label>
             <p className="pickem-status" role="status" aria-live="polite">{message}</p>
           </section>
@@ -173,6 +195,10 @@ export default function NflPickem() {
             <div className="pickem-heading"><div><p className="pickem-kicker">2026 regular season</p><h2 id="matchups-title">Weekly matchups</h2></div><strong>Week {week}</strong></div>
             <div className="pickem-weeks" aria-label="Choose NFL week">
               {(weeks.length ? weeks : Array.from({ length: 18 }, (_, index) => index + 1)).map((number) => <button type="button" key={number} className={number === week ? "active" : ""} aria-pressed={number === week} onClick={() => setWeek(number)}>W{number}</button>)}
+            </div>
+            <div className="pickem-save-bar">
+              <div><strong>{unsavedGames.length ? `${unsavedGames.length} ${unsavedGames.length === 1 ? "pick" : "picks"} ready` : "Select your winners, then save"}</strong><small>Your choices are official only after you save them.</small></div>
+              <button type="button" onClick={() => void saveWeekPicks()} disabled={saving || loading || unsavedGames.length === 0}>{saving ? "Saving…" : `Save Week ${week} Picks`}</button>
             </div>
             <div className="pickem-games">
               {loading && <p className="pickem-empty">Loading matchups…</p>}
@@ -184,7 +210,11 @@ export default function NflPickem() {
                 return <article className="pickem-game" key={game.id}>
                   <div className="pickem-game-meta"><time dateTime={game.kickoff}>{new Date(game.kickoff).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</time><span className={live ? "live" : locked ? "locked" : "open"}>{live ? "● Live" : final ? "Final" : locked ? "Locked" : "Open"}</span></div>
                   <div className="pickem-teams">
-                    {[{ team: game.away_team, score: game.away_score, label: "Away" }, { team: game.home_team, score: game.home_score, label: "Home" }].map(({ team, score, label }) => <button type="button" key={team} className={picks[game.id] === team ? "selected" : ""} aria-pressed={picks[game.id] === team} disabled={locked || savingGame === game.id} onClick={() => void savePick(game, team)}><small>{label}</small><strong>{team}</strong>{score !== null && <b>{score}</b>}</button>)}
+                    {[{ team: game.away_team, score: game.away_score, label: "Away" }, { team: game.home_team, score: game.home_score, label: "Home" }].map(({ team, score, label }) => {
+                      const selected = picks[game.id] === team;
+                      const saved = savedPicks[game.id] === team;
+                      return <button type="button" key={team} className={`${selected ? "selected" : ""}${selected && saved ? " saved" : ""}`} aria-pressed={selected} disabled={locked || saving} onClick={() => selectPick(game, team)}><small>{label}</small><strong>{team}</strong>{selected && <span className="pickem-choice-state">{saved ? "Saved ✓" : "Selected"}</span>}{score !== null && <b>{score}</b>}</button>;
+                    })}
                   </div>
                   {game.winner && <p className="pickem-winner">Winner: <strong>{game.winner}</strong></p>}
                 </article>;
