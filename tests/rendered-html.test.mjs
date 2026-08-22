@@ -87,6 +87,10 @@ test("NFL Pick'em renders weekly picks and the shared leaderboard", async () => 
   assert.match(html, /Save Week 1 Picks/);
   assert.match(html, /Your choices are official only after you save them/);
   assert.match(html, /You can select teams first/);
+  const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.match(styles, /\.pickem-teams \{[^}]*grid-template-columns: repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(styles, /\.pickem-teams button \{[^}]*min-width: 0;[^}]*width: 100%;[^}]*overflow: hidden/);
+  assert.match(styles, /\.pickem-save-bar \{[^}]*flex-wrap: wrap/);
 });
 
 test("legacy Activities link redirects to the working exercise library", async () => {
