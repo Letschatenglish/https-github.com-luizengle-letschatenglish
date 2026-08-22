@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review mistakes saved from Let’s Chat English activities on this browser.">
+  <title>Error Correction | Let’s Chat English</title>
+  <style>
+    :root{--navy:#061f55;--blue:#0d3476;--yellow:#ffcb16;--green:#07883e;--red:#cf122b;--ink:#17223a;--muted:#5a6880;--paper:#fff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-rounded,"Segoe UI",Arial,sans-serif;background:linear-gradient(145deg,#eaf2ff,#fbfdff 48%,#edfaf3)}
+    header{padding:25px 22px 56px;color:#fff;background:linear-gradient(120deg,var(--navy),var(--blue));border-bottom:7px solid var(--yellow)}.shell{width:min(900px,100%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{color:#fff;text-decoration:none;font-weight:900}.back{padding:9px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none;font-weight:800}h1{margin:36px 0 10px;font-size:clamp(2.25rem,7vw,4.4rem);line-height:1}header p{max-width:680px;margin:0;color:#e0e9fb;line-height:1.55}
+    main{width:min(900px,calc(100% - 30px));margin:-28px auto 0;padding-bottom:44px}.panel{padding:22px;border:1px solid rgba(6,31,85,.1);border-radius:22px;background:#fff;box-shadow:0 12px 34px rgba(6,31,85,.13)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.count{font-weight:900;color:var(--navy)}button{font:inherit}.clear,.remove,.show,.correct{border:0;border-radius:10px;cursor:pointer;font-weight:850}.clear{padding:9px 13px;color:#8b1530;background:#ffebef}.list{display:grid;gap:14px}.card{padding:19px;border:1px solid #dbe3ec;border-radius:17px;background:#fff}.activity{color:var(--green);font-size:.78rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase}.card h2{margin:7px 0 12px;color:var(--navy);font-size:1.16rem;line-height:1.4}.answer{display:none;margin:12px 0;padding:14px;border-left:5px solid var(--yellow);border-radius:10px;background:#fff8d7;line-height:1.5}.answer.show{display:block}.answer p{margin:4px 0}.actions{display:flex;flex-wrap:wrap;gap:9px}.show,.correct{padding:10px 13px;color:#fff;background:var(--blue)}.correct{background:var(--green)}.remove{padding:10px 13px;color:#7d2638;background:#ffebef}.empty{padding:34px 18px;text-align:center;color:var(--muted)}.empty strong{display:block;margin-bottom:8px;color:var(--navy);font-size:1.3rem}a:focus-visible,button:focus-visible{outline:4px solid rgba(255,203,22,.75);outline-offset:3px}@media(max-width:600px){.toolbar{align-items:flex-start;flex-direction:column}.top{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header><div class="shell"><div class="top"><a class="brand" href="index.html">Let’s Chat English</a><a class="back" href="index.html">← Activities</a></div><h1>Error Correction</h1><p>Your mistakes from the activities are saved only in this browser. Review the answer, practise again, and mark an item corrected when you are ready.</p></div></header>
+  <main><section class="panel" aria-live="polite"><div class="toolbar"><div class="count" id="count"></div><button class="clear" id="clearAll" type="button">Clear all saved mistakes</button></div><div class="list" id="list"></div></section></main>
+  <script src="mistake-store.js"></script>
+  <script>
+    const list = document.getElementById("list");
+    const count = document.getElementById("count");
+    const clearAll = document.getElementById("clearAll");
+    const escapeHtml = (value) => String(value || "").replace(/[&<>'"]/g, (character) => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[character]));
+
+    function render() {
+      const items = window.LCEMistakes.read();
+      count.textContent = `${items.length} saved ${items.length === 1 ? "mistake" : "mistakes"}`;
+      clearAll.hidden = items.length === 0;
+      if (!items.length) {
+        list.innerHTML = '<div class="empty"><strong>No mistakes waiting.</strong>When you miss a question in a linked activity, it will appear here automatically.</div>';
+        return;
+      }
+      list.innerHTML = items.map((item) => `<article class="card" data-id="${escapeHtml(item.id)}"><div class="activity">${escapeHtml(item.activityTitle)}</div><h2>${escapeHtml(item.prompt || "Review this item")}</h2><div class="answer"><p><b>Your answer:</b> ${escapeHtml(item.selected || "Not selected")}</p><p><b>Correct answer:</b> ${escapeHtml(item.correct)}</p>${item.explanation ? `<p>${escapeHtml(item.explanation)}</p>` : ""}</div><div class="actions"><button class="show" type="button">Show answer</button><button class="correct" type="button">I corrected it</button><button class="remove" type="button">Remove</button></div></article>`).join("");
+    }
+
+    list.addEventListener("click", (event) => {
+      const card = event.target.closest(".card");
+      if (!card) return;
+      if (event.target.classList.contains("show")) {
+        const answer = card.querySelector(".answer");
+        answer.classList.toggle("show");
+        event.target.textContent = answer.classList.contains("show") ? "Hide answer" : "Show answer";
+      }
+      if (event.target.classList.contains("correct")) {
+        window.LCEMistakes.correct(card.dataset.id);
+        render();
+      }
+      if (event.target.classList.contains("remove")) {
+        window.LCEMistakes.remove(card.dataset.id);
+        render();
+      }
+    });
+    clearAll.addEventListener("click", () => { if (confirm("Clear every saved mistake on this browser?")) { window.LCEMistakes.clear(); render(); } });
+    render();
+  </script>
+</body>
+</html>

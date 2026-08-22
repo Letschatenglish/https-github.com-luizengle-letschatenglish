@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who Wants to Be an ESL Millionaire?</title>
+</head>
+<body style="margin:0;background:#08051b">
+<div id="esl-millionaire" class="game-root">
+  <style>
+    #esl-millionaire{background:#08051b;color:#f7f4ff;border-radius:0;width:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:720px;padding:clamp(18px,3vw,38px);box-sizing:border-box;overflow:hidden;position:relative}
+    #esl-millionaire *{box-sizing:border-box}
+    #esl-millionaire .stars{position:absolute;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(circle at 15% 15%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 80% 25%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 35% 70%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 72% 82%,#fff 0 1px,transparent 1.5px);background-size:90px 90px,130px 130px,110px 110px,150px 150px}
+    #esl-millionaire .game{position:relative;max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:start}
+    #esl-millionaire .main{min-width:0}
+    #esl-millionaire .game-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px}
+    #esl-millionaire .site-logo-link{display:block;flex:0 0 auto;border-radius:13px}
+    #esl-millionaire .site-logo{display:block;width:92px;height:62px;object-fit:contain;padding:4px;border:1px solid #745dad;border-radius:13px;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+    #esl-millionaire .site-logo-link:focus-visible{outline:4px solid #76d9ff;outline-offset:3px}
+    #esl-millionaire .back-home{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:10px 17px;border:1px solid #745dad;border-radius:999px;background:#241254;color:#fff;font-size:14px;font-weight:900;text-decoration:none;transition:.2s}
+    #esl-millionaire .back-home:hover{background:#392079;transform:translateY(-1px)}
+    #esl-millionaire .back-home:focus-visible{outline:4px solid #76d9ff;outline-offset:3px}
+    #esl-millionaire .brand{text-align:center;margin:2px 0 20px}
+    #esl-millionaire .logo{width:132px;height:132px;border-radius:50%;margin:auto;display:grid;place-items:center;background:radial-gradient(circle,#4a2380 0 35%,#161045 36% 58%,#09051f 59%);border:5px solid #d9ae50;box-shadow:0 0 0 5px #321776,0 0 38px rgba(187,137,255,.38);color:#fff;font-weight:1000;font-size:42px;letter-spacing:-4px;transform:rotate(-2deg)}
+    #esl-millionaire h1{font-size:clamp(26px,4vw,48px);margin:14px 0 5px;line-height:1;font-weight:1000;text-transform:uppercase;letter-spacing:-1.5px;color:#ffffff}
+    #esl-millionaire .subtitle{margin:0;color:#bdb5d8;font-size:clamp(14px,2vw,18px);font-weight:700}
+    #esl-millionaire .lifelines{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+    #esl-millionaire .life{min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid #9f77ff;background:#241254;color:#fff;font-weight:900;cursor:pointer;font-size:14px;transition:.2s}
+    #esl-millionaire .life:hover:not(:disabled){transform:translateY(-2px);background:#392079}
+    #esl-millionaire .life:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+    #esl-millionaire .question-card{background:linear-gradient(135deg,#110936,#24165e);border:2px solid #8058db;border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 50px rgba(0,0,0,.24);color:#fff}
+    #esl-millionaire .question-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#cbbaff;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px}
+    #esl-millionaire .question{font-size:clamp(22px,3.5vw,34px);font-weight:900;line-height:1.22;margin:0 0 24px;text-align:center}
+    #esl-millionaire .answers{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    #esl-millionaire .answer{min-height:70px;text-align:left;border-radius:14px;border:2px solid #7754c9;background:#0c0827;color:#fff;padding:15px 17px;font-size:clamp(15px,2vw,18px);font-weight:750;cursor:pointer;transition:.18s;display:flex;gap:12px;align-items:center}
+    #esl-millionaire .answer:hover:not(:disabled){background:#241257;border-color:#bb9cff;transform:translateY(-1px)}
+    #esl-millionaire .answer .letter{flex:0 0 auto;color:#f4be4f;font-weight:1000;font-size:18px}
+    #esl-millionaire .answer.selected{background:#b87112;border-color:#ffd76f;color:#fff}
+    #esl-millionaire .answer.correct{background:#087440;border-color:#49eba0;color:#fff}
+    #esl-millionaire .answer.wrong{background:#9a2039;border-color:#ff8399;color:#fff}
+    #esl-millionaire .answer.hidden-answer{visibility:hidden;pointer-events:none}
+    #esl-millionaire .action-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+    #esl-millionaire .primary,#esl-millionaire .secondary{min-height:48px;border:0;border-radius:999px;padding:12px 24px;font-size:16px;font-weight:1000;cursor:pointer}
+    #esl-millionaire .primary{background:#f5bf4d;color:#231328}
+    #esl-millionaire .primary:disabled{opacity:.35;cursor:not-allowed}
+    #esl-millionaire .secondary{background:#3a2c68;color:#fff;border:1px solid #745dad}
+    #esl-millionaire .feedback{margin-top:18px;min-height:56px;border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.07);line-height:1.45;font-weight:700;text-align:center}
+    #esl-millionaire .feedback.good{background:rgba(40,206,128,.17);border:1px solid rgba(75,239,161,.5)}
+    #esl-millionaire .feedback.bad{background:rgba(239,77,108,.18);border:1px solid rgba(255,121,145,.5)}
+    #esl-millionaire .lifeline-box{margin:15px 0 0;padding:14px;border-radius:13px;background:#efe8ff;color:#211741;font-weight:750;display:none}
+    #esl-millionaire .lifeline-box.show{display:block}
+    #esl-millionaire .audience-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;height:115px;margin-top:10px}
+    #esl-millionaire .bar-wrap{text-align:center;font-size:12px;font-weight:900}
+    #esl-millionaire .bar{background:#6540c2;border-radius:6px 6px 2px 2px;min-height:4px;margin:5px auto;width:80%;transition:height .3s ease}
+    #esl-millionaire .ladder{background:linear-gradient(#110c2c,#18103e);border:1px solid #4f3986;border-radius:20px;padding:15px;color:#fff;position:sticky;top:18px}
+    #esl-millionaire .ladder-title{text-align:center;color:#f4c153;font-size:14px;font-weight:1000;text-transform:uppercase;margin-bottom:10px}
+    #esl-millionaire .step{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:7px;font-size:13px;color:#c9bce8;font-weight:750}
+    #esl-millionaire .step.safe{color:#fff;font-weight:1000}
+    #esl-millionaire .step.active{background:#f4bd4c;color:#261329;font-weight:1000;transform:scale(1.03)}
+    #esl-millionaire .step.passed{color:#5df0a6}
+    #esl-millionaire .welcome{text-align:center;background:linear-gradient(135deg,#160a41,#33127b);border:2px solid #8058db;border-radius:24px;padding:clamp(24px,4vw,42px);color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    #esl-millionaire .welcome p{font-size:18px;line-height:1.55;color:#d8cff0;max-width:650px;margin:15px auto 25px}
+    #esl-millionaire .rules{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px auto 28px}
+    #esl-millionaire .pill{background:#24165b;border:1px solid #7150bd;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:800}
+    #esl-millionaire .win-badge{display:flex;justify-content:center;align-items:center;gap:10px;max-width:390px;margin:18px auto 2px;padding:12px 16px;border:1px solid #7150bd;border-radius:14px;background:#24165b;color:#d8cff0;font-weight:850}
+    #esl-millionaire .win-badge.earned{border-color:#f5bf4d;background:linear-gradient(135deg,#5d3a06,#2b1b16);color:#ffe7a0;box-shadow:0 0 24px rgba(245,191,77,.2)}
+    #esl-millionaire .win-badge strong{color:#fff}
+    #esl-millionaire .gameover{text-align:center;padding:8px 4px}
+    #esl-millionaire .big-money{font-size:clamp(36px,7vw,70px);font-weight:1000;color:#f7c651;margin:8px 0}
+    #esl-millionaire button:focus-visible{outline:4px solid #76d9ff;outline-offset:3px}
+    @media(max-width:820px){#esl-millionaire .game{grid-template-columns:1fr}#esl-millionaire .ladder{position:static;order:2}#esl-millionaire .ladder-list{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}#esl-millionaire .step{font-size:11px}}
+    @media(max-width:580px){#esl-millionaire{padding:14px}#esl-millionaire .answers{grid-template-columns:1fr}#esl-millionaire .logo{width:105px;height:105px;font-size:34px}#esl-millionaire .ladder-list{grid-template-columns:repeat(2,1fr)}}
+    @media(prefers-reduced-motion:reduce){#esl-millionaire *{transition:none!important}}
+  </style>
+  <div class="stars"></div>
+  <div class="game">
+    <section class="main">
+      <div class="game-topbar">
+        <a class="site-logo-link" href="/" aria-label="Let’s Chat English main page"><img class="site-logo" src="/lets-chat-english-logo.jpg" alt="Let’s Chat English logo"></a>
+        <a class="back-home" href="/">← Back to Main Page</a>
+      </div>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">ESL</div>
+        <h1>🎓 Who Wants to Be an ESL Millionaire? 🎓</h1>
+        <p class="subtitle">English challenge • Grammar • Vocabulary • Phrasal verbs • Idioms</p>
+      </div>
+      <div id="screen" aria-live="polite"></div>
+    </section>
+    <aside class="ladder" aria-label="Prize ladder">
+      <div class="ladder-title">💰 Money Ladder</div>
+      <div id="ladder" class="ladder-list"></div>
+    </aside>
+  </div>
+  <script>
+    (function () {
+      "use strict";
+      var root = document.getElementById("esl-millionaire");
+      if (!root) { return; }
+      var screen = root.querySelector("#screen");
+      var ladder = root.querySelector("#ladder");
+      var prizes = [100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
+      var questionBank = [
+        {q:"She ___ a teacher.",a:["am","is","are","be"],c:1,e:"Use is with he, she, and it.",h:"Think about the verb to be with SHE."},
+        {q:"I go to work ___ bus.",a:["on","at","by","with"],c:2,e:"We normally say by bus, by car, and by train.",h:"Transportation often uses a short preposition."},
+        {q:"What is the past tense of go?",a:["goed","gone","went","going"],c:2,e:"Went is the simple past of go.",h:"This is an irregular verb."},
+        {q:"Can you ___ me the time?",a:["say","tell","speak","talk"],c:1,e:"We tell someone information.",h:"Which verb can be followed directly by a person?"},
+        {q:"I am interested ___ learning English.",a:["on","at","in","for"],c:2,e:"The fixed expression is interested in.",h:"This adjective uses a fixed preposition."},
+        {q:"What does put off mean?",a:["wear something","postpone something","turn something on","remove something"],c:1,e:"Put off means postpone or delay.",h:"Think about moving a meeting to a later day."},
+        {q:"I ___ here since 2022.",a:["live","lived","have lived","am living yesterday"],c:2,e:"Since 2022 points to the present perfect.",h:"Look for the time signal since."},
+        {q:"If I ___ more time, I would study another language.",a:["have","had","will have","would have"],c:1,e:"The second conditional uses if plus past simple.",h:"This is a hypothetical present situation."},
+        {q:"Despite ___ tired, she finished the presentation.",a:["be","being","was","to be"],c:1,e:"Despite can be followed by a gerund.",h:"After despite, a verb often takes the -ing form."},
+        {q:"By the time we arrived, the meeting ___.",a:["already starts","has already started","had already started","was already start"],c:2,e:"Past perfect shows the earlier past action.",h:"Use past perfect for the earlier of two past events."},
+        {q:"What does come across usually mean?",a:["cross a street","find unexpectedly","become angry","cancel a plan"],c:1,e:"Come across means find or meet unexpectedly.",h:"Imagine finding an old photo while cleaning."},
+        {q:"If someone hits the nail on the head, what did they do?",a:["made a mistake","described it exactly","worked slowly","changed the subject"],c:1,e:"It means to describe something exactly correctly.",h:"Think precision."},
+        {q:"Hardly ___ the meeting started when the alarm rang.",a:["has","was","had","did"],c:2,e:"The structure is Hardly had plus subject plus participle.",h:"This is an advanced inversion pattern."},
+        {q:"I wish I ___ about the traffic earlier.",a:["know","knew","had known","would know"],c:2,e:"For past regret, use wish plus past perfect.",h:"The speaker regrets something in the past."},
+        {q:"Not only ___ late, but he also forgot the documents.",a:["he was","was he","he is","did he was"],c:1,e:"After Not only at the beginning, use inversion.",h:"The subject and auxiliary switch places."},
+        {q:"They ___ from Canada.",a:["is","am","are","be"],c:2,e:"Use are with they.",h:"Choose the correct form of be for they."},
+        {q:"My brother ___ coffee every morning.",a:["drink","drinks","drinking","is drink"],c:1,e:"Add -s in the present simple with he, she, or it.",h:"My brother can be replaced by he."},
+        {q:"We ___ dinner right now.",a:["have","had","are having","has"],c:2,e:"Right now calls for the present continuous.",h:"The action is happening at this moment."},
+        {q:"There ___ two books on the table.",a:["is","are","was","be"],c:1,e:"Use there are with a plural noun.",h:"Two books is plural."},
+        {q:"She doesn't ___ meat.",a:["eats","ate","eating","eat"],c:3,e:"After doesn't, use the base form.",h:"Does carries the tense."},
+        {q:"___ you ever visited New York?",a:["Did","Have","Are","Do"],c:1,e:"Use Have with ever for life experience.",h:"This asks about experience up to now."},
+        {q:"We ___ the movie last night.",a:["watch","watched","have watched","are watching"],c:1,e:"Last night calls for the simple past.",h:"The time is finished."},
+        {q:"He was sleeping when I ___ him.",a:["call","called","have called","am calling"],c:1,e:"Use simple past for the shorter interrupting action.",h:"One past action interrupted another."},
+        {q:"This test is ___ than the last one.",a:["easy","easiest","easier","more easy"],c:2,e:"The comparative of easy is easier.",h:"The word than signals a comparison."},
+        {q:"That was the ___ meal I've ever had.",a:["good","better","best","most good"],c:2,e:"Best is the superlative of good.",h:"I've ever had often follows a superlative."},
+        {q:"You ___ wear a seat belt.",a:["must","might","could","would"],c:0,e:"Must expresses a strong rule or obligation.",h:"This is a legal safety requirement."},
+        {q:"You ___ smoke here. It's prohibited.",a:["don't have to","mustn't","couldn't","wouldn't"],c:1,e:"Mustn't means something is prohibited.",h:"The sentence says it is not allowed."},
+        {q:"I don't have ___ money with me.",a:["many","much","a few","several"],c:1,e:"Use much with uncountable nouns.",h:"Money is uncountable here."},
+        {q:"There are ___ apples in the bowl.",a:["a little","much","a few","any"],c:2,e:"A few is used with countable plural nouns.",h:"You can count apples."},
+        {q:"Could I have ___ water, please?",a:["some","many","few","an"],c:0,e:"Some is natural in polite requests.",h:"This is a request, not a negative statement."},
+        {q:"The email ___ yesterday.",a:["sent","was sent","is send","has sending"],c:1,e:"Was sent is the simple past passive.",h:"The email received the action."},
+        {q:"The report must ___ by Friday.",a:["finish","be finished","finished","be finishing"],c:1,e:"A modal passive uses modal plus be plus participle.",h:"The report receives the action."},
+        {q:"She said that she ___ tired.",a:["is","was","has","be"],c:1,e:"Reported speech commonly shifts is to was.",h:"The reporting verb is in the past."},
+        {q:"He asked me where I ___.",a:["live","did live","lived","am live"],c:2,e:"Reported questions use statement word order.",h:"Do not use did after where in a reported question."},
+        {q:"If it rains, we ___ at home.",a:["stay","stayed","will stay","would stay"],c:2,e:"The first conditional uses will in the result clause.",h:"This is a real future possibility."},
+        {q:"If you heat ice, it ___.",a:["melts","will melted","would melt","melted"],c:0,e:"The zero conditional uses present simple in both clauses.",h:"This is a general fact."},
+        {q:"I ___ call you tomorrow.",a:["going","am going to","go to","am go"],c:1,e:"Be going to expresses a future plan.",h:"You need the verb be before going to."},
+        {q:"At 8 p.m. tonight, I ___ dinner.",a:["cook","cooked","will be cooking","have cooked"],c:2,e:"Future continuous describes an action in progress at a future time.",h:"Focus on an action underway at 8 p.m."},
+        {q:"By next month, they ___ the project.",a:["complete","will have completed","completed","are complete"],c:1,e:"Future perfect shows completion before a future deadline.",h:"Look for by plus a future time."},
+        {q:"She enjoys ___ novels.",a:["read","to reading","reading","reads"],c:2,e:"Enjoy is followed by a gerund.",h:"The verb after enjoy takes -ing."},
+        {q:"We decided ___ early.",a:["leave","leaving","to leave","left"],c:2,e:"Decide is followed by an infinitive.",h:"Use to plus the base verb."},
+        {q:"The woman ___ lives next door is a doctor.",a:["which","who","where","whose"],c:1,e:"Use who for a person as the subject.",h:"The relative pronoun refers to a woman."},
+        {q:"This is the café ___ we first met.",a:["who","which","where","whose"],c:2,e:"Use where for a place.",h:"The café is a location."},
+        {q:"I bought a laptop ___ battery lasts all day.",a:["who","which","where","whose"],c:3,e:"Whose shows possession.",h:"The battery belongs to the laptop."},
+        {q:"Neither answer ___ correct.",a:["are","were","is","be"],c:2,e:"Neither takes a singular verb here.",h:"Treat neither as singular."},
+        {q:"Each student ___ a worksheet.",a:["have","has","are having","were"],c:1,e:"Each takes a singular verb.",h:"Focus on each, not students."},
+        {q:"The news ___ surprising.",a:["were","are","was","be"],c:2,e:"News is grammatically singular.",h:"It ends in s but is singular."},
+        {q:"I prefer tea ___ coffee.",a:["than","to","from","with"],c:1,e:"The fixed pattern is prefer X to Y.",h:"Prefer uses a specific preposition."},
+        {q:"She is good ___ solving problems.",a:["in","on","at","for"],c:2,e:"The fixed expression is good at.",h:"This adjective uses a fixed preposition."},
+        {q:"We apologized ___ the delay.",a:["for","of","at","with"],c:0,e:"Apologize for introduces the reason.",h:"Which preposition follows apologize?"},
+        {q:"What is a synonym for 'rapid'?",a:["slow","quick","quiet","weak"],c:1,e:"Rapid and quick both mean fast.",h:"Think about speed."},
+        {q:"What is the opposite of 'generous'?",a:["kind","patient","stingy","honest"],c:2,e:"Stingy means unwilling to give or spend.",h:"A generous person gives freely."},
+        {q:"A person who designs buildings is an ___.",a:["accountant","architect","electrician","editor"],c:1,e:"An architect designs buildings.",h:"Think of blueprints and construction plans."},
+        {q:"A 'refund' is ___.",a:["money returned to you","a late fee","a store receipt","a bank loan"],c:0,e:"A refund is money paid back after a return or cancellation.",h:"You may receive it when you return a product."},
+        {q:"If a room is 'spacious,' it is ___.",a:["very noisy","large with plenty of room","poorly lit","expensive"],c:1,e:"Spacious means having a lot of space.",h:"Focus on the word space."},
+        {q:"A 'reliable' person is someone who ___.",a:["can be trusted","changes constantly","talks loudly","arrives secretly"],c:0,e:"Reliable means dependable or trustworthy.",h:"You can count on this person."},
+        {q:"What does 'deadline' mean?",a:["a work break","the latest time to finish","a job interview","a payment method"],c:1,e:"A deadline is the final time by which work must be completed.",h:"Projects must be finished before it."},
+        {q:"Which word means 'very tired'?",a:["exhausted","delighted","confused","curious"],c:0,e:"Exhausted means extremely tired.",h:"Imagine having no energy left."},
+        {q:"Which word best completes: 'The instructions were very ___.'",a:["clearly","clear","clarity","clearing"],c:1,e:"After were, use the adjective clear.",h:"You need an adjective describing instructions."},
+        {q:"The medicine had no ___ on the pain.",a:["affect","effect","effective","affection"],c:1,e:"Effect is the noun meaning result or influence.",h:"The phrase is have an effect on."},
+        {q:"Please ___ attention to the safety instructions.",a:["make","do","pay","give up"],c:2,e:"The collocation is pay attention.",h:"This is a common verb-noun partnership."},
+        {q:"We need to ___ a decision today.",a:["do","make","take up","build"],c:1,e:"The collocation is make a decision.",h:"Which verb commonly goes with decision?"},
+        {q:"She ___ a mistake in the calculation.",a:["did","made","put","took"],c:1,e:"The collocation is make a mistake.",h:"Mistake uses the same verb as decision."},
+        {q:"Could you ___ a photo of us?",a:["make","do","take","catch"],c:2,e:"The collocation is take a photo.",h:"Which verb goes with photo?"},
+        {q:"What does 'look after' mean?",a:["search for","take care of","admire","investigate"],c:1,e:"Look after means take care of.",h:"You might do this for a child or pet."},
+        {q:"What does 'give up' mean?",a:["stop trying","distribute","return home","speak louder"],c:0,e:"Give up means stop doing or trying something.",h:"You do this when you quit."},
+        {q:"What does 'run out of' mean?",a:["exercise outside","have none left","escape from","remove quickly"],c:1,e:"Run out of means use all of something.",h:"Imagine there is no milk left."},
+        {q:"What does 'find out' mean?",a:["lose something","discover information","exercise","invent a story"],c:1,e:"Find out means discover or learn information.",h:"You may do this by asking questions."},
+        {q:"What does 'turn down' an offer mean?",a:["accept it","reject it","improve it","write it"],c:1,e:"Turn down means reject or refuse.",h:"You say no to the offer."},
+        {q:"What does 'set up' a meeting mean?",a:["cancel it","arrange it","attend late","record it"],c:1,e:"Set up means arrange or organize.",h:"You choose the time and invite people."},
+        {q:"What does 'get along with' someone mean?",a:["have a good relationship","travel beside them","argue constantly","copy their work"],c:0,e:"Get along with means have a friendly relationship.",h:"Think about how well two people relate."},
+        {q:"What does 'bring up' a topic mean?",a:["avoid it","mention it","translate it","forget it"],c:1,e:"Bring up means introduce a topic in conversation.",h:"You begin discussing it."},
+        {q:"What does 'carry on' mean?",a:["continue","complain","lift something","pack a bag"],c:0,e:"Carry on means continue.",h:"Keep doing what you were doing."},
+        {q:"What does 'work out' a problem mean?",a:["create it","solve it","ignore it","repeat it"],c:1,e:"Work out can mean solve or understand.",h:"You find the answer."},
+        {q:"If something is 'a piece of cake,' it is ___.",a:["delicious","very easy","expensive","unexpected"],c:1,e:"A piece of cake means very easy.",h:"This idiom describes difficulty, not food."},
+        {q:"If you 'break the ice,' you ___.",a:["damage something","make people feel comfortable","end a friendship","cancel a meeting"],c:1,e:"Break the ice means ease social tension.",h:"It helps a conversation begin."},
+        {q:"To be 'under the weather' means to be ___.",a:["outside","slightly ill","very busy","confused"],c:1,e:"Under the weather means feeling unwell.",h:"This idiom is about health."},
+        {q:"If something costs 'an arm and a leg,' it is ___.",a:["dangerous","very expensive","free","hard to find"],c:1,e:"An arm and a leg means a very high price.",h:"The cost is extreme."},
+        {q:"To 'spill the beans' means to ___.",a:["make a mess","reveal a secret","cook dinner","waste money"],c:1,e:"Spill the beans means reveal secret information.",h:"Information comes out unexpectedly."},
+        {q:"To 'call it a day' means to ___.",a:["schedule a date","stop working for now","make a phone call","celebrate"],c:1,e:"Call it a day means finish work for the present.",h:"You decide you have done enough today."},
+        {q:"To be 'on the same page' means to ___.",a:["read together","agree or share understanding","use the same computer","work silently"],c:1,e:"It means to have the same understanding.",h:"Everyone understands the plan similarly."},
+        {q:"To 'think outside the box' means to ___.",a:["avoid decisions","think creatively","follow every tradition","pack carefully"],c:1,e:"Think outside the box means use creative ideas.",h:"Look beyond the usual solutions."},
+        {q:"'Once in a blue moon' means ___.",a:["very rarely","every evening","without warning","at midnight"],c:0,e:"Once in a blue moon means very rarely.",h:"A blue moon is unusual."},
+        {q:"To 'get cold feet' means to ___.",a:["feel cold","become nervous and hesitate","walk barefoot","leave quickly"],c:1,e:"Get cold feet means become too nervous to proceed.",h:"Fear changes your decision."},
+        {q:"In business, 'revenue' is ___.",a:["money earned before expenses","money owed to employees","a customer complaint","a company rule"],c:0,e:"Revenue is income generated by business activity.",h:"It is often called sales income."},
+        {q:"A company that 'breaks even' ___.",a:["makes a huge profit","has income equal to costs","closes permanently","hires new staff"],c:1,e:"Breaking even means neither profit nor loss.",h:"Income and expenses are equal."},
+        {q:"What is an 'agenda'?",a:["a meeting plan","a salary increase","a sales contract","a travel receipt"],c:0,e:"An agenda lists topics for a meeting.",h:"It organizes what will be discussed."},
+        {q:"To 'meet a deadline' means to ___.",a:["finish on time","request more money","start late","change the requirements"],c:0,e:"Meet a deadline means finish by the required time.",h:"The work is completed before time runs out."},
+        {q:"A 'stakeholder' is someone who ___.",a:["has an interest in a project","owns office furniture","works only at night","delivers packages"],c:0,e:"A stakeholder is affected by or interested in an organization or project.",h:"Customers and employees can be examples."},
+        {q:"To 'delegate' a task means to ___.",a:["do it twice","assign it to someone else","delete it","delay it"],c:1,e:"Delegate means give responsibility to another person.",h:"A manager may do this with team members."},
+        {q:"A 'quarterly' report is produced ___.",a:["every week","every three months","twice a year","every day"],c:1,e:"Quarterly means once every three months.",h:"A year has four quarters."},
+        {q:"Which is the most polite request?",a:["Send me the file.","Could you please send me the file?","You send the file now.","Why didn't you send it?"],c:1,e:"Could you please is a polite request form.",h:"Look for courteous modal language."},
+        {q:"If sales 'declined,' they ___.",a:["went down","stayed identical","went up","became illegal"],c:0,e:"Declined means decreased.",h:"Think of a downward trend."},
+        {q:"A 'competitive advantage' is ___.",a:["a strength that helps beat rivals","a government tax","an employee vacation","a company debt"],c:0,e:"It is a favorable factor that distinguishes a business from competitors.",h:"It helps a company perform better than rivals."},
+        {q:"Someone asks, 'How's it going?' What is a natural reply?",a:["At the station.","Pretty good, thanks.","For three hours.","Twice a week."],c:1,e:"How's it going? asks informally how you are.",h:"Reply with how things are going."},
+        {q:"At a restaurant, how can you politely ask for the bill?",a:["Give money.","Where bill?","Could we have the check, please?","We finish."],c:2,e:"Could we have the check, please? is polite and natural in American English.",h:"Use could and please."},
+        {q:"Someone says, 'Thank you.' What is a natural response?",a:["You're welcome.","Never mind me.","Excuse you.","I disagree."],c:0,e:"You're welcome is a standard response to thanks.",h:"This phrase accepts the person's thanks."},
+        {q:"What should you say if you didn't hear someone?",a:["Speak!","Could you say that again, please?","It is impossible.","You are wrong."],c:1,e:"This is a polite request for repetition.",h:"Ask courteously for the message again."},
+        {q:"Which phrase politely interrupts a conversation?",a:["Stop talking.","Excuse me, may I add something?","You listen now.","That's enough."],c:1,e:"Excuse me softens a polite interruption.",h:"Look for permission and courteous language."},
+        {q:"At a store, 'I'm just browsing' means ___.",a:["I'm only looking","I'm ready to pay","I want a refund","I'm closing the store"],c:0,e:"Just browsing means looking without needing help yet.",h:"You are not necessarily buying."}
+      ];
+
+      var questions = [];
+      var index = 0;
+      var selected = -1;
+      var locked = false;
+      var usedFifty = false;
+      var usedAudience = false;
+      var usedFriend = false;
+      var previousOpening = "";
+      var storageKey = "lceEslMillionairePreviousOpeningV1";
+      var winStorageKey = "lceEslMillionaireWinsV1";
+      var winRecorded = false;
+
+      function loadPreviousOpening() {
+        try { return window.sessionStorage.getItem(storageKey) || ""; } catch (error) { return previousOpening; }
+      }
+
+      function savePreviousOpening(value) {
+        previousOpening = value;
+        try { window.sessionStorage.setItem(storageKey, value); } catch (error) { /* Storage is optional. */ }
+      }
+
+      function loadWins() {
+        try { return Math.max(0, parseInt(window.localStorage.getItem(winStorageKey) || "0", 10) || 0); } catch (error) { return 0; }
+      }
+
+      function recordWin() {
+        var wins = loadWins();
+        if (winRecorded) { return wins; }
+        winRecorded = true;
+        wins += 1;
+        try { window.localStorage.setItem(winStorageKey, String(wins)); } catch (error) { /* Storage is optional. */ }
+        return wins;
+      }
+
+      function createQuestionSet() {
+        var shuffled = questionBank.slice();
+        var i;
+        for (i = shuffled.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var temp = shuffled[i];
+          shuffled[i] = shuffled[j];
+          shuffled[j] = temp;
+        }
+        var lastOpening = loadPreviousOpening();
+        if (lastOpening && shuffled[0].q === lastOpening) {
+          for (i = 1; i < shuffled.length; i++) {
+            if (shuffled[i].q !== lastOpening) {
+              var replacement = shuffled[0];
+              shuffled[0] = shuffled[i];
+              shuffled[i] = replacement;
+              break;
+            }
+          }
+        }
+        questions = shuffled.slice(0, 15);
+        savePreviousOpening(questions[0].q);
+      }
+
+      function money(n) {
+        return "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      function renderLadder() {
+        ladder.innerHTML = "";
+        for (var i = prizes.length - 1; i >= 0; i--) {
+          var row = document.createElement("div");
+          var cls = "step";
+          if (i === 4 || i === 9 || i === 14) { cls += " safe"; }
+          if (i === index && !locked) { cls += " active"; }
+          if (i < index) { cls += " passed"; }
+          row.className = cls;
+          row.innerHTML = "<span>" + (i + 1) + "</span><span>" + money(prizes[i]) + "</span>";
+          ladder.appendChild(row);
+        }
+      }
+
+      function startGame() {
+        createQuestionSet();
+        winRecorded = false;
+        index = 0;
+        selected = -1;
+        locked = false;
+        usedFifty = false;
+        usedAudience = false;
+        usedFriend = false;
+        showQuestion();
+      }
+
+      function showWelcome() {
+        locked = true;
+        renderLadder();
+        var wins = loadWins();
+        var badge = wins > 0 ? "<div class='win-badge earned'><span aria-hidden='true'>🏆</span><strong>ESL Millionaire Badge</strong><span>Wins: " + wins + "</span></div>" : "<div class='win-badge'><span aria-hidden='true'>🔒</span><strong>Millionaire Badge</strong><span>Win $1,000,000 to unlock</span></div>";
+        screen.innerHTML = "<div class='welcome'><h2 style='font-size:clamp(28px,5vw,44px);margin:0'>Ready to play?</h2><p>Answer 15 English questions chosen from a bank of 100 and climb from <strong>$100</strong> to <strong>$1,000,000</strong>.</p>" + badge + "<div class='rules'><span class='pill'>50:50</span><span class='pill'>Ask the Class</span><span class='pill'>Phone a Friend</span></div><button type='button' class='primary' id='startBtn'>Start the Game</button></div>";
+        screen.querySelector("#startBtn").onclick = startGame;
+      }
+
+      function showQuestion() {
+        locked = false;
+        selected = -1;
+        renderLadder();
+        var item = questions[index];
+        screen.innerHTML = "<div class='lifelines'><button type='button' class='life' id='fifty'>50:50</button><button type='button' class='life' id='audience'>Ask the Class</button><button type='button' class='life' id='friend'>Phone a Friend</button></div><div class='question-card'><div class='question-meta'><span>Question " + (index + 1) + " of 15</span><span>For " + money(prizes[index]) + "</span></div><p class='question'>" + item.q + "</p><div class='answers' id='answers'></div><div id='lifelineBox' class='lifeline-box'></div><div id='feedback' class='feedback'>Choose your answer, then lock it in.</div><div class='action-row'><button type='button' class='primary' id='lock' disabled>Final Answer</button></div></div>";
+        var answers = screen.querySelector("#answers");
+        for (var i = 0; i < 4; i++) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "answer";
+          button.setAttribute("data-answer", String(i));
+          button.innerHTML = "<span class='letter'>" + String.fromCharCode(65 + i) + ":</span><span>" + item.a[i] + "</span>";
+          button.onclick = chooseAnswer;
+          answers.appendChild(button);
+        }
+        var fifty = screen.querySelector("#fifty");
+        var audience = screen.querySelector("#audience");
+        var friend = screen.querySelector("#friend");
+        fifty.disabled = usedFifty;
+        audience.disabled = usedAudience;
+        friend.disabled = usedFriend;
+        fifty.onclick = useFifty;
+        audience.onclick = useAudience;
+        friend.onclick = useFriend;
+        screen.querySelector("#lock").onclick = checkAnswer;
+      }
+
+      function chooseAnswer() {
+        if (locked) { return; }
+        selected = parseInt(this.getAttribute("data-answer"), 10);
+        var buttons = screen.querySelectorAll(".answer");
+        for (var i = 0; i < buttons.length; i++) { buttons[i].className = "answer"; }
+        this.className = "answer selected";
+        screen.querySelector("#lock").disabled = false;
+      }
+
+      function checkAnswer() {
+        if (selected < 0 || locked) { return; }
+        locked = true;
+        var item = questions[index];
+        var buttons = screen.querySelectorAll(".answer");
+        for (var i = 0; i < buttons.length; i++) {
+          var answerIndex = parseInt(buttons[i].getAttribute("data-answer"), 10);
+          buttons[i].disabled = true;
+          buttons[i].className = "answer";
+          if (answerIndex === item.c) { buttons[i].className += " correct"; }
+          if (answerIndex === selected && selected !== item.c) { buttons[i].className += " wrong"; }
+        }
+        screen.querySelector("#fifty").disabled = true;
+        screen.querySelector("#audience").disabled = true;
+        screen.querySelector("#friend").disabled = true;
+        var feedback = screen.querySelector("#feedback");
+        var actionRow = screen.querySelector(".action-row");
+        if (selected === item.c) {
+          feedback.className = "feedback good";
+          feedback.innerHTML = "<strong>Correct!</strong> " + item.e;
+          if (index === 14) {
+            actionRow.innerHTML = "<button type='button' class='primary' id='nextBtn'>Claim $1,000,000</button>";
+            screen.querySelector("#nextBtn").onclick = showWin;
+          } else {
+            actionRow.innerHTML = "<button type='button' class='primary' id='nextBtn'>Next Question</button>";
+            screen.querySelector("#nextBtn").onclick = function () { index += 1; showQuestion(); };
+          }
+        } else {
+          feedback.className = "feedback bad";
+          feedback.innerHTML = "<strong>Not correct.</strong> The answer is <strong>" + String.fromCharCode(65 + item.c) + ": " + item.a[item.c] + "</strong>. " + item.e;
+          actionRow.innerHTML = "<button type='button' class='primary' id='resultBtn'>See My Result</button>";
+          screen.querySelector("#resultBtn").onclick = showLoss;
+        }
+      }
+
+      function showLife(text) {
+        var box = screen.querySelector("#lifelineBox");
+        box.className = "lifeline-box show";
+        box.innerHTML = text;
+      }
+
+      function useFifty() {
+        if (usedFifty || locked) { return; }
+        usedFifty = true;
+        this.disabled = true;
+        var item = questions[index];
+        var buttons = screen.querySelectorAll(".answer");
+        var wrongIndexes = [];
+        for (var i = 0; i < buttons.length; i++) { if (i !== item.c) { wrongIndexes.push(i); } }
+        for (i = wrongIndexes.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var temp = wrongIndexes[i]; wrongIndexes[i] = wrongIndexes[j]; wrongIndexes[j] = temp;
+        }
+        for (i = 0; i < 2; i++) {
+          buttons[wrongIndexes[i]].className += " hidden-answer";
+          buttons[wrongIndexes[i]].disabled = true;
+        }
+        showLife("Two incorrect answers have been removed.");
+      }
+
+      function useAudience() {
+        if (usedAudience || locked) { return; }
+        usedAudience = true;
+        this.disabled = true;
+        var correct = questions[index].c;
+        var values = [12,18,16,14];
+        values[correct] = 56 + ((index * 3) % 15);
+        var totalOther = 100 - values[correct];
+        var others = [];
+        for (var i = 0; i < 4; i++) { if (i !== correct) { others.push(i); } }
+        values[others[0]] = Math.floor(totalOther * 0.4);
+        values[others[1]] = Math.floor(totalOther * 0.35);
+        values[others[2]] = totalOther - values[others[0]] - values[others[1]];
+        var html = "<strong>Class vote:</strong><div class='audience-bars'>";
+        for (i = 0; i < 4; i++) { html += "<div class='bar-wrap'><span>" + values[i] + "%</span><div class='bar' style='height:" + values[i] + "px'></div><span>" + String.fromCharCode(65 + i) + "</span></div>"; }
+        showLife(html + "</div>");
+      }
+
+      function useFriend() {
+        if (usedFriend || locked) { return; }
+        usedFriend = true;
+        this.disabled = true;
+        showLife("<strong>Your friend says:</strong> " + questions[index].h);
+      }
+
+      function safeWinnings() {
+        if (index >= 9) { return 32000; }
+        if (index >= 4) { return 1000; }
+        return 0;
+      }
+
+      function showLoss() {
+        var won = safeWinnings();
+        screen.innerHTML = "<div class='welcome gameover'><h2 style='font-size:clamp(28px,5vw,44px);margin:8px 0'>Game Over</h2><p>You reached question <strong>" + (index + 1) + "</strong>.</p><div class='big-money'>" + money(won) + "</div><p>Great English practice. Try again and climb higher.</p><button type='button' class='primary' id='restartBtn'>Play Again</button></div>";
+        screen.querySelector("#restartBtn").onclick = showWelcome;
+      }
+
+      function showWin() {
+        index = 15;
+        locked = true;
+        renderLadder();
+        var wins = recordWin();
+        screen.innerHTML = "<div class='welcome gameover'><h2 style='font-size:clamp(30px,6vw,52px);margin:8px 0'>ESL MILLIONAIRE!</h2><p>You answered all 15 English questions correctly.</p><div class='big-money'>$1,000,000</div><div class='win-badge earned'><span aria-hidden='true'>🏆</span><strong>Millionaire Badge Unlocked</strong><span>Total wins: " + wins + "</span></div><p>English confidence unlocked.</p><button type='button' class='primary' id='restartBtn'>Play Again</button></div>";
+        screen.querySelector("#restartBtn").onclick = showWelcome;
+      }
+
+      showWelcome();
+    }());
+  </script>
+</div>
+</body>
+</html>

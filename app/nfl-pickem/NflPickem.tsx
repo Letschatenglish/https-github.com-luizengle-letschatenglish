@@ -1,0 +1,204 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+const SUPABASE_URL = "https://dgdgahbavkohjyzoedyt.supabase.co";
+const SUPABASE_PUBLIC_KEY = "sb_publishable_PxbIUQJMlBo3nJ_2D5QmBA_MNQx2ESQ";
+const SEASON = 2026;
+const PLAYER_KEY = "lceNflPickemPlayerNameV1";
+
+type Game = {
+  id: number;
+  week: number;
+  away_team: string;
+  home_team: string;
+  kickoff: string;
+  status: string;
+  away_score: number | null;
+  home_score: number | null;
+  winner: string | null;
+};
+
+type Ranking = {
+  rank: number;
+  name: string;
+  total_points: number;
+  graded_games: number;
+};
+
+function pickKey(playerName: string) {
+  return `lceNflPickem2026:${playerName.trim().toLocaleLowerCase()}`;
+}
+
+function readPicks(playerName: string): Record<number, string> {
+  if (!playerName.trim()) return {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(pickKey(playerName)) || "{}");
+    return saved && typeof saved === "object" ? saved : {};
+  } catch {
+    return {};
+  }
+}
+
+async function readJson(response: Response) {
+  const text = await response.text();
+  try { return JSON.parse(text); } catch { return { error: text || `HTTP ${response.status}` }; }
+}
+
+export default function NflPickem() {
+  const [games, setGames] = useState<Game[]>([]);
+  const [rankings, setRankings] = useState<Ranking[]>([]);
+  const [week, setWeek] = useState(1);
+  const [playerName, setPlayerName] = useState("");
+  const [picks, setPicks] = useState<Record<number, string>>({});
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState("Loading the 2026 schedule…");
+  const [savingGame, setSavingGame] = useState<number | null>(null);
+  const [now, setNow] = useState(0);
+
+  const loadLeaderboard = useCallback(async () => {
+    const path = "leaderboard?select=rank,name,total_points,graded_games&order=rank.asc&limit=100";
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+      headers: { apikey: SUPABASE_PUBLIC_KEY },
+    });
+    const data = await readJson(response);
+    if (!response.ok || !Array.isArray(data)) throw new Error(data.message || data.error || "Leaderboard unavailable");
+    setRankings(data);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const clock = window.setInterval(() => setNow(Date.now()), 30_000);
+    queueMicrotask(() => {
+      if (!active) return;
+      const savedName = localStorage.getItem(PLAYER_KEY) || "";
+      setPlayerName(savedName);
+      setPicks(readPicks(savedName));
+      setNow(Date.now());
+    });
+
+    async function load() {
+      try {
+        const fields = "id,week,away_team,home_team,kickoff,status,away_score,home_score,winner";
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/games?season=eq.${SEASON}&order=kickoff.asc&select=${fields}`, {
+          headers: { apikey: SUPABASE_PUBLIC_KEY },
+        });
+        const data = await readJson(response);
+        if (!response.ok || !Array.isArray(data)) throw new Error(data.message || data.error || "Schedule unavailable");
+        setGames(data);
+        const nextGame = data.find((game: Game) => new Date(game.kickoff).getTime() > Date.now());
+        if (nextGame) setWeek(nextGame.week);
+        await loadLeaderboard();
+        setMessage("Choose the winners before kickoff. Every correct pick earns one point.");
+      } catch (error) {
+        setMessage(error instanceof Error ? error.message : "The schedule could not be loaded.");
+      } finally {
+        setLoading(false);
+      }
+    }
+    void load();
+    return () => {
+      active = false;
+      window.clearInterval(clock);
+    };
+  }, [loadLeaderboard]);
+
+  const weeks = useMemo(() => [...new Set(games.map((game) => game.week))].sort((a, b) => a - b), [games]);
+  const weeklyGames = useMemo(() => games.filter((game) => game.week === week), [games, week]);
+
+  function rememberPlayer() {
+    const cleanName = playerName.trim();
+    setPlayerName(cleanName);
+    if (cleanName) localStorage.setItem(PLAYER_KEY, cleanName);
+    setPicks(readPicks(cleanName));
+  }
+
+  async function savePick(game: Game, selectedTeam: string) {
+    const cleanName = playerName.trim();
+    if (cleanName.length < 2 || cleanName.length > 40) {
+      setMessage("Enter a student name between 2 and 40 characters first.");
+      return;
+    }
+    if (now >= new Date(game.kickoff).getTime()) {
+      setMessage("That game is locked because kickoff has passed.");
+      return;
+    }
+
+    setSavingGame(game.id);
+    setMessage(`Saving ${selectedTeam}…`);
+    try {
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/save-pick`, {
+        method: "POST",
+        headers: { apikey: SUPABASE_PUBLIC_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ playerName: cleanName, gameId: game.id, selectedTeam }),
+      });
+      const data = await readJson(response);
+      if (!response.ok || !data.ok) throw new Error(data.error || "Pick could not be saved");
+      const next = { ...picks, [game.id]: selectedTeam };
+      setPlayerName(cleanName);
+      setPicks(next);
+      localStorage.setItem(PLAYER_KEY, cleanName);
+      localStorage.setItem(pickKey(cleanName), JSON.stringify(next));
+      setMessage(`✓ ${selectedTeam} saved for Week ${game.week}.`);
+      await loadLeaderboard();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Pick could not be saved.");
+    } finally {
+      setSavingGame(null);
+    }
+  }
+
+  return <>
+    <section className="pickem-hero">
+      <div className="shell pickem-hero-grid">
+        <div>
+          <p className="eyebrow"><span /> Weekly student challenge</p>
+          <h1>NFL Pick&apos;em <em>2026.</em></h1>
+          <p>Choose each winner before kickoff, follow the live scores, and climb the shared Let’s Chat English leaderboard.</p>
+        </div>
+        <aside><span aria-hidden="true">🏈</span><strong>1 point</strong><small>for every correct pick</small></aside>
+      </div>
+    </section>
+
+    <section className="section pickem-section">
+      <div className="shell pickem-layout">
+        <div className="pickem-main">
+          <section className="pickem-card pickem-player" aria-labelledby="player-title">
+            <div><p className="pickem-kicker">Your entry</p><h2 id="player-title">Choose your student name</h2><p>No email is required. Use the same name every week so your score stays together.</p></div>
+            <label><span>Student name</span><input value={playerName} maxLength={40} autoComplete="nickname" placeholder="Example: Luiz" onChange={(event) => setPlayerName(event.target.value)} onBlur={rememberPlayer} /></label>
+            <p className="pickem-status" role="status" aria-live="polite">{message}</p>
+          </section>
+
+          <section className="pickem-card" aria-labelledby="matchups-title">
+            <div className="pickem-heading"><div><p className="pickem-kicker">2026 regular season</p><h2 id="matchups-title">Weekly matchups</h2></div><strong>Week {week}</strong></div>
+            <div className="pickem-weeks" aria-label="Choose NFL week">
+              {(weeks.length ? weeks : Array.from({ length: 18 }, (_, index) => index + 1)).map((number) => <button type="button" key={number} className={number === week ? "active" : ""} aria-pressed={number === week} onClick={() => setWeek(number)}>W{number}</button>)}
+            </div>
+            <div className="pickem-games">
+              {loading && <p className="pickem-empty">Loading matchups…</p>}
+              {!loading && weeklyGames.length === 0 && <p className="pickem-empty">No games are available for this week yet.</p>}
+              {weeklyGames.map((game) => {
+                const locked = now >= new Date(game.kickoff).getTime();
+                const final = game.status === "final";
+                const live = game.status === "in_progress";
+                return <article className="pickem-game" key={game.id}>
+                  <div className="pickem-game-meta"><time dateTime={game.kickoff}>{new Date(game.kickoff).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</time><span className={live ? "live" : locked ? "locked" : "open"}>{live ? "● Live" : final ? "Final" : locked ? "Locked" : "Open"}</span></div>
+                  <div className="pickem-teams">
+                    {[{ team: game.away_team, score: game.away_score, label: "Away" }, { team: game.home_team, score: game.home_score, label: "Home" }].map(({ team, score, label }) => <button type="button" key={team} className={picks[game.id] === team ? "selected" : ""} aria-pressed={picks[game.id] === team} disabled={locked || savingGame === game.id} onClick={() => void savePick(game, team)}><small>{label}</small><strong>{team}</strong>{score !== null && <b>{score}</b>}</button>)}
+                  </div>
+                  {game.winner && <p className="pickem-winner">Winner: <strong>{game.winner}</strong></p>}
+                </article>;
+              })}
+            </div>
+          </section>
+        </div>
+
+        <aside className="pickem-card pickem-leaderboard" aria-labelledby="leaderboard-title">
+          <p className="pickem-kicker">Class competition</p><h2 id="leaderboard-title">Shared leaderboard</h2><p>Scores update automatically after games become final.</p>
+          {rankings.length === 0 ? <div className="pickem-empty">No players yet. Be the first to save a pick.</div> : <ol>{rankings.map((row) => <li key={row.name}><span>{row.rank}</span><div><strong>{row.name}</strong><small>{row.graded_games} graded picks</small></div><b>{row.total_points} pts</b></li>)}</ol>}
+          <div className="pickem-rules"><strong>How it works</strong><ul><li>Picks lock at each game’s kickoff time.</li><li>One point for every correct winner.</li><li>Your saved choices remain official in the shared database.</li><li>This device also remembers successful picks for convenience.</li></ul></div>
+        </aside>
+      </div>
+    </section>
+  </>;
+}
