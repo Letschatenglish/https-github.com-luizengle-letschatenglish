@@ -84,6 +84,8 @@ test("NFL Pick'em renders weekly picks and the shared leaderboard", async () => 
   assert.match(html, /Choose each winner before kickoff/);
   assert.match(html, /Weekly matchups/);
   assert.match(html, /Shared leaderboard/);
+  assert.match(html, /Winner of the Week/);
+  assert.match(html, /NFL Pick(?:'|&#x27;)em Champion/);
   assert.match(html, /Save Week 1 Picks/);
   assert.match(html, /Your choices are official only after you save them/);
   assert.match(html, /You can select teams first/);
@@ -192,6 +194,18 @@ test("Jeopardy wins unlock a persistent badge in My Progress", async () => {
   assert.match(progress, /lceJeopardyWinsV1/);
   assert.match(progress, /jeopardyWins/);
   assert.match(progress, /Score 4,500 points on a completed Jeopardy board/);
+  assert.match(progress, /lets-chat-english-jeopardy\.lets-chatenglish\.chatgpt\.site\/api\/scores\?playerName=/);
+});
+
+test("NFL Pick'em awards use saved picks and only completed shared results", async () => {
+  const progress = await readFile(new URL("../app/my-progress/ProgressDashboard.tsx", import.meta.url), "utf8");
+  const pickem = await readFile(new URL("../app/nfl-pickem/NflPickem.tsx", import.meta.url), "utf8");
+  const awardsApi = await readFile(new URL("../app/api/nfl-pickem/route.ts", import.meta.url), "utf8");
+  assert.match(progress, /id: "nfl-weekly-winner"/);
+  assert.match(progress, /id: "nfl-season-champion"/);
+  assert.match(pickem, /fetch\("\/api\/nfl-pickem"/);
+  assert.match(awardsApi, /weekGames\.every\(\(game\) => game\.status === "final"\)/);
+  assert.match(awardsApi, /weeks\.length === 18 && completedWeeks\.length === 18/);
 });
 
 test("ESL Millionaire includes a clear return to the main page", async () => {

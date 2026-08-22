@@ -26,6 +26,13 @@ type Ranking = {
   graded_games: number;
 };
 
+type Awards = {
+  weeklyWins: number[];
+  weeklyWinner: boolean;
+  seasonChampion: boolean;
+  seasonComplete: boolean;
+};
+
 function pickKey(playerName: string) {
   return `lceNflPickem2026:${playerName.trim().toLocaleLowerCase()}`;
 }
@@ -48,6 +55,7 @@ async function readJson(response: Response) {
 export default function NflPickem() {
   const [games, setGames] = useState<Game[]>([]);
   const [rankings, setRankings] = useState<Ranking[]>([]);
+  const [awards, setAwards] = useState<Awards>({ weeklyWins: [], weeklyWinner: false, seasonChampion: false, seasonComplete: false });
   const [week, setWeek] = useState(1);
   const [playerName, setPlayerName] = useState("");
   const [picks, setPicks] = useState<Record<number, string>>({});
@@ -65,6 +73,14 @@ export default function NflPickem() {
     const data = await readJson(response);
     if (!response.ok || !Array.isArray(data)) throw new Error(data.message || data.error || "Leaderboard unavailable");
     setRankings(data);
+  }, []);
+
+  const loadAwards = useCallback(async (name: string) => {
+    const cleanName = name.trim();
+    if (!cleanName) return;
+    const response = await fetch(`/api/nfl-pickem?playerName=${encodeURIComponent(cleanName)}`, { cache: "no-store" });
+    const data = await readJson(response);
+    if (response.ok) setAwards(data);
   }, []);
 
   useEffect(() => {
@@ -92,6 +108,20 @@ export default function NflPickem() {
         const nextGame = data.find((game: Game) => new Date(game.kickoff).getTime() > Date.now());
         if (nextGame) setWeek(nextGame.week);
         await loadLeaderboard();
+        const savedName = localStorage.getItem(PLAYER_KEY) || "";
+        const storedPicks = readPicks(savedName);
+        if (savedName) {
+          for (const game of data as Game[]) {
+            const selectedTeam = storedPicks[game.id];
+            if (!selectedTeam || new Date(game.kickoff).getTime() <= Date.now()) continue;
+            await fetch("/api/nfl-pickem", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ playerName: savedName, gameId: game.id, selectedTeam }),
+            }).catch(() => undefined);
+          }
+          await loadAwards(savedName);
+        }
         setMessage("Select your teams now. Enter your student name before saving.");
       } catch (error) {
         setMessage(error instanceof Error ? error.message : "The schedule could not be loaded.");
@@ -104,7 +134,7 @@ export default function NflPickem() {
       active = false;
       window.clearInterval(clock);
     };
-  }, [loadLeaderboard]);
+  }, [loadAwards, loadLeaderboard]);
 
   const weeks = useMemo(() => [...new Set(games.map((game) => game.week))].sort((a, b) => a - b), [games]);
   const weeklyGames = useMemo(() => games.filter((game) => game.week === week), [games, week]);
@@ -120,6 +150,7 @@ export default function NflPickem() {
     const storedPicks = readPicks(cleanName);
     setPicks(storedPicks);
     setSavedPicks(storedPicks);
+    if (cleanName) void loadAwards(cleanName);
   }
 
   function selectPick(game: Game, selectedTeam: string) {
@@ -148,7 +179,7 @@ export default function NflPickem() {
     try {
       for (const game of unsavedGames) {
         const selectedTeam = picks[game.id]!;
-        const response = await fetch(`${SUPABASE_URL}/functions/v1/save-pick`, {
+        const response = await fetch("/api/nfl-pickem", {
           method: "POST",
           headers: { apikey: SUPABASE_PUBLIC_KEY, "Content-Type": "application/json" },
           body: JSON.stringify({ playerName: cleanName, gameId: game.id, selectedTeam }),
@@ -163,6 +194,7 @@ export default function NflPickem() {
       localStorage.setItem(PLAYER_KEY, cleanName);
       setMessage(`✓ ${unsavedGames.length} Week ${week} ${unsavedGames.length === 1 ? "pick" : "picks"} saved successfully.`);
       await loadLeaderboard();
+      await loadAwards(cleanName);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Picks could not be saved.");
     } finally {
@@ -226,6 +258,11 @@ export default function NflPickem() {
         <aside className="pickem-card pickem-leaderboard" aria-labelledby="leaderboard-title">
           <p className="pickem-kicker">Class competition</p><h2 id="leaderboard-title">Shared leaderboard</h2><p>Scores update automatically after games become final.</p>
           {rankings.length === 0 ? <div className="pickem-empty">No players yet. Be the first to save a pick.</div> : <ol>{rankings.map((row) => <li key={row.name}><span>{row.rank}</span><div><strong>{row.name}</strong><small>{row.graded_games} graded picks</small></div><b>{row.total_points} pts</b></li>)}</ol>}
+          <div className="pickem-awards" aria-label="Your NFL Pick'em awards">
+            <strong>Your awards</strong>
+            <div className={awards.weeklyWinner ? "earned" : "locked"}><span aria-hidden="true">{awards.weeklyWinner ? "🥇" : "🔒"}</span><div><b>Winner of the Week</b><small>{awards.weeklyWinner ? `Won Week ${awards.weeklyWins.join(", ")}` : "Awarded after a completed week"}</small></div></div>
+            <div className={awards.seasonChampion ? "earned" : "locked"}><span aria-hidden="true">{awards.seasonChampion ? "🏆" : "🔒"}</span><div><b>NFL Pick&apos;em Champion</b><small>{awards.seasonChampion ? "2026 season champion" : awards.seasonComplete ? "Season results are final" : "Awarded after the regular season"}</small></div></div>
+          </div>
           <div className="pickem-rules"><strong>How it works</strong><ul><li>Picks lock at each game’s kickoff time.</li><li>One point for every correct winner.</li><li>Your saved choices remain official in the shared database.</li><li>This device also remembers successful picks for convenience.</li></ul></div>
         </aside>
       </div>

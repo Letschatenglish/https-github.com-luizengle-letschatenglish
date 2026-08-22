@@ -15,6 +15,8 @@ type Progress = {
   badges?: { id: string; name: string; icon: string; description: string; earned: boolean }[];
 };
 
+type NflAwards = { weeklyWins: number[]; weeklyWinner: boolean; seasonChampion: boolean; seasonComplete: boolean };
+
 export default function ProgressDashboard() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [practiceCount, setPracticeCount] = useState(0);
@@ -22,6 +24,7 @@ export default function ProgressDashboard() {
   const [audioBadges, setAudioBadges] = useState<{ id: string; name: string; icon: string; description: string; earned: boolean }[]>([]);
   const [millionaireWins, setMillionaireWins] = useState(0);
   const [jeopardyWins, setJeopardyWins] = useState(0);
+  const [nflAwards, setNflAwards] = useState<NflAwards>({ weeklyWins: [], weeklyWinner: false, seasonChampion: false, seasonComplete: false });
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -53,22 +56,59 @@ export default function ProgressDashboard() {
       .catch((reason) => setError(reason instanceof Error ? reason.message : "Progress could not load."));
   }, []);
 
+  useEffect(() => {
+    if (!progress) return;
+    let active = true;
+    const profileName = progress.nickname?.trim() || "";
+    let nflName = profileName;
+    try { nflName = localStorage.getItem("lceNflPickemPlayerNameV1")?.trim() || profileName; } catch { /* browser storage can be unavailable */ }
+
+    if (profileName) {
+      fetch(`https://lets-chat-english-jeopardy.lets-chatenglish.chatgpt.site/api/scores?playerName=${encodeURIComponent(profileName)}`, { cache: "no-store" })
+        .then((response) => response.json())
+        .then((data) => {
+          const wins = Math.max(0, Number(data?.player?.wins) || 0);
+          if (!active || wins <= 0) return;
+          setJeopardyWins((current) => Math.max(current, wins));
+          try { localStorage.setItem("lceJeopardyWinsV1", String(wins)); } catch { /* keep the live badge */ }
+        })
+        .catch(() => undefined);
+    }
+    if (nflName) {
+      fetch(`/api/nfl-pickem?playerName=${encodeURIComponent(nflName)}`, { cache: "no-store" })
+        .then((response) => response.json())
+        .then((data) => { if (active && Array.isArray(data?.weeklyWins)) setNflAwards(data); })
+        .catch(() => undefined);
+    }
+    return () => { active = false; };
+  }, [progress]);
+
   if (error) return <section className="section learning-section"><div className="shell learning-empty"><strong>Progress is temporarily unavailable.</strong><p>{error}</p></div></section>;
   if (!progress) return <section className="section learning-section"><div className="shell learning-empty" role="status">Preparing your progress…</div></section>;
-  if (!progress.hasProfile || !progress.summary) return <section className="section learning-section"><div className="shell learning-empty"><span aria-hidden="true">{millionaireWins ? "🏆" : "🚀"}</span><h2>{millionaireWins ? "ESL Millionaire badge unlocked!" : practiceCount ? `${practiceCount} practice set${practiceCount === 1 ? "" : "s"} completed!` : "Your journey starts with one challenge."}</h2><p>{millionaireWins ? `You have won the ESL Millionaire challenge ${millionaireWins} ${millionaireWins === 1 ? "time" : "times"}. Your badge and total are saved on this device.` : practiceCount ? "Your exercise results are saved on this device. Complete the Daily Challenge to unlock the full scores, streaks, and mistake dashboard." : "Complete the Daily Challenge with a nickname. Your progress, badges, and mistakes will appear here on this device."}</p>{millionaireWins ? <div className="badge-grid local-badge-preview"><div className="earned"><span aria-hidden="true">🏆</span><strong>ESL Millionaire</strong><small>{millionaireWins} {millionaireWins === 1 ? "win" : "wins"}</small></div></div> : null}<div className="empty-actions"><a className="button" href="/daily-challenge">Start today’s challenge →</a><a className="button button-secondary" href="/exercises">Keep practicing →</a></div></div></section>;
+  if (!progress.hasProfile || !progress.summary) {
+    const localBadges = [
+      millionaireWins ? { icon: "🏆", name: "ESL Millionaire", detail: `${millionaireWins} ${millionaireWins === 1 ? "win" : "wins"}` } : null,
+      jeopardyWins ? { icon: "🏅", name: "Jeopardy Champion", detail: `${jeopardyWins} ${jeopardyWins === 1 ? "win" : "wins"}` } : null,
+      nflAwards.weeklyWinner ? { icon: "🥇", name: "NFL Winner of the Week", detail: `Week ${nflAwards.weeklyWins.join(", ")}` } : null,
+      nflAwards.seasonChampion ? { icon: "🏆", name: "NFL Pick'em Champion", detail: "2026 season champion" } : null,
+    ].filter(Boolean) as { icon: string; name: string; detail: string }[];
+    return <section className="section learning-section"><div className="shell learning-empty"><span aria-hidden="true">{localBadges.length ? "🏆" : "🚀"}</span><h2>{localBadges.length ? "Your game badges are here!" : practiceCount ? `${practiceCount} practice set${practiceCount === 1 ? "" : "s"} completed!` : "Your journey starts with one challenge."}</h2><p>{localBadges.length ? "These game achievements are connected to your saved player names. Complete the Daily Challenge to unlock the full progress dashboard." : practiceCount ? "Your exercise results are saved on this device. Complete the Daily Challenge to unlock the full scores, streaks, and mistake dashboard." : "Complete the Daily Challenge with a nickname. Your progress, badges, and mistakes will appear here on this device."}</p>{localBadges.length ? <div className="badge-grid local-badge-preview">{localBadges.map((badge) => <div className="earned" key={badge.name}><span aria-hidden="true">{badge.icon}</span><strong>{badge.name}</strong><small>{badge.detail}</small></div>)}</div> : null}<div className="empty-actions"><a className="button" href="/daily-challenge">Start today’s challenge →</a><a className="button button-secondary" href="/exercises">Keep practicing →</a></div></div></section>;
+  }
 
   const correctedMistakes = progress.summary.resolvedMistakes + activityCorrections;
   const millionaireBadge = { id: "esl-millionaire", name: "ESL Millionaire", icon: "🏆", description: millionaireWins ? `Won the ESL Millionaire challenge ${millionaireWins} ${millionaireWins === 1 ? "time" : "times"}.` : "Win the $1,000,000 ESL Millionaire challenge.", earned: millionaireWins > 0 };
   const jeopardyBadge = { id: "jeopardy-champion", name: "Jeopardy Champion", icon: "🏅", description: jeopardyWins ? `Won the Jeopardy challenge ${jeopardyWins} ${jeopardyWins === 1 ? "time" : "times"}.` : "Score 4,500 points on a completed Jeopardy board.", earned: jeopardyWins > 0 };
+  const nflWeeklyBadge = { id: "nfl-weekly-winner", name: "NFL Winner of the Week", icon: "🥇", description: nflAwards.weeklyWinner ? `Won NFL Pick'em Week ${nflAwards.weeklyWins.join(", ")}.` : "Finish first after every game in an NFL week is final.", earned: nflAwards.weeklyWinner };
+  const nflChampionBadge = { id: "nfl-season-champion", name: "NFL Pick'em Champion", icon: "🏆", description: nflAwards.seasonChampion ? "Finished first after the 2026 regular season." : "Finish first after the full 2026 regular season.", earned: nflAwards.seasonChampion };
   const badges = [...(progress.badges ?? []).map((badge) => badge.id === "mistake-master" ? {
     ...badge,
     earned: badge.earned || correctedMistakes >= 5,
     description: correctedMistakes >= 5 ? "Corrected five previous mistakes" : `Corrected ${correctedMistakes} of 5 previous mistakes`,
-  } : badge), ...audioBadges, millionaireBadge, jeopardyBadge];
+  } : badge), ...audioBadges, millionaireBadge, jeopardyBadge, nflWeeklyBadge, nflChampionBadge];
 
   return <section className="section learning-section"><div className="shell progress-dashboard">
     <div className="progress-welcome"><div><p className="eyebrow eyebrow-dark"><span /> Welcome back</p><h2>{progress.nickname}</h2></div><a className="button" href="/daily-challenge">Today’s challenge →</a></div>
-    <div className="progress-stats"><article><span>🔥</span><strong>{progress.summary.streak}</strong><small>day streak</small></article><article><span>⭐</span><strong>{progress.summary.totalPoints}</strong><small>total points</small></article><article><span>🎯</span><strong>{progress.summary.accuracy}%</strong><small>accuracy</small></article><article><span>🏆</span><strong>{progress.summary.bestScore}</strong><small>best score</small></article><article><span>📚</span><strong>{practiceCount}</strong><small>practice sets</small></article><article><span>💰</span><strong>{millionaireWins}</strong><small>Millionaire wins</small></article><article><span>🏅</span><strong>{jeopardyWins}</strong><small>Jeopardy wins</small></article></div>
+    <div className="progress-stats"><article><span>🔥</span><strong>{progress.summary.streak}</strong><small>day streak</small></article><article><span>⭐</span><strong>{progress.summary.totalPoints}</strong><small>total points</small></article><article><span>🎯</span><strong>{progress.summary.accuracy}%</strong><small>accuracy</small></article><article><span>🏆</span><strong>{progress.summary.bestScore}</strong><small>best score</small></article><article><span>📚</span><strong>{practiceCount}</strong><small>practice sets</small></article><article><span>💰</span><strong>{millionaireWins}</strong><small>Millionaire wins</small></article><article><span>🏅</span><strong>{jeopardyWins}</strong><small>Jeopardy wins</small></article><article><span>🥇</span><strong>{nflAwards.weeklyWins.length}</strong><small>NFL weekly wins</small></article></div>
     <div className="progress-grid">
       <article className="progress-card"><div className="card-heading"><h3>Topic progress</h3><a href="/exercises">Practice more</a></div>{progress.topics?.length ? <div className="topic-progress">{progress.topics.map((topic) => <div key={topic.topic}><p><strong>{topic.topic}</strong><span>{topic.accuracy}%</span></p><div><span style={{ width: `${topic.accuracy}%` }} /></div></div>)}</div> : <p className="muted-copy">Topic details will appear after your next challenge.</p>}</article>
       <article className="progress-card"><div className="card-heading"><h3>Recent scores</h3><span>{progress.summary.daysPlayed} days played</span></div>{progress.recent?.length ? <ol className="recent-scores">{progress.recent.map((entry) => <li key={entry.date}><time>{new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${entry.date}T12:00:00Z`))}</time><strong>{entry.score} pts</strong></li>)}</ol> : null}</article>
