@@ -17,6 +17,12 @@ type Progress = {
 
 type NflAwards = { weeklyWins: number[]; weeklyWinner: boolean; seasonChampion: boolean; seasonComplete: boolean };
 
+function MillionaireBill({ locked = false }: { locked?: boolean }) {
+  return <span className={`millionaire-bill${locked ? " millionaire-bill-locked" : ""}`} role="img" aria-label={locked ? "Locked Let’s Chat English one million bill badge" : "Let’s Chat English one million bill badge"}>
+    <b>LCE</b><span>LET’S CHAT ENGLISH</span><strong>1 MILLION</strong><i>{locked ? "🔒 WIN TO UNLOCK" : "ENGLISH CHAMPION"}</i>
+  </span>;
+}
+
 export default function ProgressDashboard() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [practiceCount, setPracticeCount] = useState(0);
@@ -92,7 +98,7 @@ export default function ProgressDashboard() {
       nflAwards.weeklyWinner ? { icon: "🥇", name: "NFL Winner of the Week", detail: `Week ${nflAwards.weeklyWins.join(", ")}` } : null,
       nflAwards.seasonChampion ? { icon: "🏆", name: "NFL Pick'em Champion", detail: "2026 season champion" } : null,
     ].filter(Boolean) as { icon: string; name: string; detail: string }[];
-    return <section className="section learning-section"><div className="shell learning-empty"><span aria-hidden="true">{localBadges.length ? "🏆" : "🚀"}</span><h2>{localBadges.length ? "Your game badges are here!" : practiceCount ? `${practiceCount} practice set${practiceCount === 1 ? "" : "s"} completed!` : "Your journey starts with one challenge."}</h2><p>{localBadges.length ? "These game achievements are connected to your saved player names. Complete the Daily Challenge to unlock the full progress dashboard." : practiceCount ? "Your exercise results are saved on this device. Complete the Daily Challenge to unlock the full scores, streaks, and mistake dashboard." : "Complete the Daily Challenge with a nickname. Your progress, badges, and mistakes will appear here on this device."}</p>{localBadges.length ? <div className="badge-grid local-badge-preview">{localBadges.map((badge) => <div className="earned" key={badge.name}><span aria-hidden="true">{badge.icon}</span><strong>{badge.name}</strong><small>{badge.detail}</small></div>)}</div> : null}<div className="empty-actions"><a className="button" href="/daily-challenge">Start today’s challenge →</a><a className="button button-secondary" href="/exercises">Keep practicing →</a></div></div></section>;
+    return <section className="section learning-section"><div className="shell learning-empty"><span aria-hidden="true">{localBadges.length ? "🏆" : "🚀"}</span><h2>{localBadges.length ? "Your game badges are here!" : practiceCount ? `${practiceCount} practice set${practiceCount === 1 ? "" : "s"} completed!` : "Your journey starts with one challenge."}</h2><p>{localBadges.length ? "These game achievements are connected to your saved player names. Complete the Daily Challenge to unlock the full progress dashboard." : practiceCount ? "Your exercise results are saved on this device. Complete the Daily Challenge to unlock the full scores, streaks, and mistake dashboard." : "Complete the Daily Challenge with a nickname. Your progress, badges, and mistakes will appear here on this device."}</p>{localBadges.length ? <div className="badge-grid local-badge-preview">{localBadges.map((badge) => <div className="earned" key={badge.name}>{badge.name === "ESL Millionaire" ? <MillionaireBill /> : <span aria-hidden="true">{badge.icon}</span>}<strong>{badge.name}</strong><small>{badge.detail}</small></div>)}</div> : null}<div className="empty-actions"><a className="button" href="/daily-challenge">Start today’s challenge →</a><a className="button button-secondary" href="/exercises">Keep practicing →</a></div></div></section>;
   }
 
   const correctedMistakes = progress.summary.resolvedMistakes + activityCorrections;
@@ -114,6 +120,6 @@ export default function ProgressDashboard() {
       <article className="progress-card"><div className="card-heading"><h3>Recent scores</h3><span>{progress.summary.daysPlayed} days played</span></div>{progress.recent?.length ? <ol className="recent-scores">{progress.recent.map((entry) => <li key={entry.date}><time>{new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${entry.date}T12:00:00Z`))}</time><strong>{entry.score} pts</strong></li>)}</ol> : null}</article>
     </div>
     <article className="progress-card mistake-summary"><div><span aria-hidden="true">🧠</span><div><h3>Practice My Mistakes</h3><p>{progress.summary.openMistakes ? `${progress.summary.openMistakes} question${progress.summary.openMistakes === 1 ? " is" : "s are"} ready to review.` : "You have no open mistakes. Great work!"}</p></div></div><a className="button button-secondary" href="/practice-mistakes">Review mistakes →</a></article>
-    <article className="progress-card"><div className="card-heading"><h3>My badges</h3><span>{badges.filter((badge) => badge.earned).length}/{badges.length} earned</span></div><div className="badge-grid">{badges.map((badge) => <div className={badge.earned ? "earned" : "locked"} key={badge.id}><span aria-hidden="true">{badge.earned ? badge.icon : "🔒"}</span><strong>{badge.name}</strong><small>{badge.description}</small></div>)}</div></article>
+    <article className="progress-card"><div className="card-heading"><h3>My badges</h3><span>{badges.filter((badge) => badge.earned).length}/{badges.length} earned</span></div><div className="badge-grid">{badges.map((badge) => <div className={badge.earned ? "earned" : "locked"} key={badge.id}>{badge.id === "esl-millionaire" ? <MillionaireBill locked={!badge.earned} /> : <span aria-hidden="true">{badge.earned ? badge.icon : "🔒"}</span>}<strong>{badge.name}</strong><small>{badge.description}</small></div>)}</div></article>
   </div></section>;
 }

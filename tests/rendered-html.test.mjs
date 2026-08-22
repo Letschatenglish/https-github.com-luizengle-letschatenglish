@@ -184,6 +184,9 @@ test("ESL Millionaire saves every victory and unlocks a persistent progress badg
   assert.match(game, /Millionaire Badge Unlocked/);
   assert.match(game, /Total wins:/);
   assert.match(progress, /id: "esl-millionaire"/);
+  assert.match(progress, /millionaire-bill/);
+  assert.match(progress, /LET’S CHAT ENGLISH/);
+  assert.match(progress, /1 MILLION/);
   assert.match(progress, /Millionaire wins/);
   assert.match(progress, /lceEslMillionaireWinsV1/);
 });

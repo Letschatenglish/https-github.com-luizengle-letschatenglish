@@ -394,6 +394,15 @@ button, input, textarea { font: inherit; }
 .badge-grid .earned { border-color: #bddfcb; background: #f0faf4; }
 .badge-grid .locked { opacity: .58; background: #f4f5f7; filter: grayscale(.8); }
 .badge-grid.local-badge-preview { grid-template-columns: 1fr; max-width: 240px; margin: 24px auto; }
+.badge-grid > div > .millionaire-bill { position: relative; width: 118px; height: 62px; display: grid; grid-template-columns: 29px 1fr; grid-template-rows: 18px 25px 14px; align-items: center; overflow: hidden; padding: 4px 7px; border: 2px solid #176d50; border-radius: 6px; background: linear-gradient(135deg,#dff4df,#b9ddb9 52%,#edf8e8); box-shadow: inset 0 0 0 3px rgba(255,255,255,.6),0 5px 12px rgba(11,68,47,.18); color: #0b4936; font-family: Georgia,"Times New Roman",serif; font-size: 8px; line-height: 1; transform: rotate(-2deg); }
+.millionaire-bill::before,.millionaire-bill::after { content: "1M"; position: absolute; top: 5px; font-size: 8px; font-weight: 900; }
+.millionaire-bill::before { left: 5px; }
+.millionaire-bill::after { right: 5px; transform: rotate(180deg); }
+.millionaire-bill > b { grid-row: 1 / 4; width: 25px; height: 25px; display: grid; place-items: center; border: 2px solid #176d50; border-radius: 50%; background: #f7d447; color: var(--navy); font-family: Arial,sans-serif; font-size: 9px; letter-spacing: -.5px; }
+.millionaire-bill > span { align-self: end; font-family: Arial,sans-serif; font-size: 6px; font-weight: 900; letter-spacing: .6px; }
+.millionaire-bill > strong { margin: 0; color: #0b4936; font-size: 16px; letter-spacing: -.6px; white-space: nowrap; }
+.millionaire-bill > i { align-self: start; font-family: Arial,sans-serif; font-size: 5px; font-style: normal; font-weight: 900; letter-spacing: .4px; }
+.millionaire-bill-locked { filter: grayscale(1); }
 .muted-copy { color: var(--muted); }
 
 .learning-tools { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; margin-bottom: 80px; }
