@@ -609,11 +609,11 @@
         score += 1;
         scoreEl.textContent = score;
         feedback.className = "feedback correct show";
-        feedback.innerHTML = `<strong>✓ Correct!</strong>${item.explanation}`;
+        feedback.innerHTML = `<strong>✓ Correct!</strong><b>ESL reason:</b> ${item.explanation}`;
       } else {
         const correctLetter = String.fromCharCode(65 + item.answer);
         feedback.className = "feedback wrong show";
-        feedback.innerHTML = `<strong>Not quite — the answer is ${correctLetter}.</strong>${item.explanation}`;
+        feedback.innerHTML = `<strong>Not quite — the answer is ${correctLetter}.</strong><b>ESL reason:</b> ${item.explanation}`;
       }
 
       nextBtn.classList.add("show");

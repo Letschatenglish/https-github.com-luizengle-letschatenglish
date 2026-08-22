@@ -355,7 +355,7 @@
         var actionRow = screen.querySelector(".action-row");
         if (selected === item.c) {
           feedback.className = "feedback good";
-          feedback.innerHTML = "<strong>Correct!</strong> " + item.e;
+          feedback.innerHTML = "<strong>Correct!</strong> <b>ESL reason:</b> " + item.e;
           if (index === 14) {
             actionRow.innerHTML = "<button type='button' class='primary' id='nextBtn'>Claim $1,000,000</button>";
             screen.querySelector("#nextBtn").onclick = showWin;
@@ -365,7 +365,7 @@
           }
         } else {
           feedback.className = "feedback bad";
-          feedback.innerHTML = "<strong>Not correct.</strong> The answer is <strong>" + String.fromCharCode(65 + item.c) + ": " + item.a[item.c] + "</strong>. " + item.e;
+          feedback.innerHTML = "<strong>Not correct.</strong> The answer is <strong>" + String.fromCharCode(65 + item.c) + ": " + item.a[item.c] + "</strong>. <b>ESL reason:</b> " + item.e;
           actionRow.innerHTML = "<button type='button' class='primary' id='resultBtn'>See My Result</button>";
           screen.querySelector("#resultBtn").onclick = showLoss;
         }

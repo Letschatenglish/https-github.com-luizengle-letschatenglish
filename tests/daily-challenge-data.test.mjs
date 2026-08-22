@@ -16,22 +16,23 @@ test("daily challenge rotates five valid questions without exposing answers", ()
   assert.ok(publicSet.every((question) => !("correct" in question) && !("explanation" in question)));
 });
 
-test("200-question daily pool completes a 40-day cycle without repeats", () => {
-  assert.equal(QUESTION_BANK.length, 200);
-  assert.equal(new Set(QUESTION_BANK.map((question) => question.id)).size, 200);
-  assert.equal(new Set(QUESTION_BANK.map((question) => question.prompt)).size, 200);
+test("700-question daily pool completes a 140-day cycle without repeats", () => {
+  assert.equal(QUESTION_BANK.length, 700);
+  assert.equal(new Set(QUESTION_BANK.map((question) => question.id)).size, 700);
+  assert.equal(new Set(QUESTION_BANK.map((question) => question.prompt)).size, 700);
+  assert.ok(QUESTION_BANK.every((question) => question.explanation.trim().length > 0));
   const start = new Date("2026-08-20T00:00:00Z");
-  const cycle = Array.from({ length: 40 }, (_, offset) => {
+  const cycle = Array.from({ length: 140 }, (_, offset) => {
     const date = new Date(start);
     date.setUTCDate(date.getUTCDate() + offset);
     return getDailyQuestions(date.toISOString().slice(0, 10));
   }).flat();
-  assert.equal(cycle.length, 200);
-  assert.equal(new Set(cycle.map((question) => question.id)).size, 200);
+  assert.equal(cycle.length, 700);
+  assert.equal(new Set(cycle.map((question) => question.id)).size, 700);
 });
 
 test("exercise catalogue is expandable and references valid unique questions", () => {
-  assert.equal(QUESTION_BANK.length, 200);
+  assert.equal(QUESTION_BANK.length, 700);
   assert.equal(EXERCISES.length, 4);
   assert.equal(new Set(EXERCISES.map((exercise) => exercise.slug)).size, EXERCISES.length);
   for (const entry of EXERCISES) {
@@ -42,28 +43,28 @@ test("exercise catalogue is expandable and references valid unique questions", (
   }
 });
 
-test("shared Practice bank contains 500 unique questions split evenly across four focuses", () => {
-  assert.equal(PRACTICE_QUESTION_BANK.length, 500);
-  assert.equal(new Set(PRACTICE_QUESTION_BANK.map((question) => question.id)).size, 500);
-  assert.equal(new Set(PRACTICE_QUESTION_BANK.map((question) => question.prompt)).size, 500);
+test("shared Practice bank contains 700 unique questions split evenly across four focuses", () => {
+  assert.equal(PRACTICE_QUESTION_BANK.length, 700);
+  assert.equal(new Set(PRACTICE_QUESTION_BANK.map((question) => question.id)).size, 700);
+  assert.equal(new Set(PRACTICE_QUESTION_BANK.map((question) => question.prompt)).size, 700);
   assert.ok(PRACTICE_QUESTION_BANK.every((question) => question.options.length === 4 && question.correct >= 0 && question.correct < 4 && question.explanation));
-  for (const exercise of EXERCISES) assert.equal(getPracticeQuestionBank(exercise.bankTopics).length, 125, exercise.slug);
+  for (const exercise of EXERCISES) assert.equal(getPracticeQuestionBank(exercise.bankTopics).length, 175, exercise.slug);
 });
 
-test("Practice rotation shows all 500 questions before any focus repeats", () => {
+test("Practice rotation shows all 700 questions before any focus repeats", () => {
   let history = { used: [], cycles: {} };
   const shown = [];
   for (const exercise of EXERCISES) {
     const bank = getPracticeQuestionBank(exercise.bankTopics);
-    for (let set = 0; set < 25; set += 1) {
+    for (let set = 0; set < 35; set += 1) {
       const result = selectPracticeQuestions(bank, history, exercise.slug, 5);
       shown.push(...result.questions);
       history = result.history;
     }
   }
-  assert.equal(shown.length, 500);
-  assert.equal(new Set(shown.map((question) => question.id)).size, 500);
-  assert.equal(history.used.length, 500);
+  assert.equal(shown.length, 700);
+  assert.equal(new Set(shown.map((question) => question.id)).size, 700);
+  assert.equal(history.used.length, 700);
 });
 
 test("weekly leaderboard starts on Monday UTC", () => {

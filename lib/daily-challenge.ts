@@ -1,4 +1,5 @@
 import { EXPANDED_DAILY_QUESTIONS } from "./daily-question-expansion.ts";
+import { expandQuestionBank } from "./question-bank-expansion.ts";
 
 export type ChallengeQuestion = {
   id: string;
@@ -43,7 +44,9 @@ const CORE_QUESTION_BANK = [
   { id: "business-summarize", topic: "Business", level: "Intermediate", prompt: "Choose the best phrase to close a meeting.", options: ["So, to summarize, we’ll send the proposal by Thursday.", "Meeting is finish now.", "Everybody go.", "We summary yesterday."], correct: 0, explanation: "A brief summary confirms the decision and next action clearly." },
 ] as const satisfies readonly ChallengeQuestion[];
 
-export const QUESTION_BANK: readonly ChallengeQuestion[] = [...CORE_QUESTION_BANK, ...EXPANDED_DAILY_QUESTIONS];
+const BASE_QUESTION_BANK: readonly ChallengeQuestion[] = [...CORE_QUESTION_BANK, ...EXPANDED_DAILY_QUESTIONS];
+
+export const QUESTION_BANK: readonly ChallengeQuestion[] = expandQuestionBank(BASE_QUESTION_BANK);
 
 export const EXERCISES = [
   { slug: "business-meetings", title: "Business Meetings", description: "Practice agendas, action items, polite agreement, and clear meeting language.", topic: "Business", level: "Intermediate", minutes: 6, bankTopics: ["Business"], questionIds: ["business-agree", "business-agenda", "business-action-item", "business-deadline", "business-summarize"] },

@@ -211,12 +211,12 @@ function answer(card, options, item, selectedIndex) {
   if (selectedIndex === item.answer) {
     score++;
     feedback.className = "feedback show good";
-    feedback.innerHTML = "<strong>✅ Correct!</strong><br>" + item.explanation;
+    feedback.innerHTML = "<strong>✅ Correct!</strong><br><b>ESL reason:</b> " + item.explanation;
   } else {
     buttons[selectedIndex].classList.add("wrong");
     feedback.className = "feedback show bad";
     feedback.innerHTML = "<strong>❌ Not quite.</strong><br>Correct answer: <strong>" +
-      item.options[item.answer] + "</strong><br>" + item.explanation;
+      item.options[item.answer] + "</strong><br><b>ESL reason:</b> " + item.explanation;
   }
 
   scoreEl.textContent = "Score: " + score + " / " + activeQuestions.length;

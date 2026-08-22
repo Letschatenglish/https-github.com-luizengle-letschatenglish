@@ -468,10 +468,10 @@
         score += 1;
         scoreEl.textContent = score;
         feedback.className = "feedback correct show";
-        feedback.innerHTML = `<strong>✓ Correct!</strong>${question.explanation}`;
+        feedback.innerHTML = `<strong>✓ Correct!</strong><b>ESL reason:</b> ${question.explanation}`;
       } else {
         feedback.className = "feedback wrong show";
-        feedback.innerHTML = `<strong>Not quite — the answer is ${question.answer.toUpperCase()}.</strong>${question.explanation}`;
+        feedback.innerHTML = `<strong>Not quite — the answer is ${question.answer.toUpperCase()}.</strong><b>ESL reason:</b> ${question.explanation}`;
       }
 
       nextBtn.classList.add("show");

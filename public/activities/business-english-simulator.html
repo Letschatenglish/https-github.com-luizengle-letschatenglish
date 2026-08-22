@@ -237,11 +237,11 @@ function answerQuestion(choice,selectedButton,feedback){
     selectedButton.classList.add("correct");
     score+=100;
     feedback.className="feedback good";
-    feedback.textContent=`Correct! ${s.e}`;
+    feedback.textContent=`Correct! ESL reason: ${s.e}`;
   }else{
     selectedButton.classList.add("wrong");
     feedback.className="feedback try";
-    feedback.textContent=`Not quite. ${s.e}`;
+    feedback.textContent=`Not quite. ESL reason: ${s.e}`;
   }
   scoreValue.textContent=String(score);
 

@@ -438,11 +438,11 @@
         score += 1;
         scoreEl.textContent = score;
         feedback.className = "feedback correct show";
-        feedback.innerHTML = `<strong>✓ Correct!</strong><b>${item.answer}</b> means “${item.meaning}.”`;
+        feedback.innerHTML = `<strong>✓ Correct!</strong><b>ESL reason:</b> <b>${item.answer}</b> means “${item.meaning}.”`;
       } else {
         missed.push(item.answer);
         feedback.className = "feedback wrong show";
-        feedback.innerHTML = `<strong>Not quite — the answer is “${item.answer}.”</strong>It means “${item.meaning}.”`;
+        feedback.innerHTML = `<strong>Not quite — the answer is “${item.answer}.”</strong><b>ESL reason:</b> It means “${item.meaning}.”`;
       }
 
       nextBtn.classList.add("show");

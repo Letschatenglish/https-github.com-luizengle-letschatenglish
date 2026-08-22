@@ -107,7 +107,7 @@ test("daily challenge renders scoring and ranking experience", async () => {
   assert.equal(response.status, 200);
   assert.match(html, /Daily English Challenge &amp; Leaderboard/);
   assert.match(html, /Five questions\. One daily score\./);
-  assert.match(html, /200-question pool/);
+  assert.match(html, /700-question pool/);
   assert.match(html, /No repeats before the full cycle/);
   assert.match(html, /Community ranking/);
   assert.match(html, /No email or real name required/);
@@ -131,7 +131,7 @@ test("learning library exposes progress, mistakes, badges, and growing practice 
   assert.match(html, /href="\/activities\/english-idioms-challenge\.html"/);
   assert.match(html, /href="\/activities\/medical-terms-meaning-exercise\.html"/);
   assert.match(html, /More exercises are coming/);
-  assert.match(html, /Shared 500-question bank/);
+  assert.match(html, /Shared 700-question bank/);
   assert.match(html, /five unseen questions/);
 });
 
@@ -139,9 +139,10 @@ test("built-in Practice activities use the shared non-repeating question bank", 
   const response = await render("/exercises/business-meetings");
   const html = await response.text();
   assert.equal(response.status, 200);
-  assert.match(html, /Shared bank: 500 questions|Preparing five unseen questions/);
+  assert.match(html, /Shared bank: 700 questions|Preparing five unseen questions/);
   const component = await readFile(new URL("../app/exercises/[slug]/ExercisePractice.tsx", import.meta.url), "utf8");
   assert.match(component, /lceSharedPracticeQuestionHistoryV1|PRACTICE_HISTORY_KEY/);
+  assert.match(component, /ESL reason:/);
   assert.match(component, /New unseen set/);
 });
 

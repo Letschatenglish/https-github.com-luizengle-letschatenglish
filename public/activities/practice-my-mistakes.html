@@ -30,7 +30,7 @@
         list.innerHTML = '<div class="empty"><strong>No mistakes waiting.</strong>When you miss a question in a linked activity, it will appear here automatically.</div>';
         return;
       }
-      list.innerHTML = items.map((item) => `<article class="card" data-id="${escapeHtml(item.id)}"><div class="activity">${escapeHtml(item.activityTitle)}</div><h2>${escapeHtml(item.prompt || "Review this item")}</h2><div class="answer"><p><b>Your answer:</b> ${escapeHtml(item.selected || "Not selected")}</p><p><b>Correct answer:</b> ${escapeHtml(item.correct)}</p>${item.explanation ? `<p>${escapeHtml(item.explanation)}</p>` : ""}</div><div class="actions"><button class="show" type="button">Show answer</button><button class="correct" type="button">I corrected it</button><button class="remove" type="button">Remove</button></div></article>`).join("");
+      list.innerHTML = items.map((item) => `<article class="card" data-id="${escapeHtml(item.id)}"><div class="activity">${escapeHtml(item.activityTitle)}</div><h2>${escapeHtml(item.prompt || "Review this item")}</h2><div class="answer"><p><b>Your answer:</b> ${escapeHtml(item.selected || "Not selected")}</p><p><b>Correct answer:</b> ${escapeHtml(item.correct)}</p>${item.explanation ? `<p><b>ESL reason:</b> ${escapeHtml(item.explanation)}</p>` : ""}</div><div class="actions"><button class="show" type="button">Show answer</button><button class="correct" type="button">I corrected it</button><button class="remove" type="button">Remove</button></div></article>`).join("");
     }
 
     list.addEventListener("click", (event) => {

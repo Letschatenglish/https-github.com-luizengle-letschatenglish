@@ -80,7 +80,7 @@ export default function DailyChallenge() {
             const className = review ? optionIndex === review.correct ? "answer-correct" : checked ? "answer-wrong" : "" : "";
             return <label className={className} key={option}><input type="radio" name={`question-${questionIndex}`} value={optionIndex} checked={checked} onChange={() => setAnswers((current) => current.map((answer, index) => index === questionIndex ? optionIndex : answer))} /><span>{option}</span>{review && optionIndex === review.correct && <strong>Correct</strong>}</label>;
           })}</div>
-          {result && <p className={result.results[questionIndex].isCorrect ? "explanation-correct" : "explanation-review"}>{result.results[questionIndex].explanation}</p>}
+          {result && <p className={result.results[questionIndex].isCorrect ? "explanation-correct" : "explanation-review"}><strong>ESL reason:</strong> {result.results[questionIndex].explanation}</p>}
         </fieldset>)}</div>
         {error && <p className="challenge-inline-error" role="alert">{error}</p>}
         {!result && <button className="button challenge-submit" type="submit" disabled={!complete || submitting}>{submitting ? "Saving your score…" : complete ? "Submit today’s challenge" : `Answer all questions (${answers.filter((answer) => answer >= 0).length}/5)`}</button>}
