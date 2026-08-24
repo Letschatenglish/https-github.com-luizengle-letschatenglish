@@ -1,4 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
+import { PageBackButton } from "./page-back-button";
+
 export const PREPLY_URL = "https://preply.com/en/tutor/6545992";
 export const PLACEMENT_TEST_URL = "https://student.eslflix.com/placement-test/?token=1ae1f3c7";
 
@@ -14,6 +16,7 @@ export function Header({ locale = "en" }: { locale?: "en" | "pt-BR" }) {
   const portuguese = locale === "pt-BR";
   const links = portuguese ? navLinksPt : navLinks;
   return <header className="site-header">
+    <PageBackButton label={portuguese ? "Página anterior" : "Previous page"} />
     <div className="top-note">{portuguese ? "Aulas de inglês personalizadas · Brasil e mundo" : <>Personalized online English coaching · Brazil &amp; worldwide</>}</div>
     <div className="nav-wrap shell">
       <a className="brand" href="/" aria-label={portuguese ? "Página inicial da Let’s Chat English" : "Let’s Chat English home"}><img src="/lets-chat-english-logo.jpg" alt={portuguese ? "Logo da Let’s Chat English com as bandeiras do Brasil e dos Estados Unidos" : "Let’s Chat English logo with Brazilian and United States flags"} width="1086" height="724" /><span>Let’s Chat <strong>English</strong></span></a>

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile, stat } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import test from "node:test";
 
 const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -34,6 +34,21 @@ test("homepage renders the global SEO structure", async () => {
   assert.doesNotMatch(html, /Preply[^<]*(logo|badge)/i);
   const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
   assert.match(styles, /\.site-header \.brand img \{[^}]*object-fit: contain;/);
+  assert.match(html, /Previous page/);
+  assert.match(styles, /\.page-back-button/);
+});
+
+test("every standalone activity includes the shared previous-page control", async () => {
+  const activities = new URL("../public/activities/", import.meta.url);
+  const files = (await readdir(activities)).filter((name) => name.endsWith(".html"));
+  assert.ok(files.length >= 13);
+  for (const name of files) {
+    const html = await readFile(new URL(name, activities), "utf8");
+    assert.match(html, /<script src="activity-back\.js"><\/script>/, "An activity is missing the previous-page control");
+  }
+  const control = await readFile(new URL("activity-back.js", activities), "utf8");
+  assert.match(control, /window\.history\.back\(\)/);
+  assert.match(control, /window\.location\.assign\("\/exercises"\)/);
 });
 
 test("focused service, international, and learning pages render", async () => {
@@ -170,10 +185,40 @@ test("TOEFL all-skills activity and upload ZIP are published in the Practice lib
   assert.match(activity, /TOEFL-style interactive test/);
   assert.match(activity, /Task 1 of 20/);
   assert.match(activity, /POOL_SIZE=300/);
-  assert.match(activity, /lceToeflQuestionHistoryV1/);
+  assert.match(activity, /lceToeflQuestionHistoryV2/);
   assert.match(activity, /No repeats before the full 300-question cycle is complete/);
   assert.match(activity, /taskPool\.length!==POOL_SIZE/);
+  assert.match(activity, /B2–C1/);
+  assert.match(activity, /balanceAnswerPositions/);
+  assert.match(activity, /Grade my speaking/);
+  assert.match(activity, /function gradeSpeaking/);
+  assert.match(activity, /Grade writing/);
+  assert.match(activity, /function gradeWriting/);
+  assert.match(activity, /function sectionBand/);
+  assert.match(activity, /Overall TOEFL-style practice band/);
+  assert.match(activity, /practice band/);
+  assert.match(activity, /Teacher review \(optional override\)/);
+  assert.match(activity, /both its implications and limitations/);
+  assert.doesNotMatch(activity, /To provide instructions for applying to a university/);
   assert.ok((await stat(new URL("../public/downloads/Lets_Chat_English_TOEFL_Page_Upload.zip", import.meta.url))).size > 100000);
+});
+
+test("Job Interview Speaking Lab records and grades structured answers", async () => {
+  const response = await render("/exercises");
+  const html = await response.text();
+  assert.match(html, /Job Interview Speaking Lab/);
+  assert.match(html, /href="\/activities\/job-interview-speaking-practice\.html"/);
+  const activity = await readFile(new URL("../public/activities/job-interview-speaking-practice.html", import.meta.url), "utf8");
+  assert.match(activity, /Professional English · B2–C1/);
+  assert.match(activity, /function scoreAnswer/);
+  assert.match(activity, /STAR structure/);
+  assert.match(activity, /Teacher review \(optional override\)/);
+  assert.match(activity, /lceJobInterviewSpeakingResultsV1/);
+  assert.match(activity, /MediaRecorder/);
+  assert.match(activity, /POOL_SIZE=300/);
+  assert.match(activity, /QUESTIONS\.length!==POOL_SIZE/);
+  assert.match(activity, /No repeats before the pool is complete/);
+  assert.match(activity, /lceJobInterviewSpeakingV2/);
 });
 
 test("ESL Millionaire saves every victory and unlocks a persistent progress badge", async () => {
