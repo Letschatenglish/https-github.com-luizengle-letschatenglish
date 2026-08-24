@@ -320,6 +320,8 @@ test("audio practice explains controls and keeps microphone recordings local", a
   const listening = await (await render("/listening-practice")).text();
   assert.match(listening, /Listen to the sentence/);
   assert.match(listening, /Immediate explanations/);
+  assert.match(listening, /Computer voice/);
+  assert.match(listening, /Choose the American-English model/);
   const pronunciation = await (await render("/pronunciation-practice")).text();
   assert.match(pronunciation, /Hear the model/);
   assert.match(pronunciation, /Computer voice/);
@@ -328,6 +330,24 @@ test("audio practice explains controls and keeps microphone recordings local", a
   assert.match(pronunciation, /automatic transcript grading/i);
   assert.match(pronunciation, /300 phrases · no repeats/);
   assert.match(pronunciation, /never uploaded/);
+});
+
+test("every voice activity uses the same remembered computer voice selector", async () => {
+  const helper = await readFile(new URL("../public/activities/voice-selector.js", import.meta.url), "utf8");
+  assert.match(helper, /lcePreferredEnglishVoiceV1/);
+  assert.match(helper, /localStorage\.getItem\(LEGACY_KEY\)/);
+  assert.match(helper, /window\.LCEVoice = \{ mount: mount, apply: apply/);
+  for (const file of [
+    "job-interview-speaking-practice.html",
+    "toefl-interactive-practice-test.html",
+    "toefl-speaking-practice-5.html",
+    "medical-terms-meaning-exercise.html",
+  ]) {
+    const activity = await readFile(new URL(`../public/activities/${file}`, import.meta.url), "utf8");
+    assert.match(activity, /<script src="voice-selector\.js"><\/script>/, file);
+    assert.match(activity, /LCEVoice\.mount\(/, file);
+    assert.match(activity, /LCEVoice\.apply\(/, file);
+  }
 });
 
 test("Brazil page is fully localized for Portuguese searchers", async () => {

@@ -226,6 +226,7 @@
             <div>
               <p class="interviewer">Interviewer</p>
               <p class="prompt" id="prompt"></p>
+              <div id="speakingVoiceSelector"></div>
               <div class="prompt-tools">
                 <button class="tool-btn" id="hearBtn" type="button">🔊 Hear the interviewer</button>
               </div>
@@ -273,6 +274,7 @@
   </main>
 
   <script src="mistake-store.js"></script>
+  <script src="voice-selector.js"></script>
   <script>
     const questions = [
       {
@@ -502,11 +504,12 @@
       }
       window.speechSynthesis.cancel();
       const speech = new SpeechSynthesisUtterance(questions[current].prompt);
-      speech.lang = "en-US";
+      window.LCEVoice.apply(speech);
       speech.rate = .92;
       window.speechSynthesis.speak(speech);
     }
 
+    window.LCEVoice.mount("speakingVoiceSelector");
     document.getElementById("hearBtn").addEventListener("click", hearQuestion);
     startBtn.addEventListener("click", startResponse);
     stopBtn.addEventListener("click", finishResponse);

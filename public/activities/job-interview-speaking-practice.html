@@ -45,6 +45,7 @@
         <div class="prompt"><h2 id="question"></h2></div>
         <div class="coach"><strong>Answer plan:</strong> <span id="answerPlan"></span></div>
         <div class="timer" id="timer">01:30</div>
+        <div id="interviewVoiceSelector"></div>
         <div class="record-row"><button class="record" id="recordBtn" type="button">● Start recording</button><button class="secondary" id="timerBtn" type="button">Start 90-second timer</button><button class="secondary" id="hearBtn" type="button">▶ Hear question</button></div>
         <div id="playback"></div>
         <label for="transcript"><strong>Speaking transcript</strong></label>
@@ -55,6 +56,7 @@
       </section>
     </main>
   </div>
+  <script src="voice-selector.js"></script>
   <script>
     'use strict';
     const CORE_QUESTIONS=[
@@ -117,7 +119,7 @@
     function updatePoolStatus(){const pool=currentPool(),used=new Set(readQuestionHistory()),unseen=pool.filter(x=>!used.has(x.id)).length,label=$('category').value==='mixed'?'the full 300-question bank':'this '+pool.length+'-question focus';$('poolStatus').textContent=unseen+' unseen questions remain in '+label+'. No repeats before the pool is complete.'}
     function start(){state.questions=selectedQuestions();state.index=0;$('startScreen').hidden=true;$('practiceScreen').hidden=false;render()}
     function render(){cleanup();state.lastGrade=null;const item=state.questions[state.index];$('questionType').textContent=item.category+' interview';$('counter').textContent='Question '+(state.index+1)+' of '+state.questions.length+' · '+state.remaining+' unseen remain';$('question').textContent=item.q;$('answerPlan').textContent=item.plan;$('transcript').value='';$('gradeHost').innerHTML='';$('timer').textContent='01:30';$('gradeBtn').disabled=false;$('newBtn').textContent=state.index===state.questions.length-1?'Start a new interview':'Next question'}
-    function speakQuestion(){if(!('speechSynthesis'in window))return message('Audio playback is unavailable in this browser.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(state.questions[state.index].q);u.lang='en-US';u.rate=.92;speechSynthesis.speak(u)}
+    function speakQuestion(){if(!('speechSynthesis'in window))return message('Audio playback is unavailable in this browser.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(state.questions[state.index].q);window.LCEVoice.apply(u);u.rate=.92;speechSynthesis.speak(u)}
     function startTimer(){clearInterval(state.timer);state.time=90;$('timer').textContent='01:30';state.timer=setInterval(()=>{state.time--;$('timer').textContent=String(Math.floor(state.time/60)).padStart(2,'0')+':'+String(state.time%60).padStart(2,'0');if(state.time<=0){clearInterval(state.timer);if(navigator.vibrate)navigator.vibrate(180)}},1000)}
     async function toggleRecord(){const btn=$('recordBtn');if(state.recorder&&state.recorder.state==='recording'){state.duration=Math.round((Date.now()-state.startedAt)/1000);state.recorder.stop();if(state.recognition)try{state.recognition.stop()}catch(e){}btn.textContent='● Record again';btn.classList.remove('stop');return}if(!navigator.mediaDevices?.getUserMedia)return message('Microphone recording is unavailable. Type what you said in the transcript box to receive feedback.');try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});state.chunks=[];state.startedAt=Date.now();state.duration=0;const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(Recognition){state.recognition=new Recognition();state.recognition.lang='en-US';state.recognition.continuous=true;state.recognition.interimResults=true;state.recognition.onresult=e=>{let text='';for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+' ';$('transcript').value=text.trim()};try{state.recognition.start()}catch(e){}}
         state.recorder=new MediaRecorder(stream);state.recorder.ondataavailable=e=>state.chunks.push(e.data);state.recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);state.audioUrl=URL.createObjectURL(new Blob(state.chunks,{type:state.recorder.mimeType}));$('playback').innerHTML='<audio controls src="'+state.audioUrl+'"></audio>'};state.recorder.start();btn.textContent='■ Stop recording';btn.classList.add('stop');startTimer()}catch(e){message('Microphone permission was not granted. Type what you said in the transcript box to receive feedback.')}}
@@ -129,7 +131,7 @@
     function next(){if(state.index<state.questions.length-1){state.index++;render()}else{$('practiceScreen').hidden=true;$('startScreen').hidden=false;renderHistory();updatePoolStatus();window.scrollTo({top:0,behavior:'smooth'})}}
     function message(text){$('gradeHost').innerHTML='<div class="notice"><strong>Almost ready:</strong> '+escapeHtml(text)+'</div>'}
     function cleanup(){clearInterval(state.timer);if('speechSynthesis'in window)speechSynthesis.cancel();if(state.recognition)try{state.recognition.stop()}catch(e){}state.recognition=null;if(state.recorder&&state.recorder.state==='recording')state.recorder.stop();state.recorder=null;if(state.audioUrl){URL.revokeObjectURL(state.audioUrl);state.audioUrl=null}$('playback').innerHTML='';$('recordBtn').textContent='● Start recording';$('recordBtn').classList.remove('stop')}
-    $('startBtn').onclick=start;$('recordBtn').onclick=toggleRecord;$('timerBtn').onclick=startTimer;$('hearBtn').onclick=speakQuestion;$('gradeBtn').onclick=grade;$('newBtn').onclick=next;$('category').onchange=updatePoolStatus;renderHistory();updatePoolStatus();
+    window.LCEVoice.mount('interviewVoiceSelector');$('startBtn').onclick=start;$('recordBtn').onclick=toggleRecord;$('timerBtn').onclick=startTimer;$('hearBtn').onclick=speakQuestion;$('gradeBtn').onclick=grade;$('newBtn').onclick=next;$('category').onchange=updatePoolStatus;renderHistory();updatePoolStatus();
   </script>
   <script src="activity-back.js"></script>
 </body>
