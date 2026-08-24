@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { EXERCISES, getDailyQuestions, getExercise, publicQuestions, QUESTION_BANK, weekStartUtc } from "../lib/daily-challenge.ts";
-import { LISTENING_ITEMS, PRONUNCIATION_PROMPTS } from "../lib/audio-practice.ts";
+import { LISTENING_ITEMS, PRONUNCIATION_PROMPTS, selectPronunciationPrompts } from "../lib/audio-practice.ts";
 import { getPracticeQuestionBank, PRACTICE_QUESTION_BANK } from "../lib/practice-question-bank.ts";
 import { selectPracticeQuestions } from "../lib/practice-rotation.ts";
 
@@ -74,9 +74,26 @@ test("weekly leaderboard starts on Monday UTC", () => {
 
 test("audio practice has complete, unique listening and pronunciation sets", () => {
   assert.equal(LISTENING_ITEMS.length, 5);
-  assert.equal(PRONUNCIATION_PROMPTS.length, 5);
+  assert.equal(PRONUNCIATION_PROMPTS.length, 300);
   assert.equal(new Set(LISTENING_ITEMS.map((item) => item.id)).size, 5);
-  assert.equal(new Set(PRONUNCIATION_PROMPTS.map((item) => item.id)).size, 5);
+  assert.equal(new Set(PRONUNCIATION_PROMPTS.map((item) => item.id)).size, 300);
+  assert.equal(new Set(PRONUNCIATION_PROMPTS.map((item) => item.phrase)).size, 300);
   assert.ok(LISTENING_ITEMS.every((item) => item.speech && item.options.length === 4 && item.correct >= 0 && item.correct < 4 && item.explanation));
   assert.ok(PRONUNCIATION_PROMPTS.every((item) => item.phrase && item.guide && item.focus && item.tip));
+});
+
+test("pronunciation practice uses all 300 phrases before repeating", () => {
+  let history = [];
+  const shown = [];
+  for (let session = 0; session < 60; session += 1) {
+    const result = selectPronunciationPrompts(PRONUNCIATION_PROMPTS, history, 5);
+    shown.push(...result.selected.map((item) => item.id));
+    history = result.history;
+  }
+  assert.equal(shown.length, 300);
+  assert.equal(new Set(shown).size, 300);
+  assert.equal(history.length, 300);
+  const next = selectPronunciationPrompts(PRONUNCIATION_PROMPTS, history, 5);
+  assert.equal(next.selected.length, 5);
+  assert.equal(new Set(next.selected.map((item) => item.id)).size, 5);
 });

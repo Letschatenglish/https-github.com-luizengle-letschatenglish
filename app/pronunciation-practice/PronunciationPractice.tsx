@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 
 import { useEffect, useRef, useState } from "react";
-import { PRONUNCIATION_SLUG } from "../../lib/audio-practice";
+import { PRONUNCIATION_SLUG, selectPronunciationPrompts } from "../../lib/audio-practice";
 import { getExerciseProgress, saveExerciseResult } from "../../lib/device-id";
 
 type Prompt = { id: string; phrase: string; guide: string; focus: string; tip: string };
@@ -18,6 +18,8 @@ type SpeechRecognizer = {
 };
 type SpeechRecognizerConstructor = new () => SpeechRecognizer;
 type SpeechScore = { score: number; heard: string; missing: string[]; extra: string[] };
+const SESSION_SIZE = 5;
+const HISTORY_KEY = "lcePronunciationQuestionHistoryV1";
 
 function words(value: string) {
   return value.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
@@ -54,8 +56,10 @@ function scoreSpeech(expectedText: string, heardText: string): SpeechScore {
 }
 
 export default function PronunciationPractice({ prompts }: { prompts: Prompt[] }) {
+  const [sessionPrompts, setSessionPrompts] = useState<Prompt[]>(() => prompts.slice(0, SESSION_SIZE));
   const [index, setIndex] = useState(0);
-  const [scores, setScores] = useState<number[]>(() => Array(prompts.length).fill(-1));
+  const [scores, setScores] = useState<number[]>(() => Array(SESSION_SIZE).fill(-1));
+  const [remaining, setRemaining] = useState(Math.max(0, prompts.length - SESSION_SIZE));
   const [best, setBest] = useState(0);
   const [finished, setFinished] = useState(false);
   const [recording, setRecording] = useState(false);
@@ -68,16 +72,34 @@ export default function PronunciationPractice({ prompts }: { prompts: Prompt[] }
   const chunks = useRef<Blob[]>([]);
   const audioUrlRef = useRef("");
   const recognition = useRef<SpeechRecognizer | null>(null);
+  const sessionReady = useRef(false);
+
+  function loadNewSession() {
+    let history: string[] = [];
+    try {
+      const stored = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      if (Array.isArray(stored)) history = stored.filter((value): value is string => typeof value === "string");
+    } catch { history = []; }
+    const result = selectPronunciationPrompts(prompts, history, SESSION_SIZE);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(result.history)); } catch { /* storage unavailable */ }
+    setSessionPrompts(result.selected);
+    setRemaining(result.remaining);
+  }
 
   useEffect(() => {
-    queueMicrotask(() => setBest(getExerciseProgress()[PRONUNCIATION_SLUG]?.best ?? 0));
+    if (!sessionReady.current) {
+      sessionReady.current = true;
+      queueMicrotask(() => { setBest(getExerciseProgress()[PRONUNCIATION_SLUG]?.best ?? 0); loadNewSession(); });
+    }
     return () => { try { recognition.current?.stop(); } catch { /* already stopped */ } stream.current?.getTracks().forEach((track) => track.stop()); if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current); };
+    // The complete pool is fixed for the lifetime of this page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function hearModel() {
     if (!("speechSynthesis" in window)) { setStatus("Model audio is not available in this browser."); return; }
     window.speechSynthesis.cancel();
-    const voice = new SpeechSynthesisUtterance(prompts[index].phrase);
+    const voice = new SpeechSynthesisUtterance(sessionPrompts[index].phrase);
     voice.lang = "en-US";
     voice.rate = 0.78;
     voice.onstart = () => setStatus("Playing the model…");
@@ -138,7 +160,7 @@ export default function PronunciationPractice({ prompts }: { prompts: Prompt[] }
 
   function gradeSpeech() {
     if (!transcript.trim()) { setStatus("Please record again or type the words you said before grading."); return; }
-    const result = scoreSpeech(prompts[index].phrase, transcript);
+    const result = scoreSpeech(sessionPrompts[index].phrase, transcript);
     setSpeechScore(result);
     setScores((current) => current.map((score, scoreIndex) => scoreIndex === index ? result.score : score));
     setStatus(`Speech match score: ${result.score} out of 100.`);
@@ -155,24 +177,24 @@ export default function PronunciationPractice({ prompts }: { prompts: Prompt[] }
 
   function next() {
     if (scores[index] < 0) return;
-    if (index < prompts.length - 1) { clearRecording(); setIndex((current) => current + 1); return; }
-    const score = Math.round(scores.reduce((total, itemScore) => total + itemScore, 0) / prompts.length);
+    if (index < sessionPrompts.length - 1) { clearRecording(); setIndex((current) => current + 1); return; }
+    const score = Math.round(scores.reduce((total, itemScore) => total + itemScore, 0) / sessionPrompts.length);
     setBest(saveExerciseResult(PRONUNCIATION_SLUG, score));
     clearRecording();
     setFinished(true);
   }
 
-  function restart() { setIndex(0); setScores(Array(prompts.length).fill(-1)); setFinished(false); setStatus(""); setTranscript(""); setSpeechScore(null); }
+  function restart() { loadNewSession(); setIndex(0); setScores(Array(SESSION_SIZE).fill(-1)); setFinished(false); setStatus(""); setTranscript(""); setSpeechScore(null); }
 
   const total = scores.filter((score) => score >= 0).reduce((sum, score) => sum + score, 0);
-  const average = Math.round(total / prompts.length);
-  if (finished) return <><PronunciationHero best={`${best}%`} /><section className="section learning-section"><div className="shell audio-result"><span aria-hidden="true">🎙️</span><h2>{average}% average speech match</h2><p>{average >= 90 ? "Excellent accuracy—the browser heard nearly every target word." : average >= 75 ? "Strong work. Repeat the phrases with missing or changed words." : "Keep practicing. Listen to the model, speak clearly, and check which words the browser hears."}</p><div><button className="button" type="button" onClick={restart}>Practice again</button><a className="button button-secondary" href="/listening-practice">Try listening →</a></div></div></section></>;
+  const average = Math.round(total / sessionPrompts.length);
+  if (finished) return <><PronunciationHero best={`${best}%`} remaining={remaining} /><section className="section learning-section"><div className="shell audio-result"><span aria-hidden="true">🎙️</span><h2>{average}% average speech match</h2><p>{average >= 90 ? "Excellent accuracy—the browser heard nearly every target word." : average >= 75 ? "Strong work. Repeat the phrases with missing or changed words." : "Keep practicing. Listen to the model, speak clearly, and check which words the browser hears."}</p><div><button className="button" type="button" onClick={restart}>Practice five new phrases</button><a className="button button-secondary" href="/listening-practice">Try listening →</a></div></div></section></>;
 
-  const prompt = prompts[index];
+  const prompt = sessionPrompts[index];
   const score = scores[index];
-  return <><PronunciationHero best={`${best}%`} /><section className="section learning-section"><div className="shell audio-practice"><div className="exercise-progress" aria-label={`${index + 1} of ${prompts.length}`}><span style={{ width: `${(index + 1) / prompts.length * 100}%` }} /></div><article className="audio-card pronunciation-card"><div className="practice-counter"><span>Phrase {index + 1} of {prompts.length}</span><strong>Pronunciation · American English</strong></div><h2>{prompt.phrase}</h2><p className="pronunciation-guide">{prompt.guide}</p><p className="pronunciation-focus">{prompt.focus}</p><div className="pronunciation-controls"><button className="listen-button" type="button" onClick={hearModel}><span aria-hidden="true">🔊</span><strong>Hear the model</strong><small>Listen for stress and rhythm</small></button>{!recording ? <button className="record-button" type="button" onClick={startRecording}><span aria-hidden="true">●</span><strong>Record myself</strong><small>Your audio stays on this device</small></button> : <button className="record-button recording" type="button" onClick={stopRecording}><span aria-hidden="true">■</span><strong>Stop recording</strong><small>Finish this attempt</small></button>}</div><p className="audio-status" aria-live="polite">{status}</p>{audioUrl && <div className="local-playback"><strong>My recording is ready</strong><button type="button" onClick={playRecording}>▶ Play my recording</button></div>}<div className="speech-grader"><label htmlFor="speech-transcript"><strong>What the browser heard</strong><span>Check or correct the words before grading.</span></label><textarea id="speech-transcript" value={transcript} onChange={(event) => { setTranscript(event.target.value); setSpeechScore(null); setScores((current) => current.map((itemScore, scoreIndex) => scoreIndex === index ? -1 : itemScore)); }} placeholder="Your spoken words will appear here. You can also type what you said." rows={3} /><button className="button" type="button" disabled={recording || !transcript.trim()} onClick={gradeSpeech}>Grade what I said</button></div>{speechScore && <div className={`speech-score ${speechScore.score >= 80 ? "strong" : speechScore.score >= 55 ? "developing" : "retry"}`} aria-live="polite"><div><strong>{speechScore.score}%</strong><span>speech match</span></div><p><b>Heard:</b> {speechScore.heard}</p>{speechScore.missing.length > 0 && <p><b>Practice these words:</b> {speechScore.missing.join(", ")}</p>}{speechScore.extra.length > 0 && <p><b>Different words heard:</b> {speechScore.extra.join(", ")}</p>}<p>{speechScore.score >= 90 ? "Excellent—the words matched the model very closely." : speechScore.score >= 75 ? "Good accuracy. Repeat the phrase and focus on the listed words." : "Listen once more, speak a little more slowly, and try again."}</p></div>}<div className="pronunciation-tip"><strong>Coach’s tip</strong><p>{prompt.tip}</p></div><button className="button" type="button" disabled={score < 0 || recording} onClick={next}>{index === prompts.length - 1 ? "See my result" : "Next phrase"} →</button><p className="privacy-note">🔒 Audio stays in this browser session and is never uploaded. The automatic score checks the words recognized by your browser; it is practice feedback, not a professional accent assessment.</p></article></div></section></>;
+  return <><PronunciationHero best={`${best}%`} remaining={remaining} /><section className="section learning-section"><div className="shell audio-practice"><div className="exercise-progress" aria-label={`${index + 1} of ${sessionPrompts.length}`}><span style={{ width: `${(index + 1) / sessionPrompts.length * 100}%` }} /></div><article className="audio-card pronunciation-card"><div className="practice-counter"><span>Phrase {index + 1} of {sessionPrompts.length}</span><strong>{remaining} unseen phrases remain</strong></div><h2>{prompt.phrase}</h2><p className="pronunciation-guide">{prompt.guide}</p><p className="pronunciation-focus">{prompt.focus}</p><div className="pronunciation-controls"><button className="listen-button" type="button" onClick={hearModel}><span aria-hidden="true">🔊</span><strong>Hear the model</strong><small>Listen for stress and rhythm</small></button>{!recording ? <button className="record-button" type="button" onClick={startRecording}><span aria-hidden="true">●</span><strong>Record myself</strong><small>Your audio stays on this device</small></button> : <button className="record-button recording" type="button" onClick={stopRecording}><span aria-hidden="true">■</span><strong>Stop recording</strong><small>Finish this attempt</small></button>}</div><p className="audio-status" aria-live="polite">{status}</p>{audioUrl && <div className="local-playback"><strong>My recording is ready</strong><button type="button" onClick={playRecording}>▶ Play my recording</button></div>}<div className="speech-grader"><label htmlFor="speech-transcript"><strong>What the browser heard</strong><span>Check or correct the words before grading.</span></label><textarea id="speech-transcript" value={transcript} onChange={(event) => { setTranscript(event.target.value); setSpeechScore(null); setScores((current) => current.map((itemScore, scoreIndex) => scoreIndex === index ? -1 : itemScore)); }} placeholder="Your spoken words will appear here. You can also type what you said." rows={3} /><button className="button" type="button" disabled={recording || !transcript.trim()} onClick={gradeSpeech}>Grade what I said</button></div>{speechScore && <div className={`speech-score ${speechScore.score >= 80 ? "strong" : speechScore.score >= 55 ? "developing" : "retry"}`} aria-live="polite"><div><strong>{speechScore.score}%</strong><span>speech match</span></div><p><b>Heard:</b> {speechScore.heard}</p>{speechScore.missing.length > 0 && <p><b>Practice these words:</b> {speechScore.missing.join(", ")}</p>}{speechScore.extra.length > 0 && <p><b>Different words heard:</b> {speechScore.extra.join(", ")}</p>}<p>{speechScore.score >= 90 ? "Excellent—the words matched the model very closely." : speechScore.score >= 75 ? "Good accuracy. Repeat the phrase and focus on the listed words." : "Listen once more, speak a little more slowly, and try again."}</p></div>}<div className="pronunciation-tip"><strong>Coach’s tip</strong><p>{prompt.tip}</p></div><button className="button" type="button" disabled={score < 0 || recording} onClick={next}>{index === sessionPrompts.length - 1 ? "See my result" : "Next phrase"} →</button><p className="privacy-note">🔒 Audio stays in this browser session and is never uploaded. The automatic score checks the words recognized by your browser; it is practice feedback, not a professional accent assessment.</p></article></div></section></>;
 }
 
-function PronunciationHero({ best }: { best: string }) {
-  return <section className="exercise-hero audio-hero"><div className="shell"><a href="/exercises">← Practice library</a><p>Pronunciation · Beginner–Intermediate · About 8 minutes</p><h1>Pronunciation Practice</h1><p>Hear a useful phrase, record yourself, see what the browser heard, and receive an automatic speech-match score.</p><div><span>🎙️ Private local recording</span><span>Automatic transcript grading</span><span>Best: {best}</span></div></div></section>;
+function PronunciationHero({ best, remaining }: { best: string; remaining: number }) {
+  return <section className="exercise-hero audio-hero"><div className="shell"><a href="/exercises">← Practice library</a><p>Pronunciation · Beginner–Intermediate · About 8 minutes</p><h1>Pronunciation Practice</h1><p>Practice five unseen phrases from a 300-phrase pool, record yourself, see what the browser heard, and receive an automatic speech-match score.</p><div><span>🎙️ Private local recording</span><span>300 phrases · no repeats</span><span>{remaining} unseen remain</span><span>Best: {best}</span></div></div></section>;
 }
