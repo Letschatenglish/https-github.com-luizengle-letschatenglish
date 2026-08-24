@@ -499,6 +499,20 @@ button, input, textarea { font: inherit; }
 .record-button.recording { background: var(--red); }
 .local-playback { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin-top: 15px; padding: 15px; border: 1px solid #bddfcb; border-radius: 12px; color: var(--navy); background: #f0faf4; }
 .local-playback button { min-height: 42px; padding: 8px 14px; border: 0; border-radius: 9px; color: white; background: var(--navy); font-weight: 850; cursor: pointer; }
+.speech-grader { display: grid; gap: 10px; margin-top: 20px; padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: #f8fbff; }
+.speech-grader label { display: grid; gap: 3px; color: var(--navy); }
+.speech-grader label span { color: var(--muted); font-size: 12px; font-weight: 600; }
+.speech-grader textarea { width: 100%; padding: 12px; resize: vertical; border: 1px solid #afbdd2; border-radius: 10px; color: var(--navy); background: white; font: inherit; line-height: 1.5; }
+.speech-grader textarea:focus { outline: 3px solid rgba(255,196,18,.35); border-color: var(--navy); }
+.speech-grader .button { justify-self: start; margin: 0; }
+.speech-score { display: grid; grid-template-columns: 105px 1fr; gap: 8px 18px; align-items: center; margin-top: 14px; padding: 17px; border-radius: 14px; background: #fff1f2; color: #7f2130; }
+.speech-score.strong { color: #176d50; background: #edf9f4; }
+.speech-score.developing { color: #755800; background: #fffbea; }
+.speech-score > div { grid-row: 1 / span 4; text-align: center; }
+.speech-score > div strong, .speech-score > div span { display: block; }
+.speech-score > div strong { font-size: 30px; }
+.speech-score > div span { font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.speech-score p { margin: 0; }
 .pronunciation-tip { margin-top: 20px; padding: 18px; border-left: 4px solid var(--yellow); border-radius: 10px; color: var(--navy); background: #fffaf0; }
 .pronunciation-tip p { margin: 4px 0 0; color: var(--muted); }
 .self-rating { margin-top: 24px; padding: 0; border: 0; }
@@ -754,6 +768,8 @@ button, input, textarea { font: inherit; }
   .audio-card { padding: 25px 18px; }
   .self-rating > div { grid-template-columns: 1fr; }
   .local-playback { grid-template-columns: 1fr; }
+  .speech-score { grid-template-columns: 1fr; }
+  .speech-score > div { grid-row: auto; text-align: left; }
   .audio-result { padding: 42px 20px; }
   .pickem-teams { grid-template-columns: 1fr; }
 }
