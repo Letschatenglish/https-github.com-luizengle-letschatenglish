@@ -494,6 +494,11 @@ button, input, textarea { font: inherit; }
 .pronunciation-guide { display: inline-block; margin: -10px 0 12px; padding: 8px 12px; border-radius: 9px; color: var(--navy); background: #fff4bf; font-weight: 850; letter-spacing: .025em; }
 .pronunciation-focus { margin: 0 0 24px; color: var(--muted); }
 .pronunciation-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.voice-settings { display: grid; grid-template-columns: minmax(170px,.7fr) minmax(240px,1.3fr); gap: 14px; align-items: center; margin: 18px 0 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #f8fbff; }
+.voice-settings label { display: grid; gap: 3px; color: var(--navy); }
+.voice-settings label span { color: var(--muted); font-size: 12px; font-weight: 600; }
+.voice-settings select { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid #afbdd2; border-radius: 9px; color: var(--navy); background: white; font: inherit; font-weight: 700; }
+.voice-settings select:focus { outline: 3px solid rgba(255,196,18,.35); border-color: var(--navy); }
 .record-button { background: var(--green); }
 .record-button > span { color: white; background: var(--red); }
 .record-button.recording { background: var(--red); }
@@ -716,6 +721,7 @@ button, input, textarea { font: inherit; }
   .exercise-result-card { grid-template-columns: 1fr; text-align: center; }
   .exercise-result-card > div:last-child { justify-content: center; flex-wrap: wrap; }
   .pronunciation-controls { grid-template-columns: 1fr; }
+  .voice-settings { grid-template-columns: 1fr; }
   .pickem-hero-grid, .pickem-player { grid-template-columns: 1fr; }
   .pickem-hero aside { justify-self: start; min-width: 175px; }
   .pickem-card { padding: 21px; }

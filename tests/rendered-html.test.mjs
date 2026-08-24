@@ -322,6 +322,8 @@ test("audio practice explains controls and keeps microphone recordings local", a
   assert.match(listening, /Immediate explanations/);
   const pronunciation = await (await render("/pronunciation-practice")).text();
   assert.match(pronunciation, /Hear the model/);
+  assert.match(pronunciation, /Computer voice/);
+  assert.match(pronunciation, /Choose the American-English model/);
   assert.match(pronunciation, /Record myself/);
   assert.match(pronunciation, /automatic transcript grading/i);
   assert.match(pronunciation, /300 phrases · no repeats/);
