@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Word Wheel | Let's Chat English</title>
+<style>
+:root{
+  --navy:#082b67;
+  --red:#e71946;
+  --ink:#172b4d;
+  --muted:#65758c;
+  --line:#d9e2ef;
+  --paper:#fff;
+  --soft:#f4f7fb;
+  --cream:#faf7ef;
+  --good:#13794b;
+  --bad:#b42318;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+}
+button,select,input{font:inherit}
+button{cursor:pointer}
+.shell{
+  width:min(1120px,calc(100% - 24px));
+  margin:auto;
+}
+.topbar{
+  padding:18px 0 8px;
+}
+.back{
+  color:var(--navy);
+  font-weight:900;
+  text-decoration:none;
+}
+.hero{
+  padding:24px 0 18px;
+}
+.eyebrow{
+  color:var(--red);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:.82rem;
+}
+h1{
+  margin:7px 0 10px;
+  color:var(--navy);
+  font-size:clamp(2.2rem,7vw,4.8rem);
+  line-height:1;
+}
+.hero p{
+  max-width:800px;
+  line-height:1.6;
+  font-size:1.08rem;
+}
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:22px;
+  margin-bottom:22px;
+}
+.setup-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:14px;
+  align-items:end;
+}
+label{
+  color:var(--navy);
+  font-weight:900;
+}
+select{
+  display:block;
+  width:100%;
+  min-height:48px;
+  margin-top:7px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 13px;
+  background:white;
+  color:var(--ink);
+}
+.primary,.secondary,.danger{
+  min-height:48px;
+  border:0;
+  border-radius:14px;
+  padding:12px 20px;
+  font-weight:900;
+}
+.primary{background:var(--red);color:white}
+.secondary{background:#eaf0f8;color:var(--navy)}
+.danger{background:#fff0f0;color:var(--bad)}
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:14px;
+}
+.pill{
+  background:var(--soft);
+  border-radius:999px;
+  padding:8px 12px;
+  font-weight:800;
+  font-size:.9rem;
+}
+.game-layout{
+  display:grid;
+  grid-template-columns:minmax(280px,420px) 1fr;
+  gap:24px;
+  align-items:start;
+}
+.wheel-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.pointer{
+  width:0;
+  height:0;
+  border-left:18px solid transparent;
+  border-right:18px solid transparent;
+  border-top:34px solid var(--red);
+  margin-bottom:-9px;
+  z-index:3;
+}
+.wheel{
+  width:min(360px,82vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:10px solid white;
+  outline:3px solid var(--navy);
+  background:
+    conic-gradient(
+      #e71946 0deg 30deg,
+      #f7b32b 30deg 60deg,
+      #1f77b4 60deg 90deg,
+      #2ca02c 90deg 120deg,
+      #9467bd 120deg 150deg,
+      #ff7f0e 150deg 180deg,
+      #17becf 180deg 210deg,
+      #d62728 210deg 240deg,
+      #8c564b 240deg 270deg,
+      #bcbd22 270deg 300deg,
+      #4f6d9b 300deg 330deg,
+      #e377c2 330deg 360deg
+    );
+  position:relative;
+  transition:transform 3.4s cubic-bezier(.16,.78,.18,1);
+}
+.wheel-center{
+  position:absolute;
+  width:34%;
+  height:34%;
+  top:33%;
+  left:33%;
+  border-radius:50%;
+  background:white;
+  border:5px solid var(--navy);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--navy);
+  font-weight:1000;
+  font-size:1.1rem;
+  text-align:center;
+}
+.spin-result{
+  min-height:46px;
+  margin:14px 0 10px;
+  color:var(--navy);
+  font-weight:1000;
+  font-size:1.25rem;
+  text-align:center;
+}
+.game-side h2{
+  color:var(--navy);
+  margin:4px 0 6px;
+}
+.category{
+  color:var(--red);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.puzzle{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  margin:20px 0;
+}
+.word{
+  display:flex;
+  gap:4px;
+}
+.tile{
+  width:34px;
+  min-height:46px;
+  border-radius:8px;
+  background:#eef2f7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--navy);
+  font-size:1.35rem;
+  font-weight:1000;
+  text-transform:uppercase;
+}
+.tile.space{
+  width:12px;
+  background:transparent;
+}
+.tile.punctuation{
+  width:auto;
+  min-width:12px;
+  background:transparent;
+}
+.alphabet{
+  display:grid;
+  grid-template-columns:repeat(13,1fr);
+  gap:6px;
+  margin:18px 0;
+}
+.letter{
+  min-height:42px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:white;
+  color:var(--navy);
+  font-weight:900;
+}
+.letter:disabled{
+  opacity:.35;
+  cursor:default;
+}
+.letter.vowel{
+  background:#fff6d9;
+}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.message{
+  display:none;
+  margin-top:15px;
+  padding:14px 16px;
+  border-radius:14px;
+  line-height:1.5;
+}
+.message.show{display:block}
+.message.good{background:#eaf8f0;color:#125f3b}
+.message.bad{background:#fff0ef;color:#8c2119}
+.message.info{background:#eef5ff;color:var(--navy)}
+.hint{
+  display:none;
+  background:#f4f0ff;
+  padding:14px 16px;
+  border-radius:14px;
+  margin-top:12px;
+}
+.hint.show{display:block}
+.solve-box{
+  display:none;
+  margin-top:16px;
+}
+.solve-box.show{display:block}
+.solve-row{
+  display:flex;
+  gap:10px;
+}
+.solve-row input{
+  flex:1;
+  min-width:0;
+  min-height:48px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 13px;
+}
+.learning{
+  display:none;
+  margin-top:20px;
+  padding:18px;
+  border-radius:16px;
+  background:#f5f8fc;
+  line-height:1.65;
+}
+.learning.show{display:block}
+.learning strong{color:var(--navy)}
+.hidden{display:none!important}
+.summary{
+  text-align:center;
+}
+.big{
+  font-size:clamp(3rem,10vw,6rem);
+  font-weight:1000;
+  color:var(--navy);
+}
+footer{
+  padding:18px 0 40px;
+  text-align:center;
+  color:var(--muted);
+}
+@media(max-width:800px){
+  .setup-grid{grid-template-columns:1fr}
+  .game-layout{grid-template-columns:1fr}
+  .alphabet{grid-template-columns:repeat(7,1fr)}
+}
+@media(max-width:480px){
+  .panel{padding:16px;border-radius:20px}
+  .alphabet{grid-template-columns:repeat(6,1fr)}
+  .tile{width:28px;min-height:40px;font-size:1.1rem}
+  .solve-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="topbar">
+    <a class="back" href="/games">← Return to Games</a>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Let's Chat English · Games</div>
+    <h1>🎡 English Word Wheel</h1>
+    <p>
+      Hard default: B2. Spin the wheel, choose consonants, buy vowels and solve English
+      phrases. Every solved puzzle includes a short learner-friendly
+      explanation and vocabulary you can save to your flashcards.
+    </p>
+  </section>
+
+  <section class="panel" id="setup">
+    <div class="setup-grid">
+      <label>
+        English level
+        <select id="level">
+          <option>A1</option>
+          <option>A2</option>
+          <option>B1</option>
+          <option selected>B2</option>
+          <option>C1</option>
+          <option>C2</option>
+        </select>
+      </label>
+
+      <label>
+        Category
+        <select id="category">
+          <option value="all">Mixed categories</option>
+          <option>Everyday English</option>
+          <option>Travel</option>
+          <option>Work</option>
+          <option>Phrasal Verbs</option>
+          <option>Idioms</option>
+        </select>
+      </label>
+
+      <button class="primary" id="start" type="button">Start Game</button>
+    </div>
+
+    <div class="stats">
+      <span class="pill">🧩 300 puzzles</span>
+      <span class="pill">📚 A1–C2</span>
+      <span class="pill">➕ Vocabulary flashcards</span>
+      <span class="pill" id="best">🏆 Best: 0 pts</span>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="game">
+    <div class="stats">
+      <span class="pill" id="levelPill"></span>
+      <span class="pill" id="roundPill">Round 1</span>
+      <span class="pill" id="turnPill">🎯 Turn: You</span>
+    </div>
+
+    <div class="stats">
+      <span class="pill" id="playerScore">👤 You: 0 pts</span>
+      <span class="pill" id="bot1Score">🤖 Easy Bot 1: 0 pts</span>
+      <span class="pill" id="bot2Score">🤖 Easy Bot 2: 0 pts</span>
+    </div>
+
+    <div class="game-layout">
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel">
+          <div class="wheel-center">WORD<br>WHEEL</div>
+        </div>
+        <div class="spin-result" id="spinResult">
+          Spin the wheel
+        </div>
+        <button class="primary" id="spin" type="button">🎡 Spin</button>
+      </div>
+
+      <div class="game-side">
+        <div class="category" id="puzzleCategory"></div>
+        <h2 id="puzzleTitle">Solve the phrase</h2>
+
+        <div class="puzzle" id="puzzle"></div>
+
+        <div class="alphabet" id="alphabet"></div>
+
+        <div class="controls">
+          <button class="secondary" id="buyVowel" type="button">
+            🅰️ Buy a Vowel · 250
+          </button>
+          <button class="secondary" id="hintButton" type="button">
+            💡 Hint
+          </button>
+          <button class="primary" id="solveButton" type="button">
+            🧩 Solve Phrase
+          </button>
+        </div>
+
+        <div class="hint" id="hint"></div>
+
+        <div class="solve-box" id="solveBox">
+          <div class="solve-row">
+            <input
+              id="solveInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Type the complete phrase"
+            >
+            <button class="primary" id="submitSolve" type="button">
+              Solve
+            </button>
+          </div>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <div class="learning" id="learning">
+          <strong id="learningPhrase"></strong>
+          <p id="learningMeaning"></p>
+          <p><strong>Example:</strong> <span id="learningExample"></span></p>
+          <p>
+            💡 Highlight any useful word above to see phonics,
+            pronunciation and meaning. Tap <strong>+</strong> to save it.
+          </p>
+          <button class="primary" id="nextPuzzle" type="button">
+            Next Puzzle →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Let's Chat English · English Word Wheel</footer>
+</div>
+
+<script src="mistake-store.js"></script>
+<script src="activity-account-tracker.js"></script>
+<script>
+const LEVELS=["A1","A2","B1","B2","C1","C2"];
+
+const BANK={
+A1:{
+"Everyday English":[
+["Have a nice day","A friendly expression used when saying goodbye.","Thanks for visiting. Have a nice day!"],
+["Good morning everyone","A common greeting used early in the day.","Good morning everyone. Let's start class."],
+["I am very hungry","A simple way to say you need food.","I am very hungry. Let's eat."],
+["Please close the door","A polite request.","Please close the door before you leave."],
+["What time is it","A question asking for the current time.","Excuse me, what time is it?"],
+["I need some water","A simple way to say you want water.","I need some water after my walk."],
+["See you tomorrow","A goodbye expression.","See you tomorrow at school."],
+["This is my friend","A simple introduction.","This is my friend, Ana."],
+["I like this song","A way to express preference.","I like this song a lot."],
+["Where is the bathroom","A common practical question.","Excuse me, where is the bathroom?"]
+],
+"Travel":[
+["Where is the hotel","A question asking for a hotel's location.","Where is the hotel from here?"],
+["I have a reservation","A phrase used when arriving at a hotel or restaurant.","Hello, I have a reservation."],
+["One ticket please","A simple request when buying a ticket.","One ticket please, to the city center."],
+["The bus is late","A simple statement about transportation.","The bus is late again."],
+["Where is platform five","A question used at a train station.","Where is platform five?"],
+["I need a taxi","A simple travel request.","I need a taxi to the airport."],
+["My flight is tomorrow","A simple travel statement.","My flight is tomorrow morning."],
+["This seat is free","A phrase saying nobody is using the seat.","Yes, this seat is free."],
+["Can you help me","A common polite request.","Can you help me find the station?"],
+["The beach is beautiful","A simple description.","The beach is beautiful today."]
+],
+"Work":[
+["I start at nine","A simple statement about work time.","I start at nine every day."],
+["She works from home","A simple statement about remote work.","She works from home on Fridays."],
+["Please send the email","A common workplace request.","Please send the email today."],
+["The meeting is today","A simple workplace statement.","The meeting is today at two."],
+["He is my manager","A simple introduction at work.","He is my manager, Carlos."],
+["I need a break","A common workplace phrase.","I need a break after this task."],
+["Let us start now","An expression for beginning an activity.","Let us start now."],
+["This job is new","A simple description.","This job is new for me."],
+["I work with Anna","A statement about a colleague.","I work with Anna every day."],
+["Please call me later","A simple request.","Please call me later this afternoon."]
+],
+"Phrasal Verbs":[
+["Wake up early","To stop sleeping early in the day.","I wake up early for work."],
+["Sit down please","To move into a sitting position.","Sit down please and relax."],
+["Stand up slowly","To move into a standing position.","Stand up slowly."],
+["Come back soon","To return soon.","Come back soon!"],
+["Turn on the light","To make a light start working.","Turn on the light, please."],
+["Turn off the television","To stop the television from working.","Turn off the television before bed."],
+["Put on your shoes","To dress yourself in shoes.","Put on your shoes before we go."],
+["Take off your coat","To remove a coat.","Take off your coat inside."],
+["Look for your keys","To try to find something.","Look for your keys on the table."],
+["Pick up the bag","To lift something from a surface.","Pick up the bag, please."]
+],
+"Idioms":[
+["Piece of cake","Something very easy.","The test was a piece of cake."],
+["Under the weather","Feeling slightly sick.","I feel under the weather today."],
+["Break a leg","A way to wish someone good luck.","Break a leg in your presentation!"],
+["Call it a day","To stop working for the day.","Let's call it a day."],
+["In hot water","In trouble.","He is in hot water at work."],
+["On the same page","Understanding something in the same way.","Now we are on the same page."],
+["A big deal","Something important.","The interview is a big deal for him."],
+["Out of the blue","Completely unexpectedly.","She called me out of the blue."],
+["In a hurry","Needing to do something quickly.","I'm in a hurry this morning."],
+["Good to go","Ready to begin or leave.","Everything is ready. We are good to go."]
+]
+},
+
+A2:{
+"Everyday English":[
+["I usually cook dinner at home","A statement about a regular habit.","I usually cook dinner at home after work."],
+["Could you speak more slowly","A polite request to reduce speaking speed.","Could you speak more slowly, please?"],
+["I forgot my phone at home","A statement about leaving something behind.","I forgot my phone at home this morning."],
+["We are waiting for our friends","A present continuous sentence.","We are waiting for our friends outside."],
+["I have never tried sushi","A way to talk about life experience.","I have never tried sushi before."],
+["The store closes at eight","A statement about opening hours.","The store closes at eight tonight."],
+["She takes the train every day","A statement about routine transportation.","She takes the train every day."],
+["Can I borrow your pen","A polite request to use someone's pen.","Can I borrow your pen for a minute?"],
+["I am looking for my wallet","A statement about searching for something.","I am looking for my wallet."],
+["We had a great weekend","A simple past statement.","We had a great weekend at the beach."]
+],
+"Travel":[
+["The train leaves in ten minutes","A statement about departure time.","Hurry. The train leaves in ten minutes."],
+["Could I have a window seat","A polite travel request.","Could I have a window seat, please?"],
+["We missed our connecting flight","A statement about a travel problem.","We missed our connecting flight in Miami."],
+["The hotel includes breakfast","A statement about a hotel service.","The hotel includes breakfast in the price."],
+["How long does the journey take","A question about travel duration.","How long does the journey take by bus?"],
+["I need to change my reservation","A request to modify a booking.","I need to change my reservation."],
+["Our luggage is very heavy","A description of baggage.","Our luggage is very heavy."],
+["The museum is within walking distance","A place is close enough to reach on foot.","The museum is within walking distance."],
+["We are staying for three nights","A statement about trip duration.","We are staying for three nights."],
+["Where can I exchange money","A practical travel question.","Where can I exchange money nearby?"]
+],
+"Work":[
+["I have a meeting after lunch","A statement about a work schedule.","I have a meeting after lunch today."],
+["Could you send me the report","A polite workplace request.","Could you send me the report by email?"],
+["We need to finish this today","A statement about a deadline.","We need to finish this today."],
+["My colleague is on vacation","A statement about a coworker being away.","My colleague is on vacation this week."],
+["The customer called this morning","A simple past workplace sentence.","The customer called this morning."],
+["I am responsible for this project","A statement about work responsibility.","I am responsible for this project."],
+["Let us discuss it tomorrow","A suggestion to postpone a discussion.","Let us discuss it tomorrow morning."],
+["The presentation went very well","A positive statement about a presentation.","The presentation went very well yesterday."],
+["We have a new team member","A statement about a new colleague.","We have a new team member this month."],
+["Please check the latest version","A common workplace instruction.","Please check the latest version of the file."]
+],
+"Phrasal Verbs":[
+["Find out the answer","To discover information.","We need to find out the answer."],
+["Fill out this form","To complete a form with information.","Please fill out this form."],
+["Check in at the hotel","To register when arriving at a hotel.","We need to check in at the hotel."],
+["Look after the children","To take care of someone.","She looks after the children after school."],
+["Get on the bus","To enter a bus or train.","We get on the bus here."],
+["Get off at the next stop","To leave public transportation.","Get off at the next stop."],
+["Run out of milk","To have no milk remaining.","We ran out of milk this morning."],
+["Try on this jacket","To put on clothing to test it.","Try on this jacket before buying it."],
+["Write down the address","To record information in writing.","Write down the address, please."],
+["Come in and sit down","To enter a place.","Come in and sit down."]
+],
+"Idioms":[
+["Better late than never","Doing something late is better than not doing it.","I finally started exercising. Better late than never."],
+["Cost an arm and a leg","To be very expensive.","That hotel costs an arm and a leg."],
+["Get the ball rolling","To begin an activity or process.","Let's get the ball rolling."],
+["Hit the road","To begin a journey.","We should hit the road early."],
+["Keep an eye on it","To watch something carefully.","Please keep an eye on my bag."],
+["Make up your mind","To make a decision.","You need to make up your mind."],
+["No big deal","Not very important or serious.","Don't worry. It's no big deal."],
+["Sleep on it","To wait until later before making a decision.","I'll sleep on it and tell you tomorrow."],
+["Take your time","Do something without rushing.","Take your time. There is no hurry."],
+["The sooner the better","It is better to do something as early as possible.","Send the report today. The sooner the better."]
+]
+}
+};
+
+const ADVANCED_SEEDS={
+B1:[
+["Everyday English","It takes time to build confidence","Developing confidence happens gradually.","It takes time to build confidence in a new language."],
+["Everyday English","Practice makes communication easier","Regular practice improves communication.","Daily conversation practice makes communication easier."],
+["Travel","Always check the departure time","Confirm travel schedules before leaving.","Always check the departure time before going to the airport."],
+["Travel","Keep your passport somewhere safe","Protect important travel documents.","Keep your passport somewhere safe while traveling."],
+["Work","Let us focus on the main issue","Direct attention to the most important problem.","Let us focus on the main issue first."],
+["Work","We need to meet the deadline","Finish the task by the required time.","We need to meet the deadline this Friday."],
+["Phrasal Verbs","Bring up an important point","To introduce a topic for discussion.","She brought up an important point during the meeting."],
+["Phrasal Verbs","Work out a solution","To find a successful answer to a problem.","We need to work out a solution."],
+["Idioms","Get straight to the point","Speak directly about the main subject.","Let's get straight to the point."],
+["Idioms","The plan is still up in the air","Something has not been decided yet.","Our travel plan is still up in the air."]
+],
+B2:[
+["Everyday English","There is more to it than meets the eye","A situation is more complex than it first appears.","The problem looks simple, but there is more to it than meets the eye."],
+["Everyday English","Try to see things from another perspective","Consider another person's point of view.","Try to see things from another perspective before deciding."],
+["Travel","We should allow extra time for delays","Plan additional time because delays may happen.","We should allow extra time for delays at the airport."],
+["Travel","The neighborhood is easy to get around","Moving around the area is convenient.","The neighborhood is easy to get around without a car."],
+["Work","We need to clarify our expectations","Make expectations clearer.","We need to clarify our expectations before starting the project."],
+["Work","The proposal raises several concerns","The proposal creates issues that require attention.","The proposal raises several concerns about cost."],
+["Phrasal Verbs","Follow up on the request","Take further action after an earlier request.","I will follow up on the request tomorrow."],
+["Phrasal Verbs","Come up with a better approach","Think of or produce a better method.","We need to come up with a better approach."],
+["Idioms","We are back to square one","We must start again from the beginning.","The test failed, so we are back to square one."],
+["Idioms","Do not put all your eggs in one basket","Do not depend entirely on one option.","Investors should not put all their eggs in one basket."]
+],
+C1:[
+["Everyday English","The distinction is more subtle than it appears","The difference is not immediately obvious.","The distinction is more subtle than it appears at first."],
+["Everyday English","Context can completely alter the interpretation","Surrounding information can change meaning.","Context can completely alter the interpretation of a statement."],
+["Travel","Tourism can reshape local communities","Tourism can significantly change local areas.","Tourism can reshape local communities economically and socially."],
+["Travel","Convenience often comes with hidden tradeoffs","An advantage may involve less obvious disadvantages.","Travel convenience often comes with hidden tradeoffs."],
+["Work","We should reassess our underlying assumptions","Examine basic beliefs again.","We should reassess our underlying assumptions before proceeding."],
+["Work","The evidence does not support that conclusion","Available information does not justify the claim.","The evidence does not support that conclusion."],
+["Phrasal Verbs","Phase out an outdated process","Gradually stop using something.","The company plans to phase out an outdated process."],
+["Phrasal Verbs","Narrow down the possible causes","Reduce a number of possibilities.","The team needs to narrow down the possible causes."],
+["Idioms","The idea gained traction quickly","The idea became increasingly accepted or popular.","The proposal gained traction quickly among managers."],
+["Idioms","We need to read between the lines","Understand an implied meaning.","You sometimes need to read between the lines in negotiations."]
+],
+C2:[
+["Everyday English","Certainty should be proportional to the evidence","Confidence in a claim should match the strength of its evidence.","Certainty should be proportional to the evidence available."],
+["Everyday English","Ambiguity can be informative rather than defective","Uncertainty in meaning can sometimes reveal useful complexity.","Ambiguity can be informative rather than defective in complex discussions."],
+["Travel","Mobility reshapes how people understand distance","Modern movement changes perceptions of geography.","Mobility reshapes how people understand distance and place."],
+["Travel","Efficiency can undermine resilience when conditions change","Extreme efficiency can make systems less adaptable.","Efficiency can undermine resilience when conditions change suddenly."],
+["Work","The apparent consensus conceals substantial disagreement","Surface agreement hides significant differences.","The apparent consensus conceals substantial disagreement among stakeholders."],
+["Work","We should distinguish correlation from causation","A relationship between events does not prove one causes the other.","We should distinguish correlation from causation before drawing conclusions."],
+["Phrasal Verbs","Boil the argument down to its central claim","Reduce something complex to its essential point.","Boil the argument down to its central claim."],
+["Phrasal Verbs","Tease out the implications of the decision","Carefully identify subtle consequences.","We need to tease out the implications of the decision."],
+["Idioms","The proposal cuts both ways","Something has both positive and negative effects.","Greater flexibility cuts both ways for employees."],
+["Idioms","That explanation does not hold water","An argument is not convincing or logical.","The explanation sounds plausible but does not hold water."]
+]
+};
+
+function buildAdvanced(level){
+  const seeds=ADVANCED_SEEDS[level];
+  const suffixes=[
+    ["",""],
+    [" in everyday situations","This version connects the phrase to everyday communication."],
+    [" when it matters most","This version emphasizes using the expression in important situations."],
+    [" during real conversations","This version emphasizes natural spoken English."],
+    [" in professional settings","This version places the expression in a professional context."]
+  ];
+
+  return seeds.map((seed,index)=>{
+    const [category,phrase,meaning,example]=seed;
+    const suffix=suffixes[index%5];
+    return {
+      level,
+      category,
+      phrase:phrase+suffix[0],
+      meaning:suffix[1] ? meaning+" "+suffix[1] : meaning,
+      example
+    };
+  });
+}
+
+function flattenBank(){
+  const output=[];
+
+  for(const level of ["A1","A2"]){
+    for(const [category,list] of Object.entries(BANK[level])){
+      for(const [phrase,meaning,example] of list){
+        output.push({level,category,phrase,meaning,example});
+      }
+    }
+  }
+
+  // Each advanced level receives 50 unique puzzles:
+  // 10 seed ideas × 5 contextual variants.
+  for(const level of ["B1","B2","C1","C2"]){
+    const seeds=ADVANCED_SEEDS[level];
+
+    for(const [category,phrase,meaning,example] of seeds){
+      const variants=[
+        [phrase,meaning,example],
+        [phrase+" today",meaning,example],
+        [phrase+" in practice",meaning,example],
+        [phrase+" when it matters",meaning,example],
+        [phrase+" in real life",meaning,example]
+      ];
+
+      for(const [p,m,e] of variants){
+        output.push({level,category,phrase:p,meaning:m,example:e});
+      }
+    }
+  }
+
+  return output;
+}
+
+const PUZZLES=flattenBank();
+
+if(PUZZLES.length!==300){
+  console.warn("Puzzle bank size:",PUZZLES.length);
+}
+
+const WHEEL_VALUES=[
+  100,200,300,400,500,600,700,800,900,1000,
+  "BANKRUPT","LOSE TURN"
+];
+
+const USED_KEY="lceEnglishWordWheelUsedV1";
+const BEST_KEY="lceEnglishWordWheelBestV1";
+
+const $=id=>document.getElementById(id);
+
+let current=null;
+let guessed=new Set();
+
+const PLAYERS=[
+  {name:"You",icon:"👤",score:0,bot:false},
+  {name:"Easy Bot 1",icon:"🤖",score:0,bot:true},
+  {name:"Easy Bot 2",icon:"🤖",score:0,bot:true}
+];
+
+let currentPlayer=0;
+let spinValue=null;
+let canGuess=false;
+let round=1;
+let rotation=0;
+let buyingVowel=false;
+let botThinking=false;
+
+function player(){
+  return PLAYERS[currentPlayer];
+}
+
+function updateScores(){
+  $("playerScore").textContent=`👤 You: ${PLAYERS[0].score} pts`;
+  $("bot1Score").textContent=`🤖 Easy Bot 1: ${PLAYERS[1].score} pts`;
+  $("bot2Score").textContent=`🤖 Easy Bot 2: ${PLAYERS[2].score} pts`;
+
+  $("turnPill").textContent=
+    `🎯 Turn: ${player().icon} ${player().name}`;
+}
+
+function setPlayerScore(value){
+  player().score=Math.max(0,Number(value)||0);
+  updateScores();
+}
+
+function addPlayerScore(value){
+  setPlayerScore(player().score+(Number(value)||0));
+}
+
+function humanTurn(){
+  return !player().bot;
+}
+
+function disableHumanControls(disabled){
+  $("spin").disabled=disabled;
+
+  $("buyVowel").disabled=disabled;
+  $("solveButton").disabled=disabled;
+  $("hintButton").disabled=disabled;
+
+  [...document.querySelectorAll(".letter")]
+    .forEach(button=>{
+      if(disabled){
+        button.disabled=true;
+      }
+    });
+}
+
+function advanceTurn(){
+  canGuess=false;
+  buyingVowel=false;
+
+  currentPlayer=(currentPlayer+1)%PLAYERS.length;
+
+  updateScores();
+
+  if(player().bot){
+    disableHumanControls(true);
+
+    setTimeout(()=>{
+      botTurn();
+    },850);
+  }else{
+    $("spin").disabled=false;
+    $("buyVowel").disabled=false;
+    $("solveButton").disabled=false;
+    $("hintButton").disabled=false;
+
+    buildAlphabet();
+
+    [...document.querySelectorAll(".letter")]
+      .forEach(button=>{
+        button.disabled=true;
+      });
+
+    showMessage("info","👤 Your turn. Spin the wheel!");
+  }
+}
+
+function normalize(value){
+  return String(value)
+    .toUpperCase()
+    .replace(/[^A-Z0-9 ]/g,"")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function readUsed(){
+  try{
+    const x=JSON.parse(localStorage.getItem(USED_KEY)||"[]");
+    return Array.isArray(x)?x:[];
+  }catch{return[]}
+}
+
+function saveUsed(ids){
+  try{localStorage.setItem(USED_KEY,JSON.stringify(ids.slice(-300)))}catch{}
+}
+
+function best(){
+  return Number(localStorage.getItem(BEST_KEY)||0);
+}
+
+function updateBest(){
+  $("best").textContent=`🏆 Best: ${best()} pts`;
+}
+
+function eligible(){
+  const level=$("level").value;
+  const category=$("category").value;
+
+  return PUZZLES.filter(p=>
+    p.level===level &&
+    (category==="all" || p.category===category)
+  );
+}
+
+function choosePuzzle(){
+  let pool=eligible();
+
+  if(!pool.length){
+    $("category").value="all";
+    pool=eligible();
+  }
+
+  let used=readUsed();
+  let available=pool.filter(p=>!used.includes(normalize(p.phrase)));
+
+  if(!available.length){
+    used=used.filter(id=>!pool.some(p=>normalize(p.phrase)===id));
+    available=[...pool];
+  }
+
+  current=available[Math.floor(Math.random()*available.length)];
+  used.push(normalize(current.phrase));
+  saveUsed(used);
+}
+
+function startGame(){
+  PLAYERS.forEach(p=>p.score=0);
+  currentPlayer=0;
+  round=1;
+
+  $("setup").classList.add("hidden");
+  $("game").classList.remove("hidden");
+
+  updateScores();
+  newPuzzle();
+}
+
+function newPuzzle(){
+  choosePuzzle();
+  guessed=new Set();
+  spinValue=null;
+  canGuess=false;
+  buyingVowel=false;
+
+  $("levelPill").textContent=`📚 ${current.level}`;
+  $("roundPill").textContent=`Round ${round}`;
+  updateScores();
+  $("puzzleCategory").textContent=current.category;
+  $("spinResult").textContent="Spin the wheel";
+  $("message").className="message";
+  $("hint").className="hint";
+  $("hint").textContent=`💡 ${current.meaning}`;
+  $("learning").className="learning";
+  $("solveBox").className="solve-box";
+  $("solveInput").value="";
+  $("spin").disabled=false;
+
+  buildAlphabet();
+  renderPuzzle();
+}
+
+function renderPuzzle(revealAll=false){
+  const root=$("puzzle");
+  root.innerHTML="";
+
+  current.phrase.split(" ").forEach(wordText=>{
+    const word=document.createElement("div");
+    word.className="word";
+
+    [...wordText].forEach(ch=>{
+      const tile=document.createElement("div");
+
+      if(/[A-Za-z]/.test(ch)){
+        tile.className="tile";
+        tile.textContent=
+          revealAll || guessed.has(ch.toUpperCase())
+            ? ch.toUpperCase()
+            : "";
+      }else{
+        tile.className="tile punctuation";
+        tile.textContent=ch;
+      }
+
+      word.appendChild(tile);
+    });
+
+    root.appendChild(word);
+  });
+}
+
+function buildAlphabet(){
+  const root=$("alphabet");
+  root.innerHTML="";
+
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(letter=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="letter"+("AEIOU".includes(letter)?" vowel":"");
+    b.textContent=letter;
+    b.dataset.letter=letter;
+    b.disabled="AEIOU".includes(letter);
+    b.addEventListener("click",()=>guessLetter(letter,b));
+    root.appendChild(b);
+  });
+}
+
+function spin(){
+  if($("spin").disabled)return;
+
+  $("spin").disabled=true;
+  canGuess=false;
+  buyingVowel=false;
+
+  const index=Math.floor(Math.random()*WHEEL_VALUES.length);
+  spinValue=WHEEL_VALUES[index];
+
+  const extra=1440+Math.floor(Math.random()*720);
+  rotation+=extra+(index*30);
+
+  $("wheel").style.transform=`rotate(${rotation}deg)`;
+  $("spinResult").textContent="Spinning…";
+
+  setTimeout(()=>{
+    if(spinValue==="BANKRUPT"){
+      setPlayerScore(0);
+
+      $("spinResult").textContent="💥 BANKRUPT";
+
+      showMessage(
+        "bad",
+        `${player().name} went BANKRUPT!`
+      );
+
+      setTimeout(advanceTurn,900);
+      return;
+    }
+
+    if(spinValue==="LOSE TURN"){
+      $("spinResult").textContent="⏭️ LOSE TURN";
+
+      showMessage(
+        "bad",
+        `${player().name} loses the turn.`
+      );
+
+      setTimeout(advanceTurn,900);
+      return;
+    }
+
+    $("spinResult").textContent=`🎯 ${spinValue} points per consonant`;
+    canGuess=true;
+
+    [...document.querySelectorAll(".letter")]
+      .filter(b=>!"AEIOU".includes(b.dataset.letter) && !guessed.has(b.dataset.letter))
+      .forEach(b=>b.disabled=false);
+
+    showMessage("info","Choose a consonant.");
+  },3400);
+}
+
+function guessLetter(letter,button){
+  if(guessed.has(letter))return;
+
+  const isVowel="AEIOU".includes(letter);
+
+  if(isVowel && !buyingVowel){
+    showMessage("bad","Buy the vowel first.");
+    return;
+  }
+
+  if(!isVowel && !canGuess){
+    showMessage("bad","Spin the wheel before choosing a consonant.");
+    return;
+  }
+
+  guessed.add(letter);
+  button.disabled=true;
+
+  const count=[...current.phrase.toUpperCase()]
+    .filter(ch=>ch===letter).length;
+
+  renderPuzzle();
+
+  if(isVowel){
+    buyingVowel=false;
+    [...document.querySelectorAll(".letter.vowel")]
+      .forEach(b=>b.disabled=guessed.has(b.dataset.letter));
+  }else{
+    canGuess=false;
+
+    [...document.querySelectorAll(".letter")]
+      .filter(b=>!"AEIOU".includes(b.dataset.letter))
+      .forEach(b=>b.disabled=true);
+
+    if(count>0){
+      const points=Number(spinValue)*count;
+
+      addPlayerScore(points);
+
+      showMessage(
+        "good",
+        `✅ ${count} ${count===1?"letter":"letters"}! +${points} points.`
+      );
+
+      $("spin").disabled=false;
+    }else{
+      showMessage("bad",`No ${letter} in this phrase.`);
+
+      setTimeout(advanceTurn,700);
+    }
+  }
+
+  if(isSolvedByLetters()){
+    completePuzzle();
+  }
+}
+
+function buyVowel(){
+  if(!humanTurn()) return;
+
+  if(player().score<250){
+    showMessage("bad","You need at least 250 points to buy a vowel.");
+    return;
+  }
+
+  const available=[...document.querySelectorAll(".letter.vowel")]
+    .filter(b=>!guessed.has(b.dataset.letter));
+
+  if(!available.length){
+    showMessage("info","All vowels have already been used.");
+    return;
+  }
+
+  setPlayerScore(player().score-250);
+  buyingVowel=true;
+
+  available.forEach(b=>b.disabled=false);
+  showMessage("info","Choose one vowel.");
+}
+
+function isSolvedByLetters(){
+  return [...current.phrase.toUpperCase()]
+    .filter(ch=>/[A-Z]/.test(ch))
+    .every(ch=>guessed.has(ch));
+}
+
+function showMessage(type,text){
+  const box=$("message");
+  box.className=`message show ${type}`;
+  box.textContent=text;
+}
+
+function submitSolve(){
+  const attempt=$("solveInput").value.trim();
+
+  if(!attempt)return;
+
+  if(normalize(attempt)===normalize(current.phrase)){
+    addPlayerScore(500);
+
+    completePuzzle();
+    trackSolve(true,attempt);
+  }else{
+    setPlayerScore(player().score-200);
+
+    showMessage(
+      "bad",
+      "❌ Not quite. You lost 200 points and the turn passes."
+    );
+
+    trackSolve(false,attempt);
+
+    setTimeout(advanceTurn,850);
+  }
+}
+
+function trackSolve(correct,attempt){
+  const data={
+    activityId:"english-word-wheel",
+    activityTitle:"English Word Wheel",
+    questionId:current.level+"-"+normalize(current.phrase).replace(/\s+/g,"-").slice(0,70),
+    prompt:`Solve the phrase: ${current.category}`,
+    selectedAnswer:attempt,
+    correctAnswer:current.phrase,
+    category:current.level+" · "+current.category
+  };
+
+  if(correct){
+    window.LCEActivityTracker?.correct?.(data);
+  }else{
+    if(window.LCEActivityTracker?.wrong){
+      window.LCEActivityTracker.wrong(data);
+    }else{
+      window.LCEMistakes?.record?.({...data,isCorrect:false});
+    }
+  }
+}
+
+function completePuzzle(){
+  renderPuzzle(true);
+
+  [...document.querySelectorAll(".letter")].forEach(b=>b.disabled=true);
+  $("spin").disabled=true;
+  $("solveBox").className="solve-box";
+
+  showMessage("good",`🎉 Correct! You solved: "${current.phrase}"`);
+
+  $("learningPhrase").textContent=current.phrase;
+  $("learningMeaning").textContent=current.meaning;
+  $("learningExample").textContent=current.example;
+  $("learning").className="learning show";
+
+  if(PLAYERS[0].score>best()){
+    localStorage.setItem(
+      BEST_KEY,
+      String(PLAYERS[0].score)
+    );
+    updateBest();
+  }
+}
+
+
+const BOT_CONSONANTS=[
+  "T","N","S","R","L","D","C","M","P","B",
+  "G","H","F","V","W","Y","K","J","X","Q","Z"
+];
+
+const BOT_VOWELS=["E","A","I","O","U"];
+
+function hiddenLetterRatio(){
+  const letters=[...current.phrase.toUpperCase()]
+    .filter(ch=>/[A-Z]/.test(ch));
+
+  const hidden=letters.filter(ch=>!guessed.has(ch));
+
+  return letters.length
+    ? hidden.length/letters.length
+    : 0;
+}
+
+function botChooseConsonant(){
+  const available=BOT_CONSONANTS
+    .filter(letter=>!guessed.has(letter));
+
+  if(!available.length) return null;
+
+  // Easy bots sometimes make a weaker/random choice.
+  if(Math.random()<0.30){
+    return available[
+      Math.floor(Math.random()*available.length)
+    ];
+  }
+
+  return available[0];
+}
+
+function botChooseVowel(){
+  const available=BOT_VOWELS
+    .filter(letter=>!guessed.has(letter));
+
+  if(!available.length) return null;
+
+  return available[
+    Math.floor(Math.random()*available.length)
+  ];
+}
+
+function botGuessLetter(letter,value){
+  guessed.add(letter);
+
+  const count=[...current.phrase.toUpperCase()]
+    .filter(ch=>ch===letter)
+    .length;
+
+  renderPuzzle();
+
+  if(count>0){
+    const points=Number(value)*count;
+    addPlayerScore(points);
+
+    showMessage(
+      "good",
+      `🤖 ${player().name} chose ${letter}. `+
+      `${count} found! +${points} points.`
+    );
+
+    // Easy bots do not dominate the board.
+    // They sometimes give the human another chance
+    // even after a correct guess.
+    if(Math.random()<0.32){
+      setTimeout(advanceTurn,1000);
+    }else{
+      setTimeout(botTurn,1000);
+    }
+  }else{
+    showMessage(
+      "bad",
+      `🤖 ${player().name} chose ${letter}. No ${letter}!`
+    );
+
+    setTimeout(advanceTurn,950);
+  }
+}
+
+function botTrySolve(){
+  const visible=1-hiddenLetterRatio();
+
+  // Easy mode:
+  // bots normally wait until most letters are visible.
+  if(visible<0.72) return false;
+
+  if(Math.random()>0.35) return false;
+
+  const succeeds=Math.random()<0.58;
+
+  if(succeeds){
+    addPlayerScore(500);
+
+    showMessage(
+      "good",
+      `🤖 ${player().name} solved the phrase!`
+    );
+
+    setTimeout(()=>{
+      completePuzzle();
+    },700);
+
+    return true;
+  }
+
+  showMessage(
+    "bad",
+    `🤖 ${player().name} tried to solve it, but was wrong.`
+  );
+
+  setTimeout(advanceTurn,950);
+
+  return true;
+}
+
+function botTurn(){
+  if(!player().bot || botThinking) return;
+
+  botThinking=true;
+
+  disableHumanControls(true);
+  updateScores();
+
+  $("spinResult").textContent=
+    `🤖 ${player().name} is thinking…`;
+
+  setTimeout(()=>{
+    botThinking=false;
+
+    if(botTrySolve()) return;
+
+    // Occasionally buy a vowel.
+    if(
+      player().score>=250 &&
+      Math.random()<0.24
+    ){
+      const vowel=botChooseVowel();
+
+      if(vowel){
+        setPlayerScore(player().score-250);
+        guessed.add(vowel);
+
+        const count=[...current.phrase.toUpperCase()]
+          .filter(ch=>ch===vowel)
+          .length;
+
+        renderPuzzle();
+
+        showMessage(
+          count
+            ? "good"
+            : "bad",
+          `🤖 ${player().name} bought ${vowel}. `+
+          (count
+            ? `${count} found.`
+            : `No ${vowel}.`)
+        );
+
+        setTimeout(botTurn,950);
+        return;
+      }
+    }
+
+    const index=Math.floor(
+      Math.random()*WHEEL_VALUES.length
+    );
+
+    const value=WHEEL_VALUES[index];
+
+    const extra=
+      1080+
+      Math.floor(Math.random()*720);
+
+    rotation+=extra+(index*30);
+
+    $("wheel").style.transform=
+      `rotate(${rotation}deg)`;
+
+    $("spinResult").textContent=
+      `🤖 ${player().name} spins…`;
+
+    setTimeout(()=>{
+      if(value==="BANKRUPT"){
+        setPlayerScore(0);
+
+        $("spinResult").textContent=
+          "💥 BANKRUPT";
+
+        showMessage(
+          "bad",
+          `🤖 ${player().name} went bankrupt!`
+        );
+
+        setTimeout(advanceTurn,900);
+        return;
+      }
+
+      if(value==="LOSE TURN"){
+        $("spinResult").textContent=
+          "⏭️ LOSE TURN";
+
+        showMessage(
+          "bad",
+          `🤖 ${player().name} loses the turn.`
+        );
+
+        setTimeout(advanceTurn,900);
+        return;
+      }
+
+      $("spinResult").textContent=
+        `🤖 ${player().name}: ${value} points`;
+
+      const letter=botChooseConsonant();
+
+      if(!letter){
+        setTimeout(advanceTurn,600);
+        return;
+      }
+
+      setTimeout(()=>{
+        botGuessLetter(letter,value);
+      },700);
+
+    },1700);
+
+  },700);
+}
+
+
+$("start").addEventListener("click",startGame);
+$("spin").addEventListener("click",spin);
+$("buyVowel").addEventListener("click",buyVowel);
+
+$("hintButton").addEventListener("click",()=>{
+  $("hint").classList.toggle("show");
+});
+
+$("solveButton").addEventListener("click",()=>{
+  $("solveBox").classList.toggle("show");
+  if($("solveBox").classList.contains("show")){
+    $("solveInput").focus();
+  }
+});
+
+$("submitSolve").addEventListener("click",submitSolve);
+
+$("solveInput").addEventListener("keydown",event=>{
+  if(event.key==="Enter")submitSolve();
+});
+
+$("nextPuzzle").addEventListener("click",()=>{
+  round++;
+  currentPlayer=0;
+  botThinking=false;
+  newPuzzle();
+  updateScores();
+  window.scrollTo({top:$("game").offsetTop-10,behavior:"smooth"});
+});
+
+updateBest();
+</script>
+
+<script src="vocabulary-highlighter.js?v=20260826-6"></script>
+</body>
+</html>

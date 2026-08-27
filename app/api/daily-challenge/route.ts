@@ -1,3 +1,4 @@
+import { currentUser } from "../auth/_lib";
 import { getDailyQuestions, POINTS_PER_QUESTION, publicQuestions, todayUtc, weekStartUtc } from "../../../lib/daily-challenge";
 import { ensureLearningSchema, hashDevice, learningDb, streakFor, validDeviceId } from "../../../lib/learning-db";
 
@@ -43,7 +44,8 @@ export async function POST(request: Request) {
   try {
     await ensureLearningSchema();
     const payload = await request.json() as { nickname?: unknown; deviceId?: unknown; answers?: unknown; durationSeconds?: unknown };
-    const nickname = cleanNickname(payload.nickname);
+    const accountUser = await currentUser(request);
+    const nickname = cleanNickname(accountUser?.username ?? payload.nickname);
     if (!validNickname(nickname)) return Response.json({ error: "Use a nickname with 2–24 letters or numbers." }, { status: 400 });
     if (!validDeviceId(payload.deviceId)) return Response.json({ error: "This device could not be identified." }, { status: 400 });
     if (!Array.isArray(payload.answers) || payload.answers.length !== 5 || payload.answers.some((answer) => !Number.isInteger(answer) || answer < 0 || answer > 3)) return Response.json({ error: "Please answer all five questions." }, { status: 400 });
@@ -54,9 +56,16 @@ export async function POST(request: Request) {
     const nicknameKey = nickname.toLocaleLowerCase("en-US");
     const byDevice = await d1.prepare("SELECT id, nickname, nickname_key FROM challenge_players WHERE device_hash = ?").bind(deviceHash).first<{ id: number; nickname: string; nickname_key: string }>();
     const byNickname = await d1.prepare("SELECT id FROM challenge_players WHERE nickname_key = ?").bind(nicknameKey).first<{ id: number }>();
-    if (byNickname && byNickname.id !== byDevice?.id) return Response.json({ error: "That nickname is already taken. Please choose another." }, { status: 409 });
 
-    let playerId = byDevice?.id;
+    if (!accountUser && byNickname && byNickname.id !== byDevice?.id) {
+      return Response.json(
+        { error: "That nickname is already taken. Please choose another." },
+        { status: 409 }
+      );
+    }
+
+    let playerId = accountUser && byNickname ? byNickname.id : byDevice?.id;
+
     if (!playerId) {
       const inserted = await d1.prepare("INSERT INTO challenge_players (device_hash, nickname, nickname_key) VALUES (?, ?, ?) RETURNING id").bind(deviceHash, nickname, nicknameKey).first<{ id: number }>();
       playerId = inserted!.id;

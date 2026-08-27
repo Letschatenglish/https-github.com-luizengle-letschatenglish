@@ -1,4 +1,6 @@
+import { StructuredData } from "./StructuredData";
 import type { Metadata } from "next";
+import GlobalVoiceAssistant from "./voice-assistant/GlobalVoiceAssistant";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,5 +17,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>
+        <StructuredData />
+      {children}
+      <script src="/activities/vocabulary-highlighter.js?v=20260826-4" defer />
+      <GlobalVoiceAssistant /></body></html>;
 }

@@ -1,0 +1,200 @@
+.main {
+  background: #ffffff;
+  color: #172b4d;
+}
+
+.hero {
+  background: linear-gradient(135deg, #08265f 0%, #0d397d 100%);
+  color: white;
+  padding: 90px 24px;
+}
+
+.heroInner,
+.container {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.eyebrow,
+.sectionLabel,
+.lightLabel {
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  font-size: 0.82rem;
+}
+
+.eyebrow {
+  color: #ffd43b;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1;
+  margin: 16px 0 22px;
+}
+
+.lead {
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  line-height: 1.5;
+  max-width: 800px;
+  font-weight: 700;
+}
+
+.intro {
+  max-width: 800px;
+  line-height: 1.75;
+  font-size: 1.08rem;
+  opacity: 0.92;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.primary,
+.secondary {
+  display: inline-block;
+  text-decoration: none;
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-weight: 900;
+}
+
+.primary {
+  background: #d7193f;
+  color: white;
+}
+
+.secondary {
+  background: white;
+  color: #0b2a63;
+}
+
+.section {
+  padding: 80px 24px;
+}
+
+.sectionLabel {
+  color: #d7193f;
+}
+
+.section h2,
+.darkSection h2,
+.cta h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 10px 0 35px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  padding: 28px;
+  border: 1px solid #e0e7f0;
+  border-radius: 20px;
+  background: #f8fafd;
+  box-shadow: 0 8px 24px rgba(13, 42, 99, 0.06);
+}
+
+.card h3 {
+  color: #0b2a63;
+  font-size: 1.3rem;
+  margin: 12px 0 8px;
+}
+
+.card p {
+  line-height: 1.65;
+  margin: 0;
+}
+
+.icon {
+  font-size: 2rem;
+}
+
+.darkSection {
+  background: #0b2a63;
+  color: white;
+  padding: 80px 24px;
+}
+
+.lightLabel {
+  color: #ffd43b;
+}
+
+.darkSection p {
+  line-height: 1.75;
+  font-size: 1.08rem;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.checklist {
+  display: grid;
+  gap: 14px;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.checklist div {
+  background: rgba(255,255,255,0.1);
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+
+.practiceLinks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.practiceLinks a {
+  text-decoration: none;
+  color: #0b2a63;
+  background: #f4f7fb;
+  border: 1px solid #dfe6ef;
+  padding: 18px;
+  border-radius: 14px;
+  font-weight: 850;
+}
+
+.cta {
+  background: #f3f6fb;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.cta p {
+  max-width: 720px;
+  margin: -15px auto 30px;
+  line-height: 1.7;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 800px) {
+  .grid,
+  .twoColumns,
+  .practiceLinks {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 65px 20px;
+  }
+
+  .section,
+  .darkSection,
+  .cta {
+    padding: 60px 20px;
+  }
+}

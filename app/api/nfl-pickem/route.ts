@@ -1,3 +1,4 @@
+import { currentUser } from "../auth/_lib";
 import { env } from "cloudflare:workers";
 
 const SUPABASE_URL = "https://dgdgahbavkohjyzoedyt.supabase.co";
@@ -59,7 +60,8 @@ async function loadGames() {
 export async function POST(request: Request) {
   try {
     const payload = await request.json() as { playerName?: unknown; gameId?: unknown; selectedTeam?: unknown };
-    const playerName = cleanName(payload.playerName);
+    const accountUser = await currentUser(request);
+    const playerName = cleanName(accountUser?.username ?? payload.playerName);
     const gameId = Number(payload.gameId);
     const selectedTeam = typeof payload.selectedTeam === "string" ? payload.selectedTeam : "";
     if (playerName.length < 2 || !Number.isInteger(gameId) || !selectedTeam) {
@@ -94,7 +96,10 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   try {
-    const playerName = cleanName(new URL(request.url).searchParams.get("playerName"));
+    const accountUser = await currentUser(request);
+    const playerName = cleanName(
+      accountUser?.username ?? new URL(request.url).searchParams.get("playerName")
+    );
     if (!playerName) return Response.json({ error: "Player name is required." }, { status: 400 });
     await ensureAwardSchema();
     const [games, pickResult] = await Promise.all([

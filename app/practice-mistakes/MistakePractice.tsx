@@ -11,41 +11,230 @@ type ActivityMistake = { id: string; activity: string; activityTitle: string; pr
 const ACTIVITY_MISTAKES_KEY = "lceSavedMistakesV1";
 
 function ActivityMistakes() {
-  const [items, setItems] = useState<ActivityMistake[] | null>(null);
+  type ServerMistake = {
+    id: string;
+    activity_id: string;
+    activity_title: string;
+    question_id: string;
+    prompt: string;
+    selected_answer: string | null;
+    correct_answer: string;
+    category: string | null;
+    wrong_count: number;
+    practice_correct_count: number;
+    last_wrong_at: string;
+    resolved_at: string | null;
+  };
+
+  const [items, setItems] = useState<ServerMistake[] | null>(null);
   const [revealed, setRevealed] = useState<string[]>([]);
+  const [error, setError] = useState("");
+  const [loggedIn, setLoggedIn] = useState(true);
 
-  useEffect(() => {
-    function load() {
-      try {
-        const stored = JSON.parse(localStorage.getItem(ACTIVITY_MISTAKES_KEY) ?? "[]");
-        setItems(Array.isArray(stored) ? stored : []);
-      } catch {
+  async function load() {
+    try {
+      setError("");
+
+      const response = await fetch("/api/activity-mistakes", {
+        cache: "no-store",
+      });
+
+      if (response.status === 401) {
+        setLoggedIn(false);
         setItems([]);
+        return;
       }
-    }
-    queueMicrotask(load);
-    window.addEventListener("storage", load);
-    window.addEventListener("lce-mistakes-changed", load);
-    return () => {
-      window.removeEventListener("storage", load);
-      window.removeEventListener("lce-mistakes-changed", load);
-    };
-  }, []);
 
-  function markCorrected(id: string) {
-    setItems((current) => {
-      const updated = (current ?? []).filter((item) => item.id !== id);
-      if (updated.length === (current ?? []).length) return current;
-      localStorage.setItem(ACTIVITY_MISTAKES_KEY, JSON.stringify(updated));
-      recordActivityCorrection();
-      return updated;
-    });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Activity mistakes could not be loaded.");
+      }
+
+      setLoggedIn(true);
+      setItems(Array.isArray(data.mistakes) ? data.mistakes : []);
+    } catch (reason) {
+      setError(
+        reason instanceof Error
+          ? reason.message
+          : "Activity mistakes could not be loaded."
+      );
+    }
   }
 
-  if (!items) return null;
-  if (!items.length) return <section className="section learning-section"><div className="shell learning-empty"><span aria-hidden="true">✍️</span><h2>Activity mistakes</h2><p>No activity mistakes are saved in this browser yet. Incorrect answers from the activity library will appear here automatically.</p><div className="empty-actions"><a className="button button-secondary" href="/exercises">Choose an activity →</a></div></div></section>;
+  useEffect(() => {
+    queueMicrotask(load);
+  }, []);
 
-  return <section className="section learning-section"><div className="shell mistake-practice"><div className="practice-counter"><span>{items.length} saved {items.length === 1 ? "mistake" : "mistakes"}</span><strong>Activity Error Correction</strong></div>{items.map((item) => <article className="practice-question" key={item.id}><p>{item.activityTitle}</p><h2>{item.prompt}</h2>{revealed.includes(item.id) && <div className="practice-feedback retry"><strong>Your answer: {item.selected || "Not selected"}</strong><p><b>Correct answer:</b> {item.correct}</p>{item.explanation && <p><b>ESL reason:</b> {item.explanation}</p>}</div>}<div className="result-actions"><button className="button button-secondary" type="button" onClick={() => setRevealed((current) => current.includes(item.id) ? current.filter((id) => id !== item.id) : [...current, item.id])}>{revealed.includes(item.id) ? "Hide answer" : "Show answer"}</button><button className="button" type="button" onClick={() => markCorrected(item.id)}>I corrected it</button><a className="button button-secondary" href={item.href?.startsWith("/") ? item.href : `/activities/${item.activity}.html`}>Practice again →</a></div></article>)}</div></section>;
+  async function markCorrected(item: ServerMistake) {
+    try {
+      const response = await fetch("/api/activity-mistakes", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action: "resolve",
+          activityId: item.activity_id,
+          questionId: item.question_id,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Mistake could not be marked corrected.");
+      }
+
+      setItems((current) =>
+        (current ?? []).filter((candidate) => candidate.id !== item.id)
+      );
+
+      recordActivityCorrection();
+    } catch (reason) {
+      setError(
+        reason instanceof Error
+          ? reason.message
+          : "Mistake could not be marked corrected."
+      );
+    }
+  }
+
+  if (error) {
+    return (
+      <section className="section learning-section">
+        <div className="shell learning-empty">
+          <strong>Activity mistakes are temporarily unavailable.</strong>
+          <p>{error}</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (items === null) {
+    return (
+      <section className="section learning-section">
+        <div className="shell learning-empty" role="status">
+          Loading your activity mistakes…
+        </div>
+      </section>
+    );
+  }
+
+  if (!loggedIn) {
+    return (
+      <section className="section learning-section">
+        <div className="shell learning-empty">
+          <span aria-hidden="true">🔐</span>
+          <h2>Activity mistakes</h2>
+          <p>
+            Log in to save and review mistakes across your devices.
+          </p>
+          <div className="empty-actions">
+            <a className="button" href="/login">
+              Log in
+            </a>
+            <a className="button button-secondary" href="/create-account">
+              Create account
+            </a>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (!items.length) {
+    return (
+      <section className="section learning-section">
+        <div className="shell learning-empty">
+          <span aria-hidden="true">✅</span>
+          <h2>Activity mistakes</h2>
+          <p>
+            You do not have any open game or activity mistakes right now.
+          </p>
+          <div className="empty-actions">
+            <a className="button button-secondary" href="/games">
+              Play a game
+            </a>
+            <a className="button button-secondary" href="/exercises">
+              Practice English
+            </a>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="section learning-section">
+      <div className="shell mistake-practice">
+        <div className="practice-counter">
+          <span>
+            {items.length} saved {items.length === 1 ? "mistake" : "mistakes"}
+          </span>
+          <strong>Game & Activity Error Correction</strong>
+        </div>
+
+        <div>
+          {items.map((item) => {
+            const isRevealed = revealed.includes(item.id);
+
+            return (
+              <article className="practice-question" key={item.id}>
+                <p>
+                  <strong>{item.activity_title}</strong>
+                  {item.category ? ` · ${item.category}` : ""}
+                </p>
+
+                <h2>{item.prompt}</h2>
+
+                <div className="practice-feedback retry">
+                  <p>
+                    <strong>Your answer:</strong>{" "}
+                    {item.selected_answer || "Not recorded"}
+                  </p>
+
+                  {isRevealed && (
+                    <p>
+                      <strong>Correct answer:</strong> {item.correct_answer}
+                    </p>
+                  )}
+
+                  <p>
+                    <strong>Times missed:</strong> {item.wrong_count}
+                  </p>
+                </div>
+
+                <div className="result-actions">
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    onClick={() =>
+                      setRevealed((current) =>
+                        current.includes(item.id)
+                          ? current.filter((id) => id !== item.id)
+                          : [...current, item.id]
+                      )
+                    }
+                  >
+                    {isRevealed ? "Hide answer" : "Show answer"}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="button"
+                    onClick={() => markCorrected(item)}
+                  >
+                    ✓ Mark corrected
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default function MistakePractice() {

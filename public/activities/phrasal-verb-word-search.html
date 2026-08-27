@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phrasal Verb Word Search | Let's Chat English</title>
+<meta name="description" content="Interactive English phrasal verb word search. Find phrasal verbs and immediately learn their meanings and example sentences.">
+<style>
+:root{
+  --navy:#08265f;
+  --navy2:#123d7a;
+  --red:#d7193f;
+  --cream:#f7f4ec;
+  --white:#fff;
+  --text:#182942;
+  --muted:#65758a;
+  --border:#dce4ef;
+  --green:#16784a;
+  --greenbg:#eaf8f0;
+  --yellow:#ffd23f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+.topbar{
+  background:var(--navy);
+  color:white;
+  padding:14px 20px;
+}
+.topbar-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.brand{font-weight:900}
+.back{
+  color:white;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.35);
+  padding:9px 14px;
+  border-radius:11px;
+  font-weight:850;
+}
+.hero{
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;
+  padding:46px 20px;
+}
+.hero-inner{
+  max-width:1000px;
+  margin:auto;
+}
+.eyebrow{
+  color:var(--yellow);
+  font-weight:900;
+  letter-spacing:.13em;
+  font-size:.8rem;
+}
+h1{
+  margin:10px 0 14px;
+  font-size:clamp(2.2rem,6vw,4rem);
+  line-height:1.02;
+}
+.hero p{
+  max-width:760px;
+  line-height:1.65;
+  font-size:1.05rem;
+}
+main{
+  width:min(1100px,calc(100% - 24px));
+  margin:28px auto 60px;
+}
+.toolbar{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.stats{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.pill{
+  padding:8px 12px;
+  background:#eef3f9;
+  border-radius:999px;
+  font-weight:850;
+  color:var(--navy);
+}
+.actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+button{
+  min-height:44px;
+  border:0;
+  border-radius:11px;
+  padding:10px 15px;
+  font:inherit;
+  font-weight:900;
+  cursor:pointer;
+}
+.primary{
+  background:var(--red);
+  color:white;
+}
+.secondary{
+  background:white;
+  color:var(--navy);
+  border:1px solid var(--border);
+}
+.game-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(250px,.8fr);
+  gap:20px;
+  margin-top:20px;
+}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:20px;
+}
+.instructions{
+  margin:0 0 14px;
+  color:var(--muted);
+  line-height:1.55;
+}
+.grid-wrap{
+  width:100%;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+#grid{
+  display:grid;
+  grid-template-columns:repeat(16,1fr);
+  gap:3px;
+  width:min(100%,720px);
+  min-width:480px;
+  margin:auto;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.cell{
+  aspect-ratio:1/1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #d6dfeb;
+  border-radius:7px;
+  font-size:clamp(.82rem,2vw,1.15rem);
+  font-weight:900;
+  color:var(--navy);
+  background:#f9fbfd;
+}
+.cell.selected{
+  background:#fff1bd;
+  border-color:#e1b628;
+}
+.cell.found{
+  background:var(--greenbg);
+  border-color:#5ab682;
+  color:#0f6039;
+}
+.side h2{
+  margin-top:0;
+  color:var(--navy);
+}
+.word-list{
+  display:grid;
+  gap:8px;
+}
+.word-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 10px;
+  border-radius:10px;
+  background:#f6f8fb;
+  font-weight:800;
+}
+.word-item.found{
+  background:var(--greenbg);
+  color:var(--green);
+}
+.word-item.found .word{
+  text-decoration:line-through;
+}
+.meaning-card{
+  margin-top:18px;
+  padding:17px;
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+.meaning-card strong{
+  color:var(--red);
+  font-size:1.2rem;
+}
+.meaning-card p{
+  line-height:1.55;
+  margin:7px 0;
+}
+.example{
+  color:var(--navy);
+  font-style:italic;
+}
+.hint{
+  margin-top:14px;
+  background:#fff7d8;
+  border:1px solid #eed676;
+  border-radius:13px;
+  padding:14px;
+  line-height:1.5;
+}
+.complete{
+  margin-top:18px;
+  background:var(--greenbg);
+  border:1px solid #85cda5;
+  border-radius:14px;
+  padding:16px;
+  color:#105f39;
+  font-weight:800;
+}
+.hidden{display:none}
+@media(max-width:800px){
+  .game-layout{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  main{width:calc(100% - 14px)}
+  .panel{padding:12px}
+  #grid{min-width:410px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">🔎 Let's Chat English</div>
+    <a class="back" href="/games">← Return to Games</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">PHRASAL VERBS • WORD SEARCH</div>
+    <h1>Find it. Learn it. Use it.</h1>
+    <p>
+      Find 12 hidden phrasal verbs. Every time you discover one,
+      its meaning and a natural example sentence appear automatically.
+    </p>
+  </div>
+</section>
+
+<main>
+
+<div class="toolbar">
+  <div class="stats">
+    <span id="progress" class="pill">Found: 0 / 12</span>
+    <span class="pill">100-verb bank</span>
+    <span class="pill">No repeats until cycle completion</span>
+  </div>
+
+  <div class="actions">
+    <button id="hintButton" class="secondary" type="button">💡 Hint</button>
+    <button id="newButton" class="primary" type="button">New Puzzle</button>
+  </div>
+</div>
+
+<div class="game-layout">
+
+<section class="panel">
+  <p class="instructions">
+    <strong>How to play:</strong> drag from the first letter to the last letter.
+    Words may run horizontally, vertically, diagonally, forward, or backward.
+  </p>
+
+  <div class="grid-wrap">
+    <div id="grid" aria-label="Phrasal verb word search"></div>
+  </div>
+
+  <div id="complete" class="complete hidden">
+    🎉 Excellent! You found all 12 phrasal verbs. Start a new puzzle to keep going.
+  </div>
+</section>
+
+<aside class="panel side">
+  <h2>🔎 Find these</h2>
+  <div id="wordList" class="word-list"></div>
+
+  <div id="meaningCard" class="meaning-card">
+    <strong>Find your first phrasal verb</strong>
+    <p>Its meaning and example will appear here.</p>
+  </div>
+
+  <div id="hintBox" class="hint hidden"></div>
+</aside>
+
+</div>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+const SIZE=16;
+const WORDS_PER_PUZZLE=12;
+const USED_KEY="lcePhrasalWordSearchUsedV1";
+
+const BANK=[
+["ask around","ask several people for information","I asked around, but nobody knew where the meeting was."],
+["back up","support someone or make a copy","Can you back me up during the presentation?"],
+["blow up","explode or become very angry","The old battery could blow up if it overheats."],
+["break down","stop working","My car broke down on the way to work."],
+["break in","enter illegally or interrupt","Someone tried to break in last night."],
+["break out","begin suddenly","A fire broke out in the warehouse."],
+["bring up","introduce a topic","She brought up the budget during the meeting."],
+["call back","return a phone call","I'll call you back after lunch."],
+["call off","cancel","They called off the meeting because of the storm."],
+["calm down","become less upset","Take a moment to calm down before you reply."],
+["carry on","continue","Please carry on with your presentation."],
+["catch up","reach the same level","I need to catch up on my emails."],
+["check in","register your arrival","We need to check in at the hotel by six."],
+["check out","look at or leave a hotel","Check out this new English activity."],
+["come across","find by chance","I came across an interesting article yesterday."],
+["come back","return","I'll come back after the meeting."],
+["come up","arise or be mentioned","A new problem came up during testing."],
+["come up with","think of an idea","We need to come up with a better solution."],
+["cut down on","reduce","I'm trying to cut down on coffee."],
+["deal with","handle a problem","She knows how to deal with difficult customers."],
+["drop off","deliver or decrease","I'll drop the package off after work."],
+["eat out","eat at a restaurant","We usually eat out on Friday nights."],
+["end up","finally be in a situation","We ended up staying at the office late."],
+["fall apart","break into pieces or fail","The old chair is starting to fall apart."],
+["figure out","understand or solve","I'm trying to figure out why the program isn't working."],
+["fill in","complete information","Please fill in this form before the appointment."],
+["fill out","complete a form","You need to fill out the application online."],
+["find out","discover information","I need to find out what time the flight leaves."],
+["get along","have a good relationship","I get along well with my coworkers."],
+["get away","escape or take a vacation","We want to get away for the weekend."],
+["get back","return","What time did you get back home?"],
+["get by","manage with difficulty","He can get by with basic English."],
+["get in","enter or arrive","What time did your flight get in?"],
+["get off","leave transportation","We get off the bus at the next stop."],
+["get on","enter transportation","We got on the train in New York."],
+["get over","recover from","It took her a week to get over the flu."],
+["get through","finish or survive","We finally got through all the paperwork."],
+["give away","give something free or reveal","Don't give away the answer."],
+["give back","return something","Please give the book back tomorrow."],
+["give up","stop trying","Don't give up just because English is difficult."],
+["go ahead","proceed","Go ahead and start the presentation."],
+["go back","return","I need to go back to the office."],
+["go over","review","Let's go over the report before the meeting."],
+["grow up","become an adult","She grew up in Brazil."],
+["hand in","submit","Please hand in your assignment by Friday."],
+["hand out","distribute","The teacher handed out the worksheets."],
+["hang on","wait","Hang on a second while I check."],
+["hang out","spend time socially","We sometimes hang out after work."],
+["hold on","wait","Hold on while I transfer your call."],
+["keep on","continue","Keep on practicing and you'll improve."],
+["keep up","continue at the same speed","It's difficult to keep up with all the new vocabulary."],
+["leave out","omit","Don't leave out the most important details."],
+["let down","disappoint","I don't want to let my team down."],
+["look after","take care of","She looks after her grandmother on weekends."],
+["look around","explore a place","We looked around the city before dinner."],
+["look for","search for","I'm looking for my keys."],
+["look forward to","feel excited about the future","I'm looking forward to our next class."],
+["look into","investigate","The IT team is looking into the problem."],
+["look out","be careful","Look out! There's a car coming."],
+["look up","search for information","I looked the word up in a dictionary."],
+["make up","invent or reconcile","He made up an excuse for being late."],
+["move on","continue to the next thing","Let's move on to the next question."],
+["pass away","die","Her grandfather passed away last year."],
+["pick out","choose","Can you help me pick out a new laptop?"],
+["pick up","collect or learn","I'll pick you up at the airport."],
+["point out","draw attention to","She pointed out an error in the report."],
+["put away","return to its proper place","Please put your phone away during the meeting."],
+["put off","postpone","We had to put off the meeting until Monday."],
+["put on","wear or activate","Put on your jacket before you go outside."],
+["put together","assemble","We put together a short presentation."],
+["run into","meet unexpectedly","I ran into an old friend yesterday."],
+["run out of","have none left","We've run out of printer paper."],
+["set up","arrange or establish","Can you set up a meeting for tomorrow?"],
+["show up","arrive","He showed up ten minutes late."],
+["shut down","stop operating","The system shut down unexpectedly."],
+["sort out","solve or organize","We need to sort out this problem today."],
+["speak up","speak louder","Could you speak up a little, please?"],
+["stand out","be noticeably different","Her presentation really stood out."],
+["take after","resemble a family member","She takes after her mother."],
+["take back","return something or retract words","I take back what I said earlier."],
+["take off","remove or leave the ground","The plane took off on time."],
+["take on","accept responsibility","She's taking on a new project."],
+["take over","gain control or responsibility","Maria will take over the project next month."],
+["think over","consider carefully","Let me think it over before I decide."],
+["throw away","discard","Don't throw away those documents."],
+["try on","put on clothing to test it","Can I try this jacket on?"],
+["turn down","reject or reduce","He turned down the job offer."],
+["turn off","deactivate","Please turn off the lights."],
+["turn on","activate","Can you turn on the projector?"],
+["turn out","have a particular result","The event turned out better than expected."],
+["use up","consume completely","We used up all the available storage."],
+["wake up","stop sleeping","I usually wake up at six."],
+["watch out","be careful","Watch out for that step."],
+["wear out","become unusable through use","These shoes are starting to wear out."],
+["work out","solve or exercise","We'll work out the details tomorrow."],
+["write down","record in writing","Write down any new vocabulary you hear."],
+["wrap up","finish","Let's wrap up the meeting."],
+["cut off","disconnect or interrupt","The call was cut off unexpectedly."],
+["step down","leave an important position","The manager decided to step down."],
+["follow up","contact again or continue checking","I'll follow up with the client tomorrow."],
+["carry out","perform or complete","The team carried out several tests."],
+["turn around","improve or reverse direction","The company managed to turn the project around."]
+];
+
+const DIRECTIONS=[
+[0,1],[1,0],[1,1],[1,-1],
+[0,-1],[-1,0],[-1,-1],[-1,1]
+];
+
+let puzzle=[];
+let placements=[];
+let found=new Set();
+let grid=[];
+let startCell=null;
+let activeCells=[];
+
+const $=id=>document.getElementById(id);
+
+function letters(text){
+  return text.toUpperCase().replace(/[^A-Z]/g,"");
+}
+
+function shuffle(items){
+  const copy=[...items];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function loadUsed(){
+  try{
+    const value=JSON.parse(localStorage.getItem(USED_KEY)||"[]");
+    return Array.isArray(value)?value:[];
+  }catch{
+    return[];
+  }
+}
+
+function saveUsed(value){
+  try{localStorage.setItem(USED_KEY,JSON.stringify(value));}catch{}
+}
+
+function chooseWords(){
+  let used=new Set(loadUsed());
+  let available=BANK.filter(item=>!used.has(item[0]));
+  const chosen=[];
+
+  if(available.length<WORDS_PER_PUZZLE){
+    chosen.push(...shuffle(available));
+    chosen.forEach(item=>used.add(item[0]));
+
+    used=new Set();
+    available=BANK.filter(item=>!chosen.some(c=>c[0]===item[0]));
+  }
+
+  const needed=WORDS_PER_PUZZLE-chosen.length;
+  const extra=shuffle(available).slice(0,needed);
+  chosen.push(...extra);
+
+  chosen.forEach(item=>used.add(item[0]));
+  saveUsed([...used]);
+
+  return chosen;
+}
+
+function blankGrid(){
+  return Array.from({length:SIZE},()=>Array(SIZE).fill(""));
+}
+
+function canPlace(g,word,row,col,dr,dc){
+  for(let i=0;i<word.length;i++){
+    const r=row+dr*i;
+    const c=col+dc*i;
+
+    if(r<0||r>=SIZE||c<0||c>=SIZE) return false;
+
+    const existing=g[r][c];
+    if(existing && existing!==word[i]) return false;
+  }
+  return true;
+}
+
+function place(g,word,row,col,dr,dc){
+  const cells=[];
+
+  for(let i=0;i<word.length;i++){
+    const r=row+dr*i;
+    const c=col+dc*i;
+    g[r][c]=word[i];
+    cells.push(r*SIZE+c);
+  }
+
+  return cells;
+}
+
+function generate(){
+  const sorted=[...puzzle].sort((a,b)=>letters(b[0]).length-letters(a[0]).length);
+
+  for(let boardTry=0;boardTry<100;boardTry++){
+    const g=blankGrid();
+    const placed=[];
+    let success=true;
+
+    for(const entry of sorted){
+      const word=letters(entry[0]);
+      let done=false;
+
+      for(let attempt=0;attempt<400&&!done;attempt++){
+        const [dr,dc]=DIRECTIONS[Math.floor(Math.random()*DIRECTIONS.length)];
+        const row=Math.floor(Math.random()*SIZE);
+        const col=Math.floor(Math.random()*SIZE);
+
+        if(canPlace(g,word,row,col,dr,dc)){
+          placed.push({
+            phrase:entry[0],
+            meaning:entry[1],
+            example:entry[2],
+            word,
+            cells:place(g,word,row,col,dr,dc)
+          });
+          done=true;
+        }
+      }
+
+      if(!done){
+        success=false;
+        break;
+      }
+    }
+
+    if(success){
+      const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+      for(let r=0;r<SIZE;r++){
+        for(let c=0;c<SIZE;c++){
+          if(!g[r][c]){
+            g[r][c]=alphabet[Math.floor(Math.random()*alphabet.length)];
+          }
+        }
+      }
+
+      return {grid:g,placements:placed};
+    }
+  }
+
+  throw new Error("Could not create the puzzle.");
+}
+
+function render(){
+  const box=$("grid");
+  box.replaceChildren();
+
+  for(let r=0;r<SIZE;r++){
+    for(let c=0;c<SIZE;c++){
+      const cell=document.createElement("div");
+      cell.className="cell";
+      cell.textContent=grid[r][c];
+      cell.dataset.index=String(r*SIZE+c);
+      cell.setAttribute("role","button");
+      cell.setAttribute("aria-label",`Row ${r+1}, column ${c+1}, letter ${grid[r][c]}`);
+
+      cell.addEventListener("pointerdown",startSelection);
+      cell.addEventListener("pointerenter",moveSelection);
+
+      box.appendChild(cell);
+    }
+  }
+
+  document.addEventListener("pointerup",endSelection,{once:true});
+
+  renderWords();
+  updateProgress();
+}
+
+function renderWords(){
+  const list=$("wordList");
+  list.replaceChildren();
+
+  puzzle
+    .slice()
+    .sort((a,b)=>a[0].localeCompare(b[0]))
+    .forEach(entry=>{
+      const row=document.createElement("div");
+      row.className="word-item"+(found.has(entry[0])?" found":"");
+      row.innerHTML=`<span>${found.has(entry[0])?"✓":"○"}</span><span class="word">${entry[0]}</span>`;
+      list.appendChild(row);
+    });
+}
+
+function lineBetween(a,b){
+  const r1=Math.floor(a/SIZE);
+  const c1=a%SIZE;
+  const r2=Math.floor(b/SIZE);
+  const c2=b%SIZE;
+
+  const dr=Math.sign(r2-r1);
+  const dc=Math.sign(c2-c1);
+  const rd=Math.abs(r2-r1);
+  const cd=Math.abs(c2-c1);
+
+  if(!(r1===r2||c1===c2||rd===cd)) return [];
+
+  const length=Math.max(rd,cd)+1;
+  const result=[];
+
+  for(let i=0;i<length;i++){
+    result.push((r1+dr*i)*SIZE+(c1+dc*i));
+  }
+
+  return result;
+}
+
+function clearSelected(){
+  document.querySelectorAll(".cell.selected").forEach(cell=>cell.classList.remove("selected"));
+  activeCells=[];
+}
+
+function highlightSelected(indices){
+  clearSelected();
+  activeCells=indices;
+
+  indices.forEach(index=>{
+    const cell=document.querySelector(`.cell[data-index="${index}"]`);
+    if(cell&&!cell.classList.contains("found")) cell.classList.add("selected");
+  });
+}
+
+function startSelection(event){
+  event.preventDefault();
+  startCell=Number(event.currentTarget.dataset.index);
+  highlightSelected([startCell]);
+}
+
+function moveSelection(event){
+  if(startCell===null||!(event.buttons&1)) return;
+
+  const end=Number(event.currentTarget.dataset.index);
+  const line=lineBetween(startCell,end);
+
+  if(line.length) highlightSelected(line);
+}
+
+function endSelection(){
+  if(startCell===null){
+    document.addEventListener("pointerup",endSelection,{once:true});
+    return;
+  }
+
+  checkSelection(activeCells);
+  startCell=null;
+  clearSelected();
+
+  document.addEventListener("pointerup",endSelection,{once:true});
+}
+
+function checkSelection(indices){
+  if(!indices.length) return;
+
+  const text=indices.map(index=>{
+    const r=Math.floor(index/SIZE);
+    const c=index%SIZE;
+    return grid[r][c];
+  }).join("");
+
+  const reversed=text.split("").reverse().join("");
+
+  const match=placements.find(item=>
+    !found.has(item.phrase) &&
+    (item.word===text||item.word===reversed)
+  );
+
+  if(!match) return;
+
+  found.add(match.phrase);
+
+  match.cells.forEach(index=>{
+    const cell=document.querySelector(`.cell[data-index="${index}"]`);
+    if(cell) cell.classList.add("found");
+  });
+
+  $("meaningCard").innerHTML=
+    `<strong>${match.phrase}</strong>`+
+    `<p><b>Meaning:</b> ${match.meaning}</p>`+
+    `<p class="example"><b>Example:</b> ${match.example}</p>`;
+
+  $("hintBox").classList.add("hidden");
+
+  renderWords();
+  updateProgress();
+
+  if(found.size===WORDS_PER_PUZZLE){
+    $("complete").classList.remove("hidden");
+  }
+}
+
+function updateProgress(){
+  $("progress").textContent=`Found: ${found.size} / ${WORDS_PER_PUZZLE}`;
+}
+
+function hint(){
+  const remaining=puzzle.filter(item=>!found.has(item[0]));
+  if(!remaining.length) return;
+
+  const entry=remaining[Math.floor(Math.random()*remaining.length)];
+
+  $("hintBox").innerHTML=
+    `<strong>💡 Meaning hint:</strong><br>${entry[1]}<br>`+
+    `<small>The hidden phrasal verb has ${letters(entry[0]).length} letters without spaces.</small>`;
+
+  $("hintBox").classList.remove("hidden");
+}
+
+function newPuzzle(){
+  puzzle=chooseWords();
+  found=new Set();
+  $("complete").classList.add("hidden");
+  $("hintBox").classList.add("hidden");
+  $("meaningCard").innerHTML=
+    `<strong>Find your first phrasal verb</strong><p>Its meaning and example will appear here.</p>`;
+
+  const result=generate();
+  grid=result.grid;
+  placements=result.placements;
+
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("hintButton").addEventListener("click",hint);
+$("newButton").addEventListener("click",newPuzzle);
+
+newPuzzle();
+
+})();
+</script>
+
+<script src="vocabulary-highlighter.js?v=20260826-4"></script>
+</body>
+</html>

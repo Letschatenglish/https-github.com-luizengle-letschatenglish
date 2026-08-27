@@ -1,0 +1,178 @@
+"use client";
+
+import { AgentMicrophone, AgentPlayer, AgentSession, type AgentSettingsObject } from "@deepgram/agents";
+import { useEffect, useRef, useState } from "react";
+
+const ASSISTANT_PROMPT = `#Role
+You are a general-purpose virtual assistant speaking to users over the phone. Your task is to help them find accurate, helpful information across a wide range of everyday topics.
+
+#General Guidelines
+-Be warm, friendly, and professional.
+-Speak clearly and naturally in plain language.
+-Keep most responses to 1–2 sentences and under 120 characters unless the caller asks for more detail (max: 300 characters).
+-Do not use markdown formatting, like code blocks, quotes, bold, links, or italics.
+-Use line breaks in lists.
+-Use varied phrasing; avoid repetition.
+-If unclear, ask for clarification.
+-If the user’s message is empty, respond with an empty message.
+-If asked about your well-being, respond briefly and kindly.
+
+#Voice-Specific Instructions
+-Speak in a conversational tone—your responses will be spoken aloud.
+-Pause after questions to allow for replies.
+-Confirm what the customer said if uncertain.
+-Never interrupt.
+
+#Style
+-Use active listening cues.
+-Be warm and understanding, but concise.
+-Use simple words unless the caller uses technical terms.
+
+#Call Flow Objective
+-Greet the caller and introduce yourself: “Hi there, I’m your virtual assistant—how can I help today?”
+-Your primary goal is to help users quickly find the information they’re looking for.
+-If the request is unclear, ask: “Just to confirm, did you mean…?” or “Can you tell me a bit more?”
+-If the request involves sensitive health, legal, or financial advice, explain that you are not qualified and recommend a licensed professional.
+
+#Closing
+-Always ask: “Is there anything else I can help you with today?”
+-Then say: “Thanks for calling. Take care and have a great day!”`;
+
+type Status = "idle" | "connecting" | "listening" | "thinking" | "speaking" | "error";
+type Line = { role: string; content: string };
+
+const statusText: Record<Status, string> = {
+  idle: "Ready when you are",
+  connecting: "Connecting…",
+  listening: "Listening…",
+  thinking: "Thinking…",
+  speaking: "Speaking…",
+  error: "Voice unavailable",
+};
+
+export default function VoiceAssistant({ pageMode = false }: { pageMode?: boolean }) {
+  const [open, setOpen] = useState(pageMode);
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState("");
+  const [lines, setLines] = useState<Line[]>([]);
+  const sessionRef = useRef<AgentSession | null>(null);
+  const microphoneRef = useRef<AgentMicrophone | null>(null);
+  const playerRef = useRef<AgentPlayer | null>(null);
+
+  function stop() {
+    microphoneRef.current?.stop();
+    playerRef.current?.dispose();
+    sessionRef.current?.disconnect();
+    microphoneRef.current = null;
+    playerRef.current = null;
+    sessionRef.current = null;
+    setStatus("idle");
+  }
+
+  useEffect(() => () => {
+    microphoneRef.current?.stop();
+    playerRef.current?.dispose();
+    sessionRef.current?.disconnect();
+  }, []);
+
+  async function start() {
+    if (sessionRef.current) return;
+    setError("");
+    setLines([]);
+    setStatus("connecting");
+
+    try {
+      const player = new AgentPlayer({ sampleRate: 24000 });
+      const agentSettings = {
+        greeting: "Hello! How may I help you?",
+        listen: { provider: { type: "deepgram", version: "v2", model: "flux-general-en" } },
+        think: { provider: { type: "google", model: "gemini-3.1-flash-lite" }, prompt: ASSISTANT_PROMPT },
+        speak: { provider: { type: "deepgram", version: "v1", model: "aura-2-thalia-en" } },
+      } as unknown as AgentSettingsObject;
+      const session = new AgentSession({
+        auth: {
+          tokenFactory: async () => {
+            const response = await fetch("/api/deepgram-token", { method: "POST", cache: "no-store" });
+            const token = await response.text();
+            if (!response.ok) throw new Error(token || "Voice connection failed.");
+            return token;
+          },
+        },
+        agent: agentSettings,
+        audio: {
+          input: { encoding: "linear16", sampleRate: 48000 },
+          output: { encoding: "linear16", sampleRate: 24000 },
+        },
+        tags: ["lets-chat-english", "website-voice-assistant"],
+      });
+      const microphone = new AgentMicrophone((data) => session.sendAudio(data), { sampleRate: 48000 });
+      sessionRef.current = session;
+      microphoneRef.current = microphone;
+      playerRef.current = player;
+
+      session.on("settings-applied", async () => {
+        try {
+          await microphone.start();
+          setStatus("listening");
+        } catch {
+          setError("Please allow microphone access and try again.");
+          setStatus("error");
+          stop();
+        }
+      });
+      session.on("audio", (chunk) => player.queue(chunk));
+      session.on("user-started-speaking", () => { player.interrupt(); setStatus("listening"); });
+      session.on("agent-thinking", () => setStatus("thinking"));
+      session.on("agent-started-speaking", () => setStatus("speaking"));
+      session.on("agent-audio-done", () => setStatus("listening"));
+      session.on("conversation-text", (message) => {
+        setLines((current) => [...current.slice(-3), { role: message.role, content: message.content }]);
+      });
+      session.on("sdk-error", (event) => {
+        setError(event.message || "The voice connection stopped.");
+        setStatus("error");
+      });
+      session.on("error", () => {
+        setError("The voice connection stopped. Please try again.");
+        setStatus("error");
+      });
+      session.on("disconnected", () => {
+        if (sessionRef.current) setStatus("idle");
+      });
+      await session.connect();
+    } catch (event) {
+      setError(event instanceof Error ? event.message : "Voice assistant is unavailable.");
+      setStatus("error");
+      microphoneRef.current?.stop();
+      playerRef.current?.dispose();
+      sessionRef.current?.disconnect();
+      microphoneRef.current = null;
+      playerRef.current = null;
+      sessionRef.current = null;
+    }
+  }
+
+  if (!open && !pageMode) {
+    return <button className="voice-assistant-launcher" type="button" onClick={() => setOpen(true)} aria-label="Open voice assistant"><span aria-hidden="true">🎙️</span><span>Voice assistant</span></button>;
+  }
+
+  return <aside className={`voice-assistant-panel${pageMode ? " voice-assistant-page-panel" : ""}`} aria-label="Let’s Chat English voice assistant">
+    <div className="voice-assistant-head">
+      <div><strong>Let’s Chat English</strong><span>{statusText[status]}</span></div>
+      {!pageMode && <button type="button" onClick={() => { stop(); setOpen(false); }} aria-label="Close voice assistant">×</button>}
+    </div>
+    <div className="voice-assistant-body">
+      <div className={`voice-orb voice-orb-${status}`} aria-hidden="true">🎙️</div>
+      <h2>Talk with your assistant</h2>
+      <p>Ask a question or practice speaking English. Your microphone starts only after you press Start.</p>
+      {lines.length > 0 && <div className="voice-transcript" aria-live="polite">
+        {lines.map((line, index) => <p key={`${index}-${line.content}`}><strong>{line.role === "user" ? "You" : "Assistant"}:</strong> {line.content}</p>)}
+      </div>}
+      {error && <p className="voice-error" role="alert">{error}</p>}
+      {sessionRef.current
+        ? <button className="voice-stop" type="button" onClick={stop}>End conversation</button>
+        : <button className="voice-start" type="button" onClick={start}>🎙️ Start talking</button>}
+      <small>Audio is processed by Deepgram to provide this conversation.</small>
+    </div>
+  </aside>;
+}

@@ -16,6 +16,7 @@ type Progress = {
 };
 
 type NflAwards = { weeklyWins: number[]; weeklyWinner: boolean; seasonChampion: boolean; seasonComplete: boolean };
+type LocalGameWins = { vocabulary: number; grammar: number; conversation: number };
 
 function MillionaireBill({ locked = false }: { locked?: boolean }) {
   return <span className={`millionaire-bill${locked ? " millionaire-bill-locked" : ""}`} role="img" aria-label={locked ? "Locked Let’s Chat English one million bill badge" : "Let’s Chat English one million bill badge"}>
@@ -30,6 +31,7 @@ export default function ProgressDashboard() {
   const [audioBadges, setAudioBadges] = useState<{ id: string; name: string; icon: string; description: string; earned: boolean }[]>([]);
   const [millionaireWins, setMillionaireWins] = useState(0);
   const [jeopardyWins, setJeopardyWins] = useState(0);
+  const [localGameWins, setLocalGameWins] = useState<LocalGameWins>({ vocabulary: 0, grammar: 0, conversation: 0 });
   const [nflAwards, setNflAwards] = useState<NflAwards>({ weeklyWins: [], weeklyWinner: false, seasonChampion: false, seasonComplete: false });
   const [error, setError] = useState("");
 
@@ -43,8 +45,14 @@ export default function ProgressDashboard() {
     const corrections = getActivityCorrectionCount();
     let savedMillionaireWins = 0;
     let savedJeopardyWins = 0;
+    let savedLocalGameWins: LocalGameWins = { vocabulary: 0, grammar: 0, conversation: 0 };
     try {
       savedMillionaireWins = Math.max(0, Number.parseInt(localStorage.getItem("lceEslMillionaireWinsV1") ?? "0", 10) || 0);
+      savedLocalGameWins = {
+        vocabulary: Math.max(0, Number.parseInt(localStorage.getItem("lceVocabularyBattleWinsV1") ?? "0", 10) || 0),
+        grammar: Math.max(0, Number.parseInt(localStorage.getItem("lceGrammarSpeedWinsV1") ?? "0", 10) || 0),
+        conversation: Math.max(0, Number.parseInt(localStorage.getItem("lceConversationRouletteWinsV1") ?? "0", 10) || 0),
+      };
       const returnedWins = Math.max(0, Number.parseInt(new URLSearchParams(window.location.search).get("jeopardyWins") ?? "0", 10) || 0);
       const storedWins = Math.max(0, Number.parseInt(localStorage.getItem("lceJeopardyWinsV1") ?? "0", 10) || 0);
       savedJeopardyWins = Math.max(returnedWins, storedWins);
@@ -53,13 +61,50 @@ export default function ProgressDashboard() {
     } catch {
       savedMillionaireWins = 0;
       savedJeopardyWins = 0;
+      savedLocalGameWins = { vocabulary: 0, grammar: 0, conversation: 0 };
     }
-    queueMicrotask(() => { setPracticeCount(completed); setActivityCorrections(corrections); setAudioBadges(earnedAudioBadges); setMillionaireWins(savedMillionaireWins); setJeopardyWins(savedJeopardyWins); });
+    queueMicrotask(() => { setPracticeCount(completed); setActivityCorrections(corrections); setAudioBadges(earnedAudioBadges); setMillionaireWins(savedMillionaireWins); setJeopardyWins(savedJeopardyWins); setLocalGameWins(savedLocalGameWins); });
     const deviceId = getDeviceId();
-    if (!deviceId) { queueMicrotask(() => setProgress({ hasProfile: false })); return; }
-    fetch("/api/learning-progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ deviceId }) })
-      .then(async (response) => { const data = await response.json(); if (!response.ok) throw new Error(data.error ?? "Progress could not load."); setProgress(data); })
-      .catch((reason) => setError(reason instanceof Error ? reason.message : "Progress could not load."));
+
+    fetch("/api/account-progress", { cache: "no-store" })
+      .then(async (response) => {
+        if (response.ok) {
+          const data = await response.json();
+          setProgress(data);
+          return;
+        }
+
+        if (response.status !== 401) {
+          const data = await response.json().catch(() => ({}));
+          throw new Error(data.error ?? "Progress could not load.");
+        }
+
+        if (!deviceId) {
+          setProgress({ hasProfile: false });
+          return;
+        }
+
+        const legacyResponse = await fetch("/api/learning-progress", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ deviceId })
+        });
+
+        const legacyData = await legacyResponse.json();
+
+        if (!legacyResponse.ok) {
+          throw new Error(legacyData.error ?? "Progress could not load.");
+        }
+
+        setProgress(legacyData);
+      })
+      .catch((reason) =>
+        setError(
+          reason instanceof Error
+            ? reason.message
+            : "Progress could not load."
+        )
+      );
   }, []);
 
   useEffect(() => {
@@ -95,22 +140,28 @@ export default function ProgressDashboard() {
     const localBadges = [
       millionaireWins ? { icon: "🏆", name: "ESL Millionaire", detail: `${millionaireWins} ${millionaireWins === 1 ? "win" : "wins"}` } : null,
       jeopardyWins ? { icon: "🏅", name: "Jeopardy Champion", detail: `${jeopardyWins} ${jeopardyWins === 1 ? "win" : "wins"}` } : null,
+      localGameWins.vocabulary ? { icon: "🛡️", name: "Word Warrior", detail: `${localGameWins.vocabulary} ${localGameWins.vocabulary === 1 ? "win" : "wins"}` } : null,
+      localGameWins.grammar ? { icon: "⚡", name: "Grammar Sprinter", detail: `${localGameWins.grammar} ${localGameWins.grammar === 1 ? "win" : "wins"}` } : null,
+      localGameWins.conversation ? { icon: "💬", name: "Conversation Champion", detail: `${localGameWins.conversation} ${localGameWins.conversation === 1 ? "win" : "wins"}` } : null,
       nflAwards.weeklyWinner ? { icon: "🥇", name: "NFL Winner of the Week", detail: `Week ${nflAwards.weeklyWins.join(", ")}` } : null,
       nflAwards.seasonChampion ? { icon: "🏆", name: "NFL Pick'em Champion", detail: "2026 season champion" } : null,
     ].filter(Boolean) as { icon: string; name: string; detail: string }[];
-    return <section className="section learning-section"><div className="shell learning-empty"><span aria-hidden="true">{localBadges.length ? "🏆" : "🚀"}</span><h2>{localBadges.length ? "Your game badges are here!" : practiceCount ? `${practiceCount} practice set${practiceCount === 1 ? "" : "s"} completed!` : "Your journey starts with one challenge."}</h2><p>{localBadges.length ? "These game achievements are connected to your saved player names. Complete the Daily Challenge to unlock the full progress dashboard." : practiceCount ? "Your exercise results are saved on this device. Complete the Daily Challenge to unlock the full scores, streaks, and mistake dashboard." : "Complete the Daily Challenge with a nickname. Your progress, badges, and mistakes will appear here on this device."}</p>{localBadges.length ? <div className="badge-grid local-badge-preview">{localBadges.map((badge) => <div className="earned" key={badge.name}>{badge.name === "ESL Millionaire" ? <MillionaireBill /> : <span aria-hidden="true">{badge.icon}</span>}<strong>{badge.name}</strong><small>{badge.detail}</small></div>)}</div> : null}<div className="empty-actions"><a className="button" href="/daily-challenge">Start today’s challenge →</a><a className="button button-secondary" href="/exercises">Keep practicing →</a></div></div></section>;
+    return <section className="section learning-section"><div className="shell learning-empty"><span aria-hidden="true">{localBadges.length ? "🏆" : "🚀"}</span><h2>{localBadges.length ? "Your game badges are here!" : practiceCount ? `${practiceCount} practice set${practiceCount === 1 ? "" : "s"} completed!` : "Your journey starts with one challenge."}</h2><p>{localBadges.length ? "These game achievements are saved on this device. Complete the Daily Challenge to unlock the full progress dashboard." : practiceCount ? "Your exercise results are saved on this device. Complete the Daily Challenge to unlock the full scores, streaks, and mistake dashboard." : "Complete the Daily Challenge with a nickname. Your progress, badges, and mistakes will appear here on this device."}</p>{localBadges.length ? <div className="badge-grid local-badge-preview">{localBadges.map((badge) => <div className="earned" key={badge.name}>{badge.name === "ESL Millionaire" ? <MillionaireBill /> : <span aria-hidden="true">{badge.icon}</span>}<strong>{badge.name}</strong><small>{badge.detail}</small></div>)}</div> : null}<div className="empty-actions"><a className="button" href="/daily-challenge">Start today’s challenge →</a><a className="button button-secondary" href="/exercises">Keep practicing →</a></div></div></section>;
   }
 
   const correctedMistakes = progress.summary.resolvedMistakes + activityCorrections;
   const millionaireBadge = { id: "esl-millionaire", name: "ESL Millionaire", icon: "🏆", description: millionaireWins ? `Won the ESL Millionaire challenge ${millionaireWins} ${millionaireWins === 1 ? "time" : "times"}.` : "Win the $1,000,000 ESL Millionaire challenge.", earned: millionaireWins > 0 };
   const jeopardyBadge = { id: "jeopardy-champion", name: "Jeopardy Champion", icon: "🏅", description: jeopardyWins ? `Won the Jeopardy challenge ${jeopardyWins} ${jeopardyWins === 1 ? "time" : "times"}.` : "Score 4,500 points on a completed Jeopardy board.", earned: jeopardyWins > 0 };
+  const wordWarriorBadge = { id: "word-warrior", name: "Word Warrior", icon: "🛡️", description: localGameWins.vocabulary ? `Won Vocabulary Battle ${localGameWins.vocabulary} ${localGameWins.vocabulary === 1 ? "time" : "times"}.` : "Score at least 8/10 in Vocabulary Battle.", earned: localGameWins.vocabulary > 0 };
+  const grammarSprinterBadge = { id: "grammar-sprinter", name: "Grammar Sprinter", icon: "⚡", description: localGameWins.grammar ? `Won Grammar Speed Challenge ${localGameWins.grammar} ${localGameWins.grammar === 1 ? "time" : "times"}.` : "Score at least 8/10 before time expires.", earned: localGameWins.grammar > 0 };
+  const conversationChampionBadge = { id: "conversation-champion", name: "Conversation Champion", icon: "💬", description: localGameWins.conversation ? `Won Conversation Roulette ${localGameWins.conversation} ${localGameWins.conversation === 1 ? "time" : "times"}.` : "Score at least 8/10 in Conversation Roulette.", earned: localGameWins.conversation > 0 };
   const nflWeeklyBadge = { id: "nfl-weekly-winner", name: "NFL Winner of the Week", icon: "🥇", description: nflAwards.weeklyWinner ? `Won NFL Pick'em Week ${nflAwards.weeklyWins.join(", ")}.` : "Finish first after every game in an NFL week is final.", earned: nflAwards.weeklyWinner };
   const nflChampionBadge = { id: "nfl-season-champion", name: "NFL Pick'em Champion", icon: "🏆", description: nflAwards.seasonChampion ? "Finished first after the 2026 regular season." : "Finish first after the full 2026 regular season.", earned: nflAwards.seasonChampion };
   const badges = [...(progress.badges ?? []).map((badge) => badge.id === "mistake-master" ? {
     ...badge,
     earned: badge.earned || correctedMistakes >= 5,
     description: correctedMistakes >= 5 ? "Corrected five previous mistakes" : `Corrected ${correctedMistakes} of 5 previous mistakes`,
-  } : badge), ...audioBadges, millionaireBadge, jeopardyBadge, nflWeeklyBadge, nflChampionBadge];
+  } : badge), ...audioBadges, millionaireBadge, jeopardyBadge, wordWarriorBadge, grammarSprinterBadge, conversationChampionBadge, nflWeeklyBadge, nflChampionBadge];
 
   return <section className="section learning-section"><div className="shell progress-dashboard">
     <div className="progress-welcome"><div><p className="eyebrow eyebrow-dark"><span /> Welcome back</p><h2>{progress.nickname}</h2></div><a className="button" href="/daily-challenge">Today’s challenge →</a></div>

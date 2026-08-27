@@ -377,7 +377,7 @@
       <div class="intro-bar">
         <p class="eyebrow">TOEFL-style reading practice</p>
         <h1 id="pageTitle">Read, Think, and Choose</h1>
-        <p class="directions">Read the four-paragraph passage. Then answer 10 questions. The passage stays visible while you work.</p>
+        <p class="directions">Read the four-paragraph passage. Then answer 10 TOEFL-style questions with close, text-supported answer choices. The passage stays visible while you work.</p>
       </div>
 
       <div class="workspace">
@@ -427,121 +427,136 @@
   <script>
     const questions = [
       {
-        type: "Main idea",
-        paragraph: 0,
-        question: "What is the passage mainly about?",
-        choices: [
-          "Why rural communities use less electricity than cities",
-          "How satellite technology was developed for climate research",
-          "The causes, effects, and possible solutions to urban heat",
-          "Why all city neighborhoods should plant the same trees"
-        ],
-        answer: 2,
-        explanation: "The passage explains what causes urban heat, how it varies and affects cities, and which strategies may reduce it."
+            "type": "Main idea",
+            "paragraph": 0,
+            "question": "What is the passage mainly about?",
+            "choices": [
+                  "How urban heat develops mainly because cities use more electricity than rural areas",
+                  "Why temperature differences inside cities are mostly caused by short-term weather changes",
+                  "How urban heat is produced, unevenly distributed, harmful, and addressed through several local strategies",
+                  "Why planting vegetation is the single most effective response to rising urban temperatures"
+            ],
+            "answer": 2,
+            "explanation": "The passage moves from causes, to uneven distribution, to effects, and finally to several responses. The other choices each overemphasize only one part."
       },
       {
-        type: "Factual information",
-        paragraph: 1,
-        question: "According to paragraph 1, why is the city–countryside temperature difference often greatest at night?",
-        choices: [
-          "City vehicles produce most of their heat after sunset.",
-          "Rural land releases stored heat more slowly than concrete.",
-          "Concrete and asphalt release stored heat more slowly than rural land.",
-          "Industrial equipment is used only at night."
-        ],
-        answer: 2,
-        explanation: "Paragraph 1 states that rural land cools faster, while concrete and asphalt slowly release the energy absorbed during the day."
+            "type": "Factual information",
+            "paragraph": 1,
+            "question": "According to paragraph 1, why is the city–countryside temperature difference often greatest at night?",
+            "choices": [
+                  "Urban surfaces continue releasing heat absorbed earlier while rural land cools more quickly.",
+                  "Rural vegetation stops evaporating water after sunset while city surfaces continue absorbing solar energy.",
+                  "Vehicles and industrial equipment produce substantially more heat at night than during the day.",
+                  "Concrete cools rapidly after sunset, but rural soil stores daytime energy until later in the night."
+            ],
+            "answer": 0,
+            "explanation": "Concrete and asphalt release stored daytime energy slowly after sunset, while rural land cools more quickly."
       },
       {
-        type: "Vocabulary",
-        paragraph: 1,
-        question: "The word “absorb” in paragraph 1 is closest in meaning to…",
-        choices: ["take in", "measure", "reflect", "produce"],
-        answer: 0,
-        explanation: "In this context, dark materials take in solar energy and store it."
+            "type": "Vocabulary",
+            "paragraph": 1,
+            "question": "The word “absorb” in paragraph 1 is closest in meaning to…",
+            "choices": [
+                  "take in",
+                  "retain",
+                  "collect",
+                  "receive"
+            ],
+            "answer": 0,
+            "explanation": "Here “absorb” means to take in solar energy. The other choices are related but less precise in this sentence."
       },
       {
-        type: "Inference",
-        paragraph: 2,
-        question: "What can be inferred from the satellite images described in paragraph 2?",
-        choices: [
-          "Every part of a city has approximately the same temperature.",
-          "Temperature differences can occur across very short distances.",
-          "Satellites can measure air temperature only above parks.",
-          "Modern neighborhoods are always cooler than older ones."
-        ],
-        answer: 1,
-        explanation: "A mosaic of hot and cool areas separated by only a few streets indicates that temperatures can change over short distances."
+            "type": "Inference",
+            "paragraph": 2,
+            "question": "What can be inferred from the satellite images described in paragraph 2?",
+            "choices": [
+                  "Neighborhood temperatures are strongly influenced by local features and can change over short distances.",
+                  "Most temperature differences inside a city disappear when measurements are made from satellites.",
+                  "Older planning decisions affect temperature only in neighborhoods that have little access to water.",
+                  "Surface-temperature maps are useful mainly because they show one consistent temperature pattern across a city."
+            ],
+            "answer": 0,
+            "explanation": "The mosaic of warmer and cooler areas separated by only a few streets supports this inference."
       },
       {
-        type: "Factual information",
-        paragraph: 2,
-        question: "Which feature is associated with cooler neighborhoods in paragraph 2?",
-        choices: ["Dense buildings", "Large parking lots", "Mature trees", "Industrial equipment"],
-        answer: 2,
-        explanation: "Mature trees provide shade and release moisture, both of which help cool the surrounding air."
+            "type": "Factual information",
+            "paragraph": 2,
+            "question": "Which feature is associated with cooler neighborhoods in paragraph 2?",
+            "choices": [
+                  "Mature trees that provide shade and release moisture",
+                  "Lower-density buildings that reduce all sources of human-produced heat",
+                  "Public parks located specifically beside large bodies of water",
+                  "Road networks designed decades ago to increase air circulation"
+            ],
+            "answer": 0,
+            "explanation": "Paragraph 2 directly identifies mature trees and explains their cooling effects."
       },
       {
-        type: "Author's purpose",
-        paragraph: 3,
-        question: "Why does the author mention that milder winters can reduce heating demand?",
-        choices: [
-          "To argue that urban heat is generally beneficial",
-          "To show that urban heat has a possible benefit, although summer risks are greater",
-          "To explain why electrical networks fail in winter",
-          "To prove that researchers disagree about summer temperatures"
-        ],
-        answer: 1,
-        explanation: "The author acknowledges a limited benefit before emphasizing that increasingly intense summer heat is the more serious problem."
+            "type": "Author's purpose",
+            "paragraph": 3,
+            "question": "Why does the author mention that milder winters can reduce heating demand?",
+            "choices": [
+                  "To acknowledge a limited benefit before emphasizing that stronger summer heat creates a larger concern",
+                  "To suggest that the annual effects of urban heat are roughly balanced between winter and summer",
+                  "To explain why lower winter heating demand causes electrical networks to become less reliable in summer",
+                  "To show that researchers are uncertain whether urban heat has any overall effect on human systems"
+            ],
+            "answer": 0,
+            "explanation": "The author concedes one limited benefit, then contrasts it with the more serious summer risks."
       },
       {
-        type: "Vocabulary",
-        paragraph: 4,
-        question: "The word “moderate” in paragraph 4 is closest in meaning to…",
-        choices: ["record", "increase", "reduce", "predict"],
-        answer: 2,
-        explanation: "The methods are intended to reduce or lessen urban heat."
+            "type": "Vocabulary",
+            "paragraph": 4,
+            "question": "The word “moderate” in paragraph 4 is closest in meaning to…",
+            "choices": [
+                  "lessen",
+                  "control",
+                  "stabilize",
+                  "offset"
+            ],
+            "answer": 0,
+            "explanation": "In this context, cities are trying to lessen the intensity of urban heat."
       },
       {
-        type: "Factual information",
-        paragraph: 4,
-        question: "According to paragraph 4, what do trees and green roofs require?",
-        choices: [
-          "Only light-colored construction materials",
-          "Satellite images from rural regions",
-          "The removal of all porous pavement",
-          "Suitable species, water, space, and continuing maintenance"
-        ],
-        answer: 3,
-        explanation: "Paragraph 4 directly lists appropriate species, adequate water, space, and long-term maintenance."
+            "type": "Factual information",
+            "paragraph": 4,
+            "question": "According to paragraph 4, what do trees and green roofs require?",
+            "choices": [
+                  "Appropriate species, sufficient water and space, and continued maintenance",
+                  "Careful placement only in neighborhoods already identified as the hottest",
+                  "Porous pavement nearby so that stored water can evaporate through the soil",
+                  "Light-colored construction materials to prevent the vegetation from absorbing excess heat"
+            ],
+            "answer": 0,
+            "explanation": "Paragraph 4 directly lists appropriate species, adequate water, space, and long-term maintenance."
       },
       {
-        type: "Inference",
-        paragraph: 4,
-        question: "Why should residents be included in urban heat planning?",
-        choices: [
-          "They can provide practical knowledge about how local places are used.",
-          "They can replace the need for local temperature measurements.",
-          "They know how to manufacture cool-roof materials.",
-          "They can guarantee that one solution works in every neighborhood."
-        ],
-        answer: 0,
-        explanation: "The passage says residents can explain how parks, bus stops, and buildings are actually used, adding local knowledge to temperature data."
+            "type": "Inference",
+            "paragraph": 4,
+            "question": "Why should residents be included in urban heat planning?",
+            "choices": [
+                  "They can add practical information about how local places are actually used, which temperature maps alone cannot show.",
+                  "They can determine which neighborhoods are hottest more accurately than local temperature measurements can.",
+                  "They can identify a single cooling strategy that will work equally well throughout the entire city.",
+                  "They can provide the technical data needed to replace broader greenhouse-gas reduction efforts."
+            ],
+            "answer": 0,
+            "explanation": "Residents add practical local-use information that temperature measurements alone cannot provide."
       },
       {
-        type: "Passage organization",
-        paragraph: 0,
-        question: "How is the passage organized?",
-        choices: [
-          "A theory is rejected and replaced by a historical account.",
-          "A phenomenon is defined, its distribution and effects are explained, and responses are presented.",
-          "Two cities are compared before a single solution is recommended.",
-          "A research experiment is described step by step."
-        ],
-        answer: 1,
-        explanation: "The paragraphs move from causes, to uneven distribution, to consequences, and finally to possible responses."
+            "type": "Passage organization",
+            "paragraph": 0,
+            "question": "How is the passage organized?",
+            "choices": [
+                  "It defines a phenomenon, explains variation within cities, examines consequences, and then evaluates several responses.",
+                  "It presents competing explanations for urban heat, rejects most of them, and recommends one final solution.",
+                  "It compares rural and urban environments, describes one research method, and then argues that local action is insufficient.",
+                  "It begins with the effects of urban heat, traces its historical development, and concludes with a prediction about future cities."
+            ],
+            "answer": 0,
+            "explanation": "The passage progresses from causes, to uneven distribution, to effects, and finally to multiple mitigation approaches."
       }
-    ];
+];
 
     const mainScreen = document.getElementById("mainScreen");
     const results = document.getElementById("results");
@@ -685,5 +700,6 @@
     showQuestion();
   </script>
   <script src="activity-back.js"></script>
+<script src="vocabulary-highlighter.js?v=20260826-4"></script>
 </body>
 </html>

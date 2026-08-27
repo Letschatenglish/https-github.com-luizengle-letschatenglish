@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var KEY = "lcePreferredEnglishVoiceV1";
+  var KEY = "lcePreferredEnglishVoiceV2";
   var LEGACY_KEY = "lcePronunciationVoiceV1";
   var voices = [];
   var selectedUri = "";
@@ -22,8 +22,37 @@
     var american = english.filter(function (voice) { return /^en[-_]us$/i.test(voice.lang); });
     voices = american.length ? american : english;
     var saved = readSaved();
-    var preferred = voices.find(function (voice) { return /samantha|google us english|microsoft (aria|jenny)|ava|zira|alex/i.test(voice.name); });
-    var selected = voices.find(function (voice) { return voice.voiceURI === saved; }) || preferred || voices.find(function (voice) { return voice.default; }) || voices[0];
+
+    var google = voices.find(function (voice) {
+      return /google us english/i.test(voice.name) ||
+        (/google/i.test(voice.name) && /^en-us$/i.test(voice.lang));
+    });
+
+    var savedVoice = voices.find(function (voice) {
+      return voice.voiceURI === saved && !/samantha/i.test(voice.name);
+    });
+
+    var americanNonSamantha = voices.find(function (voice) {
+      return /^en-us$/i.test(voice.lang) && !/samantha/i.test(voice.name);
+    });
+
+    var preferredNonSamantha = voices.find(function (voice) {
+      return /microsoft (aria|jenny)|ava|zira|alex/i.test(voice.name) &&
+        !/samantha/i.test(voice.name);
+    });
+
+    var selected =
+      google ||
+      savedVoice ||
+      preferredNonSamantha ||
+      americanNonSamantha ||
+      voices.find(function (voice) {
+        return voice.default && !/samantha/i.test(voice.name);
+      }) ||
+      voices.find(function (voice) {
+        return !/samantha/i.test(voice.name);
+      }) ||
+      voices[0];
     selectedUri = selected ? selected.voiceURI : "";
     if (selected) save(selectedUri);
     mounts.forEach(populate);
@@ -54,6 +83,7 @@
     if (!host || host.dataset.voiceReady) return;
     host.dataset.voiceReady = "true";
     host.className = (host.className ? host.className + " " : "") + "lce-voice-settings";
+    host.style.display = "none";
     var label = document.createElement("label");
     var select = document.createElement("select");
     select.id = id + "-select";

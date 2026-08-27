@@ -4,9 +4,45 @@ import { Footer, Header, PLACEMENT_TEST_URL, PREPLY_URL } from "./site-chrome";
 import { services } from "./site-data";
 
 export const metadata: Metadata = {
-  title: "Online English Coach for Professionals | Let’s Chat English",
+  title: "Online English Lessons & Speaking Practice | Let’s Chat English",
   description:
-    "Improve your English for work, meetings, interviews, travel, and real conversations with personalized online coaching from Luiz.",
+    "Personalized online English lessons for professionals in Brazil and worldwide. Practice conversation, Business English, American pronunciation, interviews, listening, vocabulary, and real-life communication.",
+  keywords: [
+    "online English lessons",
+    "English conversation practice",
+    "English speaking practice",
+    "Business English",
+    "English for professionals",
+    "American English pronunciation",
+    "English pronunciation practice",
+    "English interview preparation",
+    "workplace English",
+    "English listening practice",
+    "English vocabulary practice",
+    "interactive ESL games",
+    "English lessons Brazil",
+    "English for Brazilian professionals",
+    "learn English online"
+  ],
+  alternates: {
+    canonical: "https://letschatenglish.net/"
+  },
+  openGraph: {
+    title: "Online English Lessons & Speaking Practice | Let’s Chat English",
+    description:
+      "Personalized English coaching for conversation, Business English, pronunciation, interviews, and real-world communication.",
+    url: "https://letschatenglish.net/",
+    siteName: "Let’s Chat English",
+    type: "website",
+    images: [{ url: "/og.png", width: 1731, height: 909, alt: "Let’s Chat English — Speak English confidently at work and around the world" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Let’s Chat English",
+    description:
+      "Online English conversation, Business English, pronunciation, and speaking practice.",
+    images: ["/og.png"]
+  }
 };
 
 const fiveCs = [

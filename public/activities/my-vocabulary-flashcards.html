@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Vocabulary Flashcards | Let's Chat English</title>
+<style>
+:root{--navy:#08265f;--red:#d7193f;--cream:#f7f4ec;--border:#dce4ef;--text:#172b4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:16px}
+.header-inner{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;font-weight:800}
+main{width:min(800px,calc(100% - 24px));margin:36px auto}
+h1{color:var(--navy)}
+.counter{font-weight:850;color:#64748b;margin-bottom:18px}
+.card{background:white;border:1px solid var(--border);border-radius:22px;padding:30px;min-height:320px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.term{font-size:clamp(2rem,7vw,4rem);font-weight:950;color:var(--navy)}
+.meaning{font-size:1.15rem;line-height:1.6;margin:20px auto;max-width:650px}
+.sentence{font-style:italic;line-height:1.6;background:#f7f9fc;border-radius:12px;padding:15px}
+.source{margin-top:15px;color:#64748b;font-size:.9rem}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}
+button,a.button{border:0;border-radius:11px;min-height:45px;padding:10px 16px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.primary{background:var(--red);color:white}
+.secondary{background:white;color:var(--navy);border:1px solid var(--border)}
+.empty{background:white;border:1px solid var(--border);border-radius:20px;padding:35px;text-align:center}
+.hidden{display:none}
+</style>
+
+<!-- LCE_FLIPPABLE_FLASHCARD_V1 -->
+<style>
+#lceFlipWrap{
+  width:min(680px,100%);
+  margin:20px auto 24px;
+  perspective:1200px;
+}
+
+#lceFlipCard{
+  position:relative;
+  width:100%;
+  min-height:390px;
+  transform-style:preserve-3d;
+  transition:transform .55s ease;
+  cursor:pointer;
+  outline:none;
+}
+
+#lceFlipCard.is-flipped{
+  transform:rotateY(180deg);
+}
+
+.lce-flip-face{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border:1px solid #d9e2ef;
+  border-radius:28px;
+  background:#fff;
+  padding:34px 28px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:auto;
+}
+
+.lce-flip-front{
+  box-shadow:0 16px 44px rgba(8,43,103,.10);
+}
+
+.lce-flip-back{
+  transform:rotateY(180deg);
+  align-items:flex-start;
+  justify-content:flex-start;
+  text-align:left;
+}
+
+#lceFlipTerm{
+  color:#082b67;
+  font-size:clamp(2.3rem,8vw,4.5rem);
+  font-weight:900;
+  line-height:1.05;
+  overflow-wrap:anywhere;
+}
+
+#lceFlipPhonics{
+  margin-top:18px;
+  color:#172b4d;
+  font-size:1.2rem;
+  font-weight:800;
+}
+
+#lceFlipHear{
+  margin-top:20px;
+  min-height:48px;
+  border:0;
+  border-radius:999px;
+  padding:11px 18px;
+  background:#eaf0f8;
+  color:#082b67;
+  font-weight:900;
+}
+
+.lce-flip-hint{
+  margin-top:24px;
+  color:#66758d;
+  font-size:.95rem;
+}
+
+.lce-back-label{
+  color:#e71946;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-size:.8rem;
+  font-weight:900;
+  margin-top:14px;
+}
+
+#lceFlipMeaning{
+  color:#172b4d;
+  font-size:1.25rem;
+  line-height:1.65;
+  margin-top:8px;
+}
+
+#lceFlipSentence{
+  margin-top:8px;
+  padding:14px 16px;
+  width:100%;
+  border-radius:14px;
+  background:#f4f7fb;
+  color:#172b4d;
+  font-size:1.05rem;
+  line-height:1.6;
+}
+
+#lceFlipSource{
+  margin-top:8px;
+  color:#66758d;
+  line-height:1.5;
+}
+
+#term,
+#meaning,
+#sentence,
+#source,
+#show{
+  display:none !important;
+}
+
+@media(max-width:600px){
+  #lceFlipCard{
+    min-height:420px;
+  }
+
+  .lce-flip-face{
+    padding:26px 20px;
+    border-radius:22px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  #lceFlipCard{
+    transition:none;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<div class="header-inner">
+<strong>📇 Let's Chat English</strong>
+<a href="/exercises/">← Return to Practice</a>
+</div>
+</header>
+
+<main>
+<h1>My Vocabulary Flashcards</h1>
+<div id="counter" class="counter"></div>
+<div id="syncStatus" class="counter" aria-live="polite"></div>
+
+<div id="empty" class="empty hidden">
+<h2>No vocabulary cards yet</h2>
+<p>Highlight a word anywhere on Let’s Chat English and tap <strong>+</strong> to save it here.</p>
+<a class="button primary" href="/exercises">Explore Practice Library</a>
+</div>
+
+<section id="study" class="hidden">
+<div class="card">
+<div id="term" class="term"></div>
+
+<div id="answer" class="hidden">
+<div id="meaning" class="meaning"></div>
+<div id="sentence" class="sentence"></div>
+<div id="source" class="source"></div>
+</div>
+
+<div class="actions">
+<button id="show" class="primary" type="button">Show Meaning</button>
+<button id="again" class="secondary hidden" type="button">🔁 Practice Again</button>
+<button id="know" class="primary hidden" type="button">✅ Know It</button>
+<button id="previous" class="secondary" type="button">← Previous</button>
+<button id="next" class="secondary" type="button">Next →</button>
+<button id="remove" class="secondary" type="button">🗑 Remove</button>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+const KEY="lceVocabularyFlashcardsV1";
+
+let cards=[];
+let index=0;
+let signedIn=false;
+let nickname="";
+
+const $=id=>document.getElementById(id);
+
+function normalizeCard(card){
+  return {
+    id:String(card?.id || crypto.randomUUID()),
+    term:String(card?.term || "").trim(),
+    phonics:String(card?.phonics || card?.phonetic || "").trim(),
+    meaning:String(card?.meaning || "").trim(),
+    sentence:String(card?.sentence || "").trim(),
+    source:String(card?.source || "").trim(),
+    savedAt:String(
+      card?.savedAt ||
+      card?.updated_at ||
+      card?.created_at ||
+      new Date().toISOString()
+    )
+  };
+}
+
+function readLocal(){
+  try{
+    const data=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+    return Array.isArray(data)
+      ? data.map(normalizeCard).filter(card=>card.term)
+      : [];
+  }catch{
+    return [];
+  }
+}
+
+function writeLocal(items){
+  try{
+    localStorage.setItem(
+      KEY,
+      JSON.stringify(items.slice(0,1000))
+    );
+    return true;
+  }catch{
+    return false;
+  }
+}
+
+async function loadAccount(){
+  try{
+    const response=await fetch(
+      "/api/vocabulary-flashcards",
+      {cache:"no-store"}
+    );
+
+    if(response.status===401){
+      return {
+        signedIn:false,
+        cards:[]
+      };
+    }
+
+    const data=await response.json();
+
+    if(!response.ok || !data.ok){
+      throw new Error(
+        data.error || "Vocabulary cards could not be loaded."
+      );
+    }
+
+    return {
+      signedIn:true,
+      nickname:String(data.nickname||""),
+      cards:Array.isArray(data.cards)
+        ? data.cards.map(normalizeCard)
+        : []
+    };
+  }catch(error){
+    return {
+      signedIn:null,
+      cards:[],
+      error:error instanceof Error
+        ? error.message
+        : "Account sync unavailable."
+    };
+  }
+}
+
+async function uploadLocalCard(card){
+  try{
+    const response=await fetch(
+      "/api/vocabulary-flashcards",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+          id:card.id,
+          term:card.term,
+          phonics:card.phonics,
+          meaning:card.meaning || "Review this word in context.",
+          sentence:card.sentence,
+          source:card.source
+        })
+      }
+    );
+
+    return response.ok;
+  }catch{
+    return false;
+  }
+}
+
+async function importLocalCards(localCards,accountCards){
+  const accountTerms=new Set(
+    accountCards.map(card=>
+      card.term.toLocaleLowerCase("en")
+    )
+  );
+
+  const missing=localCards.filter(card=>
+    card.term &&
+    !accountTerms.has(
+      card.term.toLocaleLowerCase("en")
+    )
+  );
+
+  if(!missing.length) return 0;
+
+  let imported=0;
+
+  for(const card of missing){
+    if(await uploadLocalCard(card)){
+      imported++;
+    }
+  }
+
+  return imported;
+}
+
+async function refreshAccountCards(){
+  const result=await loadAccount();
+
+  if(result.signedIn===true){
+    signedIn=true;
+    nickname=result.nickname;
+    cards=result.cards;
+    writeLocal(cards);
+
+    $("syncStatus").textContent=
+      "☁️ Synced with " +
+      (nickname ? nickname + "’s account" : "your account");
+
+    return true;
+  }
+
+  return false;
+}
+
+async function start(){
+  $("syncStatus").textContent="Checking vocabulary sync…";
+
+  const localCards=readLocal();
+  const account=await loadAccount();
+
+  if(account.signedIn===true){
+    signedIn=true;
+    nickname=account.nickname;
+
+    const imported=await importLocalCards(
+      localCards,
+      account.cards
+    );
+
+    if(imported>0){
+      $("syncStatus").textContent=
+        `☁️ Imported ${imported} saved ${
+          imported===1 ? "word" : "words"
+        } into ${nickname || "your"} account`;
+
+      await refreshAccountCards();
+    }else{
+      cards=account.cards;
+      writeLocal(cards);
+
+      $("syncStatus").textContent=
+        "☁️ Synced with " +
+        (nickname ? nickname + "’s account" : "your account");
+    }
+  }else if(account.signedIn===false){
+    signedIn=false;
+    cards=localCards;
+
+    $("syncStatus").textContent=
+      "📱 Saved on this device. Log in to sync between devices.";
+  }else{
+    signedIn=false;
+    cards=localCards;
+
+    $("syncStatus").textContent=
+      "📱 Showing cards saved on this device. Account sync is temporarily unavailable.";
+  }
+
+  render();
+}
+
+function render(){
+  if(!cards.length){
+    $("study").classList.add("hidden");
+    $("empty").classList.remove("hidden");
+    $("counter").textContent="0 saved words";
+    return;
+  }
+
+  $("empty").classList.add("hidden");
+  $("study").classList.remove("hidden");
+
+  if(index>=cards.length) index=cards.length-1;
+  if(index<0) index=0;
+
+  const card=cards[index];
+
+  $("counter").textContent=
+    `Card ${index+1} of ${cards.length}`;
+
+  $("term").textContent=card.term;
+
+  $("meaning").innerHTML=
+    (card.phonics
+      ? "<strong>Phonics: "+escapeHtml(card.phonics)+"</strong><br><br>"
+      : "") +
+    escapeHtml(card.meaning);
+
+  $("sentence").textContent=
+    card.sentence
+      ? `“${card.sentence}”`
+      : "";
+
+  $("source").textContent=
+    card.source
+      ? `Source: ${card.source}`
+      : "";
+
+  $("answer").classList.add("hidden");
+  $("show").classList.remove("hidden");
+  $("again").classList.add("hidden");
+  $("know").classList.add("hidden");
+}
+
+function escapeHtml(value){
+  return String(value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+$("show").addEventListener("click",()=>{
+  $("answer").classList.remove("hidden");
+  $("show").classList.add("hidden");
+  $("again").classList.remove("hidden");
+  $("know").classList.remove("hidden");
+});
+
+$("next").addEventListener("click",()=>{
+  if(!cards.length) return;
+
+  index=(index+1)%cards.length;
+  render();
+});
+
+$("previous").addEventListener("click",()=>{
+  if(!cards.length) return;
+
+  index=(index-1+cards.length)%cards.length;
+  render();
+});
+
+
+async function reviewCard(rating){
+  if(!cards.length) return;
+
+  const card=cards[index];
+
+  $("syncStatus").textContent =
+    rating==="know"
+      ? "✅ Saving progress…"
+      : "🔁 Scheduling this word for more practice…";
+
+  if(signedIn && card.id){
+    try{
+      const response=await fetch(
+        "/api/vocabulary-flashcards",
+        {
+          method:"PATCH",
+          headers:{
+            "Content-Type":"application/json"
+          },
+          body:JSON.stringify({
+            id:card.id,
+            rating
+          })
+        }
+      );
+
+      const data=await response.json();
+
+      if(!response.ok || !data.ok){
+        throw new Error(
+          data.error || "Review could not be saved."
+        );
+      }
+
+      card.box=Number(data.box||0);
+      card.next_review_at=data.nextReviewAt||"";
+
+      $("syncStatus").textContent =
+        rating==="know"
+          ? "✅ Nice! This word will return later."
+          : "🔁 We'll bring this word back soon.";
+    }catch(error){
+      $("syncStatus").textContent =
+        error instanceof Error
+          ? error.message
+          : "Review could not be saved.";
+      return;
+    }
+  }else{
+    card.box =
+      rating==="know"
+        ? Math.min(5,Number(card.box||0)+1)
+        : 0;
+
+    writeLocal(cards);
+
+    $("syncStatus").textContent =
+      rating==="know"
+        ? "✅ Saved on this device."
+        : "🔁 This word will come back soon.";
+  }
+
+  if(cards.length>1){
+    index=(index+1)%cards.length;
+    render();
+  }else{
+    render();
+  }
+}
+
+$("again").addEventListener("click",()=>{
+  reviewCard("again");
+});
+
+$("know").addEventListener("click",()=>{
+  reviewCard("know");
+});
+
+$("remove").addEventListener("click",async()=>{
+  if(!cards.length) return;
+
+  const card=cards[index];
+
+  $("syncStatus").textContent="Removing flashcard…";
+
+  if(signedIn && card.id){
+    try{
+      const response=await fetch(
+        "/api/vocabulary-flashcards?id="+
+          encodeURIComponent(card.id),
+        {method:"DELETE"}
+      );
+
+      if(!response.ok){
+        const data=await response.json().catch(()=>({}));
+        throw new Error(
+          data.error || "Flashcard could not be removed."
+        );
+      }
+    }catch(error){
+      $("syncStatus").textContent=
+        error instanceof Error
+          ? error.message
+          : "Flashcard could not be removed.";
+      return;
+    }
+  }
+
+  cards.splice(index,1);
+  writeLocal(cards);
+
+  if(index>=cards.length){
+    index=Math.max(0,cards.length-1);
+  }
+
+  $("syncStatus").textContent=
+    signedIn
+      ? "☁️ Flashcard removed from your account."
+      : "📱 Flashcard removed from this device.";
+
+  render();
+});
+
+start();
+
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  const study=document.getElementById("study");
+  const term=document.getElementById("term");
+  const meaning=document.getElementById("meaning");
+  const sentence=document.getElementById("sentence");
+  const source=document.getElementById("source");
+  const show=document.getElementById("show");
+
+  if(!study || !term || !meaning){
+    console.warn("Vocabulary flip card: required elements not found.");
+    return;
+  }
+
+  const wrap=document.createElement("div");
+  wrap.id="lceFlipWrap";
+
+  wrap.innerHTML=`
+    <div
+      id="lceFlipCard"
+      role="button"
+      tabindex="0"
+      aria-label="Vocabulary flashcard. Tap to reveal the meaning."
+      aria-pressed="false"
+    >
+      <section class="lce-flip-face lce-flip-front">
+        <div id="lceFlipTerm"></div>
+        <div id="lceFlipPhonics"></div>
+
+        <button
+          id="lceFlipHear"
+          type="button"
+          aria-label="Hear pronunciation"
+        >
+          🔊 Hear pronunciation
+        </button>
+
+        <div class="lce-flip-hint">
+          Tap the card to reveal the meaning
+        </div>
+      </section>
+
+      <section class="lce-flip-face lce-flip-back">
+        <div class="lce-back-label">Meaning</div>
+        <div id="lceFlipMeaning"></div>
+
+        <div class="lce-back-label" id="lceExampleLabel">
+          Example / Context
+        </div>
+        <div id="lceFlipSentence"></div>
+
+        <div class="lce-back-label" id="lceSourceLabel">
+          Source
+        </div>
+        <div id="lceFlipSource"></div>
+
+        <div class="lce-flip-hint">
+          Tap the card to flip back
+        </div>
+      </section>
+    </div>
+  `;
+
+  study.prepend(wrap);
+
+  const card=document.getElementById("lceFlipCard");
+  const flipTerm=document.getElementById("lceFlipTerm");
+  const flipPhonics=document.getElementById("lceFlipPhonics");
+  const flipMeaning=document.getElementById("lceFlipMeaning");
+  const flipSentence=document.getElementById("lceFlipSentence");
+  const flipSource=document.getElementById("lceFlipSource");
+  const exampleLabel=document.getElementById("lceExampleLabel");
+  const sourceLabel=document.getElementById("lceSourceLabel");
+  const hear=document.getElementById("lceFlipHear");
+
+  function getPhonics(){
+    const strong=meaning.querySelector("strong");
+
+    if(!strong) return "";
+
+    return strong.textContent
+      .replace(/^Phonics:\s*/i,"")
+      .trim();
+  }
+
+  function getMeaning(){
+    const clone=meaning.cloneNode(true);
+
+    const strong=clone.querySelector("strong");
+
+    if(strong){
+      strong.remove();
+    }
+
+    clone.querySelectorAll("br").forEach(br=>br.remove());
+
+    return clone.textContent.trim();
+  }
+
+  function syncCard(reset=true){
+    flipTerm.textContent=term.textContent.trim();
+
+    const phonics=getPhonics();
+
+    flipPhonics.textContent=
+      phonics
+        ? "Phonics: "+phonics
+        : "";
+
+    flipMeaning.textContent=
+      getMeaning() || "Review this word in context.";
+
+    const sentenceText=
+      sentence?.textContent.trim() || "";
+
+    flipSentence.textContent=sentenceText;
+    exampleLabel.style.display=
+      sentenceText ? "" : "none";
+    flipSentence.style.display=
+      sentenceText ? "" : "none";
+
+    let sourceText=
+      source?.textContent.trim() || "";
+
+    sourceText=sourceText.replace(/^Source:\s*/i,"");
+
+    flipSource.textContent=sourceText;
+    sourceLabel.style.display=
+      sourceText ? "" : "none";
+    flipSource.style.display=
+      sourceText ? "" : "none";
+
+    if(reset){
+      card.classList.remove("is-flipped");
+      card.setAttribute("aria-pressed","false");
+      card.setAttribute(
+        "aria-label",
+        "Vocabulary flashcard. Tap to reveal the meaning."
+      );
+    }
+  }
+
+  function flip(){
+    const opening=
+      !card.classList.contains("is-flipped");
+
+    if(opening && show){
+      try{
+        show.click();
+      }catch{}
+    }
+
+    card.classList.toggle("is-flipped");
+
+    const flipped=
+      card.classList.contains("is-flipped");
+
+    card.setAttribute(
+      "aria-pressed",
+      flipped ? "true" : "false"
+    );
+
+    card.setAttribute(
+      "aria-label",
+      flipped
+        ? "Vocabulary meaning. Tap to return to the word."
+        : "Vocabulary flashcard. Tap to reveal the meaning."
+    );
+  }
+
+  card.addEventListener("click",event=>{
+    if(event.target.closest("button")) return;
+    flip();
+  });
+
+  card.addEventListener("keydown",event=>{
+    if(event.key==="Enter" || event.key===" "){
+      event.preventDefault();
+      flip();
+    }
+  });
+
+  hear.addEventListener("click",event=>{
+    event.preventDefault();
+    event.stopPropagation();
+
+    const word=term.textContent.trim();
+
+    if(!word || !("speechSynthesis" in window)) return;
+
+    speechSynthesis.cancel();
+
+    const utterance=
+      new SpeechSynthesisUtterance(word);
+
+    utterance.lang="en-US";
+    utterance.rate=.82;
+
+    const voices=speechSynthesis.getVoices();
+
+    utterance.voice=
+      voices.find(v=>
+        /google us english/i.test(v.name)
+      ) ||
+      voices.find(v=>
+        /^en-US$/i.test(v.lang)
+      ) ||
+      voices.find(v=>
+        /^en/i.test(v.lang)
+      ) ||
+      null;
+
+    speechSynthesis.speak(utterance);
+  });
+
+  const observer=
+    new MutationObserver(()=>{
+      syncCard(true);
+    });
+
+  observer.observe(term,{
+    childList:true,
+    subtree:true,
+    characterData:true
+  });
+
+  ["next","previous","remove"].forEach(id=>{
+    const button=document.getElementById(id);
+
+    if(button){
+      button.addEventListener("click",()=>{
+        setTimeout(()=>{
+          syncCard(true);
+        },40);
+      });
+    }
+  });
+
+  syncCard(true);
+})();
+</script>
+
+</body>
+</html>

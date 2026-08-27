@@ -158,7 +158,14 @@ function buildPool(){
     settings.forEach((setting,settingIndex)=>{
       builders.forEach((builder,builderIndex)=>{
         const item=builder(setting);
-        const choices=shuffle(item.a.map((text,index)=>({text,correct:index===0})));
+        // LCE_HARD_ANSWERS_BATCH3_V1
+        // Every distractor is now a polished answer from the SAME professional category.
+        // Students must understand the exact communication goal instead of spotting rude nonsense.
+        const professionalAlternatives=builders
+          .map(otherBuilder=>otherBuilder(setting).a[0])
+          .filter((_,index)=>index!==builderIndex);
+        const hardAnswers=[item.a[0],...shuffle(professionalAlternatives).slice(0,3)];
+        const choices=shuffle(hardAnswers.map((text,index)=>({text,correct:index===0})));
         pool.push({
           id:`${categoryIndex+1}-${settingIndex+1}-${builderIndex+1}`,
           category,
@@ -174,6 +181,23 @@ function buildPool(){
 }
 
 const scenarios=buildPool();
+const BUSINESS_USED_KEY="lceBusinessEnglishHardUsedV1";
+function selectUnseenBusiness(size){
+  let used=[];
+  try{used=JSON.parse(localStorage.getItem(BUSINESS_USED_KEY)||"[]")}catch(e){used=[]}
+  if(!Array.isArray(used))used=[];
+  const valid=new Set(scenarios.map(x=>x.id));
+  used=[...new Set(used)].filter(id=>valid.has(id));
+  let available=scenarios.filter(x=>!used.includes(x.id));
+  if(available.length<size){
+    used=[];
+    available=[...scenarios];
+  }
+  const picked=shuffle(available).slice(0,size);
+  used.push(...picked.map(x=>x.id));
+  try{localStorage.setItem(BUSINESS_USED_KEY,JSON.stringify(used.slice(-scenarios.length)))}catch(e){}
+  return picked;
+}
 let session=[];
 let current=0;
 let score=0;
@@ -187,7 +211,7 @@ const progressValue=document.getElementById("progress");
 const categoryValue=document.getElementById("category");
 
 function begin(){
-  session=shuffle(scenarios).slice(0,SESSION_SIZE);
+  session=selectUnseenBusiness(SESSION_SIZE);
   current=0;
   score=0;
   answered=false;
@@ -265,7 +289,7 @@ function nextScenario(){
 
 function finish(){
   const correct=score/100;
-  box.innerHTML=`<h2>🏆 Simulation Complete!</h2><h1>${score} Points</h1><p class="summary">You answered <strong>${correct} of ${SESSION_SIZE}</strong> scenarios correctly.</p><p class="small">Your game used 10 unique scenarios from the 500-question pool.</p>`;
+  box.innerHTML=`<h2>🏆 Simulation Complete!</h2><h1>${score} Points</h1><p class="summary">You answered <strong>${correct} of ${SESSION_SIZE}</strong> scenarios correctly.</p><p class="small">Your game used 10 unseen scenarios from the 500-question pool. Questions do not repeat until the bank cycles.</p>`;
   const restart=document.createElement("button");
   restart.className="start";
   restart.type="button";
@@ -282,5 +306,6 @@ if(scenarios.length!==500||new Set(scenarios.map(s=>s.id)).size!==500){
 }
 </script>
   <script src="activity-back.js"></script>
+<script src="vocabulary-highlighter.js?v=20260826-4"></script>
 </body>
 </html>

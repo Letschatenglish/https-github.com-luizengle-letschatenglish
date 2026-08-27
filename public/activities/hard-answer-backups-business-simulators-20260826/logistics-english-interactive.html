@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logistics English Interactive | Let's Chat English</title>
+<style>
+:root{
+  --navy:#082b67;--red:#e71946;--ink:#172b4d;--muted:#66758d;
+  --line:#d9e2ef;--paper:#fff;--soft:#f4f7fb;--cream:#faf7ef;
+  --good:#147a4a;--bad:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{width:min(1120px,calc(100% - 24px));margin:auto}
+.topbar{padding:18px 0 8px}
+.back{color:var(--navy);font-weight:900;text-decoration:none}
+.hero{padding:24px 0 18px}
+.eyebrow{color:var(--red);font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.82rem}
+h1{color:var(--navy);font-size:clamp(2.2rem,7vw,4.8rem);margin:7px 0 12px;line-height:1}
+.hero p{max-width:850px;line-height:1.65;font-size:1.08rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:22px;margin-bottom:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tab{border:0;border-radius:999px;padding:11px 16px;font-weight:900;background:#eaf0f8;color:var(--navy)}
+.tab.active{background:var(--red);color:white}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.pill{background:var(--soft);border-radius:999px;padding:8px 12px;font-size:.9rem;font-weight:800}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:10px 13px;background:white;color:var(--ink)}
+.primary,.secondary{border:0;border-radius:14px;min-height:48px;padding:12px 20px;font-weight:900}
+.primary{background:var(--red);color:white}
+.secondary{background:#eaf0f8;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:18px;background:white}
+.card h3{margin:0 0 6px;color:var(--navy);font-size:1.25rem}
+.meta{color:var(--red);font-weight:900;font-size:.82rem;text-transform:uppercase}
+.definition{line-height:1.55;margin:12px 0}
+.example{background:var(--soft);border-radius:12px;padding:12px;line-height:1.5}
+.small-btn{border:0;border-radius:12px;padding:9px 12px;background:#eaf0f8;color:var(--navy);font-weight:900}
+.flash-tip{margin-top:15px;background:#eef5ff;border-left:5px solid var(--navy);padding:13px 15px;border-radius:12px;line-height:1.5}
+.quiz-wrap,.reading-wrap{max-width:900px;margin:auto}
+.quiz-head,.reading-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.question{color:var(--navy);font-size:1.45rem;line-height:1.4;margin:22px 0 16px}
+.answers{display:grid;gap:10px}
+.answer{width:100%;text-align:left;padding:15px 16px;border:2px solid var(--line);border-radius:14px;background:white;color:var(--ink);font-weight:800}
+.answer.correct{border-color:var(--good);background:#ecf8f1}
+.answer.wrong{border-color:var(--bad);background:#fff0ef}
+.answer:disabled{cursor:default}
+.feedback{display:none;margin-top:16px;padding:16px;border-radius:14px;line-height:1.55}
+.feedback.show{display:block}
+.feedback.good{background:#ecf8f1;color:#125f3b}
+.feedback.bad{background:#fff0ef;color:#8c2119}
+.next-row{display:flex;justify-content:flex-end;margin-top:16px}
+.hidden{display:none!important}
+.passage{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;line-height:1.8;background:#fbfcfe;border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+.passage p{margin:0 0 16px}
+.reading-title{color:var(--navy);font-size:2rem;margin:14px 0 0}
+.scenario{border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.scenario h3{color:var(--navy);margin-top:0}
+.scenario p{line-height:1.6}
+footer{text-align:center;color:var(--muted);padding:20px 0 40px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar"><a class="back" href="/exercises">← Return to Practice</a></div>
+
+  <section class="hero">
+    <div class="eyebrow">Let's Chat English · Professional English</div>
+    <h1>🚚 Logistics English Interactive</h1>
+    <p>
+      Learn practical logistics vocabulary, test yourself, read realistic workplace texts,
+      and answer comprehension questions. Designed for logistics, warehouse, shipping,
+      supply-chain, import/export, and operations professionals.
+    </p>
+  </section>
+
+  <section class="panel">
+    <div class="tabs">
+      <button class="tab active" data-view="learn" type="button">📚 Learn Terms</button>
+      <button class="tab" data-view="quiz" type="button">🧠 Vocabulary Quiz</button>
+      <button class="tab" data-view="reading" type="button">📖 Reading Exercise</button>
+      <button class="tab" data-view="scenarios" type="button">💼 Real Situations</button>
+    </div>
+    <div class="stats">
+      <span class="pill">60 logistics terms</span>
+      <span class="pill">6 reading passages</span>
+      <span class="pill">30 reading questions</span>
+      <span class="pill">🔊 American pronunciation</span>
+      <span class="pill">➕ Vocabulary flashcards ready</span>
+    </div>
+  </section>
+
+  <section class="panel" id="learnView">
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search a logistics term...">
+      <select id="categoryFilter">
+        <option value="all">All categories</option>
+        <option>Shipping</option>
+        <option>Warehousing</option>
+        <option>Inventory</option>
+        <option>Transport</option>
+        <option>Trade & Documents</option>
+        <option>Operations</option>
+      </select>
+    </div>
+
+    <div class="flash-tip">
+      💡 Highlight any word or phrase to use the Let’s Chat English vocabulary tool.
+      Tap <strong>+</strong> to save useful vocabulary to flashcards.
+    </div>
+
+    <div class="cards" id="termCards"></div>
+  </section>
+
+  <section class="panel hidden" id="quizView">
+    <div class="quiz-wrap">
+      <div class="quiz-head">
+        <span class="pill" id="quizProgress">Question 1 of 10</span>
+        <span class="pill" id="quizScore">Score: 0</span>
+      </div>
+      <div class="question" id="quizQuestion"></div>
+      <div class="answers" id="quizAnswers"></div>
+      <div class="feedback" id="quizFeedback"></div>
+      <div class="next-row"><button class="primary hidden" id="nextQuestion" type="button">Next →</button></div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="readingView">
+    <div class="reading-wrap">
+      <div class="reading-head">
+        <select id="readingLevel">
+          <option value="A2">A2</option>
+          <option value="B1" selected>B1</option>
+          <option value="B2">B2</option>
+          <option value="C1">C1</option>
+        </select>
+        <button class="secondary" id="newReading" type="button">New Reading</button>
+      </div>
+
+      <div class="meta" id="readingMeta"></div>
+      <h2 class="reading-title" id="readingTitle"></h2>
+      <article class="passage" id="readingPassage"></article>
+
+      <div class="question" id="readingQuestion"></div>
+      <div class="answers" id="readingAnswers"></div>
+      <div class="feedback" id="readingFeedback"></div>
+      <div class="next-row"><button class="primary hidden" id="readingNext" type="button">Next Question →</button></div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="scenariosView">
+    <h2 style="color:var(--navy)">Real Logistics Situations</h2>
+    <p>Choose the clearest, most professional response.</p>
+    <div id="scenarioList"></div>
+  </section>
+
+  <footer>Let's Chat English · Logistics English</footer>
+</div>
+
+<script src="mistake-store.js"></script>
+<script src="activity-account-tracker.js"></script>
+<script>
+const TERMS = [
+["Shipment","Shipping","A2","SHIP-muhnt","Goods that are being sent from one place to another.","The shipment will arrive on Friday."],
+["Consignment","Shipping","B1","kuhn-SINE-muhnt","A quantity of goods sent or delivered together.","The consignment was delayed at customs."],
+["Freight","Shipping","B1","FRAYT","Goods transported by truck, train, ship, or aircraft.","Air freight is faster but more expensive."],
+["Cargo","Shipping","A2","KAR-goh","Goods carried by a ship, aircraft, truck, or train.","The cargo was loaded onto the vessel."],
+["Dispatch","Shipping","B1","dih-SPATCH","To send goods to a destination.","The warehouse will dispatch the order this afternoon."],
+["Delivery","Shipping","A2","dih-LIV-ur-ee","The act of taking goods to a customer or destination.","The delivery is scheduled for 10 a.m."],
+["Proof of delivery","Shipping","B2","PROOF uhv dih-LIV-ur-ee","Evidence confirming that goods were delivered.","Please upload the proof of delivery."],
+["Tracking number","Shipping","A2","TRAK-ing NUM-bur","A code used to follow the status and location of a shipment.","I sent the customer the tracking number."],
+["Container","Shipping","A2","kuhn-TAY-nur","A large standardized box used to transport goods.","The container is scheduled to arrive at the port tomorrow."],
+["Bill of lading","Trade & Documents","C1","BIL uhv LAY-ding","A transport document confirming receipt of goods and the contract of carriage.","The carrier issued the bill of lading yesterday."],
+["Carrier","Transport","B1","KAIR-ee-ur","A company that transports goods or passengers.","We are comparing rates from three carriers."],
+["Haulage","Transport","B2","HAW-lij","The commercial transport of goods by road or rail.","The haulage company collects the pallets tomorrow."],
+["ETA","Transport","A2","EE-TEE-AY","Estimated Time of Arrival.","The driver's ETA is 3:30 p.m."],
+["ETD","Transport","B1","EE-TEE-DEE","Estimated Time of Departure.","The updated ETD is 6 p.m."],
+["Transit time","Transport","B1","TRAN-zit time","The time required for goods to travel from origin to destination.","Transit time is approximately four days."],
+["Route","Transport","A2","ROOT","The planned path used to move goods from one place to another.","We changed the route because of road closures."],
+["Last mile","Transport","B2","LAST mile","The final stage of delivery from a hub to the customer.","Last-mile delivery is often the most expensive stage."],
+["Destination","Transport","A2","des-tuh-NAY-shuhn","The place where goods are being sent.","The final destination is São Paulo."],
+["Warehouse","Warehousing","A1","WAIR-house","A building used to store goods.","The products are stored in our main warehouse."],
+["Distribution center","Warehousing","B1","dis-trih-BYOO-shuhn SEN-tur","A facility where goods are received, stored, and sent onward.","Orders leave the distribution center every evening."],
+["Dock","Warehousing","A2","DOK","An area where trucks are loaded or unloaded.","Truck 12 is waiting at dock three."],
+["Loading bay","Warehousing","B1","LOH-ding bay","A designated area for loading and unloading vehicles.","Please move the truck to loading bay five."],
+["Pallet","Warehousing","A2","PAL-it","A flat platform used to move or store goods.","There are 24 boxes on each pallet."],
+["Forklift","Warehousing","A2","FORK-lift","A vehicle used to lift and move heavy goods or pallets.","Only trained staff may operate the forklift."],
+["Picking","Warehousing","B1","PIK-ing","Selecting products from storage to complete an order.","The picking team is preparing order 784."],
+["Packing","Warehousing","A2","PAK-ing","Preparing goods for shipment in suitable packaging.","The packing station needs more boxes."],
+["Put-away","Warehousing","B2","PUT-uh-way","Moving received goods to their assigned storage location.","Put-away starts after the receiving check."],
+["Cross-docking","Warehousing","C1","KROSS-dok-ing","Moving incoming goods directly to outgoing transport with little or no storage.","Cross-docking reduces storage time."],
+["Stock","Inventory","A2","STOK","Goods or materials a company has available.","We have enough stock for this week's orders."],
+["Inventory","Inventory","B1","IN-vuhn-tor-ee","The complete quantity of goods or materials held by a business.","Inventory levels are lower than expected."],
+["Stockout","Inventory","B2","STOK-out","A situation where an item is unavailable because inventory has run out.","The stockout delayed several customer orders."],
+["Reorder point","Inventory","B2","ree-OR-dur point","The inventory level that triggers a new order.","The reorder point for this product is 200 units."],
+["Safety stock","Inventory","B2","SAYF-tee stok","Extra inventory kept to protect against delays or unexpected demand.","We increased safety stock before the holiday season."],
+["Cycle count","Inventory","B2","SY-kul count","A regular count of part of the inventory.","The team performs cycle counts every Friday."],
+["Backorder","Inventory","B1","BAK-or-dur","An order that cannot be filled immediately because the item is out of stock.","The customer agreed to keep the item on backorder."],
+["SKU","Inventory","B1","ESS-KAY-YOO","Stock Keeping Unit, a unique code used to identify a product.","Please check the SKU before picking the item."],
+["Demand forecast","Inventory","B2","dih-MAND FOR-kast","An estimate of future customer demand.","The demand forecast predicts higher sales next month."],
+["Customs","Trade & Documents","A2","KUS-tuhmz","The government authority that controls goods entering or leaving a country.","The shipment is still waiting for customs clearance."],
+["Customs clearance","Trade & Documents","B2","KUS-tuhmz KLEER-uhns","The process of getting official permission for goods to enter or leave a country.","Customs clearance took two days."],
+["Commercial invoice","Trade & Documents","B2","kuh-MUR-shuhl IN-voys","A document showing seller, buyer, goods, prices, and terms of an international sale.","The commercial invoice must match the shipment details."],
+["Packing list","Trade & Documents","B1","PAK-ing list","A document describing the contents of a shipment.","The packing list shows 18 cartons."],
+["Incoterms","Trade & Documents","C1","IN-koh-turms","International rules defining responsibilities between buyers and sellers in shipping.","The contract uses DDP Incoterms."],
+["Duty","Trade & Documents","B1","DYOO-tee","A tax charged on certain imported or exported goods.","Import duty is payable before release."],
+["Tariff","Trade & Documents","B2","TAIR-if","A tax or duty applied to imported goods.","The new tariff increased the landed cost."],
+["Origin","Trade & Documents","A2","OR-ih-jin","The place or country where goods begin their journey or are produced.","The certificate confirms the country of origin."],
+["Lead time","Operations","B1","LEED time","The time between placing an order and receiving it.","Our standard lead time is seven business days."],
+["Landed cost","Operations","C1","LAN-did kost","The total cost after transport, duties, taxes, and other import expenses.","We calculate landed cost before setting the selling price."],
+["Fulfillment","Operations","B2","ful-FIL-muhnt","The complete process of receiving, preparing, and delivering a customer order.","Our fulfillment team processes orders within 24 hours."],
+["Order processing","Operations","B1","OR-dur PRAH-ses-ing","The steps required to receive, confirm, prepare, and send an order.","Order processing starts as soon as payment is approved."],
+["Procurement","Operations","B2","proh-KYOOR-muhnt","The process of obtaining goods or services for a business.","Procurement is negotiating with a new supplier."],
+["Supplier","Operations","A2","suh-PLY-ur","A company or person that provides goods or materials.","Our supplier confirmed the production date."],
+["Vendor","Operations","B1","VEN-dur","A person or company that sells goods or services.","The vendor sent an updated quotation."],
+["Capacity","Operations","B1","kuh-PAS-uh-tee","The maximum amount a facility, vehicle, or process can handle.","The warehouse is operating near full capacity."],
+["Bottleneck","Operations","B2","BOT-ul-nek","A stage in a process that limits overall speed or capacity.","Packing has become the main bottleneck."],
+["Throughput","Operations","C1","THROO-put","The amount of goods a process or facility can handle during a period of time.","Automation increased warehouse throughput."],
+["KPI","Operations","B2","KAY-PEE-EYE","Key Performance Indicator, a measurement used to evaluate performance.","On-time delivery is one of our main KPIs."],
+["On-time delivery","Operations","B1","ON-time dih-LIV-ur-ee","A delivery completed by the promised date or time.","Our on-time delivery rate improved this quarter."],
+["Damaged goods","Operations","A2","DAM-ijd goods","Products that have been broken or harmed during handling or transport.","The customer reported three damaged items."],
+["Reverse logistics","Operations","C1","rih-VURS loh-JIS-tiks","The process of moving returned goods back through the supply chain.","Reverse logistics handles returns and recycling."],
+["Supply chain","Operations","B1","suh-PLY chain","The network involved in producing, moving, and delivering goods.","The storm disrupted the global supply chain."]
+].map(x=>({term:x[0],category:x[1],level:x[2],phonics:x[3],definition:x[4],example:x[5]}));
+
+const READINGS = [
+{
+level:"A2",title:"A Delayed Delivery",category:"Shipping",
+paragraphs:[
+"A customer ordered ten boxes of products on Monday. The warehouse packed the order the same day and gave it to the carrier on Tuesday.",
+"The original ETA was Thursday afternoon. However, heavy traffic delayed the truck. The new ETA is Friday morning.",
+"The logistics coordinator checked the tracking number and contacted the customer with the updated delivery time."
+],
+questions:[
+["When was the order packed?",["Monday","Tuesday","Thursday","Friday"],0,"The warehouse packed the order on Monday."],
+["Who transported the order?",["The customer","The supplier","The carrier","Customs"],2,"The carrier transported the order."],
+["What was the original ETA?",["Tuesday","Wednesday","Thursday afternoon","Friday morning"],2,"The original ETA was Thursday afternoon."],
+["Why was the truck delayed?",["Heavy traffic","A stockout","Customs","Damaged goods"],0,"Heavy traffic caused the delay."],
+["What did the coordinator use to check the shipment?",["A commercial invoice","A tracking number","A tariff","A pallet"],1,"The coordinator checked the tracking number."]
+]},
+{
+level:"B1",title:"Warehouse Order Fulfillment",category:"Warehousing",
+paragraphs:[
+"At the distribution center, customer orders enter the warehouse management system every few minutes. The system sends each order to the picking team.",
+"Workers collect the correct SKUs from storage locations and place them on a cart. The items then move to the packing station, where staff check quantities, pack the products, and print shipping labels.",
+"Before dispatch, the final order is scanned again. This extra check helps reduce picking errors and damaged shipments."
+],
+questions:[
+["What happens first after an order enters the system?",["It is delivered","It goes to the picking team","It goes through customs","It is returned"],1,"The system sends the order to the picking team."],
+["What does the picking team collect?",["Only invoices","Correct SKUs","Drivers","Tariffs"],1,"Workers collect the correct SKUs."],
+["Where are products packed?",["At the dock","At the packing station","At customs","At the supplier"],1,"Products are packed at the packing station."],
+["Why is the order scanned before dispatch?",["To increase tariffs","To reduce errors","To buy more stock","To change the route"],1,"The final scan helps reduce errors."],
+["What is the main topic?",["Warehouse fulfillment","Air travel","Retail pricing","Marketing"],0,"The passage describes warehouse order fulfillment."]
+]},
+{
+level:"B1",title:"Avoiding a Stockout",category:"Inventory",
+paragraphs:[
+"A company sells a popular electronic accessory. Sales increased faster than expected after a social-media campaign.",
+"The inventory manager noticed that stock had fallen close to the reorder point. The supplier's normal lead time was ten days, but current demand suggested the company could run out in six days.",
+"To reduce the risk of a stockout, the manager placed an urgent replenishment order and increased the safety-stock target for the next month."
+],
+questions:[
+["Why did demand increase?",["A tariff changed","A social-media campaign","The warehouse closed","A truck arrived"],1,"Sales increased after a social-media campaign."],
+["What did the manager notice?",["Stock was close to the reorder point","The carrier was early","Customs was closed","The supplier had no products"],0,"Stock had fallen close to the reorder point."],
+["What was the supplier's normal lead time?",["Six days","Eight days","Ten days","Thirty days"],2,"The lead time was ten days."],
+["What risk did the company face?",["A stockout","A new tariff","A damaged truck","A customs inspection"],0,"The company could run out of stock."],
+["What did the manager increase?",["The tariff","Safety-stock target","Transit time","Commercial invoice"],1,"The manager increased the safety-stock target."]
+]},
+{
+level:"B2",title:"Customs Clearance Problem",category:"Trade & Documents",
+paragraphs:[
+"An importer was expecting a container of machine parts from overseas. When the shipment reached the port, customs placed it on hold because the commercial invoice did not match the packing list.",
+"The invoice showed 480 units, while the packing list showed 500. The discrepancy prevented customs clearance and increased storage costs at the port.",
+"The logistics team contacted the supplier, obtained corrected documents, and submitted them to the customs broker. Clearance was completed the following afternoon."
+],
+questions:[
+["Why did customs hold the shipment?",["The container was empty","Two documents showed different quantities","The carrier was late","The tariff was too low"],1,"The commercial invoice and packing list did not match."],
+["How many units were shown on the invoice?",["480","490","500","580"],0,"The invoice showed 480 units."],
+["What cost increased during the delay?",["Marketing costs","Storage costs","Employee salaries","Production costs"],1,"Storage costs at the port increased."],
+["Who provided corrected documents?",["The customer","The supplier","The carrier","The warehouse"],1,"The supplier provided corrected documents."],
+["What completed the following afternoon?",["Packing","Procurement","Customs clearance","Production"],2,"Customs clearance was completed the following afternoon."]
+]},
+{
+level:"B2",title:"Improving On-Time Delivery",category:"Operations",
+paragraphs:[
+"A regional logistics company noticed that its on-time delivery KPI had fallen from 96 percent to 88 percent in three months.",
+"An internal review showed that most delays occurred during the last mile. Drivers were following fixed routes even when traffic conditions changed during the day.",
+"The company introduced dynamic route planning and gave dispatchers access to real-time traffic information. After six weeks, on-time delivery improved to 94 percent."
+],
+questions:[
+["What KPI had fallen?",["Inventory accuracy","On-time delivery","Safety stock","Landed cost"],1,"The on-time delivery KPI had fallen."],
+["Where did most delays occur?",["At customs","During procurement","During the last mile","During manufacturing"],2,"Most delays occurred during the last mile."],
+["What caused a problem for drivers?",["Fixed routes","Too much safety stock","Incorrect invoices","Low tariffs"],0,"Drivers were following fixed routes."],
+["What new tool was introduced?",["Dynamic route planning","Cross-docking","New Incoterms","Cycle counting"],0,"The company introduced dynamic route planning."],
+["What happened after six weeks?",["Performance improved to 94%","Performance fell to 70%","The warehouse closed","Lead time doubled"],0,"On-time delivery improved to 94 percent."]
+]},
+{
+level:"C1",title:"Balancing Efficiency and Resilience",category:"Supply Chain Strategy",
+paragraphs:[
+"Many supply chains have spent years reducing inventory, consolidating suppliers, and minimizing unused capacity. These strategies can lower operating costs when conditions are stable.",
+"However, a highly optimized network may become vulnerable when demand changes suddenly or a key supplier is disrupted. A company with little safety stock and only one source for a critical component has fewer options when something goes wrong.",
+"For this reason, some organizations are rethinking the idea that maximum efficiency should always be the primary goal. They are examining dual sourcing, strategic safety stock, flexible transport capacity, and regional suppliers as ways to improve resilience.",
+"The challenge is not to abandon efficiency, but to understand where additional cost can provide valuable protection against disruption."
+],
+questions:[
+["What can optimization reduce?",["Operating costs","Customer demand","All risk","Product quality"],0,"Optimization can lower operating costs."],
+["Why can a highly optimized network be vulnerable?",["It always has too many suppliers","It may have few alternatives during disruption","It uses too much safety stock","It avoids technology"],1,"Highly optimized networks can lack alternatives."],
+["What does dual sourcing mean in context?",["Using more than one source for supply","Using only local trucks","Reducing inventory to zero","Using two invoices"],0,"Dual sourcing means using more than one source."],
+["What is the author's main argument?",["Efficiency should be abandoned","Resilience and efficiency should be balanced","Safety stock is always wasteful","Transport capacity should always be reduced"],1,"The passage argues for balance between efficiency and resilience."],
+["What does resilience mean here?",["The ability to continue operating during disruption","A lower tariff","A faster forklift","A larger invoice"],0,"Resilience is the ability to withstand or recover from disruption."]
+]}
+];
+
+const SCENARIOS = [
+["Delayed shipment","A customer asks why an order has not arrived.",[
+"I’m checking the latest tracking information now and I’ll confirm the updated ETA for you.",
+"It is late because logistics is difficult.",
+"You should just wait.",
+"I don’t know where it is."],0],
+["Low inventory","Stock is almost finished. What should you say to your manager?",[
+"We are approaching the reorder point, so I recommend placing a replenishment order today.",
+"The stock is disappearing.",
+"Maybe buy more sometime.",
+"Inventory is not there."],0],
+["Customs problem","A shipment is waiting because documents do not match.",[
+"The shipment is pending customs clearance because the commercial invoice needs to be corrected.",
+"Customs does not like our papers.",
+"The box is stopped.",
+"International shipping is confusing."],0],
+["Warehouse bottleneck","Packing is slowing down outbound orders.",[
+"Packing has become the main bottleneck in our fulfillment process.",
+"Packing is bad today.",
+"The warehouse has many boxes.",
+"Orders are doing slowly."],0],
+["Carrier delay","A carrier says the truck will arrive two hours late.",[
+"The carrier has advised a two-hour delay, so the revised ETA is 4:30 p.m.",
+"Truck late two hours.",
+"The carrier has a problem.",
+"Maybe it arrives later."],0]
+];
+
+const $=id=>document.getElementById(id);
+
+function speak(text){
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US";u.rate=.82;
+  const voices=speechSynthesis.getVoices();
+  u.voice=voices.find(v=>/google us english/i.test(v.name))||
+          voices.find(v=>/^en-US$/i.test(v.lang))||
+          voices.find(v=>/^en/i.test(v.lang))||null;
+  speechSynthesis.speak(u);
+}
+
+function renderTerms(){
+  const q=$("search").value.trim().toLowerCase();
+  const cat=$("categoryFilter").value;
+  const root=$("termCards");
+  const filtered=TERMS.filter(t=>(cat==="all"||t.category===cat)&&(!q||`${t.term} ${t.definition} ${t.example}`.toLowerCase().includes(q)));
+
+  root.innerHTML=filtered.map(t=>`
+    <article class="card">
+      <div class="meta">${t.category} · ${t.level}</div>
+      <h3>${t.term}</h3>
+      <div><strong>Phonics:</strong> ${t.phonics}</div>
+      <p class="definition">${t.definition}</p>
+      <div class="example"><strong>Example:</strong> ${t.example}</div>
+      <div style="margin-top:12px">
+        <button class="small-btn hear" data-word="${t.term}" type="button">🔊 Hear</button>
+      </div>
+    </article>`).join("");
+
+  root.querySelectorAll(".hear").forEach(btn=>btn.addEventListener("click",()=>speak(btn.dataset.word)));
+}
+$("search").addEventListener("input",renderTerms);
+$("categoryFilter").addEventListener("change",renderTerms);
+
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const view=btn.dataset.view;
+    $("learnView").classList.toggle("hidden",view!=="learn");
+    $("quizView").classList.toggle("hidden",view!=="quiz");
+    $("readingView").classList.toggle("hidden",view!=="reading");
+    $("scenariosView").classList.toggle("hidden",view!=="scenarios");
+    if(view==="quiz") startQuiz();
+    if(view==="reading") startReading();
+  });
+});
+
+let quiz=[],qi=0,quizScore=0,quizAnswered=false;
+function buildQuiz(){
+  const shuffled=[...TERMS].sort(()=>Math.random()-.5).slice(0,10);
+  return shuffled.map(term=>{
+    let distractors=TERMS.filter(t=>t.term!==term.term&&t.category===term.category).sort(()=>Math.random()-.5).slice(0,3);
+    if(distractors.length<3){
+      distractors=distractors.concat(TERMS.filter(t=>t.term!==term.term&&!distractors.includes(t)).sort(()=>Math.random()-.5).slice(0,3-distractors.length));
+    }
+    const choices=[term,...distractors].sort(()=>Math.random()-.5);
+    return {term,choices,correct:choices.findIndex(x=>x.term===term.term)};
+  });
+}
+function startQuiz(){quiz=buildQuiz();qi=0;quizScore=0;renderQuiz()}
+function renderQuiz(){
+  quizAnswered=false;
+  const item=quiz[qi];
+  $("quizProgress").textContent=`Question ${qi+1} of ${quiz.length}`;
+  $("quizScore").textContent=`Score: ${quizScore}`;
+  $("quizQuestion").textContent=`Which logistics term matches this meaning? ${item.term.definition}`;
+  $("quizFeedback").className="feedback";
+  $("nextQuestion").classList.add("hidden");
+  const root=$("quizAnswers");root.innerHTML="";
+  item.choices.forEach((choice,index)=>{
+    const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=choice.term;
+    b.addEventListener("click",()=>answerQuiz(index,b));root.appendChild(b);
+  });
+}
+function answerQuiz(index,button){
+  if(quizAnswered)return;quizAnswered=true;
+  const item=quiz[qi];const buttons=[...$("quizAnswers").querySelectorAll(".answer")];
+  buttons.forEach(b=>b.disabled=true);buttons[item.correct].classList.add("correct");
+  const fb=$("quizFeedback");
+  if(index===item.correct){quizScore++;button.classList.add("correct");fb.className="feedback show good";fb.innerHTML=`<strong>✅ Correct.</strong> ${item.term.term}: ${item.term.definition}`;}
+  else{button.classList.add("wrong");fb.className="feedback show bad";fb.innerHTML=`<strong>❌ Not quite.</strong> The correct term is <strong>${item.term.term}</strong>. ${item.term.definition}`;
+    const data={activityId:"logistics-english-interactive",activityTitle:"Logistics English Interactive",questionId:"vocab-"+item.term.term.toLowerCase().replace(/\s+/g,"-"),prompt:item.term.definition,selectedAnswer:item.choices[index].term,correctAnswer:item.term.term,category:item.term.category};
+    if(window.LCEActivityTracker?.wrong)window.LCEActivityTracker.wrong(data);else window.LCEMistakes?.record?.({...data,isCorrect:false});
+  }
+  $("quizScore").textContent=`Score: ${quizScore}`;
+  $("nextQuestion").textContent=qi===quiz.length-1?"Restart Quiz":"Next →";
+  $("nextQuestion").classList.remove("hidden");
+}
+$("nextQuestion").addEventListener("click",()=>{if(qi<quiz.length-1){qi++;renderQuiz()}else startQuiz()});
+
+let currentReading=null,readingIndex=0,readingScore=0,readingAnswered=false;
+function chooseReading(){
+  const level=$("readingLevel").value;
+  const pool=READINGS.filter(r=>r.level===level);
+  currentReading=pool[Math.floor(Math.random()*pool.length)]||READINGS[0];
+}
+function startReading(){
+  chooseReading();readingIndex=0;readingScore=0;
+  $("readingMeta").textContent=`${currentReading.level} · ${currentReading.category}`;
+  $("readingTitle").textContent=currentReading.title;
+  $("readingPassage").innerHTML=currentReading.paragraphs.map(p=>`<p>${p}</p>`).join("");
+  renderReadingQuestion();
+}
+function renderReadingQuestion(){
+  readingAnswered=false;
+  const q=currentReading.questions[readingIndex];
+  $("readingQuestion").textContent=`Question ${readingIndex+1} of ${currentReading.questions.length}: ${q[0]}`;
+  $("readingFeedback").className="feedback";
+  $("readingNext").classList.add("hidden");
+  const root=$("readingAnswers");root.innerHTML="";
+  q[1].forEach((text,index)=>{
+    const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=text;
+    b.addEventListener("click",()=>answerReading(index,b));root.appendChild(b);
+  });
+}
+function answerReading(index,button){
+  if(readingAnswered)return;readingAnswered=true;
+  const q=currentReading.questions[readingIndex];
+  const buttons=[...$("readingAnswers").querySelectorAll(".answer")];
+  buttons.forEach(b=>b.disabled=true);buttons[q[2]].classList.add("correct");
+  const fb=$("readingFeedback");
+  if(index===q[2]){readingScore++;button.classList.add("correct");fb.className="feedback show good";fb.innerHTML=`<strong>✅ Correct.</strong> ${q[3]}`;}
+  else{button.classList.add("wrong");fb.className="feedback show bad";fb.innerHTML=`<strong>❌ Not quite.</strong> ${q[3]}`;
+    const data={activityId:"logistics-english-interactive",activityTitle:"Logistics English Interactive",questionId:`reading-${currentReading.level}-${readingIndex}`,prompt:q[0],selectedAnswer:q[1][index],correctAnswer:q[1][q[2]],category:`${currentReading.level} Reading`};
+    if(window.LCEActivityTracker?.wrong)window.LCEActivityTracker.wrong(data);else window.LCEMistakes?.record?.({...data,isCorrect:false});
+  }
+  $("readingNext").textContent=readingIndex===currentReading.questions.length-1?`Finish · ${readingScore}/${currentReading.questions.length}`:"Next Question →";
+  $("readingNext").classList.remove("hidden");
+}
+$("readingNext").addEventListener("click",()=>{
+  if(readingIndex<currentReading.questions.length-1){readingIndex++;renderReadingQuestion()}
+  else{
+    $("readingQuestion").textContent=`Reading complete! Score: ${readingScore}/${currentReading.questions.length}`;
+    $("readingAnswers").innerHTML="";
+    $("readingFeedback").className="feedback show good";
+    $("readingFeedback").textContent="✅ Great work. Choose New Reading to practice another logistics text.";
+    $("readingNext").classList.add("hidden");
+  }
+});
+$("newReading").addEventListener("click",startReading);
+$("readingLevel").addEventListener("change",startReading);
+
+function renderScenarios(){
+  const root=$("scenarioList");
+  root.innerHTML=SCENARIOS.map((s,i)=>`
+    <div class="scenario">
+      <h3>${i+1}. ${s[0]}</h3>
+      <p>${s[1]}</p>
+      <div class="answers" data-scenario="${i}">
+        ${s[2].map((o,j)=>`<button class="answer" type="button" data-choice="${j}">${o}</button>`).join("")}
+      </div>
+      <div class="feedback" id="scenarioFeedback${i}"></div>
+    </div>`).join("");
+
+  root.querySelectorAll("[data-scenario]").forEach(group=>{
+    const i=Number(group.dataset.scenario),s=SCENARIOS[i];
+    group.querySelectorAll(".answer").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const choice=Number(btn.dataset.choice),all=[...group.querySelectorAll(".answer")];
+        all.forEach(b=>b.disabled=true);all[s[3]].classList.add("correct");
+        const fb=$(`scenarioFeedback${i}`);
+        if(choice===s[3]){btn.classList.add("correct");fb.className="feedback show good";fb.textContent="✅ Good professional logistics English.";}
+        else{btn.classList.add("wrong");fb.className="feedback show bad";fb.textContent="❌ Choose the response that is specific, professional, and operationally clear.";}
+      });
+    });
+  });
+}
+
+renderTerms();
+renderScenarios();
+</script>
+
+<script src="vocabulary-highlighter.js?v=20260826-9"></script>
+</body>
+</html>

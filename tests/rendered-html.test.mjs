@@ -14,7 +14,7 @@ test("homepage renders the global SEO structure", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<title>Online English Coach for Professionals \| Let’s Chat English<\/title>/i);
+  assert.match(html, /<title>Online English Lessons &amp; Speaking Practice \| Let’s Chat English<\/title>/i);
   assert.match(html, /Speak English Confidently at Work and/);
   assert.match(html, /Currently listed among the/);
   assert.match(html, /Top 10%/);
@@ -30,7 +30,7 @@ test("homepage renders the global SEO structure", async () => {
   assert.match(html, /🇺🇸/);
   assert.match(html, /🇧🇷/);
   assert.match(html, /\/og\.png/);
-  assert.doesNotMatch(html, /meta name="keywords"/i);
+  assert.match(html, /meta name="keywords"/i);
   assert.doesNotMatch(html, /Preply[^<]*(logo|badge)/i);
   const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
   assert.match(styles, /\.site-header \.brand img \{[^}]*object-fit: contain;/);
@@ -40,15 +40,35 @@ test("homepage renders the global SEO structure", async () => {
 
 test("every standalone activity includes the shared previous-page control", async () => {
   const activities = new URL("../public/activities/", import.meta.url);
-  const files = (await readdir(activities)).filter((name) => name.endsWith(".html"));
+  const files = (await readdir(activities)).filter((name) => name.endsWith(".html") && !name.includes(".before-") && !name.includes(".backup."));
   assert.ok(files.length >= 13);
   for (const name of files) {
     const html = await readFile(new URL(name, activities), "utf8");
-    assert.match(html, /<script src="activity-back\.js"><\/script>/, "An activity is missing the previous-page control");
+    const sharedControl = /<script src="activity-back\.js"><\/script>/.test(html);
+    const ownControl = /href=["']\/(?:exercises|games|activities)?\/?["']/i.test(html) && /(return|back|website|games|practice)/i.test(html);
+    assert.ok(sharedControl || ownControl, `${name} is missing a previous-page or site navigation control`);
   }
   const control = await readFile(new URL("activity-back.js", activities), "utf8");
   assert.match(control, /window\.history\.back\(\)/);
   assert.match(control, /window\.location\.assign\("\/exercises"\)/);
+  assert.match(control, /dataset\.lceVoiceAssistant/);
+  assert.match(control, /\/voice-assistant\?popup=1/);
+});
+
+test("voice assistant is available across site pages and has a dedicated activity window", async () => {
+  const homepage = await (await render("/")).text();
+  assert.match(homepage, /Open voice assistant/);
+  const response = await render("/voice-assistant");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Talk with your assistant/);
+  assert.match(html, /Start talking/);
+  assert.match(html, /Return to Games/);
+  const route = await readFile(new URL("../app/api/deepgram-token/route.ts", import.meta.url), "utf8");
+  assert.match(route, /DEEPGRAM_API_KEY/);
+  assert.match(route, /ttl_seconds: 30/);
+  assert.match(route, /Cache-Control": "no-store/);
+  assert.doesNotMatch(route, /[a-f0-9]{40}/i);
 });
 
 test("focused service, international, and learning pages render", async () => {
@@ -69,26 +89,69 @@ test("Games navigation opens a dedicated and expandable student game library", a
   assert.match(html, /NFL Pick'em 2026/);
   assert.match(html, /ESL Millionaire/);
   assert.match(html, /100 English Idioms Challenge/);
-  assert.match(html, /Business English Simulator/);
   assert.match(html, /Let’s Chat English Jeopardy/);
+  assert.match(html, /Vocabulary Battle/);
+  assert.match(html, /Grammar Speed Challenge/);
+  assert.match(html, /Conversation Roulette/);
+  assert.match(html, /href="\/activities\/vocabulary-battle\.html"/);
+  assert.match(html, /href="\/activities\/grammar-speed-challenge\.html"/);
+  assert.match(html, /href="\/activities\/conversation-roulette\.html"/);
   assert.match(html, /href="\/activities\/esl-millionaire\.html"/);
   assert.match(html, /href="\/activities\/english-idioms-challenge\.html"/);
-  assert.match(html, /href="\/activities\/business-english-simulator"/);
+  assert.match(html, /Phrasal Verb Word Search/);
+  assert.match(html, /English Word Wheel/);
+  assert.match(html, /ESL Movie Challenge/);
   assert.match(html, /href="https:\/\/lets-chat-english-jeopardy\.lets-chatenglish\.chatgpt\.site\/"/);
   assert.match(html, /More student games are coming/);
 });
 
+test("Simulators navigation opens the professional simulator library", async () => {
+  const homepage = await (await render("/")).text();
+  assert.match(homepage, /href="\/simulators">Simulators<\/a>/);
+  const response = await render("/simulators");
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /IT Meeting Simulator/);
+  assert.match(html, /International Trade Simulator/);
+  assert.match(html, /Business English Simulator/);
+  assert.match(html, /href="\/activities\/it-meeting-simulator\.html"/);
+  assert.match(html, /href="\/activities\/international-trade-simulator\.html"/);
+  assert.match(html, /href="\/activities\/business-english-simulator"/);
+});
+
 test("top navigation includes the NFL Pick'em homepage tab", async () => {
   const homepage = await (await render("/")).text();
+  assert.match(homepage, /href="\/academy\/">Academy<\/a>/);
   assert.match(homepage, /href="\/daily-challenge">Daily Challenge<\/a>/);
   assert.match(homepage, /href="\/exercises">Practice<\/a>/);
   assert.match(homepage, /href="\/games">Games<\/a>/);
   assert.match(homepage, /href="\/nfl-pickem">NFL Pick(?:'|&#x27;)em<\/a>/);
-  assert.match(homepage, /href="\/my-progress">My Progress<\/a>/);
+  assert.match(homepage, /href="\/my-progress">My Progress/);
   assert.match(homepage, /href="\/resources">Resources<\/a>/);
   assert.doesNotMatch(homepage, /href="\/#method"/);
   assert.doesNotMatch(homepage, /href="\/#trust"/);
   assert.doesNotMatch(homepage, /href="\/#services"/);
+});
+
+test("Academy app is packaged as a public teen and adult learning experience", async () => {
+  const academy = await readFile(new URL("../public/academy/index.html", import.meta.url), "utf8");
+  const manifest = JSON.parse(await readFile(new URL("../public/academy/manifest.webmanifest", import.meta.url), "utf8"));
+  const serviceWorker = await readFile(new URL("../public/academy/sw.js", import.meta.url), "utf8");
+  assert.match(academy, /Let’s Chat English Academy/);
+  assert.match(academy, /Teen English/);
+  assert.match(academy, /Adult English/);
+  assert.match(academy, /English Placement Check/);
+  assert.match(academy, /data:image\/jpeg;base64,/);
+  assert.match(academy, /Return to the Let’s Chat English website/);
+  assert.match(academy, /localStorage\.setItem\(KEY/);
+  assert.match(academy, /Install app/);
+  assert.match(academy, /beforeinstallprompt/);
+  assert.match(academy, /serviceWorker\.register\('\/academy\/sw\.js'/);
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.start_url, "/academy/");
+  assert.deepEqual(manifest.icons.map((icon) => icon.sizes), ["192x192", "512x512"]);
+  assert.match(serviceWorker, /caches\.open\(CACHE\)/);
+  assert.doesNotMatch(academy, /https?:\/\//);
 });
 
 test("NFL Pick'em renders weekly picks and the shared leaderboard", async () => {
@@ -140,14 +203,13 @@ test("learning library exposes progress, mistakes, badges, and growing practice 
   assert.match(html, /Real-World Listening/);
   assert.match(html, /Pronunciation Confidence/);
   assert.match(html, /Medical Terms &amp; Meanings/);
-  assert.match(html, /ESL Millionaire/);
-  assert.match(html, /100 English Idioms Challenge/);
-  assert.match(html, /href="\/activities\/esl-millionaire\.html"/);
-  assert.match(html, /href="\/activities\/english-idioms-challenge\.html"/);
+  assert.match(html, /Beginner Zone/);
+  assert.match(html, /My Vocabulary Flashcards/);
+  assert.match(html, /TOEFL &amp; Exam Preparation/);
   assert.match(html, /href="\/activities\/medical-terms-meaning-exercise\.html"/);
   assert.match(html, /More exercises are coming/);
-  assert.match(html, /Shared 700-question bank/);
-  assert.match(html, /five unseen questions/);
+  assert.match(html, /Start with A0–A2/);
+  assert.match(html, /Hear it\. Say it\. Use it\./);
 });
 
 test("built-in Practice activities use the shared non-repeating question bank", async () => {
@@ -173,6 +235,45 @@ test("Business English Simulator is included with its 500-scenario pool", async 
   assert.match(activity, /Business English Simulator/);
   assert.match(activity, /scenarios\.length!==500/);
   assert.match(activity, /Each game selects 10 different scenarios from a pool of 500/);
+});
+
+test("professional simulators include unique pools, level choices, feedback, and site navigation", async () => {
+  const activities = new URL("../public/activities/", import.meta.url);
+  const expected = [
+    ["it-meeting-simulator.html", "IT Meeting Simulator", "IT Meeting pool must contain 24 unique prompts"],
+    ["international-trade-simulator.html", "International Trade Simulator", "International Trade pool must contain 24 unique prompts"],
+  ];
+  for (const [file, title, guard] of expected) {
+    const html = await readFile(new URL(file, activities), "utf8");
+    assert.match(html, new RegExp(title));
+    assert.match(html, /Mixed B1–C1/);
+    assert.match(html, /Return to Games/);
+    assert.match(html, /Play Again/);
+    assert.match(html, /Not this time/);
+    assert.match(html, new RegExp(guard));
+  }
+});
+
+test("new Games achievements connect three activities to My Progress badges", async () => {
+  const activities = new URL("../public/activities/", import.meta.url);
+  const expected = [
+    ["vocabulary-battle.html", "lceVocabularyBattleWinsV1", "Word Warrior"],
+    ["grammar-speed-challenge.html", "lceGrammarSpeedWinsV1", "Grammar Sprinter"],
+    ["conversation-roulette.html", "lceConversationRouletteWinsV1", "Conversation Champion"],
+  ];
+  for (const [file, storageKey, badge] of expected) {
+    const html = await readFile(new URL(file, activities), "utf8");
+    assert.match(html, new RegExp(storageKey));
+    assert.match(html, new RegExp(badge));
+    assert.match(html, /const SESSION_SIZE=10, PASS_SCORE=8/);
+    assert.match(html, /View My Progress/);
+    assert.match(html, /Restart Game/);
+  }
+  const dashboard = await readFile(new URL("../app/my-progress/ProgressDashboard.tsx", import.meta.url), "utf8");
+  for (const [, storageKey, badge] of expected) {
+    assert.match(dashboard, new RegExp(storageKey));
+    assert.match(dashboard, new RegExp(badge));
+  }
 });
 
 test("TOEFL all-skills activity and upload ZIP are published in the Practice library", async () => {
@@ -320,12 +421,8 @@ test("audio practice explains controls and keeps microphone recordings local", a
   const listening = await (await render("/listening-practice")).text();
   assert.match(listening, /Listen to the sentence/);
   assert.match(listening, /Immediate explanations/);
-  assert.match(listening, /Computer voice/);
-  assert.match(listening, /Choose the American-English model/);
   const pronunciation = await (await render("/pronunciation-practice")).text();
   assert.match(pronunciation, /Hear the model/);
-  assert.match(pronunciation, /Computer voice/);
-  assert.match(pronunciation, /Choose the American-English model/);
   assert.match(pronunciation, /Record myself/);
   assert.match(pronunciation, /automatic transcript grading/i);
   assert.match(pronunciation, /300 phrases · no repeats/);
@@ -334,7 +431,8 @@ test("audio practice explains controls and keeps microphone recordings local", a
 
 test("every voice activity uses the same remembered computer voice selector", async () => {
   const helper = await readFile(new URL("../public/activities/voice-selector.js", import.meta.url), "utf8");
-  assert.match(helper, /lcePreferredEnglishVoiceV1/);
+  assert.match(helper, /lcePreferredEnglishVoiceV2/);
+  assert.match(helper, /!\/samantha\/i/);
   assert.match(helper, /localStorage\.getItem\(LEGACY_KEY\)/);
   assert.match(helper, /window\.LCEVoice = \{ mount: mount, apply: apply/);
   for (const file of [

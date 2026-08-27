@@ -394,18 +394,10 @@
 
   <script src="mistake-store.js"></script>
   <script>
-    const questions = [
-      { sentence: "I always ___ my homework after dinner.", answer: "do", explanation: "We say “do homework” because homework is a task." },
-      { sentence: "Be careful not to ___ a mistake.", answer: "make", explanation: "We say “make a mistake” when we do something incorrectly." },
-      { sentence: "My dad likes to ___ breakfast on Sundays.", answer: "make", explanation: "We say “make breakfast” because we prepare or create it." },
-      { sentence: "I ___ some exercise three times a week.", answer: "do", explanation: "We say “do some exercise” because exercise is an activity." },
-      { sentence: "Can I ___ a phone call here?", answer: "make", explanation: "The usual expression is “make a phone call.”" },
-      { sentence: "We need to ___ the housework today.", answer: "do", explanation: "We say “do the housework” because it means household tasks." },
-      { sentence: "You must ___ a decision soon.", answer: "make", explanation: "We say “make a decision” when we choose something." },
-      { sentence: "I will ___ my best in the test.", answer: "do", explanation: "“Do my best” means to try as hard as possible." },
-      { sentence: "Please don't ___ so much noise!", answer: "make", explanation: "We say “make noise” because noise is produced or created." },
-      { sentence: "We usually ___ the shopping on Saturday.", answer: "do", explanation: "We say “do the shopping” because shopping is a regular activity." }
-    ];
+    const QUESTION_POOL = [{"sentence": "I need to ___ some research before the meeting.", "answer": "do", "explanation": "We say ‘do research.’"}, {"sentence": "The new policy could ___ a real difference.", "answer": "make", "explanation": "We say ‘make a difference.’"}, {"sentence": "Could you ___ me a favor?", "answer": "do", "explanation": "We say ‘do someone a favor.’"}, {"sentence": "We need to ___ progress before Friday.", "answer": "make", "explanation": "We say ‘make progress.’"}, {"sentence": "She has to ___ a difficult choice.", "answer": "make", "explanation": "We say ‘make a choice.’"}, {"sentence": "I still have to ___ the paperwork.", "answer": "do", "explanation": "We say ‘do paperwork.’"}, {"sentence": "The storm ___ serious damage to the roof.", "answer": "do", "explanation": "We say ‘do damage.’"}, {"sentence": "Let's ___ arrangements for the conference.", "answer": "make", "explanation": "We say ‘make arrangements.’"}, {"sentence": "He always ___ his best under pressure.", "answer": "do", "explanation": "We say ‘do your best.’"}, {"sentence": "We need to ___ a complaint about the service.", "answer": "make", "explanation": "We say ‘make a complaint.’"}, {"sentence": "The company expects to ___ a profit this year.", "answer": "make", "explanation": "We say ‘make a profit.’"}, {"sentence": "I have to ___ overtime tonight.", "answer": "do", "explanation": "We say ‘do overtime.’"}, {"sentence": "Can we ___ an exception in this case?", "answer": "make", "explanation": "We say ‘make an exception.’"}, {"sentence": "She ___ a very good impression in the interview.", "answer": "make", "explanation": "We say ‘make an impression.’"}, {"sentence": "Please ___ the calculations again.", "answer": "do", "explanation": "We say ‘do calculations.’"}, {"sentence": "They ___ business with clients in Asia.", "answer": "do", "explanation": "We say ‘do business.’"}, {"sentence": "I need to ___ an appointment with the dentist.", "answer": "make", "explanation": "We say ‘make an appointment.’"}, {"sentence": "Don't ___ an excuse; just explain what happened.", "answer": "make", "explanation": "We say ‘make an excuse.’"}, {"sentence": "We should ___ a backup before updating the system.", "answer": "make", "explanation": "We say ‘make a backup.’"}, {"sentence": "Who is going to ___ the presentation tomorrow?", "answer": "do", "explanation": "We can say ‘do a presentation’ when performing the task, though ‘give a presentation’ is also common."}, {"sentence": "The team must ___ a decision by noon.", "answer": "make", "explanation": "We say ‘make a decision.’"}, {"sentence": "I have to ___ the dishes before I leave.", "answer": "do", "explanation": "We say ‘do the dishes.’"}, {"sentence": "She ___ a suggestion that saved us time.", "answer": "make", "explanation": "We say ‘make a suggestion.’"}, {"sentence": "The medicine should not ___ any harm.", "answer": "do", "explanation": "We say ‘do harm.’"}, {"sentence": "Could you ___ room for one more chair?", "answer": "make", "explanation": "We say ‘make room.’"}, {"sentence": "I need to ___ some work on the report tonight.", "answer": "do", "explanation": "We say ‘do some work.’"}, {"sentence": "We should ___ plans for the holiday soon.", "answer": "make", "explanation": "We say ‘make plans.’"}, {"sentence": "He ___ a promise and kept it.", "answer": "make", "explanation": "We say ‘make a promise.’"}, {"sentence": "I usually ___ the shopping on Saturday.", "answer": "do", "explanation": "We say ‘do the shopping.’"}, {"sentence": "She needs to ___ her hair before the event.", "answer": "do", "explanation": "We say ‘do your hair.’"}, {"sentence": "Please don't ___ a scene in front of the client.", "answer": "make", "explanation": "We say ‘make a scene.’"}, {"sentence": "They ___ a loss during the first quarter.", "answer": "make", "explanation": "We say ‘make a loss.’"}, {"sentence": "We have to ___ something about this problem.", "answer": "do", "explanation": "We say ‘do something about a problem.’"}, {"sentence": "Can you ___ a reservation for six people?", "answer": "make", "explanation": "We say ‘make a reservation.’"}, {"sentence": "The engineer will ___ some tests this afternoon.", "answer": "do", "explanation": "We say ‘do tests’ in general English; ‘run tests’ is also common."}, {"sentence": "He tried to ___ an effort to listen more carefully.", "answer": "make", "explanation": "We say ‘make an effort.’"}, {"sentence": "I need to ___ the laundry tonight.", "answer": "do", "explanation": "We say ‘do the laundry.’"}, {"sentence": "She ___ a point of thanking everyone personally.", "answer": "make", "explanation": "We say ‘make a point of doing something.’"}, {"sentence": "Let's ___ a list before we go shopping.", "answer": "make", "explanation": "We say ‘make a list.’"}, {"sentence": "You should ___ your duty even when it's difficult.", "answer": "do", "explanation": "We say ‘do your duty.’"}, {"sentence": "He ___ a discovery while reviewing the old files.", "answer": "make", "explanation": "We say ‘make a discovery.’"}, {"sentence": "We still need to ___ the ironing.", "answer": "do", "explanation": "We say ‘do the ironing.’"}, {"sentence": "Can you ___ a copy of this document for me?", "answer": "make", "explanation": "We say ‘make a copy.’"}, {"sentence": "The charity hopes to ___ good in the community.", "answer": "do", "explanation": "We say ‘do good.’"}, {"sentence": "She ___ an attempt to repair the device herself.", "answer": "make", "explanation": "We say ‘make an attempt.’"}, {"sentence": "I need to ___ some exercise after work.", "answer": "do", "explanation": "We say ‘do exercise.’"}, {"sentence": "The company will ___ changes to the process.", "answer": "make", "explanation": "We say ‘make changes.’"}, {"sentence": "He accidentally ___ a mess in the kitchen.", "answer": "make", "explanation": "We say ‘make a mess.’"}, {"sentence": "We need to ___ more to support new employees.", "answer": "do", "explanation": "We say ‘do more’ when referring generally to actions or effort."}, {"sentence": "She ___ a valuable contribution to the project.", "answer": "make", "explanation": "We say ‘make a contribution.’"}];
+    let questions = [];
+    const SESSION_SIZE = 10;
+    const USED_KEY = "lceMakeDoHardSeenV1";
 
     const sentenceEl = document.getElementById("sentence");
     const questionNumberEl = document.getElementById("questionNumber");
@@ -428,6 +420,17 @@
     function formatSentence(text) {
       const [before, after] = text.split("___");
       return `${before}<span class="blank">?</span>${after}`;
+    }
+
+    function chooseQuestions() {
+      let seen = [];
+      try { seen = JSON.parse(localStorage.getItem(USED_KEY) || "[]"); } catch {}
+      let available = QUESTION_POOL.map((q,i)=>({...q,_id:i})).filter(q=>!seen.includes(q._id));
+      if (available.length < SESSION_SIZE) { seen = []; available = QUESTION_POOL.map((q,i)=>({...q,_id:i})); }
+      available.sort(()=>Math.random()-.5);
+      questions = available.slice(0,SESSION_SIZE);
+      const ids = [...seen, ...questions.map(q=>q._id)];
+      try { localStorage.setItem(USED_KEY, JSON.stringify(ids)); } catch {}
     }
 
     function showQuestion() {
@@ -481,20 +484,20 @@
     function showResults() {
       quizScreen.classList.add("hidden");
       resultScreen.classList.add("show");
-      resultBadge.textContent = `${score}/10`;
+      resultBadge.textContent = `${score}/${questions.length}`;
 
-      if (score === 10) {
+      if (score === questions.length) {
         resultTitle.textContent = "Perfect score!";
         resultMessage.textContent = "Amazing! You know your MAKE and DO expressions very well.";
       } else if (score >= 7) {
         resultTitle.textContent = "Great work!";
-        resultMessage.textContent = `You got ${score} out of 10. You’re getting very confident with MAKE and DO!`;
+        resultMessage.textContent = `You got ${score} out of ${questions.length}. You’re getting very confident with MAKE and DO!`;
       } else if (score >= 4) {
         resultTitle.textContent = "Good effort!";
-        resultMessage.textContent = `You got ${score} out of 10. Review the explanations, then try once more.`;
+        resultMessage.textContent = `You got ${score} out of ${questions.length}. Review the explanations, then try once more.`;
       } else {
         resultTitle.textContent = "Keep practising!";
-        resultMessage.textContent = `You got ${score} out of 10. Every try helps you remember these expressions.`;
+        resultMessage.textContent = `You got ${score} out of ${questions.length}. Every try helps you remember these expressions.`;
       }
 
       document.getElementById("bigRestart").focus({ preventScroll: true });
@@ -511,6 +514,7 @@
     }
 
     function restartQuiz() {
+      chooseQuestions();
       currentQuestion = 0;
       score = 0;
       answered = false;
@@ -536,8 +540,10 @@
       }
     });
 
+    chooseQuestions();
     showQuestion();
   </script>
   <script src="activity-back.js"></script>
+<script src="vocabulary-highlighter.js?v=20260826-4"></script>
 </body>
 </html>

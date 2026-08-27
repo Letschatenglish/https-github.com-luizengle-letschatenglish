@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Reading Lab A1–C2 | Let's Chat English</title>
+<style>
+:root{
+  --navy:#082b67;
+  --red:#e71946;
+  --ink:#172b4d;
+  --muted:#66758d;
+  --line:#d9e2ef;
+  --paper:#ffffff;
+  --soft:#f5f7fb;
+  --cream:#faf7f0;
+  --good:#16794c;
+  --bad:#b42318;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+}
+button,select{font:inherit}
+button{cursor:pointer}
+.shell{
+  width:min(1100px,calc(100% - 28px));
+  margin:0 auto;
+}
+.topbar{
+  padding:20px 0 10px;
+}
+.back{
+  color:var(--navy);
+  font-weight:800;
+  text-decoration:none;
+}
+.hero{
+  padding:32px 0 24px;
+}
+.eyebrow{
+  color:var(--red);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-weight:900;
+  font-size:.82rem;
+}
+h1{
+  margin:8px 0 12px;
+  color:var(--navy);
+  font-size:clamp(2rem,6vw,4rem);
+  line-height:1;
+}
+.hero p{
+  max-width:760px;
+  font-size:1.08rem;
+  line-height:1.6;
+}
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:24px;
+  margin-bottom:24px;
+}
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:16px;
+  align-items:end;
+}
+label{
+  display:block;
+  color:var(--navy);
+  font-weight:800;
+}
+select{
+  width:100%;
+  min-height:48px;
+  margin-top:8px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:white;
+  color:var(--ink);
+}
+.primary,.secondary{
+  min-height:48px;
+  border:0;
+  border-radius:14px;
+  padding:12px 20px;
+  font-weight:900;
+}
+.primary{
+  background:var(--red);
+  color:white;
+}
+.secondary{
+  background:#eaf0f8;
+  color:var(--navy);
+}
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0 0;
+}
+.pill{
+  background:var(--soft);
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:.9rem;
+  font-weight:800;
+}
+.reading-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+.level-badge{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  border-radius:999px;
+  padding:7px 12px;
+  font-weight:900;
+}
+.topic{
+  color:var(--muted);
+  font-weight:800;
+}
+h2{
+  color:var(--navy);
+  font-size:clamp(1.6rem,4vw,2.4rem);
+}
+.passage{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(1.08rem,2.5vw,1.3rem);
+  line-height:1.85;
+  padding:18px 0;
+}
+.passage p{margin:0 0 18px}
+.vocab-tip{
+  background:#eef5ff;
+  border-left:5px solid var(--navy);
+  border-radius:12px;
+  padding:12px 16px;
+  margin:8px 0 20px;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:.95rem;
+}
+.question-card{
+  border-top:1px solid var(--line);
+  padding-top:22px;
+}
+.question-number{
+  color:var(--red);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.question{
+  color:var(--navy);
+  font-size:1.35rem;
+  line-height:1.4;
+  margin:8px 0 18px;
+}
+.answers{
+  display:grid;
+  gap:10px;
+}
+.answer{
+  width:100%;
+  text-align:left;
+  padding:15px 16px;
+  border:2px solid var(--line);
+  border-radius:14px;
+  background:white;
+  color:var(--ink);
+  font-weight:700;
+}
+.answer:hover{border-color:#9eb3d3}
+.answer.correct{
+  border-color:var(--good);
+  background:#ecf8f1;
+}
+.answer.wrong{
+  border-color:var(--bad);
+  background:#fff1f0;
+}
+.answer:disabled{cursor:default}
+.feedback{
+  display:none;
+  margin-top:16px;
+  padding:16px;
+  border-radius:14px;
+  line-height:1.55;
+}
+.feedback.show{display:block}
+.feedback.good{
+  background:#ecf8f1;
+  color:#125c3c;
+}
+.feedback.bad{
+  background:#fff1f0;
+  color:#8b2018;
+}
+.next-row{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:16px;
+}
+.hidden{display:none!important}
+.summary{
+  text-align:center;
+  padding:28px 10px;
+}
+.big-score{
+  color:var(--navy);
+  font-size:clamp(3rem,10vw,6rem);
+  font-weight:900;
+  line-height:1;
+}
+.summary-actions{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+.speaking{
+  margin-top:20px;
+  padding:18px;
+  border-radius:16px;
+  background:#f5f1ff;
+}
+.speaking strong{color:var(--navy)}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:20px 0 40px;
+}
+@media(max-width:700px){
+  .controls{grid-template-columns:1fr}
+  .panel{padding:18px;border-radius:20px}
+  .primary,.secondary{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="topbar">
+    <a class="back" href="/exercises">← Return to Practice</a>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Let's Chat English · Reading Practice</div>
+    <h1>Interactive Reading Lab</h1>
+    <p>
+      Practice reading from <strong>A1 to C2</strong>. Read, answer,
+      learn from feedback, and highlight vocabulary to save new words
+      to your personal flashcards.
+    </p>
+  </section>
+
+  <section class="panel" id="setup">
+    <div class="controls">
+      <label>
+        English level
+        <select id="level">
+          <option value="A1">A1 · Beginner</option>
+          <option value="A2">A2 · Elementary</option>
+          <option value="B1" selected>B1 · Intermediate</option>
+          <option value="B2">B2 · Upper Intermediate</option>
+          <option value="C1">C1 · Advanced</option>
+          <option value="C2">C2 · Proficiency</option>
+        </select>
+      </label>
+
+      <label>
+        Topic
+        <select id="topic">
+          <option value="all">Mixed topics</option>
+          <option value="Everyday Life">Everyday Life</option>
+          <option value="Travel">Travel</option>
+          <option value="Work">Work</option>
+          <option value="Science">Science</option>
+          <option value="Society">Society</option>
+          <option value="Culture">Culture</option>
+        </select>
+      </label>
+
+      <button class="primary" id="start" type="button">
+        Start Reading
+      </button>
+    </div>
+
+    <div class="stats">
+      <span class="pill">📚 A1–C2</span>
+      <span class="pill">🧠 5 questions per reading</span>
+      <span class="pill">➕ Highlight words for flashcards</span>
+      <span class="pill" id="best">🏆 Best: 0%</span>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="activity">
+    <div class="reading-head">
+      <div>
+        <span class="level-badge" id="readingLevel">B1</span>
+        <span class="topic" id="readingTopic"></span>
+      </div>
+      <div class="pill" id="progress">Question 1 of 5</div>
+    </div>
+
+    <h2 id="title"></h2>
+
+    <div class="vocab-tip">
+      💡 <strong>Vocabulary:</strong> highlight a word or phrase to see
+      phonics, pronunciation and meaning. Tap <strong>+</strong> to save it.
+    </div>
+
+    <article class="passage" id="passage"></article>
+
+    <div class="question-card">
+      <div class="question-number" id="questionNumber"></div>
+      <div class="question" id="question"></div>
+      <div class="answers" id="answers"></div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="next-row">
+        <button class="primary hidden" id="next" type="button">
+          Next Question →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden summary" id="summary">
+    <div class="eyebrow">Reading complete</div>
+    <h2 id="summaryTitle">Great work!</h2>
+    <div class="big-score" id="finalScore">0%</div>
+    <p id="summaryText"></p>
+
+    <div class="speaking">
+      <strong>🗣️ Think & Speak:</strong>
+      <span id="speakingPrompt"></span>
+    </div>
+
+    <div class="summary-actions">
+      <button class="primary" id="another" type="button">
+        New Reading
+      </button>
+      <button class="secondary" id="changeLevel" type="button">
+        Change Level
+      </button>
+    </div>
+  </section>
+
+  <footer>Let's Chat English · Reading Lab</footer>
+</div>
+
+<script src="mistake-store.js"></script>
+<script>
+const READINGS = [
+{
+id:"a1-cafe",level:"A1",topic:"Everyday Life",
+title:"A Morning at the Café",
+paragraphs:[
+"Anna works near a small café. Every morning, she goes there before work.",
+"She usually orders coffee and bread. On Fridays, she also buys a piece of chocolate cake.",
+"The café opens at seven o'clock. Anna arrives at seven thirty and stays for about twenty minutes."
+],
+speaking:"What do you usually eat or drink in the morning?",
+questions:[
+{q:"Where does Anna go before work?",a:["A café","A supermarket","A school","A hospital"],c:0,e:"Anna goes to a small café before work."},
+{q:"What does she usually order?",a:["Tea and fruit","Coffee and bread","Juice and cake","Milk and eggs"],c:1,e:"The passage says she usually orders coffee and bread."},
+{q:"What does Anna buy on Fridays?",a:["Chocolate cake","A sandwich","A newspaper","Ice cream"],c:0,e:"On Fridays, she also buys chocolate cake."},
+{q:"What time does the café open?",a:["6:30","7:00","7:30","8:00"],c:1,e:"The café opens at seven o'clock."},
+{q:"How long does Anna usually stay?",a:["Ten minutes","Twenty minutes","One hour","Two hours"],c:1,e:"She stays for about twenty minutes."}
+]},
+{
+id:"a1-bus",level:"A1",topic:"Travel",
+title:"The Bus to the Beach",
+paragraphs:[
+"Leo wants to go to the beach on Saturday. He does not have a car, so he takes the bus.",
+"The bus leaves at nine in the morning. Leo buys his ticket at the station.",
+"He takes a bottle of water, a hat, and a book. The trip takes forty minutes."
+],
+speaking:"What do you take with you when you go to the beach?",
+questions:[
+{q:"Where does Leo want to go?",a:["The beach","The airport","The office","The mountains"],c:0,e:"Leo wants to go to the beach."},
+{q:"Why does he take the bus?",a:["He likes buses","He does not have a car","The beach is closed","His bicycle is broken"],c:1,e:"The passage says Leo does not have a car."},
+{q:"What time does the bus leave?",a:["8:00","8:30","9:00","9:30"],c:2,e:"The bus leaves at nine in the morning."},
+{q:"Where does Leo buy his ticket?",a:["Online","At the beach","At the station","On the street"],c:2,e:"He buys the ticket at the station."},
+{q:"How long is the trip?",a:["20 minutes","30 minutes","40 minutes","60 minutes"],c:2,e:"The trip takes forty minutes."}
+]},
+{
+id:"a2-office",level:"A2",topic:"Work",
+title:"A New Office",
+paragraphs:[
+"Carla started a new job last month. Her office is on the sixth floor of a modern building.",
+"She works with eight other people. Her manager is friendly and often helps new employees.",
+"Carla starts work at nine, but she usually arrives fifteen minutes early. At lunchtime, she eats with two colleagues in a restaurant across the street."
+],
+speaking:"What makes a workplace comfortable for you?",
+questions:[
+{q:"When did Carla start her new job?",a:["Yesterday","Last week","Last month","Last year"],c:2,e:"Carla started the job last month."},
+{q:"Where is her office?",a:["On the first floor","On the sixth floor","Across the street","At home"],c:1,e:"Her office is on the sixth floor."},
+{q:"How many other people work with Carla?",a:["Six","Seven","Eight","Nine"],c:2,e:"She works with eight other people."},
+{q:"What is Carla's manager like?",a:["Unfriendly","Very quiet","Helpful and friendly","Often late"],c:2,e:"The manager is friendly and helps new employees."},
+{q:"Why does Carla arrive before nine?",a:["The text says she usually arrives fifteen minutes early","She must cook lunch","She starts at eight","The building closes"],c:0,e:"Her official start is nine, but she normally arrives early."}
+]},
+{
+id:"a2-trip",level:"A2",topic:"Travel",
+title:"A Weekend in the Mountains",
+paragraphs:[
+"Daniel and his sister planned a short trip to the mountains. They booked a small hotel near a lake.",
+"On Saturday morning, they walked for three hours and took many photos. In the afternoon, it began to rain, so they returned to the hotel.",
+"On Sunday, the weather improved. Before going home, they rented bicycles and rode around the lake."
+],
+speaking:"Do you prefer a beach holiday or a mountain holiday? Why?",
+questions:[
+{q:"Where was their hotel?",a:["Near a lake","In a city center","Beside the ocean","At an airport"],c:0,e:"They booked a hotel near a lake."},
+{q:"What did they do Saturday morning?",a:["Went swimming","Walked for three hours","Rode bicycles","Stayed in the hotel"],c:1,e:"They walked for three hours."},
+{q:"Why did they return to the hotel?",a:["They were hungry","It started raining","The bicycles broke","The lake closed"],c:1,e:"Rain made them return to the hotel."},
+{q:"When did the weather improve?",a:["Friday","Saturday morning","Saturday night","Sunday"],c:3,e:"The passage says the weather improved on Sunday."},
+{q:"What did they do before going home?",a:["Rented bicycles","Bought a car","Climbed a mountain","Visited a museum"],c:0,e:"They rented bicycles and rode around the lake."}
+]},
+{
+id:"b1-remote",level:"B1",topic:"Work",
+title:"The Changing Workday",
+paragraphs:[
+"Many companies now allow employees to work from home for part of the week. Supporters say this gives workers more control over their schedules and reduces commuting time.",
+"However, remote work also creates challenges. Some employees find it harder to separate work from personal life, while others miss informal conversations with colleagues.",
+"For this reason, many organizations are experimenting with hybrid schedules that combine home and office work."
+],
+speaking:"Would you prefer remote, office, or hybrid work? Explain your choice.",
+questions:[
+{q:"What is one advantage of remote work mentioned in the passage?",a:["Longer commutes","More schedule control","More meetings","Less technology"],c:1,e:"Supporters say workers gain more control over their schedules."},
+{q:"What problem do some remote workers experience?",a:["They cannot use computers","They find it difficult to separate work and personal life","They must travel more","They receive no salary"],c:1,e:"The passage specifically mentions difficulty separating work and personal life."},
+{q:"What do some employees miss?",a:["Traffic","Formal reports","Informal conversations with colleagues","Working weekends"],c:2,e:"Some employees miss informal workplace conversations."},
+{q:"What is a hybrid schedule?",a:["Only office work","Only home work","A combination of home and office work","Working without a schedule"],c:2,e:"Hybrid work combines home and office work."},
+{q:"What is the main purpose of the passage?",a:["To argue that offices should close","To describe benefits and challenges of changing work arrangements","To explain how to get a job","To criticize employees"],c:1,e:"The passage presents both advantages and challenges of remote and hybrid work."}
+]},
+{
+id:"b1-food",level:"B1",topic:"Culture",
+title:"Food and Memory",
+paragraphs:[
+"Food can be strongly connected to memory. A familiar smell or taste may remind someone of a childhood home, a family celebration, or a particular person.",
+"Researchers believe this happens partly because the brain processes smell close to areas involved in emotion and memory.",
+"This may explain why traditional dishes are often important to families who move to another country. Preparing familiar food can create a sense of connection with home."
+],
+speaking:"Is there a food that reminds you of a person or place?",
+questions:[
+{q:"What can a familiar smell or taste do?",a:["Erase memories","Create new languages","Remind someone of past experiences","Make food cheaper"],c:2,e:"Familiar tastes and smells can bring back memories."},
+{q:"Why may smell have a strong connection to memory?",a:["The brain processes smell near areas related to emotion and memory","Smell is always pleasant","People eat every day","Memory is located in the nose"],c:0,e:"The passage explains the neurological proximity of smell, emotion and memory processing."},
+{q:"Why can traditional food matter to people living abroad?",a:["It is always cheaper","It connects them with home","It requires no cooking","It prevents travel"],c:1,e:"Familiar dishes can create a sense of connection with home."},
+{q:"What does 'traditional dishes' mean here?",a:["Old plates","Foods connected with a culture or family tradition","Restaurant furniture","Meals that are unhealthy"],c:1,e:"Here, dishes means prepared foods associated with tradition."},
+{q:"Which statement best summarizes the passage?",a:["Memory has no relationship with food","Food can trigger memories and cultural connection","People should avoid traditional food","Smell is more important than taste"],c:1,e:"The central idea is the link between food, memory and belonging."}
+]},
+{
+id:"b2-cities",level:"B2",topic:"Society",
+title:"Why Walkable Cities Matter",
+paragraphs:[
+"Urban planners increasingly argue that neighborhoods should be designed so residents can reach shops, schools, parks, and public transportation without relying on a car.",
+"Supporters of walkable development point to several possible benefits, including increased physical activity, stronger local businesses, and reduced traffic congestion.",
+"Critics, however, warn that popular walkable neighborhoods can become expensive. Without careful housing policy, improvements intended to benefit residents may contribute to displacement.",
+"The debate therefore involves more than transportation. It also raises questions about affordability, access, and who ultimately benefits from urban investment."
+],
+speaking:"What would make your neighborhood easier to walk around?",
+questions:[
+{q:"What do supporters associate with walkable neighborhoods?",a:["More traffic congestion","Less local business","More physical activity","Longer car journeys"],c:2,e:"Increased physical activity is one of the benefits mentioned."},
+{q:"What concern do critics raise?",a:["Walkable areas may become expensive","Parks may disappear completely","Schools may close","Public transport becomes impossible"],c:0,e:"Critics warn that desirable walkable neighborhoods may become unaffordable."},
+{q:"What does 'displacement' most likely mean in this context?",a:["Residents being forced to leave because they can no longer afford the area","Moving a bus stop","Changing a street name","Building a park"],c:0,e:"Here, displacement refers to residents being priced out of their neighborhood."},
+{q:"Why does the author say the debate is about more than transportation?",a:["Cars are not mentioned","Urban changes also affect affordability and access","Walking is illegal in some cities","Transportation has no social effects"],c:1,e:"The final paragraph broadens the issue to affordability, access and distribution of benefits."},
+{q:"What is the author's overall approach?",a:["Entirely supportive","Entirely opposed","Balanced, presenting benefits and risks","Unrelated to city planning"],c:2,e:"The passage presents both potential advantages and potential social costs."}
+]},
+{
+id:"b2-sleep",level:"B2",topic:"Science",
+title:"Sleep Is Not Lost Time",
+paragraphs:[
+"People sometimes treat sleep as time that could be used more productively. Yet research increasingly suggests that sleep is an active biological process essential to learning, emotional regulation, and physical health.",
+"During sleep, the brain appears to strengthen some newly formed memories while reducing the importance of irrelevant information. Sleep deprivation can therefore affect both attention and decision-making.",
+"The irony is that sacrificing sleep to gain extra working hours may ultimately reduce the quality of the work produced."
+],
+speaking:"What habits help you sleep well?",
+questions:[
+{q:"What mistaken assumption does the passage discuss?",a:["Sleep is an active process","Sleep is wasted time that could be used for productivity","Memories change during sleep","Decision-making requires attention"],c:1,e:"The opening contrasts the idea of sleep as lost productive time with research evidence."},
+{q:"What may happen to memories during sleep?",a:["All memories disappear","Some new memories are strengthened","Only childhood memories remain","Memory stops functioning"],c:1,e:"The brain appears to strengthen some newly formed memories."},
+{q:"How can lack of sleep affect people?",a:["It improves decision-making","It may harm attention and decision-making","It eliminates stress permanently","It guarantees productivity"],c:1,e:"Sleep deprivation can affect attention and decisions."},
+{q:"What is the 'irony' in the final sentence?",a:["Sleeping longer always means working longer","Trying to gain work time by sleeping less may make work worse","People cannot work at night","Research requires sleep"],c:1,e:"The attempted productivity gain can produce the opposite result."},
+{q:"Which title best captures the author's argument?",a:["How to Eliminate Sleep","Sleep Supports Effective Performance","Why Memory Is Unimportant","The History of Working Hours"],c:1,e:"The passage argues that sleep supports cognition and productivity."}
+]},
+{
+id:"c1-ai",level:"C1",topic:"Science",
+title:"When Automation Changes the Task",
+paragraphs:[
+"Discussions of automation often assume a simple choice between human labor and machines. In practice, technological change frequently reorganizes work rather than eliminating it outright.",
+"When software takes over routine components of a job, the remaining human responsibilities may become more complex. Employees may need to interpret unusual cases, communicate decisions, or supervise automated systems whose errors are difficult to predict.",
+"This creates a paradox: as systems become more capable, the human role can become less frequent but more demanding. Organizations that focus only on reducing headcount may therefore underestimate the importance of training the people who remain."
+],
+speaking:"Which human skills become more important as automation improves?",
+questions:[
+{q:"What assumption does the author challenge?",a:["All technology is unreliable","Automation simply replaces human labor","Humans never make errors","Training is unnecessary"],c:1,e:"The author rejects the simple human-versus-machine framing."},
+{q:"How may automation change the remaining human work?",a:["It may become more complex","It always becomes easier","It disappears immediately","It becomes purely physical"],c:0,e:"Routine components may disappear while unusual or interpretive tasks remain."},
+{q:"What is the paradox described?",a:["Machines become cheaper but slower","Humans work more often on simpler tasks","Human intervention may be less frequent but more demanding","Automation requires no supervision"],c:2,e:"Greater automation can reduce frequency of human involvement while increasing difficulty."},
+{q:"What risk do organizations face if they focus only on reducing staff?",a:["They may overinvest in training","They may underestimate the need to train remaining workers","They will stop using technology","They will increase routine tasks"],c:1,e:"The author explicitly warns that training may be undervalued."},
+{q:"What is implied about effective automation strategy?",a:["It should include workforce development","It should remove all employees","It should avoid complex software","It should focus only on equipment prices"],c:0,e:"The argument implies that technology investment should be paired with human capability development."}
+]},
+{
+id:"c1-language",level:"C1",topic:"Culture",
+title:"The Social Meaning of Accent",
+paragraphs:[
+"An accent is often described merely as a pattern of pronunciation, but listeners may attach social meanings to it almost immediately. They may infer where a speaker comes from, what communities they belong to, or even how competent they are.",
+"Such judgments are not reliable measures of ability. Nevertheless, they can influence hiring, education, and everyday interaction.",
+"For language learners, this creates an important distinction between intelligibility and imitation. Clear communication may require pronunciation work, but it does not require erasing every feature of a speaker's linguistic background.",
+"A productive goal is therefore not accentlessness, an unrealistic concept, but flexible speech that listeners can understand without unnecessary effort."
+],
+speaking:"Should language learners try to remove their accent completely? Why or why not?",
+questions:[
+{q:"What does the author argue listeners often do?",a:["Ignore accents completely","Attach social meanings to accents","Accurately measure intelligence through pronunciation","Refuse to communicate"],c:1,e:"Listeners may quickly associate accents with social characteristics."},
+{q:"Why are these judgments problematic?",a:["They are always positive","They are unreliable measures of actual ability","They only occur in schools","They improve communication"],c:1,e:"The author explicitly says accent-based judgments do not reliably measure ability."},
+{q:"What distinction is important for language learners?",a:["Grammar versus vocabulary","Intelligibility versus imitation","Reading versus writing","Formal versus informal clothes"],c:1,e:"The passage distinguishes being understandable from copying another accent."},
+{q:"What does the author mean by 'accentlessness'?",a:["Speaking silently","Having no recognizable pronunciation pattern at all","Learning several languages","Using formal vocabulary"],c:1,e:"The term refers to the unrealistic idea of speech without any accent."},
+{q:"Which goal does the author favor?",a:["Perfect imitation of one native accent","Avoiding spoken communication","Flexible, easily understood speech","Ignoring pronunciation completely"],c:2,e:"The conclusion recommends flexible and intelligible speech."}
+]},
+{
+id:"c2-certainty",level:"C2",topic:"Society",
+title:"The Attraction of Certainty",
+paragraphs:[
+"Public debates frequently reward confidence more visibly than caution. A speaker who offers an uncomplicated explanation may appear more persuasive than one who acknowledges uncertainty, competing evidence, or the limits of available data.",
+"Yet intellectual caution should not be confused with indecision. In complex domains, uncertainty can itself be information: it indicates where evidence is incomplete, where assumptions are doing hidden work, and where conclusions remain vulnerable to revision.",
+"The difficulty is rhetorical. Nuance consumes time and attention, while certainty is easily compressed into slogans. Consequently, institutions that wish to communicate responsibly face a double obligation: they must preserve complexity without allowing complexity to become an excuse for obscurity.",
+"The strongest communication, then, may be neither absolute certainty nor endless qualification, but calibrated confidence: claims expressed with a degree of firmness proportionate to the evidence supporting them."
+],
+speaking:"When does confidence make communication stronger, and when can it become dangerous?",
+questions:[
+{q:"What contrast structures the opening paragraph?",a:["Written and spoken language","Confidence and acknowledged uncertainty","Science and art","Public and private institutions"],c:1,e:"The opening contrasts confident simplicity with cautious acknowledgment of uncertainty."},
+{q:"Why does the author call uncertainty 'information'?",a:["It reveals limits, assumptions, and areas open to revision","It proves every claim is false","It removes the need for evidence","It makes communication shorter"],c:0,e:"Uncertainty identifies where knowledge is incomplete or conclusions remain conditional."},
+{q:"What rhetorical disadvantage does nuance face?",a:["It is always inaccurate","It requires more time and attention than simple certainty","It cannot be expressed in language","It is prohibited in public debate"],c:1,e:"The passage argues that nuance is harder to compress and communicate."},
+{q:"What is the 'double obligation' of responsible institutions?",a:["Speak confidently and avoid evidence","Preserve complexity while remaining clear","Use slogans and eliminate uncertainty","Publish only technical information"],c:1,e:"Institutions must retain necessary complexity without becoming obscure."},
+{q:"What does 'calibrated confidence' mean?",a:["Confidence unrelated to evidence","Claims whose firmness matches the strength of evidence","Avoiding all conclusions","Speaking with maximum certainty"],c:1,e:"The final sentence defines it as confidence proportionate to evidential support."}
+]},
+{
+id:"c2-innovation",level:"C2",topic:"Work",
+title:"The Efficiency Trap",
+paragraphs:[
+"Efficiency is usually treated as an unquestioned virtue in organizational life. Processes are streamlined, spare capacity is removed, and employees are encouraged to minimize anything that appears redundant.",
+"This logic is compelling when conditions are stable. Yet systems optimized too narrowly for efficiency can become fragile because the very resources labeled unnecessary often provide resilience when circumstances change.",
+"A team with no unused capacity may perform impressively during ordinary periods but struggle when a colleague becomes ill, demand suddenly increases, or an unexpected problem requires sustained attention.",
+"The issue is therefore not whether efficiency is desirable, but whether organizations recognize the cost of pursuing it without margin. Redundancy can look wasteful from the perspective of a spreadsheet while functioning as insurance from the perspective of a system."
+],
+speaking:"Where is a little 'extra capacity' useful in work or everyday life?",
+questions:[
+{q:"What assumption does the passage question?",a:["Efficiency is always beneficial without trade-offs","Employees need training","Organizations use spreadsheets","Demand sometimes changes"],c:0,e:"The passage challenges the idea that maximum efficiency is automatically desirable."},
+{q:"Why can highly optimized systems become fragile?",a:["They always cost more","They may remove resources needed to handle unexpected events","Employees stop working","They contain too much spare capacity"],c:1,e:"Resources considered redundant may provide resilience during disruption."},
+{q:"What function can redundancy serve?",a:["Pure waste","Insurance against changing conditions","A guarantee of profit","A substitute for management"],c:1,e:"The author explicitly compares redundancy to insurance."},
+{q:"What does 'without margin' mean in context?",a:["Without enough spare capacity or flexibility","Without accounting software","Without profit","Without employees"],c:0,e:"Margin here means room or capacity beyond immediate routine requirements."},
+{q:"What is the author's central claim?",a:["Organizations should reject efficiency","Efficiency must be balanced with resilience","All spare capacity is productive","Unexpected events can always be predicted"],c:1,e:"The argument is for balancing efficient operation with capacity to absorb disruption."}
+]}
+];
+
+const USED_KEY="lceReadingLabUsedV1";
+const BEST_KEY="lceReadingLabBestV1";
+
+const $=id=>document.getElementById(id);
+
+let current=null;
+let questionIndex=0;
+let score=0;
+let answered=false;
+
+function readUsed(){
+  try{
+    const value=JSON.parse(localStorage.getItem(USED_KEY)||"{}");
+    return value && typeof value==="object" ? value : {};
+  }catch{
+    return {};
+  }
+}
+
+function saveUsed(data){
+  try{localStorage.setItem(USED_KEY,JSON.stringify(data));}catch{}
+}
+
+function bestScore(){
+  return Number(localStorage.getItem(BEST_KEY)||0);
+}
+
+function updateBest(){
+  $("best").textContent=`🏆 Best: ${bestScore()}%`;
+}
+
+function filtered(){
+  const level=$("level").value;
+  const topic=$("topic").value;
+  return READINGS.filter(r=>
+    r.level===level &&
+    (topic==="all" || r.topic===topic)
+  );
+}
+
+function chooseReading(){
+  let pool=filtered();
+
+  if(!pool.length){
+    $("topic").value="all";
+    pool=filtered();
+  }
+
+  const used=readUsed();
+  const key=$("level").value+"|"+$("topic").value;
+  let usedIds=Array.isArray(used[key]) ? used[key] : [];
+
+  let available=pool.filter(r=>!usedIds.includes(r.id));
+
+  if(!available.length){
+    usedIds=[];
+    available=[...pool];
+  }
+
+  current=available[Math.floor(Math.random()*available.length)];
+
+  usedIds.push(current.id);
+  used[key]=usedIds;
+  saveUsed(used);
+}
+
+function startReading(){
+  chooseReading();
+  questionIndex=0;
+  score=0;
+  answered=false;
+
+  $("setup").classList.add("hidden");
+  $("summary").classList.add("hidden");
+  $("activity").classList.remove("hidden");
+
+  $("readingLevel").textContent=current.level;
+  $("readingTopic").textContent=" · "+current.topic;
+  $("title").textContent=current.title;
+  $("passage").innerHTML=current.paragraphs.map(p=>`<p>${p}</p>`).join("");
+
+  renderQuestion();
+  window.scrollTo({top:$("activity").offsetTop-15,behavior:"smooth"});
+}
+
+function renderQuestion(){
+  answered=false;
+  const q=current.questions[questionIndex];
+
+  $("progress").textContent=`Question ${questionIndex+1} of ${current.questions.length}`;
+  $("questionNumber").textContent=`Question ${questionIndex+1}`;
+  $("question").textContent=q.q;
+  $("feedback").className="feedback";
+  $("feedback").textContent="";
+  $("next").classList.add("hidden");
+
+  const answers=$("answers");
+  answers.innerHTML="";
+
+  q.a.forEach((text,index)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="answer";
+    button.textContent=text;
+    button.addEventListener("click",()=>answer(index,button));
+    answers.appendChild(button);
+  });
+}
+
+function mistakePayload(q,index){
+  return {
+    activityId:"reading-lab-a1-c2",
+    activityTitle:"Interactive Reading Lab A1–C2",
+    questionId:current.id+"-q"+questionIndex,
+    prompt:q.q,
+    selectedAnswer:q.a[index],
+    correctAnswer:q.a[q.c],
+    category:current.level+" Reading"
+  };
+}
+
+function trackWrong(q,index){
+  const data=mistakePayload(q,index);
+
+  if(window.LCEActivityTracker?.wrong){
+    window.LCEActivityTracker.wrong(data);
+  }else if(window.LCEMistakes?.record){
+    window.LCEMistakes.record({...data,isCorrect:false});
+  }
+}
+
+function trackCorrect(q){
+  const data={
+    ...mistakePayload(q,q.c),
+    selectedAnswer:q.a[q.c]
+  };
+
+  if(window.LCEActivityTracker?.correct){
+    window.LCEActivityTracker.correct(data);
+  }
+}
+
+function answer(index,button){
+  if(answered)return;
+  answered=true;
+
+  const q=current.questions[questionIndex];
+  const buttons=[...document.querySelectorAll(".answer")];
+
+  buttons.forEach(b=>b.disabled=true);
+  buttons[q.c].classList.add("correct");
+
+  const feedback=$("feedback");
+
+  if(index===q.c){
+    score++;
+    button.classList.add("correct");
+    feedback.className="feedback show good";
+    feedback.innerHTML=`<strong>✅ Correct.</strong> ${q.e}`;
+    trackCorrect(q);
+  }else{
+    button.classList.add("wrong");
+    feedback.className="feedback show bad";
+    feedback.innerHTML=`<strong>❌ Not quite.</strong> ${q.e}`;
+    trackWrong(q,index);
+  }
+
+  $("next").textContent=
+    questionIndex===current.questions.length-1
+      ? "See Results →"
+      : "Next Question →";
+
+  $("next").classList.remove("hidden");
+}
+
+function nextQuestion(){
+  if(questionIndex<current.questions.length-1){
+    questionIndex++;
+    renderQuestion();
+    $("question").scrollIntoView({behavior:"smooth",block:"center"});
+  }else{
+    finish();
+  }
+}
+
+function finish(){
+  $("activity").classList.add("hidden");
+  $("summary").classList.remove("hidden");
+
+  const percent=Math.round((score/current.questions.length)*100);
+  const oldBest=bestScore();
+
+  if(percent>oldBest){
+    localStorage.setItem(BEST_KEY,String(percent));
+  }
+
+  $("finalScore").textContent=percent+"%";
+
+  $("summaryTitle").textContent=
+    percent===100 ? "Perfect reading!" :
+    percent>=80 ? "Excellent work!" :
+    percent>=60 ? "Good progress!" :
+    "Keep practicing!";
+
+  $("summaryText").textContent=
+    `You answered ${score} of ${current.questions.length} questions correctly at ${current.level} level.`;
+
+  $("speakingPrompt").textContent=current.speaking;
+  updateBest();
+
+  window.scrollTo({top:$("summary").offsetTop-15,behavior:"smooth"});
+}
+
+$("start").addEventListener("click",startReading);
+$("next").addEventListener("click",nextQuestion);
+$("another").addEventListener("click",startReading);
+$("changeLevel").addEventListener("click",()=>{
+  $("summary").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+  window.scrollTo({top:$("setup").offsetTop-15,behavior:"smooth"});
+});
+
+updateBest();
+</script>
+
+<script src="activity-account-tracker.js"></script>
+<script src="vocabulary-highlighter.js?v=20260826-6"></script>
+</body>
+</html>

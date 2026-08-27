@@ -5,6 +5,7 @@ import handler from "vinext/server/app-router-entry";
 interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
+  DEEPGRAM_API_KEY?: string;
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {
@@ -28,6 +29,24 @@ interface ExecutionContext {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    const staticGamePaths = new Set([
+      "/activities/it-meeting-simulator.html",
+      "/activities/international-trade-simulator.html",
+      "/activities/english-escape-room.html",
+      "/activities/speaking-arena.html",
+      "/activities/english-detective.html",
+      "/activities/vocabulary-battle.html",
+      "/activities/grammar-speed-challenge.html",
+      "/activities/conversation-roulette.html",
+      "/activities/us-visa-interview-practice.html",
+    ]);
+
+    if (staticGamePaths.has(url.pathname)) {
+      const headers = new Headers(request.headers);
+      headers.set("accept", "*/*");
+      return env.ASSETS.fetch(new Request(request, { headers }));
+    }
 
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];

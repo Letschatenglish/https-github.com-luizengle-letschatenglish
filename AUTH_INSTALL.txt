@@ -1,0 +1,39 @@
+LET'S CHAT ENGLISH AUTH V1
+==========================
+
+WHAT THIS ADDS
+- Student-created nickname
+- Password login
+- No email, phone number, address, or legal name fields
+- Recovery code instead of email recovery
+- HttpOnly secure session cookie
+- D1-backed sessions
+- /login
+- /create-account
+- /recover-account
+- /api/auth/register
+- /api/auth/login
+- /api/auth/logout
+- /api/auth/me
+- /api/auth/recover
+
+INSTALL FROM PROJECT ROOT
+1. Back up the project first if desired.
+2. Unzip this package into the project root:
+   unzip -o ~/Downloads/lets-chat-english-auth-v1.zip -d .
+
+3. Build:
+   npm run build
+
+4. If Build complete appears, deploy:
+   npx wrangler deploy --config wrangler.production.jsonc
+
+TEST AFTER DEPLOYMENT
+- Open /create-account
+- Create a throwaway nickname and password
+- Save the recovery code
+- Open /api/auth/me in the same browser
+- It should report loggedIn: true
+
+IMPORTANT
+The D1 migration for users/sessions/student_progress/activity_attempts must already be installed.

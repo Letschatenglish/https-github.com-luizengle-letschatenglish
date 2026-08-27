@@ -337,36 +337,36 @@
   <script src="mistake-store.js"></script>
   <script>
     const questions = [
-      { category: "Daily routine", sentence: "I usually ___ at 6:30, but I stay in bed for a few minutes.", answer: "wake up", choices: ["wake up", "show up", "clean up"], meaning: "stop sleeping" },
-      { category: "Daily routine", sentence: "I ___ at 6:45 and take a shower.", answer: "get up", choices: ["give up", "get up", "set up"], meaning: "leave your bed" },
-      { category: "At home", sentence: "It's dark in here. Please ___ the lights.", answer: "turn on", choices: ["turn on", "put on", "go back"], meaning: "start a light or device" },
-      { category: "At home", sentence: "Please ___ the TV before you go to bed.", answer: "turn off", choices: ["call off", "take off", "turn off"], meaning: "stop a light or device" },
-      { category: "Errands", sentence: "Can you ___ my package at the post office?", answer: "pick up", choices: ["pick up", "clean up", "cheer up"], meaning: "collect someone or something" },
-      { category: "Errands", sentence: "I'll ___ the package at your office this afternoon.", answer: "drop off", choices: ["put off", "drop off", "take off"], meaning: "take someone or something to a place and leave them there" },
-      { category: "Daily life", sentence: "I'm ___ my keys. Have you seen them?", answer: "looking for", choices: ["looking after", "looking for", "working out"], meaning: "trying to find" },
-      { category: "Information", sentence: "I need to ___ what time the store closes.", answer: "find out", choices: ["eat out", "find out", "fill out"], meaning: "discover information" },
-      { category: "Problem-solving", sentence: "We need to ___ how to fix this computer.", answer: "figure out", choices: ["figure out", "hang out", "check out"], meaning: "understand or solve" },
-      { category: "Motivation", sentence: "This puzzle is difficult, but don't ___!", answer: "give up", choices: ["get up", "give up", "show up"], meaning: "stop trying" },
-      { category: "Shopping", sentence: "We ___ milk, so I'll go to the grocery store.", answer: "ran out of", choices: ["found out", "ran out of", "got along with"], meaning: "used all of something and have none left" },
-      { category: "Forms", sentence: "Please ___ this form before your appointment.", answer: "fill out", choices: ["find out", "work out", "fill out"], meaning: "complete a form with information" },
-      { category: "School", sentence: "Remember to ___ your assignment by Friday.", answer: "hand in", choices: ["hand in", "put on", "calm down"], meaning: "submit work to a teacher or supervisor" },
-      { category: "Family", sentence: "Could you ___ my dog while I'm on vacation?", answer: "look after", choices: ["look for", "look after", "go back"], meaning: "take care of someone or something" },
-      { category: "Relationships", sentence: "I ___ my coworkers very well.", answer: "get along with", choices: ["come over", "get along with", "run out of"], meaning: "have a good relationship with" },
-      { category: "Friends", sentence: "We like to ___ at the park after school.", answer: "hang out", choices: ["hang out", "hand in", "find out"], meaning: "spend relaxed time together" },
-      { category: "Planning", sentence: "We had to ___ the meeting until next week.", answer: "put off", choices: ["drop off", "put off", "turn off"], meaning: "postpone until a later time" },
-      { category: "Events", sentence: "They ___ the outdoor concert because of the storm.", answer: "called off", choices: ["cleaned up", "called off", "checked out"], meaning: "canceled an event" },
-      { category: "Attendance", sentence: "The meeting started at nine, but Jake didn't ___ until nine-thirty.", answer: "show up", choices: ["wake up", "cheer up", "show up"], meaning: "arrive at a place" },
-      { category: "Health", sentence: "I ___ at the gym three times a week.", answer: "work out", choices: ["work out", "eat out", "fill out"], meaning: "exercise" },
-      { category: "Feelings", sentence: "Take a deep breath and try to ___.", answer: "calm down", choices: ["come over", "calm down", "go back"], meaning: "become less upset or excited" },
-      { category: "Feelings", sentence: "Some good news will make her ___.", answer: "cheer up", choices: ["pick up", "set up", "cheer up"], meaning: "become happier" },
-      { category: "At home", sentence: "We need to ___ the kitchen after dinner.", answer: "clean up", choices: ["clean up", "get up", "take off"], meaning: "make a place clean and organized" },
-      { category: "Technology", sentence: "Can you help me ___ my new computer?", answer: "set up", choices: ["show up", "set up", "give up"], meaning: "prepare equipment so it is ready to use" },
-      { category: "Travel", sentence: "Our plane will ___ at 8:15 p.m.", answer: "take off", choices: ["take off", "drop off", "call off"], meaning: "leave the ground" },
-      { category: "Clothing", sentence: "It's cold outside, so ___ your jacket.", answer: "put on", choices: ["turn on", "put on", "go back"], meaning: "dress yourself in something" },
-      { category: "Movement", sentence: "I forgot my wallet, so I have to ___ home.", answer: "go back", choices: ["go back", "give up", "hang out"], meaning: "return to a place" },
-      { category: "Social life", sentence: "Would you like to ___ to my place for coffee?", answer: "come over", choices: ["come over", "get up", "hand in"], meaning: "visit someone's home" },
-      { category: "Food", sentence: "Let's ___ tonight. I don't feel like cooking.", answer: "eat out", choices: ["find out", "work out", "eat out"], meaning: "eat at a restaurant" },
-      { category: "Travel", sentence: "We have to ___ of the hotel by 11 a.m.", answer: "check out", choices: ["check out", "figure out", "clean up"], meaning: "leave a hotel after paying" }
+      { category: "Daily routine", sentence: "I usually ___ at 6:30, but I stay in bed for a few minutes.", answer: "wake up", choices: ["wake up", "get up", "show up"], meaning: "stop sleeping" },
+      { category: "Daily routine", sentence: "I ___ at 6:45 and take a shower.", answer: "get up", choices: ["get up", "wake up", "stand up"], meaning: "leave your bed" },
+      { category: "At home", sentence: "It's dark in here. Please ___ the lights.", answer: "turn on", choices: ["turn on", "turn up", "put on"], meaning: "start a light or device" },
+      { category: "At home", sentence: "Please ___ the TV before you go to bed.", answer: "turn off", choices: ["turn off", "turn down", "take off"], meaning: "stop a light or device" },
+      { category: "Errands", sentence: "Can you ___ my package at the post office?", answer: "pick up", choices: ["pick up", "drop off", "take back"], meaning: "collect someone or something" },
+      { category: "Errands", sentence: "I'll ___ the package at your office this afternoon.", answer: "drop off", choices: ["drop off", "pick up", "send back"], meaning: "take someone or something to a place and leave them there" },
+      { category: "Daily life", sentence: "I'm ___ my keys. Have you seen them?", answer: "looking for", choices: ["looking for", "looking after", "looking into"], meaning: "trying to find" },
+      { category: "Information", sentence: "I need to ___ what time the store closes.", answer: "find out", choices: ["find out", "figure out", "check out"], meaning: "discover information" },
+      { category: "Problem-solving", sentence: "We need to ___ how to fix this computer.", answer: "figure out", choices: ["figure out", "find out", "look over"], meaning: "understand or solve" },
+      { category: "Motivation", sentence: "This puzzle is difficult, but don't ___!", answer: "give up", choices: ["give up", "back out", "put off"], meaning: "stop trying" },
+      { category: "Shopping", sentence: "We ___ milk, so I'll go to the grocery store.", answer: "ran out of", choices: ["ran out of", "cut down on", "got rid of"], meaning: "used all of something and have none left" },
+      { category: "Forms", sentence: "Please ___ every required section of this form before your appointment.", answer: "fill out", choices: ["fill out", "look over", "hand in"], meaning: "complete a form with information" },
+      { category: "School", sentence: "Remember to ___ your completed assignment to your teacher by Friday.", answer: "hand in", choices: ["hand in", "fill out", "look over"], meaning: "submit work to a teacher or supervisor" },
+      { category: "Family", sentence: "Could you ___ my dog while I'm on vacation?", answer: "look after", choices: ["look after", "look for", "check on"], meaning: "take care of someone or something" },
+      { category: "Relationships", sentence: "I ___ my coworkers very well.", answer: "get along with", choices: ["get along with", "work with", "keep up with"], meaning: "have a good relationship with" },
+      { category: "Friends", sentence: "We like to ___ at the park after school.", answer: "hang out", choices: ["hang out", "work out", "check out"], meaning: "spend relaxed time together" },
+      { category: "Planning", sentence: "We had to ___ the meeting until next week.", answer: "put off", choices: ["put off", "call off", "bring forward"], meaning: "postpone until a later time" },
+      { category: "Events", sentence: "They ___ the outdoor concert completely because of the storm; it will not be rescheduled.", answer: "called off", choices: ["called off", "put off", "cut short"], meaning: "canceled an event" },
+      { category: "Attendance", sentence: "The meeting started at nine, but Jake didn't ___ until nine-thirty.", answer: "show up", choices: ["show up", "come over", "check in"], meaning: "arrive at a place" },
+      { category: "Health", sentence: "I ___ at the gym three times a week.", answer: "work out", choices: ["work out", "warm up", "go out"], meaning: "exercise" },
+      { category: "Feelings", sentence: "Take a deep breath and try to ___.", answer: "calm down", choices: ["calm down", "cheer up", "settle in"], meaning: "become less upset or excited" },
+      { category: "Feelings", sentence: "Some good news will make her ___.", answer: "cheer up", choices: ["cheer up", "calm down", "open up"], meaning: "become happier" },
+      { category: "At home", sentence: "We need to ___ the kitchen after dinner.", answer: "clean up", choices: ["clean up", "clear out", "wipe down"], meaning: "make a place clean and organized" },
+      { category: "Technology", sentence: "Can you help me ___ my new computer?", answer: "set up", choices: ["set up", "start up", "back up"], meaning: "prepare equipment so it is ready to use" },
+      { category: "Travel", sentence: "Our plane will ___ at 8:15 p.m.", answer: "take off", choices: ["take off", "set off", "pull out"], meaning: "leave the ground" },
+      { category: "Clothing", sentence: "It's cold outside, so ___ your jacket.", answer: "put on", choices: ["put on", "try on", "take off"], meaning: "dress yourself in something" },
+      { category: "Movement", sentence: "I forgot my wallet, so I have to ___ home.", answer: "go back", choices: ["go back", "come back", "turn back"], meaning: "return to a place" },
+      { category: "Social life", sentence: "Would you like to ___ to my place for coffee?", answer: "come over", choices: ["come over", "go over", "come back"], meaning: "visit someone's home" },
+      { category: "Food", sentence: "Let's ___ at a restaurant tonight. I don't feel like cooking.", answer: "eat out", choices: ["eat out", "order in", "go out"], meaning: "eat at a restaurant" },
+      { category: "Travel", sentence: "We have to ___ of the hotel by 11 a.m.", answer: "check out", choices: ["check out", "check in", "move out"], meaning: "leave a hotel after paying" }
     ];
 
     const quizScreen = document.getElementById("quizScreen");
@@ -523,5 +523,6 @@
     showQuestion();
   </script>
   <script src="activity-back.js"></script>
+<script src="vocabulary-highlighter.js?v=20260826-4"></script>
 </body>
 </html>

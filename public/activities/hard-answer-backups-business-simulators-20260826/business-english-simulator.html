@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let's Chat English - Business English Simulator</title>
+<style>
+:root{--navy:#07104d;--card:#15104a;--purple:#24166b;--purple2:#5130a0;--yellow:#ffd54a;--green:#087a45;--red:#a00035;--white:#fff}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--navy);color:var(--white);padding:20px;margin:0;min-height:100vh}
+.game{max-width:900px;margin:auto;text-align:center}
+h1{color:var(--yellow);line-height:1.25}
+.card{background:var(--card);padding:25px;border-radius:20px;margin:20px;box-shadow:0 12px 35px rgba(0,0,0,.2)}
+button{padding:14px 22px;border:0;border-radius:12px;margin:8px;cursor:pointer;font-weight:bold;font-size:1rem}
+button:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+.start,.next{background:var(--yellow);color:#18123b}
+.option{display:block;width:90%;margin:12px auto;background:var(--purple);color:white;border:2px solid #8060d0;text-align:left}
+.option:hover:not(:disabled){background:var(--purple2)}
+.option:disabled{cursor:default;opacity:.84}
+.option.correct{background:var(--green)!important;border-color:#7cffb2;opacity:1}
+.option.wrong{background:var(--red)!important;border-color:#ff91b5;opacity:1}
+.score{font-size:25px;color:#7cffb2;min-height:34px}
+.status{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px 20px}
+.pill{background:#24166b;border:1px solid #8060d0;border-radius:999px;padding:8px 14px}
+.feedback{min-height:44px;margin:16px auto 4px;font-size:1.08rem;font-weight:bold;line-height:1.45}
+.feedback.good{color:#7cffb2}.feedback.try{color:#ffb3ca}
+.summary{font-size:1.1rem;line-height:1.6}
+.small{color:#d7d2ff;font-size:.95rem}
+[hidden]{display:none!important}
+@media(max-width:600px){body{padding:8px}.card{margin:12px 4px;padding:20px 14px}.option{width:100%;margin:10px 0}h1{font-size:1.65rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="game">
+<h1>🏢 Let's Chat English<br>Business English Simulator</h1>
+
+<section id="start" class="card">
+<h2>International Business Meeting Challenge</h2>
+<p>You are in a professional situation. Choose the best English response.</p>
+<p class="small">Each game selects 10 different scenarios from a pool of 500.</p>
+<button id="startButton" class="start" type="button">Start Simulation</button>
+</section>
+
+<div id="gameStatus" hidden>
+  <div class="score">Score: <span id="score">0</span></div>
+  <div class="status" aria-label="Game progress">
+    <span class="pill" id="progress">Scenario 1 of 10</span>
+    <span class="pill" id="category">Meetings</span>
+  </div>
+</div>
+<section id="box" class="card" aria-live="polite">Click start to begin.</section>
+</main>
+
+<script>
+"use strict";
+
+const SESSION_SIZE = 10;
+
+const settings = [
+  {topic:"the Northstar product launch",project:"Northstar",client:"Apex Retail",product:"the analytics dashboard",issue:"a two-day delivery delay",region:"Brazil",deadline:"Friday"},
+  {topic:"the Q4 sales forecast",project:"Horizon",client:"BlueWave Logistics",product:"the premium service plan",issue:"a pricing discrepancy",region:"the United States",deadline:"the end of the month"},
+  {topic:"a new hybrid-work policy",project:"Bridge",client:"Cedar Health",product:"the mobile application",issue:"unclear ownership of a task",region:"Europe",deadline:"next Wednesday"},
+  {topic:"the annual budget review",project:"Atlas",client:"Delta Foods",product:"the onboarding package",issue:"a quality-control concern",region:"Latin America",deadline:"June 30"},
+  {topic:"the customer-retention plan",project:"Beacon",client:"Evergreen Hotels",product:"the enterprise subscription",issue:"a missing contract clause",region:"Asia-Pacific",deadline:"tomorrow afternoon"},
+  {topic:"the cybersecurity upgrade",project:"Cipher",client:"FreshMart",product:"the security platform",issue:"an unexpected system outage",region:"Canada",deadline:"the next release"},
+  {topic:"the sustainability initiative",project:"Greenline",client:"Global Parts",product:"the reporting tool",issue:"a supplier compliance gap",region:"the United Kingdom",deadline:"the end of the quarter"},
+  {topic:"the employee training program",project:"Elevate",client:"Harbor Bank",product:"the learning portal",issue:"low workshop attendance",region:"Mexico",deadline:"next Monday"},
+  {topic:"the website redesign",project:"Vista",client:"Innova Tech",product:"the customer portal",issue:"conflicting design feedback",region:"Germany",deadline:"September 15"},
+  {topic:"the international expansion plan",project:"Summit",client:"Junction Media",product:"the translation service",issue:"a change in local regulations",region:"Japan",deadline:"the next board meeting"}
+];
+
+const challengeSets = {
+"Meetings":[
+  s=>({q:`During a meeting about ${s.topic}, you want to invite ideas. What is the best phrase?`,a:["I'd like to hear everyone's suggestions.","Nobody has anything useful to add.","This discussion is a waste of time.","Just do what I said."],e:"Inviting everyone's suggestions sounds collaborative and professional."}),
+  s=>({q:`The discussion about ${s.project} has moved off topic. How can you refocus it politely?`,a:["Could we return to the main point?","Stop talking about that.","You are all confused.","This meeting is over."],e:"“Could we return to the main point?” redirects the meeting without blaming anyone."}),
+  s=>({q:`You did not understand a point about ${s.issue}. What should you say?`,a:["Could you clarify what you mean?","That made no sense.","Speak properly.","I'll ignore that part."],e:"Asking for clarification is direct, respectful, and useful."}),
+  s=>({q:`You need to summarize the decision on ${s.topic}. Which sentence is best?`,a:["To recap, we agreed on the next steps and owners.","Anyway, I think something was decided.","You should remember what happened.","There is nothing more to say."],e:"“To recap” clearly signals a concise meeting summary."}),
+  s=>({q:`A colleague has not had a chance to comment on ${s.project}. What can the chair say?`,a:["Maria, would you like to add anything?","Maria, you have been very quiet.","Maria, answer now.","Maria probably has no opinion."],e:"A neutral invitation gives the colleague space to contribute."})
+],
+"Negotiations":[
+  s=>({q:`${s.client} asks for a discount on ${s.product}. What is the best response?`,a:["We may have some flexibility if we adjust the contract length.","Absolutely not. That price is final.","Pay less if you want.","Pricing is not my problem."],e:"The best response explores a trade-off without making an immediate concession."}),
+  s=>({q:`You cannot accept a proposed deadline of ${s.deadline}. How should you respond?`,a:["That timeline would be difficult; could we discuss an alternative?","That deadline is ridiculous.","No chance.","You clearly do not understand the work."],e:"State the concern calmly and invite discussion of an alternative."}),
+  s=>({q:`You want to confirm a negotiated point for ${s.project}. What should you say?`,a:["Just to confirm, this includes support and training, correct?","I assume you know what I want.","We can fix the details later.","There is no need to confirm anything."],e:"Confirming the exact terms prevents misunderstandings."}),
+  s=>({q:`The other side rejects your first proposal for ${s.topic}. What is the most constructive reply?`,a:["I understand your concern. What adjustment would work for you?","Then the discussion is finished.","You are making a mistake.","Take it or leave it."],e:"Acknowledging the concern and asking a question keeps the negotiation moving."}),
+  s=>({q:`You need time to evaluate an offer involving ${s.product}. Which phrase is best?`,a:["We'd like to review the details before responding.","We cannot be bothered right now.","Maybe we will answer someday.","Your offer is probably unacceptable."],e:"Requesting review time is clear and preserves a professional tone."})
+],
+"Presentations":[
+  s=>({q:`You are opening a presentation about ${s.topic}. Which introduction is strongest?`,a:["Today, I'll outline the challenge, our proposal, and the expected results.","I did not have much time to prepare.","You probably already know all this.","Let's just get this over with."],e:"A clear roadmap tells the audience what to expect."}),
+  s=>({q:`You want to explain a chart about ${s.project}. What is the best phrase?`,a:["This chart shows how performance changed over the last six months.","The numbers are there, so read them.","This chart is confusing to everyone.","The details do not matter."],e:"Describe what the visual shows before interpreting it."}),
+  s=>({q:`Someone asks a question about ${s.issue} that you cannot answer. What should you say?`,a:["I don't have that figure with me, but I'll follow up after the presentation.","I have no idea.","That question is irrelevant.","Ask someone else."],e:"Be honest, then promise a specific follow-up."}),
+  s=>({q:`You are moving from the background to your proposal for ${s.topic}. Which transition works best?`,a:["Now that we've reviewed the context, let's look at our proposed solution.","Enough background. Here is something else.","I am changing topics without explanation.","Forget everything I just said."],e:"A signposted transition helps the audience follow the structure."}),
+  s=>({q:`You are closing a presentation for ${s.client}. What is the best ending?`,a:["In summary, this plan reduces risk and supports sustainable growth.","That is all I have.","I hope this was not too boring.","You can decide whether any of this matters."],e:"A concise conclusion reinforces the main benefit."})
+],
+"Email":[
+  s=>({q:`You need an update from ${s.client} by ${s.deadline}. Which email sentence is best?`,a:["Could you please send the updated figures by ${s.deadline}?".replace("${s.deadline}",s.deadline),"Send the figures immediately.","Why have you not answered?","I need stuff from you."],e:"A polite request with a specific deadline is easy to act on."}),
+  s=>({q:`You are attaching information about ${s.product}. What should you write?`,a:["Please find the requested product information attached.","Here is some random file.","Look at the attachment, obviously.","The file might explain things."],e:"This standard phrase clearly identifies the attachment."}),
+  s=>({q:`You need to correct an error in an email about ${s.project}. Which opening is best?`,a:["I apologize for the confusion. The correct deadline is ${s.deadline}.".replace("${s.deadline}",s.deadline),"Ignore my last email; it was wrong.","You should have known what I meant.","Whatever I wrote before does not count."],e:"A brief apology followed by the correction is professional and clear."}),
+  s=>({q:`You are following up on an unanswered message about ${s.issue}. What is the best wording?`,a:["I'm following up on my message below. Could you share an update when convenient?","Why are you ignoring me?","Answer now.","This is my final warning."],e:"A neutral follow-up reminds the reader without sounding accusatory."}),
+  s=>({q:`You want to end a formal email to ${s.client}. Which closing is most appropriate?`,a:["Kind regards,","Bye for now!","Later,","That's it."],e:"“Kind regards” is a standard professional email closing."})
+],
+"Leadership":[
+  s=>({q:`A team member handled ${s.issue} well. What is the best feedback?`,a:["You handled that issue calmly and kept the client informed—well done.","You finally did something right.","That was acceptable, I suppose.","Do not expect praise every time."],e:"Specific praise tells the employee exactly what effective behavior to repeat."}),
+  s=>({q:`You are delegating a task for ${s.project}. Which instruction is clearest?`,a:["Please prepare the first draft by ${s.deadline}, and let me know if you need support.".replace("${s.deadline}",s.deadline),"Handle it somehow.","Do everything as soon as possible.","You should already know what to do."],e:"Clear ownership, timing, and support make delegation effective."}),
+  s=>({q:`Two team members disagree about ${s.topic}. What should their manager say?`,a:["Let's hear both perspectives and identify a solution we can support.","One of you is obviously wrong.","Stop disagreeing immediately.","I do not want to hear about it."],e:"A leader should surface both perspectives and guide the team toward a solution."}),
+  s=>({q:`A team member is struggling with ${s.issue}. What is a supportive response?`,a:["What support or resources would help you move forward?","Why can't you manage this alone?","Fix it before I get involved.","Maybe this role is not for you."],e:"An open support question encourages problem-solving and psychological safety."}),
+  s=>({q:`You need to announce a change related to ${s.topic}. Which message is best?`,a:["I'll explain why we're making this change, what it means, and how we'll support the team.","The decision is made, so do not ask questions.","Everything is changing, but details are unavailable.","Just accept the new policy."],e:"Good change communication covers the reason, impact, and available support."})
+],
+"Customer Service":[
+  s=>({q:`A customer reports ${s.issue}. What should you say first?`,a:["I'm sorry about the inconvenience. Let me look into this for you.","That is not our fault.","You must have caused it.","There is nothing I can do."],e:"Acknowledge the inconvenience and take ownership of the next step."}),
+  s=>({q:`You need more details about a problem with ${s.product}. What is the best question?`,a:["Could you tell me when the problem started and what message you saw?","Can you explain it better?","What did you do wrong?","Why is this so difficult?"],e:"Specific, neutral questions help diagnose the problem."}),
+  s=>({q:`A solution for ${s.client} will take until ${s.deadline}. What should you say?`,a:["We expect to have an update by ${s.deadline}, and I'll keep you informed.".replace("${s.deadline}",s.deadline),"You will have to wait.","It may take forever.","Do not contact us again before then."],e:"Give a realistic timeline and promise appropriate updates."}),
+  s=>({q:`A customer thanks you for resolving ${s.issue}. Which reply is best?`,a:["You're very welcome. Please let us know if we can help with anything else.","Of course I fixed it.","No problem, whatever.","Do not mention it again."],e:"A courteous reply closes the interaction while leaving support available."}),
+  s=>({q:`You must transfer ${s.client} to another department. What should you say?`,a:["The billing team is best placed to help. May I transfer you now?","This is not my department.","Call someone else.","I am transferring you without explanation."],e:"Explain why the transfer helps and ask permission before proceeding."})
+],
+"Project Management":[
+  s=>({q:`${s.project} may miss its ${s.deadline} deadline. What is the best status update?`,a:["We're at risk of missing the deadline because of ${s.issue}; here is our recovery plan.".replace("${s.issue}",s.issue),"The project is probably late.","Everything is fine, even though it is not.","Someone else caused the delay."],e:"A good status update states the risk, cause, and response plan."}),
+  s=>({q:`You need to assign ownership of a task in ${s.project}. What should you ask?`,a:["Who will own this action, and when can it be completed?","Can somebody do this eventually?","Why has nobody done it?","I assume it will happen."],e:"Explicit ownership and timing make an action trackable."}),
+  s=>({q:`A stakeholder requests a major change to ${s.product}. What is the best response?`,a:["Let's assess the impact on scope, cost, and timeline before approving it.","We will add it immediately.","Changes are never allowed.","The team can work extra hours without discussion."],e:"Change requests should be evaluated for their effect on key constraints."}),
+  s=>({q:`You are reporting progress on ${s.project}. Which sentence is clearest?`,a:["We've completed the design phase and are on track for ${s.deadline}.".replace("${s.deadline}",s.deadline),"Things are moving along somehow.","We did a lot of work.","The project is where it is."],e:"Name the completed milestone and the current schedule status."}),
+  s=>({q:`A project risk involves ${s.issue}. What should the team do?`,a:["Record the risk, assign an owner, and agree on mitigation steps.","Ignore it until it becomes a problem.","Mention it casually and move on.","Cancel the entire project."],e:"Tracked risks need ownership and a mitigation plan."})
+],
+"Sales":[
+  s=>({q:`You are discovering ${s.client}'s needs for ${s.product}. Which question is best?`,a:["What result are you hoping to achieve with this solution?","How quickly can you buy?","You want our product, correct?","Can we skip your requirements?"],e:"An open question uncovers the customer's desired outcome."}),
+  s=>({q:`${s.client} says ${s.product} is too expensive. How should you respond?`,a:["I understand. May I explain how the plan reduces your total operating cost?","Then buy a cheaper product.","You are wrong about the price.","The price is none of your concern."],e:"Acknowledge the objection, then connect value to the customer's concern."}),
+  s=>({q:`You want to confirm the next step after discussing ${s.product}. What should you say?`,a:["Shall we schedule a follow-up demonstration for next week?","You will buy it now, right?","I will keep calling until you decide.","There is no need for a next step."],e:"A specific, low-pressure next step keeps the opportunity moving."}),
+  s=>({q:`A prospect asks whether ${s.product} works in ${s.region}. What is the best answer?`,a:["Yes, and I can show you a relevant customer example from that region.","It should probably work.","Regions do not matter.","Just trust me."],e:"A confident answer supported by relevant evidence builds credibility."}),
+  s=>({q:`You are summarizing the value of ${s.product} for ${s.client}. Which statement is strongest?`,a:["It will help your team save time, improve visibility, and reduce errors.","It has many features.","Everyone else is buying it.","It is the best because we say so."],e:"A strong value statement focuses on clear customer outcomes."})
+],
+"Human Resources":[
+  s=>({q:`You are interviewing a candidate for ${s.project}. Which question is appropriate?`,a:["Could you describe a time you solved a difficult team problem?","How old are you?","Are you planning to have children?","Which religion do you follow?"],e:"Behavioral questions about job-related experience are appropriate and useful."}),
+  s=>({q:`An employee on ${s.project} asks how performance will be evaluated. What is the clearest reply?`,a:["We'll review your agreed goals, results, and demonstrated skills.","It depends on whether your manager likes you.","You will find out later.","There are no clear standards."],e:"Transparent, work-related criteria make evaluation fairer and clearer."}),
+  s=>({q:`You need to invite staff to training on ${s.topic}. Which message is best?`,a:["Please join the session to learn the new process and practice using it.","Attendance is required because management said so.","Come if you have nothing better to do.","The training may not be useful."],e:"Explain the purpose and practical benefit of the training."}),
+  s=>({q:`An employee raises a confidential concern about ${s.issue}. What should HR say?`,a:["Thank you for telling me. I'll explain the next steps and protect your privacy as far as possible.","I will tell the whole team.","You should forget about it.","This is probably not important."],e:"Acknowledge the concern, explain the process, and set a realistic privacy expectation."}),
+  s=>({q:`A new employee joins the ${s.project} team. What is the best welcome?`,a:["Welcome to the team. We'll introduce you to the people, tools, and priorities you'll need.","You can figure everything out yourself.","Try not to make mistakes.","We are too busy to help you."],e:"A useful welcome combines warmth with clear onboarding support."})
+],
+"Networking":[
+  s=>({q:`At a conference in ${s.region}, you meet someone from ${s.client}. What is a good opener?`,a:["What brings you to the conference this year?","How much money does your company make?","Can you give me a job?","Why are you standing here?"],e:"An open, event-related question is natural and professional."}),
+  s=>({q:`You want to introduce a colleague who works on ${s.project}. What should you say?`,a:["I'd like you to meet Ana, who leads our ${s.project} project.".replace("${s.project}",s.project),"This is Ana. Talk to her.","Ana does something at our company.","You two can introduce yourselves."],e:"Give names and a relevant connection to make the introduction useful."}),
+  s=>({q:`You want to join a group discussing ${s.topic}. Which phrase is best?`,a:["Excuse me, may I join you? I was interested in your discussion.","Move over so I can listen.","I am joining this conversation now.","What are you people talking about?"],e:"Ask permission and show genuine interest in the topic."}),
+  s=>({q:`You want to exchange contact details with someone from ${s.client}. What should you say?`,a:["It was great speaking with you. Would you like to connect on LinkedIn?","Give me your contact information.","I need access to your network.","You must add me online."],e:"A courteous invitation makes continued contact optional and natural."}),
+  s=>({q:`You need to end a networking conversation to attend a session on ${s.topic}. What is the best phrase?`,a:["It was a pleasure meeting you. I need to head to the next session, but I hope we can stay in touch.","I am bored, so I am leaving.","This conversation is over.","I see someone more important."],e:"Close warmly, give a brief reason, and express interest in staying connected."})
+]
+};
+
+function shuffle(items){
+  const copy=[...items];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function buildPool(){
+  const pool=[];
+  Object.entries(challengeSets).forEach(([category,builders],categoryIndex)=>{
+    settings.forEach((setting,settingIndex)=>{
+      builders.forEach((builder,builderIndex)=>{
+        const item=builder(setting);
+        const choices=shuffle(item.a.map((text,index)=>({text,correct:index===0})));
+        pool.push({
+          id:`${categoryIndex+1}-${settingIndex+1}-${builderIndex+1}`,
+          category,
+          q:item.q,
+          a:choices.map(choice=>choice.text),
+          c:choices.findIndex(choice=>choice.correct),
+          e:item.e
+        });
+      });
+    });
+  });
+  return pool;
+}
+
+const scenarios=buildPool();
+let session=[];
+let current=0;
+let score=0;
+let answered=false;
+
+const startPanel=document.getElementById("start");
+const statusPanel=document.getElementById("gameStatus");
+const box=document.getElementById("box");
+const scoreValue=document.getElementById("score");
+const progressValue=document.getElementById("progress");
+const categoryValue=document.getElementById("category");
+
+function begin(){
+  session=shuffle(scenarios).slice(0,SESSION_SIZE);
+  current=0;
+  score=0;
+  answered=false;
+  scoreValue.textContent="0";
+  startPanel.hidden=true;
+  statusPanel.hidden=false;
+  show();
+}
+
+function show(){
+  answered=false;
+  const s=session[current];
+  progressValue.textContent=`Scenario ${current+1} of ${SESSION_SIZE}`;
+  categoryValue.textContent=s.category;
+  box.replaceChildren();
+
+  const heading=document.createElement("h2");
+  heading.textContent=s.q;
+  box.appendChild(heading);
+
+  const feedback=document.createElement("div");
+  feedback.className="feedback";
+  feedback.setAttribute("aria-live","assertive");
+
+  s.a.forEach((answer,index)=>{
+    const button=document.createElement("button");
+    button.className="option";
+    button.type="button";
+    button.textContent=answer;
+    button.addEventListener("click",()=>answerQuestion(index,button,feedback));
+    box.appendChild(button);
+  });
+  box.appendChild(feedback);
+}
+
+function answerQuestion(choice,selectedButton,feedback){
+  if(answered)return;
+  answered=true;
+  const s=session[current];
+  const buttons=[...box.querySelectorAll(".option")];
+  buttons.forEach((button,index)=>{
+    button.disabled=true;
+    if(index===s.c)button.classList.add("correct");
+  });
+
+  if(choice===s.c){
+    selectedButton.classList.add("correct");
+    score+=100;
+    feedback.className="feedback good";
+    feedback.textContent=`Correct! ESL reason: ${s.e}`;
+  }else{
+    selectedButton.classList.add("wrong");
+    feedback.className="feedback try";
+    feedback.textContent=`Not quite. ESL reason: ${s.e}`;
+  }
+  scoreValue.textContent=String(score);
+
+  const next=document.createElement("button");
+  next.className="next";
+  next.type="button";
+  next.textContent=current===SESSION_SIZE-1?"Finish":"Next Scenario";
+  next.addEventListener("click",nextScenario);
+  box.appendChild(next);
+  next.focus();
+}
+
+function nextScenario(){
+  current++;
+  if(current<SESSION_SIZE){
+    show();
+    return;
+  }
+  finish();
+}
+
+function finish(){
+  const correct=score/100;
+  box.innerHTML=`<h2>🏆 Simulation Complete!</h2><h1>${score} Points</h1><p class="summary">You answered <strong>${correct} of ${SESSION_SIZE}</strong> scenarios correctly.</p><p class="small">Your game used 10 unique scenarios from the 500-question pool.</p>`;
+  const restart=document.createElement("button");
+  restart.className="start";
+  restart.type="button";
+  restart.textContent="Play a New Game";
+  restart.addEventListener("click",begin);
+  box.appendChild(restart);
+  restart.focus();
+}
+
+document.getElementById("startButton").addEventListener("click",begin);
+
+if(scenarios.length!==500||new Set(scenarios.map(s=>s.id)).size!==500){
+  throw new Error("The Business English question pool must contain exactly 500 unique scenarios.");
+}
+</script>
+  <script src="activity-back.js"></script>
+<script src="vocabulary-highlighter.js?v=20260826-4"></script>
+</body>
+</html>

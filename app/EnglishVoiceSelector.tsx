@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export const ENGLISH_VOICE_KEY = "lcePreferredEnglishVoiceV1";
+export const ENGLISH_VOICE_KEY = "lcePreferredEnglishVoiceV2";
 const LEGACY_VOICE_KEY = "lcePronunciationVoiceV1";
 
 export function useEnglishVoice() {
@@ -12,14 +12,65 @@ export function useEnglishVoice() {
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
     const loadVoices = () => {
-      const english = window.speechSynthesis.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith("en"));
+      const english = window.speechSynthesis.getVoices().filter((voice) =>
+        voice.lang.toLowerCase().startsWith("en")
+      );
+
       const american = english.filter((voice) => /^en[-_]us$/i.test(voice.lang));
       const available = american.length ? american : english;
+
       let saved = "";
-      try { saved = localStorage.getItem(ENGLISH_VOICE_KEY) || localStorage.getItem(LEGACY_VOICE_KEY) || ""; } catch { /* storage unavailable */ }
-      const preferred = available.find((voice) => /samantha|google us english|microsoft (aria|jenny)|ava|zira|alex/i.test(voice.name));
-      const selected = available.find((voice) => voice.voiceURI === saved) || preferred || available.find((voice) => voice.default) || available[0];
-      setVoices(available);
+      try {
+        saved =
+          localStorage.getItem(ENGLISH_VOICE_KEY) ||
+          localStorage.getItem(LEGACY_VOICE_KEY) ||
+          "";
+      } catch {
+        /* storage unavailable */
+      }
+
+      const savedVoice = available.find(
+        (voice) =>
+          voice.voiceURI === saved &&
+          !/samantha/i.test(voice.name)
+      );
+
+      const googleUs = available.find(
+        (voice) => /google us english/i.test(voice.name)
+      );
+
+      const googleAmerican = available.find(
+        (voice) =>
+          /google/i.test(voice.name) &&
+          /^en[-_]us$/i.test(voice.lang)
+      );
+
+      const preferredAmerican = available.find(
+        (voice) =>
+          /microsoft (aria|jenny)|ava|zira|alex/i.test(voice.name) &&
+          !/samantha/i.test(voice.name)
+      );
+
+      const nonSamantha = available.find(
+        (voice) => !/samantha/i.test(voice.name)
+      );
+
+      const selected =
+        savedVoice ||
+        googleUs ||
+        googleAmerican ||
+        preferredAmerican ||
+        available.find(
+          (voice) => voice.default && !/samantha/i.test(voice.name)
+        ) ||
+        nonSamantha ||
+        available[0];
+
+      setVoices(available.filter(
+        (voice) =>
+          !/samantha/i.test(voice.name) ||
+          !available.some((candidate) => !/samantha/i.test(candidate.name))
+      ));
       if (selected) {
         setVoiceUriState(selected.voiceURI);
         try { localStorage.setItem(ENGLISH_VOICE_KEY, selected.voiceURI); } catch { /* storage unavailable */ }
@@ -44,11 +95,6 @@ export function useEnglishVoice() {
   return { voices, voiceUri, setVoiceUri, applyVoice };
 }
 
-export function EnglishVoiceSelector({ id, voices, voiceUri, setVoiceUri }: {
-  id: string;
-  voices: SpeechSynthesisVoice[];
-  voiceUri: string;
-  setVoiceUri: (value: string) => void;
-}) {
-  return <div className="voice-settings"><label htmlFor={id}><strong>Computer voice</strong><span>Choose the American-English model you prefer.</span></label><select id={id} value={voiceUri} onChange={(event) => setVoiceUri(event.target.value)} disabled={!voices.length}>{voices.length ? voices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} ({voice.lang})</option>) : <option value="">Browser default (U.S. English)</option>}</select></div>;
+export function EnglishVoiceSelector() {
+  return null;
 }

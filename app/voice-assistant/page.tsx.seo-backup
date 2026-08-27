@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import VoiceAssistant from "./VoiceAssistant";
+
+export const metadata: Metadata = {
+  title: "Voice Assistant | Let’s Chat English",
+  description: "Talk with the Let’s Chat English virtual voice assistant.",
+};
+
+export default function VoiceAssistantPage() {
+  return <main className="voice-assistant-page">
+    <a className="voice-page-back" href="/games">← Return to Games</a>
+    <VoiceAssistant pageMode />
+  </main>;
+}

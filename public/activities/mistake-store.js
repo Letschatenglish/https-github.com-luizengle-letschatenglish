@@ -27,7 +27,54 @@
     return String(value == null ? "" : value).trim();
   }
 
-  function record(details) {
+  
+  function syncWrongToAccount(details) {
+    try {
+      if (!details || !details.activity || details.questionId == null) return;
+
+      fetch("/api/activity-mistakes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "wrong",
+          activityId: String(details.activity),
+          activityTitle: String(details.activityTitle || details.activity),
+          questionId: String(details.questionId),
+          prompt: String(details.prompt || ""),
+          selectedAnswer: String(details.selected || ""),
+          correctAnswer: String(details.correct || ""),
+          category: String(details.category || details.activityTitle || "English Practice"),
+          metadata: {
+            explanation: String(details.explanation || "")
+          }
+        })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function syncCorrectToAccount(details) {
+    try {
+      if (!details || !details.activity || details.questionId == null) return;
+
+      fetch("/api/activity-mistakes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "resolve",
+          activityId: String(details.activity),
+          questionId: String(details.questionId)
+        })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+function record(details) {
+    if (details && details.isCorrect === true) {
+      syncCorrectToAccount(details);
+    } else {
+      syncWrongToAccount(details);
+    }
+
     if (!details || !details.activity || details.questionId == null) return false;
     const id = normalize(details.activity) + ":" + normalize(details.questionId);
     const items = read().filter(function (item) { return item.id !== id; });
@@ -53,6 +100,9 @@
   }
 
   function correct(id) {
+    const matched = read().find(function (item) { return item.id === id; });
+    if (matched) syncCorrectToAccount(matched);
+
     const items = read();
     const updated = items.filter(function (item) { return item.id !== id; });
     if (updated.length === items.length || !write(updated)) return false;

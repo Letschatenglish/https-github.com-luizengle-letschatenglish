@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record and grade job interview answers with structured English feedback from Let's Chat English.">
+  <title>Job Interview Speaking Practice | Let's Chat English</title>
+  <style>
+    :root{--navy:#061f55;--blue:#0a3572;--red:#cf122b;--green:#07883e;--yellow:#ffcb16;--ink:#17324d;--muted:#66788b;--line:#dce4ed;--soft:#f4f7fb;--white:#fff;--ok:#e7f7ee;--shadow:0 24px 70px rgba(2,22,62,.24)}
+    *{box-sizing:border-box}body{min-height:100vh;margin:0;padding:20px;color:var(--ink);background:radial-gradient(circle at 9% 9%,var(--yellow) 0 5%,transparent 5.2%),radial-gradient(circle at 93% 12%,var(--red) 0 6%,transparent 6.2%),linear-gradient(145deg,var(--navy),var(--blue));font-family:Inter,ui-sans-serif,"Segoe UI",system-ui,-apple-system,sans-serif}
+    button,textarea,input,select{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+    .app{width:min(100%,1040px);margin:auto;overflow:hidden;border:1px solid rgba(255,255,255,.75);border-radius:27px;background:#fff;box-shadow:var(--shadow)}
+    .topbar{min-height:84px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy)}.logo{width:164px;height:63px;object-fit:contain;border:3px solid #fff;border-radius:12px;background:#fff}.home{padding:10px 13px;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:10px;text-decoration:none;font-weight:850}.home:hover{background:rgba(255,255,255,.12)}
+    main{padding:clamp(25px,5vw,55px)}.eyebrow{margin:0 0 8px;color:var(--red);font-size:.78rem;font-weight:950;letter-spacing:.13em;text-transform:uppercase}h1,h2,h3,p{margin-top:0}h1{max-width:800px;margin-bottom:14px;color:var(--navy);font-size:clamp(2.2rem,6vw,4rem);line-height:1;letter-spacing:-.05em}.lead{max-width:780px;margin-bottom:25px;color:var(--muted);font-size:1.08rem;line-height:1.65}
+    .setup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:25px 0}.field{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.field label{display:block;margin-bottom:7px;color:var(--navy);font-weight:900}.field input,.field select{width:100%;min-height:46px;padding:9px 11px;border:2px solid var(--line);border-radius:10px;background:#fff}
+    .notice{padding:15px 17px;border-left:5px solid var(--yellow);border-radius:0 13px 13px 0;background:#fff9db;line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary,.secondary,.record,.grade{min-height:47px;padding:10px 17px;border-radius:11px;font-weight:900}.primary,.grade{color:#fff;border:0;background:var(--blue)}.primary:hover{background:var(--navy)}.secondary{color:var(--blue);border:2px solid #b8c9df;background:#fff}.record{color:#fff;border:0;background:var(--red)}.record.stop{background:var(--navy)}.grade{background:var(--green)}button:disabled{opacity:.48;cursor:not-allowed}
+    .screen[hidden]{display:none}.question-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:15px}.tag{display:inline-flex;padding:6px 10px;color:var(--blue);border-radius:8px;background:#e9f1fb;font-size:.76rem;font-weight:950;letter-spacing:.08em;text-transform:uppercase}.counter{color:var(--muted);font-weight:850}.prompt{padding:22px;border-left:6px solid var(--yellow);border-radius:0 16px 16px 0;background:#fffbea}.prompt h2{margin:0;color:var(--navy);font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.25}.coach{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.coach strong{color:var(--navy)}.timer{margin:18px 0 10px;color:var(--navy);font-size:3rem;font-weight:950;font-variant-numeric:tabular-nums}.record-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}audio{width:100%;margin-top:13px}
+    .transcript{width:100%;min-height:130px;margin-top:16px;padding:14px;border:2px solid var(--line);border-radius:12px;resize:vertical;line-height:1.55}.privacy{margin:10px 0 0;color:var(--muted);font-size:.78rem;line-height:1.45}
+    .grade-card{margin-top:22px;padding:20px;border:1px solid #b8d9c6;border-radius:16px;background:var(--ok)}.grade-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.score{color:var(--navy);font-size:2rem;font-weight:950}.rubric{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0}.metric{padding:11px;border-radius:10px;background:#fff;text-align:center}.metric strong{display:block;color:var(--blue);font-size:1.2rem}.grade-card ul{padding-left:21px;line-height:1.55}.teacher{margin-top:14px;padding-top:14px;border-top:1px solid #b8d9c6}.teacher label{display:block;margin-bottom:6px;font-weight:900}.teacher select{min-height:43px;padding:7px 10px;border:1px solid #9fb6d0;border-radius:9px;background:#fff}
+    .history{margin-top:28px}.history-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.history article{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.history strong{display:block;color:var(--navy)}.history small{color:var(--muted)}.empty{color:var(--muted)}
+    @media(max-width:760px){body{padding:8px}.app{border-radius:19px}.topbar{padding:9px 11px}.logo{width:118px;height:50px;border-width:2px}main{padding:25px 18px}.setup{grid-template-columns:1fr}.rubric,.history-grid{grid-template-columns:1fr 1fr}.question-head{flex-direction:column}}
+    @media(max-width:430px){.rubric,.history-grid{grid-template-columns:1fr}.home{font-size:.8rem}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar"><img class="logo" src="/lets-chat-english-logo.jpg" alt="Let's Chat English"><a class="home" href="/exercises">← Back to activities</a></header>
+    <main>
+      <section id="startScreen" class="screen">
+        <p class="eyebrow">Professional English · B2–C1</p>
+        <h1>Job Interview Speaking Lab</h1>
+        <p class="lead">Practice five realistic interview questions selected from a 300-question bank, record your answers, and receive an immediate 0–5 estimate for relevance, structure, language, and delivery. Questions do not repeat until the selected pool is complete.</p>
+        <div class="setup">
+          <div class="field"><label for="role">Job or industry</label><input id="role" maxlength="60" placeholder="Example: project manager"></div>
+          <div class="field"><label for="category">Interview focus</label><select id="category"><option value="mixed">Mixed interview — all 300</option><option value="general">General questions</option><option value="behavioral">Behavioral questions</option><option value="leadership">Leadership and teamwork</option><option value="situational">Situational questions</option><option value="role">Role-specific thinking</option></select></div>
+        </div>
+        <div class="notice"><strong>How grading works:</strong> your browser may create a transcript while you record. The practice grader checks how directly and fully you answer, your STAR structure, vocabulary and connections, response length, and filler words. A teacher can override every score.</div>
+        <div class="actions"><button class="primary" id="startBtn" type="button">Start mock interview</button></div>
+        <p class="lead" id="poolStatus" aria-live="polite"></p>
+        <section class="history"><h2>Recent practice</h2><div id="historyList" class="history-grid"></div></section>
+      </section>
+      <section id="practiceScreen" class="screen" hidden>
+        <div class="question-head"><span class="tag" id="questionType"></span><span class="counter" id="counter"></span></div>
+        <div class="prompt"><h2 id="question"></h2></div>
+        <div class="coach"><strong>Answer plan:</strong> <span id="answerPlan"></span></div>
+        <div class="timer" id="timer">01:30</div>
+        <div id="interviewVoiceSelector"></div>
+        <div class="record-row"><button class="record" id="recordBtn" type="button">● Start recording</button><button class="secondary" id="timerBtn" type="button">Start 90-second timer</button><button class="secondary" id="hearBtn" type="button">▶ Hear question</button></div>
+        <div id="playback"></div>
+        <label for="transcript"><strong>Speaking transcript</strong></label>
+        <textarea class="transcript" id="transcript" placeholder="Your browser may create a transcript while you speak. You can correct it or type what you said here."></textarea>
+        <p class="privacy">Your recording remains on this device and is removed when you leave the page. Only the score and transcript are saved in this browser.</p>
+        <div class="actions"><button class="grade" id="gradeBtn" type="button">Grade my answer</button><button class="secondary" id="newBtn" type="button">Try another question</button></div>
+        <div id="gradeHost" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <script src="voice-selector.js"></script>
+  <script>
+    'use strict';
+    const CORE_QUESTIONS=[
+      {id:'g1',category:'general',q:'Tell me about yourself and explain why your background fits this position.',plan:'Present → relevant experience → strongest fit. Keep the answer professional and focused.'},
+      {id:'g2',category:'general',q:'Why are you interested in this position and in our organization?',plan:'Motivation → evidence from the role or organization → contribution you can make.'},
+      {id:'g3',category:'general',q:'What is one professional strength that distinguishes you from other candidates?',plan:'Name the strength → prove it with an example → connect it to the position.'},
+      {id:'g4',category:'general',q:'What professional skill are you currently developing, and what are you doing to improve it?',plan:'Choose a genuine development area → explain your action plan → show progress.'},
+      {id:'g5',category:'general',q:'Why are you considering leaving your current position?',plan:'Stay positive → explain what you want next → connect that goal to this opportunity.'},
+      {id:'b1',category:'behavioral',q:'Tell me about a difficult problem you solved at work.',plan:'Use STAR: Situation → Task → Action → measurable Result.'},
+      {id:'b2',category:'behavioral',q:'Describe a time when you made a mistake. How did you respond?',plan:'Brief context → take responsibility → corrective action → lesson and prevention.'},
+      {id:'b3',category:'behavioral',q:'Tell me about a time you had to meet a demanding deadline.',plan:'Situation and stakes → priorities and actions → result → what you learned.'},
+      {id:'b4',category:'behavioral',q:'Give an example of a decision you made with incomplete information.',plan:'Context → available evidence → risk management → decision and outcome.'},
+      {id:'b5',category:'behavioral',q:'Describe a time you improved a process or made work more efficient.',plan:'Original problem → your change → evidence of improvement.'},
+      {id:'l1',category:'leadership',q:'Tell me about a disagreement with a colleague and how you resolved it.',plan:'Different viewpoints → respectful discussion → solution → working relationship.'},
+      {id:'l2',category:'leadership',q:'Describe a time you helped a team member improve their performance.',plan:'Need you observed → supportive action → response → improvement.'},
+      {id:'l3',category:'leadership',q:'How do you build trust when joining a new team?',plan:'Give two or three concrete behaviors and one brief example.'},
+      {id:'l4',category:'leadership',q:'Tell me about a time you influenced a decision without formal authority.',plan:'Goal → stakeholders → evidence and communication → outcome.'},
+      {id:'l5',category:'leadership',q:'How do you handle competing priorities across several projects?',plan:'Explain your system → communication → trade-offs → practical example.'},
+      {id:'s1',category:'situational',q:'What would you do if a manager gave you an urgent task with unclear instructions?',plan:'Clarify the outcome → confirm priorities → act → communicate progress.'},
+      {id:'s2',category:'situational',q:'How would you respond if a client strongly disagreed with your recommendation?',plan:'Listen → clarify concerns → use evidence → offer options → agree on next steps.'},
+      {id:'s3',category:'situational',q:'What would you do if you realized a project was likely to miss its deadline?',plan:'Assess impact → warn early → propose recovery options → document the plan.'},
+      {id:'s4',category:'situational',q:'How would you approach your first thirty days in this role?',plan:'Learn → build relationships → understand priorities → deliver an early contribution.'},
+      {id:'s5',category:'situational',q:'What would you do if you believed your manager had made the wrong decision?',plan:'Verify facts → raise concerns respectfully → support the final decision unless unethical.'}
+    ];
+    const COMPETENCIES=[
+      'cross-functional collaboration','adapting to sudden priority changes','analyzing complex data','communicating technical information to non-specialists',
+      'resolving customer complaints','managing project budgets','negotiating realistic deadlines','improving quality standards',
+      'handling confidential information','presenting recommendations to senior leaders','onboarding new colleagues','giving constructive feedback',
+      'responding productively to critical feedback','managing remote teams','working across cultures','reducing operational risk',
+      'responding to service failures','planning product launches','coordinating multiple stakeholders','prioritizing work under pressure',
+      'learning unfamiliar software','documenting important processes','leading productive meetings','mentoring junior colleagues',
+      'resolving resource conflicts','making ethical decisions','improving customer retention','interpreting performance metrics',
+      'implementing organizational change','protecting workplace safety','managing vendor relationships','creating realistic forecasts',
+      'investigating recurring errors','designing employee training','building long-term client trust','managing competing deadlines',
+      'recovering a delayed project','explaining an unpopular decision','working with limited resources','setting measurable goals',
+      'delegating responsibilities','identifying process bottlenecks','responding to negative feedback','developing inclusive teams',
+      'balancing speed and accuracy','persuading skeptical stakeholders','managing changes in project scope','preparing executive reports',
+      'maintaining motivation during setbacks','handling ambiguous instructions','measuring project success','improving team communication',
+      'resolving data inconsistencies','supporting continuous improvement','coordinating international projects','learning from an unsuccessful initiative'
+    ];
+    const QUESTION_FORMS=[
+      {category:'general',question:c=>'How has your experience with '+c+' prepared you to contribute in this position?',plan:'Relevant experience → specific evidence → connection to the position.'},
+      {category:'behavioral',question:c=>'Tell me about a time when '+c+' was essential to achieving a work goal.',plan:'Use STAR: Situation → Task → your Action → measurable Result.'},
+      {category:'leadership',question:c=>'Describe how you would help a team improve its approach to '+c+'.',plan:'Identify the need → involve the team → take action → measure improvement.'},
+      {category:'situational',question:c=>'Imagine that a project involving '+c+' is falling behind. What would you do first, and why?',plan:'Assess the cause → prioritize action → communicate → protect the final outcome.'},
+      {category:'role',question:c=>'What standards or evidence would you use to evaluate success in '+c+'?',plan:'Define success → name useful evidence → explain how you would review and improve results.'}
+    ];
+    const GENERATED_QUESTIONS=COMPETENCIES.flatMap((competency,index)=>QUESTION_FORMS.map(form=>({id:'bank-'+(index+1)+'-'+form.category,category:form.category,q:form.question(competency),plan:form.plan})));
+    const QUESTIONS=[...CORE_QUESTIONS,...GENERATED_QUESTIONS];
+    const POOL_SIZE=300,SESSION_SIZE=5,KEY='lceJobInterviewSpeakingV2',HISTORY_KEY='lceJobInterviewSpeakingResultsV1';
+    if(QUESTIONS.length!==POOL_SIZE||new Set(QUESTIONS.map(x=>x.id)).size!==POOL_SIZE)throw new Error('The job interview pool must contain exactly 300 unique questions.');
+    const $=id=>document.getElementById(id);const state={questions:[],index:0,remaining:POOL_SIZE,recorder:null,recognition:null,chunks:[],audioUrl:null,startedAt:0,duration:0,timer:null,time:90,lastGrade:null};
+    const escapeHtml=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    const normalize=s=>String(s).toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+    const words=s=>normalize(s).split(' ').filter(Boolean);
+    function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+    function readQuestionHistory(){try{const valid=new Set(QUESTIONS.map(x=>x.id)),saved=JSON.parse(localStorage.getItem(KEY)||'[]');return [...new Set(Array.isArray(saved)?saved:[])].filter(id=>valid.has(id))}catch(e){return []}}
+    function currentPool(){const category=$('category').value;return category==='mixed'?QUESTIONS:QUESTIONS.filter(x=>x.category===category)}
+    function selectedQuestions(){const pool=currentPool(),poolIds=new Set(pool.map(x=>x.id));let used=readQuestionHistory(),fresh=pool.filter(x=>!used.includes(x.id)),chosen=shuffle(fresh).slice(0,SESSION_SIZE);if(chosen.length<SESSION_SIZE){used=used.filter(id=>!poolIds.has(id));const chosenIds=new Set(chosen.map(x=>x.id)),refill=shuffle(pool.filter(x=>!chosenIds.has(x.id))).slice(0,SESSION_SIZE-chosen.length);chosen.push(...refill)}used.push(...chosen.map(x=>x.id));localStorage.setItem(KEY,JSON.stringify(used.slice(-POOL_SIZE)));state.remaining=Math.max(0,pool.length-used.filter(id=>poolIds.has(id)).length);return chosen}
+    function updatePoolStatus(){const pool=currentPool(),used=new Set(readQuestionHistory()),unseen=pool.filter(x=>!used.has(x.id)).length,label=$('category').value==='mixed'?'the full 300-question bank':'this '+pool.length+'-question focus';$('poolStatus').textContent=unseen+' unseen questions remain in '+label+'. No repeats before the pool is complete.'}
+    function start(){state.questions=selectedQuestions();state.index=0;$('startScreen').hidden=true;$('practiceScreen').hidden=false;render()}
+    function render(){cleanup();state.lastGrade=null;const item=state.questions[state.index];$('questionType').textContent=item.category+' interview';$('counter').textContent='Question '+(state.index+1)+' of '+state.questions.length+' · '+state.remaining+' unseen remain';$('question').textContent=item.q;$('answerPlan').textContent=item.plan;$('transcript').value='';$('gradeHost').innerHTML='';$('timer').textContent='01:30';$('gradeBtn').disabled=false;$('newBtn').textContent=state.index===state.questions.length-1?'Start a new interview':'Next question'}
+    function speakQuestion(){if(!('speechSynthesis'in window))return message('Audio playback is unavailable in this browser.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(state.questions[state.index].q);window.LCEVoice.apply(u);u.rate=.92;speechSynthesis.speak(u)}
+    function startTimer(){clearInterval(state.timer);state.time=90;$('timer').textContent='01:30';state.timer=setInterval(()=>{state.time--;$('timer').textContent=String(Math.floor(state.time/60)).padStart(2,'0')+':'+String(state.time%60).padStart(2,'0');if(state.time<=0){clearInterval(state.timer);if(navigator.vibrate)navigator.vibrate(180)}},1000)}
+    async function toggleRecord(){const btn=$('recordBtn');if(state.recorder&&state.recorder.state==='recording'){state.duration=Math.round((Date.now()-state.startedAt)/1000);state.recorder.stop();if(state.recognition)try{state.recognition.stop()}catch(e){}btn.textContent='● Record again';btn.classList.remove('stop');return}if(!navigator.mediaDevices?.getUserMedia)return message('Microphone recording is unavailable. Type what you said in the transcript box to receive feedback.');try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});state.chunks=[];state.startedAt=Date.now();state.duration=0;const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(Recognition){state.recognition=new Recognition();state.recognition.lang='en-US';state.recognition.continuous=true;state.recognition.interimResults=true;state.recognition.onresult=e=>{let text='';for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+' ';$('transcript').value=text.trim()};try{state.recognition.start()}catch(e){}}
+        state.recorder=new MediaRecorder(stream);state.recorder.ondataavailable=e=>state.chunks.push(e.data);state.recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);state.audioUrl=URL.createObjectURL(new Blob(state.chunks,{type:state.recorder.mimeType}));$('playback').innerHTML='<audio controls src="'+state.audioUrl+'"></audio>'};state.recorder.start();btn.textContent='■ Stop recording';btn.classList.add('stop');startTimer()}catch(e){message('Microphone permission was not granted. Type what you said in the transcript box to receive feedback.')}}
+    function scoreAnswer(text){const w=words(text),joined=normalize(text),fillers=(joined.match(/\b(um|uh|like|basically|actually|you know)\b/g)||[]).length,connectors=(joined.match(/\b(because|however|therefore|although|while|when|so|which|that|for example|for instance|as a result)\b/g)||[]).length,star=(joined.match(/\b(situation|task|responsible|action|result|outcome|increased|reduced|improved|delivered|achieved|learned)\b/g)||[]).length,unique=new Set(w).size/Math.max(1,w.length),role=normalize($('role').value),relevant=role&&role.split(' ').some(x=>x.length>3&&joined.includes(x));let relevance=clamp((w.length>=55?4:w.length>=35?3:w.length>=20?2:1)+(relevant?1:0)),structure=clamp((connectors>=3?3:connectors?2:1)+(star>=3?2:star?1:0)),language=clamp((unique>.62?3:unique>.48?2:1)+(connectors>=2?2:connectors?1:0)),delivery=clamp((w.length>=45?4:w.length>=28?3:w.length>=15?2:1)+(fillers<=2?1:0));const tips=[];if(w.length<35)tips.push('Develop your answer with a specific example, action, and result.');if(star<2)tips.push('Use STAR language so the situation, action, and result are easy to follow.');if(connectors<2)tips.push('Connect ideas with words such as “because,” “however,” and “as a result.”');if(fillers>3)tips.push('Replace filler words with a short silent pause.');if(!tips.length)tips.push('Strong structure. Add one measurable result to make the answer even more persuasive.');return {score:clamp((relevance+structure+language+delivery)/4),relevance,structure,language,delivery,tips:tips.slice(0,3),words:w.length}}
+    function clamp(n){return Math.max(0,Math.min(5,Math.round(n)))}
+    function grade(){const text=$('transcript').value.trim();if(!text)return message('Record your answer or type what you said before grading.');if(state.recorder&&state.recorder.state==='recording')toggleRecord();const g=scoreAnswer(text);state.lastGrade=g;$('gradeHost').innerHTML='<div class="grade-card"><div class="grade-head"><div><strong>Job interview practice estimate</strong><p class="privacy">'+g.words+' transcript words</p></div><div class="score">'+g.score+'/5</div></div><div class="rubric"><div class="metric"><strong>'+g.relevance+'/5</strong>Relevance</div><div class="metric"><strong>'+g.structure+'/5</strong>STAR structure</div><div class="metric"><strong>'+g.language+'/5</strong>Language</div><div class="metric"><strong>'+g.delivery+'/5</strong>Delivery</div></div><ul>'+g.tips.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul><div class="teacher"><label for="teacherScore">Teacher review (optional override)</label><select id="teacherScore"><option value="">Keep automatic score</option>'+[0,1,2,3,4,5].map(n=>'<option value="'+n+'">'+n+'/5</option>').join('')+'</select></div><p class="privacy">This is transcript-based English practice feedback, not an official hiring assessment. A teacher should listen before using the score for instruction.</p></div>';$('teacherScore').onchange=saveAttempt;$('gradeBtn').disabled=true;saveAttempt()}
+    function saveAttempt(){if(!state.lastGrade)return;let history=[];try{history=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch(e){}const override=$('teacherScore')?.value;const entry={date:new Date().toISOString(),question:state.questions[state.index].q,score:override===''?state.lastGrade.score:Number(override),automatic:state.lastGrade.score,role:$('role').value.trim(),transcript:$('transcript').value.trim()};history=[entry,...history.filter(x=>x.question!==entry.question)].slice(0,6);localStorage.setItem(HISTORY_KEY,JSON.stringify(history));renderHistory()}
+    function renderHistory(){let history=[];try{history=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch(e){}$('historyList').innerHTML=history.length?history.map(x=>'<article><strong>'+x.score+'/5</strong><small>'+escapeHtml(new Date(x.date).toLocaleDateString())+(x.role?' · '+escapeHtml(x.role):'')+'</small><p>'+escapeHtml(x.question)+'</p></article>').join(''):'<p class="empty">Your recent scores will appear here after your first practice answer.</p>'}
+    function next(){if(state.index<state.questions.length-1){state.index++;render()}else{$('practiceScreen').hidden=true;$('startScreen').hidden=false;renderHistory();updatePoolStatus();window.scrollTo({top:0,behavior:'smooth'})}}
+    function message(text){$('gradeHost').innerHTML='<div class="notice"><strong>Almost ready:</strong> '+escapeHtml(text)+'</div>'}
+    function cleanup(){clearInterval(state.timer);if('speechSynthesis'in window)speechSynthesis.cancel();if(state.recognition)try{state.recognition.stop()}catch(e){}state.recognition=null;if(state.recorder&&state.recorder.state==='recording')state.recorder.stop();state.recorder=null;if(state.audioUrl){URL.revokeObjectURL(state.audioUrl);state.audioUrl=null}$('playback').innerHTML='';$('recordBtn').textContent='● Start recording';$('recordBtn').classList.remove('stop')}
+    window.LCEVoice.mount('interviewVoiceSelector');$('startBtn').onclick=start;$('recordBtn').onclick=toggleRecord;$('timerBtn').onclick=startTimer;$('hearBtn').onclick=speakQuestion;$('gradeBtn').onclick=grade;$('newBtn').onclick=next;$('category').onchange=updatePoolStatus;renderHistory();updatePoolStatus();
+  </script>
+  <script src="activity-back.js"></script>
+<script src="vocabulary-highlighter.js?v=20260826-4"></script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Vocabulary Flashcards | Let's Chat English</title>
+<style>
+:root{--navy:#08265f;--red:#d7193f;--cream:#f7f4ec;--border:#dce4ef;--text:#172b4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:16px}
+.header-inner{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;font-weight:800}
+main{width:min(800px,calc(100% - 24px));margin:36px auto}
+h1{color:var(--navy)}
+.counter{font-weight:850;color:#64748b;margin-bottom:18px}
+.card{background:white;border:1px solid var(--border);border-radius:22px;padding:30px;min-height:320px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.term{font-size:clamp(2rem,7vw,4rem);font-weight:950;color:var(--navy)}
+.meaning{font-size:1.15rem;line-height:1.6;margin:20px auto;max-width:650px}
+.sentence{font-style:italic;line-height:1.6;background:#f7f9fc;border-radius:12px;padding:15px}
+.source{margin-top:15px;color:#64748b;font-size:.9rem}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}
+button,a.button{border:0;border-radius:11px;min-height:45px;padding:10px 16px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.primary{background:var(--red);color:white}
+.secondary{background:white;color:var(--navy);border:1px solid var(--border)}
+.empty{background:white;border:1px solid var(--border);border-radius:20px;padding:35px;text-align:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<div class="header-inner">
+<strong>📇 Let's Chat English</strong>
+<a href="/exercises/">← Return to Practice</a>
+</div>
+</header>
+
+<main>
+<h1>My Vocabulary Flashcards</h1>
+<div id="counter" class="counter"></div>
+<div id="syncStatus" class="counter" aria-live="polite"></div>
+
+<div id="empty" class="empty hidden">
+<h2>No vocabulary cards yet</h2>
+<p>Highlight a word in one of your reading activities and choose <strong>Save Flashcard</strong>.</p>
+<a class="button primary" href="/activities/toefl-reading-practice.html">Start TOEFL Reading</a>
+</div>
+
+<section id="study" class="hidden">
+<div class="card">
+<div id="term" class="term"></div>
+
+<div id="answer" class="hidden">
+<div id="meaning" class="meaning"></div>
+<div id="sentence" class="sentence"></div>
+<div id="source" class="source"></div>
+</div>
+
+<div class="actions">
+<button id="show" class="primary" type="button">Show Meaning</button>
+<button id="previous" class="secondary" type="button">← Previous</button>
+<button id="next" class="secondary" type="button">Next →</button>
+<button id="remove" class="secondary" type="button">🗑 Remove</button>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+const KEY="lceVocabularyFlashcardsV1";
+
+let cards=[];
+let index=0;
+let signedIn=false;
+let nickname="";
+
+const $=id=>document.getElementById(id);
+
+function normalizeCard(card){
+  return {
+    id:String(card?.id || crypto.randomUUID()),
+    term:String(card?.term || "").trim(),
+    phonics:String(card?.phonics || card?.phonetic || "").trim(),
+    meaning:String(card?.meaning || "").trim(),
+    sentence:String(card?.sentence || "").trim(),
+    source:String(card?.source || "").trim(),
+    savedAt:String(
+      card?.savedAt ||
+      card?.updated_at ||
+      card?.created_at ||
+      new Date().toISOString()
+    )
+  };
+}
+
+function readLocal(){
+  try{
+    const data=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+    return Array.isArray(data)
+      ? data.map(normalizeCard).filter(card=>card.term)
+      : [];
+  }catch{
+    return [];
+  }
+}
+
+function writeLocal(items){
+  try{
+    localStorage.setItem(
+      KEY,
+      JSON.stringify(items.slice(0,1000))
+    );
+    return true;
+  }catch{
+    return false;
+  }
+}
+
+async function loadAccount(){
+  try{
+    const response=await fetch(
+      "/api/vocabulary-flashcards",
+      {cache:"no-store"}
+    );
+
+    if(response.status===401){
+      return {
+        signedIn:false,
+        cards:[]
+      };
+    }
+
+    const data=await response.json();
+
+    if(!response.ok || !data.ok){
+      throw new Error(
+        data.error || "Vocabulary cards could not be loaded."
+      );
+    }
+
+    return {
+      signedIn:true,
+      nickname:String(data.nickname||""),
+      cards:Array.isArray(data.cards)
+        ? data.cards.map(normalizeCard)
+        : []
+    };
+  }catch(error){
+    return {
+      signedIn:null,
+      cards:[],
+      error:error instanceof Error
+        ? error.message
+        : "Account sync unavailable."
+    };
+  }
+}
+
+async function uploadLocalCard(card){
+  try{
+    const response=await fetch(
+      "/api/vocabulary-flashcards",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+          id:card.id,
+          term:card.term,
+          phonics:card.phonics,
+          meaning:card.meaning || "Review this word in context.",
+          sentence:card.sentence,
+          source:card.source
+        })
+      }
+    );
+
+    return response.ok;
+  }catch{
+    return false;
+  }
+}
+
+async function importLocalCards(localCards,accountCards){
+  const accountTerms=new Set(
+    accountCards.map(card=>
+      card.term.toLocaleLowerCase("en")
+    )
+  );
+
+  const missing=localCards.filter(card=>
+    card.term &&
+    !accountTerms.has(
+      card.term.toLocaleLowerCase("en")
+    )
+  );
+
+  if(!missing.length) return 0;
+
+  let imported=0;
+
+  for(const card of missing){
+    if(await uploadLocalCard(card)){
+      imported++;
+    }
+  }
+
+  return imported;
+}
+
+async function refreshAccountCards(){
+  const result=await loadAccount();
+
+  if(result.signedIn===true){
+    signedIn=true;
+    nickname=result.nickname;
+    cards=result.cards;
+    writeLocal(cards);
+
+    $("syncStatus").textContent=
+      "☁️ Synced with " +
+      (nickname ? nickname + "’s account" : "your account");
+
+    return true;
+  }
+
+  return false;
+}
+
+async function start(){
+  $("syncStatus").textContent="Checking vocabulary sync…";
+
+  const localCards=readLocal();
+  const account=await loadAccount();
+
+  if(account.signedIn===true){
+    signedIn=true;
+    nickname=account.nickname;
+
+    const imported=await importLocalCards(
+      localCards,
+      account.cards
+    );
+
+    if(imported>0){
+      $("syncStatus").textContent=
+        `☁️ Imported ${imported} saved ${
+          imported===1 ? "word" : "words"
+        } into ${nickname || "your"} account`;
+
+      await refreshAccountCards();
+    }else{
+      cards=account.cards;
+      writeLocal(cards);
+
+      $("syncStatus").textContent=
+        "☁️ Synced with " +
+        (nickname ? nickname + "’s account" : "your account");
+    }
+  }else if(account.signedIn===false){
+    signedIn=false;
+    cards=localCards;
+
+    $("syncStatus").textContent=
+      "📱 Saved on this device. Log in to sync between devices.";
+  }else{
+    signedIn=false;
+    cards=localCards;
+
+    $("syncStatus").textContent=
+      "📱 Showing cards saved on this device. Account sync is temporarily unavailable.";
+  }
+
+  render();
+}
+
+function render(){
+  if(!cards.length){
+    $("study").classList.add("hidden");
+    $("empty").classList.remove("hidden");
+    $("counter").textContent="0 saved words";
+    return;
+  }
+
+  $("empty").classList.add("hidden");
+  $("study").classList.remove("hidden");
+
+  if(index>=cards.length) index=cards.length-1;
+  if(index<0) index=0;
+
+  const card=cards[index];
+
+  $("counter").textContent=
+    `Card ${index+1} of ${cards.length}`;
+
+  $("term").textContent=card.term;
+
+  $("meaning").innerHTML=
+    (card.phonics
+      ? "<strong>Phonics: "+escapeHtml(card.phonics)+"</strong><br><br>"
+      : "") +
+    escapeHtml(card.meaning);
+
+  $("sentence").textContent=
+    card.sentence
+      ? `“${card.sentence}”`
+      : "";
+
+  $("source").textContent=
+    card.source
+      ? `Source: ${card.source}`
+      : "";
+
+  $("answer").classList.add("hidden");
+  $("show").classList.remove("hidden");
+}
+
+function escapeHtml(value){
+  return String(value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+$("show").addEventListener("click",()=>{
+  $("answer").classList.remove("hidden");
+  $("show").classList.add("hidden");
+});
+
+$("next").addEventListener("click",()=>{
+  if(!cards.length) return;
+
+  index=(index+1)%cards.length;
+  render();
+});
+
+$("previous").addEventListener("click",()=>{
+  if(!cards.length) return;
+
+  index=(index-1+cards.length)%cards.length;
+  render();
+});
+
+$("remove").addEventListener("click",async()=>{
+  if(!cards.length) return;
+
+  const card=cards[index];
+
+  $("syncStatus").textContent="Removing flashcard…";
+
+  if(signedIn && card.id){
+    try{
+      const response=await fetch(
+        "/api/vocabulary-flashcards?id="+
+          encodeURIComponent(card.id),
+        {method:"DELETE"}
+      );
+
+      if(!response.ok){
+        const data=await response.json().catch(()=>({}));
+        throw new Error(
+          data.error || "Flashcard could not be removed."
+        );
+      }
+    }catch(error){
+      $("syncStatus").textContent=
+        error instanceof Error
+          ? error.message
+          : "Flashcard could not be removed.";
+      return;
+    }
+  }
+
+  cards.splice(index,1);
+  writeLocal(cards);
+
+  if(index>=cards.length){
+    index=Math.max(0,cards.length-1);
+  }
+
+  $("syncStatus").textContent=
+    signedIn
+      ? "☁️ Flashcard removed from your account."
+      : "📱 Flashcard removed from this device.";
+
+  render();
+});
+
+start();
+
+})();
+</script>
+</body>
+</html>

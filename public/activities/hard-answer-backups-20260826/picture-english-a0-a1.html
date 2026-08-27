@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picture English A0–A1 | Let's Chat English</title>
+<style>
+:root{
+  --navy:#082b67;--red:#e71946;--ink:#172b4d;--muted:#66758d;
+  --line:#d9e2ef;--paper:#fff;--soft:#f4f7fb;--cream:#faf7ef;
+  --good:#147a4a;--bad:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+button,select{font:inherit}
+button{cursor:pointer}
+.shell{width:min(980px,calc(100% - 24px));margin:auto}
+.topbar{padding:18px 0 8px}
+.back{color:var(--navy);font-weight:900;text-decoration:none}
+.hero{padding:22px 0 16px}
+.eyebrow{color:var(--red);font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+h1{color:var(--navy);font-size:clamp(2.1rem,8vw,4.6rem);margin:7px 0 10px;line-height:1}
+.hero p{max-width:760px;line-height:1.6;font-size:1.05rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:22px;margin-bottom:22px}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+label{color:var(--navy);font-weight:900}
+select{width:100%;min-height:48px;margin-top:7px;padding:10px 13px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink)}
+.primary,.secondary{border:0;border-radius:14px;min-height:48px;padding:12px 20px;font-weight:900}
+.primary{background:var(--red);color:white}
+.secondary{background:#eaf0f8;color:var(--navy)}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.pill{background:var(--soft);border-radius:999px;padding:8px 12px;font-size:.9rem;font-weight:800}
+.game{text-align:center}
+.picture{
+  min-height:250px;
+  border-radius:24px;
+  background:#f7f9fc;
+  border:2px solid #e0e7f0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(6rem,26vw,12rem);
+  margin:18px 0;
+  user-select:none;
+}
+.prompt{color:var(--navy);font-size:1.6rem;font-weight:900;margin:10px 0 14px}
+.audio-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.answer{
+  min-height:64px;border:2px solid var(--line);border-radius:16px;
+  background:white;color:var(--navy);font-size:1.25rem;font-weight:900;
+  padding:12px;
+}
+.answer.correct{border-color:var(--good);background:#ecf8f1}
+.answer.wrong{border-color:var(--bad);background:#fff0ef}
+.answer:disabled{cursor:default}
+.feedback{display:none;margin-top:16px;padding:16px;border-radius:14px;line-height:1.55;text-align:left}
+.feedback.show{display:block}
+.feedback.good{background:#ecf8f1;color:#125f3b}
+.feedback.bad{background:#fff0ef;color:#8c2119}
+.word-card{
+  display:none;margin-top:16px;border:1px solid var(--line);border-radius:18px;
+  padding:18px;text-align:left;background:#fbfcfe
+}
+.word-card.show{display:block}
+.word-card h3{color:var(--navy);margin:0 0 8px;font-size:1.7rem}
+.word-card p{line-height:1.55;margin:8px 0}
+.next-row{display:flex;justify-content:flex-end;margin-top:16px}
+.hidden{display:none!important}
+.summary{text-align:center}
+.big{font-size:clamp(3rem,10vw,6rem);font-weight:1000;color:var(--navy)}
+.flash-tip{margin-top:16px;background:#eef5ff;border-left:5px solid var(--navy);padding:13px 15px;border-radius:12px;line-height:1.5;text-align:left}
+footer{text-align:center;color:var(--muted);padding:20px 0 40px}
+@media(max-width:650px){
+  .controls{grid-template-columns:1fr}
+  .answers{grid-template-columns:1fr}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar"><a class="back" href="/exercises">← Return to Practice</a></div>
+
+  <section class="hero">
+    <div class="eyebrow">Let's Chat English · Beginner Zone</div>
+    <h1>🖼️ Picture English</h1>
+    <p>
+      Look at the picture, listen to the word, and choose the correct English answer.
+      Designed for true beginners from A0 to A1.
+    </p>
+  </section>
+
+  <section class="panel" id="setup">
+    <div class="controls">
+      <label>
+        Level
+        <select id="level">
+          <option value="A0" selected>A0 · First English</option>
+          <option value="A1">A1 · Beginner</option>
+        </select>
+      </label>
+      <label>
+        Topic
+        <select id="category">
+          <option value="all">Mixed topics</option>
+          <option>Food</option>
+          <option>Home</option>
+          <option>People</option>
+          <option>Transport</option>
+          <option>Animals</option>
+          <option>Everyday</option>
+        </select>
+      </label>
+      <button class="primary" id="start" type="button">Start</button>
+    </div>
+    <div class="stats">
+      <span class="pill">A0–A1</span>
+      <span class="pill">🔊 American pronunciation</span>
+      <span class="pill">10 questions</span>
+      <span class="pill">➕ Flashcards ready</span>
+      <span class="pill" id="best">🏆 Best: 0%</span>
+    </div>
+  </section>
+
+  <section class="panel game hidden" id="game">
+    <div class="stats">
+      <span class="pill" id="progress"></span>
+      <span class="pill" id="score"></span>
+      <span class="pill" id="levelPill"></span>
+    </div>
+
+    <div class="picture" id="picture" aria-label="Picture"></div>
+    <div class="prompt">What is this in English?</div>
+
+    <div class="audio-row">
+      <button class="secondary" id="hear" type="button">🔊 Hear Word</button>
+      <button class="secondary" id="slow" type="button">🐢 Slow</button>
+    </div>
+
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+
+    <div class="word-card" id="wordCard">
+      <h3 id="wordTitle"></h3>
+      <p><strong>Phonics:</strong> <span id="phonics"></span></p>
+      <p><strong>Meaning:</strong> <span id="meaning"></span></p>
+      <p><strong>Example:</strong> <span id="example"></span></p>
+      <div class="flash-tip">
+        💡 Highlight the word or sentence above to use the vocabulary tool.
+        Tap <strong>+</strong> to save it to My Vocabulary Flashcards.
+      </div>
+    </div>
+
+    <div class="next-row">
+      <button class="primary hidden" id="next" type="button">Next →</button>
+    </div>
+  </section>
+
+  <section class="panel summary hidden" id="summary">
+    <div class="eyebrow">Activity complete</div>
+    <h2>Great work!</h2>
+    <div class="big" id="finalScore"></div>
+    <p id="summaryText"></p>
+    <button class="primary" id="again" type="button">Play Again</button>
+  </section>
+
+  <footer>Let's Chat English · Picture English A0–A1</footer>
+</div>
+
+<script src="mistake-store.js"></script>
+<script src="activity-account-tracker.js"></script>
+<script>
+const ITEMS = [
+{level:"A0",category:"Food",emoji:"🍎",word:"apple",phonics:"AP-uhl",meaning:"A round fruit that is often red or green.",example:"I eat an apple every day."},
+{level:"A0",category:"Food",emoji:"🍌",word:"banana",phonics:"buh-NAN-uh",meaning:"A long yellow fruit.",example:"The banana is yellow."},
+{level:"A0",category:"Food",emoji:"🍞",word:"bread",phonics:"BRED",meaning:"Food made from flour and baked.",example:"I eat bread for breakfast."},
+{level:"A0",category:"Food",emoji:"🥛",word:"milk",phonics:"MILK",meaning:"A white drink.",example:"The child drinks milk."},
+{level:"A0",category:"Food",emoji:"☕",word:"coffee",phonics:"KAW-fee",meaning:"A hot drink made from coffee beans.",example:"I drink coffee in the morning."},
+{level:"A0",category:"Home",emoji:"🪑",word:"chair",phonics:"CHAIR",meaning:"A seat for one person.",example:"Please sit on the chair."},
+{level:"A0",category:"Home",emoji:"🚪",word:"door",phonics:"DOR",meaning:"The part of a room or building that opens and closes.",example:"Please close the door."},
+{level:"A0",category:"Home",emoji:"🛏️",word:"bed",phonics:"BED",meaning:"Furniture used for sleeping.",example:"I go to bed at ten."},
+{level:"A0",category:"Home",emoji:"🪟",word:"window",phonics:"WIN-doh",meaning:"An opening with glass in a wall.",example:"Open the window, please."},
+{level:"A0",category:"Home",emoji:"🏠",word:"house",phonics:"HOWS",meaning:"A building where people live.",example:"This is my house."},
+{level:"A0",category:"People",emoji:"👩",word:"woman",phonics:"WOO-muhn",meaning:"An adult female person.",example:"The woman is my teacher."},
+{level:"A0",category:"People",emoji:"👨",word:"man",phonics:"MAN",meaning:"An adult male person.",example:"The man is my neighbor."},
+{level:"A0",category:"People",emoji:"👧",word:"girl",phonics:"GURL",meaning:"A female child.",example:"The girl is happy."},
+{level:"A0",category:"People",emoji:"👦",word:"boy",phonics:"BOY",meaning:"A male child.",example:"The boy has a ball."},
+{level:"A0",category:"People",emoji:"👶",word:"baby",phonics:"BAY-bee",meaning:"A very young child.",example:"The baby is sleeping."},
+{level:"A0",category:"Transport",emoji:"🚗",word:"car",phonics:"KAR",meaning:"A road vehicle for people.",example:"My car is blue."},
+{level:"A0",category:"Transport",emoji:"🚌",word:"bus",phonics:"BUS",meaning:"A large road vehicle that carries many people.",example:"I take the bus to work."},
+{level:"A0",category:"Transport",emoji:"🚲",word:"bicycle",phonics:"BY-sih-kuhl",meaning:"A vehicle with two wheels that you ride by pedaling.",example:"She rides a bicycle."},
+{level:"A0",category:"Transport",emoji:"✈️",word:"airplane",phonics:"AIR-playn",meaning:"A vehicle that flies.",example:"The airplane is in the sky."},
+{level:"A0",category:"Transport",emoji:"🚕",word:"taxi",phonics:"TAK-see",meaning:"A car you pay to take you somewhere.",example:"We need a taxi."},
+{level:"A0",category:"Animals",emoji:"🐶",word:"dog",phonics:"DOG",meaning:"A common animal kept as a pet.",example:"The dog is friendly."},
+{level:"A0",category:"Animals",emoji:"🐱",word:"cat",phonics:"KAT",meaning:"A small animal often kept as a pet.",example:"The cat is sleeping."},
+{level:"A0",category:"Animals",emoji:"🐟",word:"fish",phonics:"FISH",meaning:"An animal that lives in water.",example:"The fish is in the water."},
+{level:"A0",category:"Animals",emoji:"🐦",word:"bird",phonics:"BURD",meaning:"An animal with feathers and wings.",example:"The bird can fly."},
+{level:"A0",category:"Animals",emoji:"🐴",word:"horse",phonics:"HORS",meaning:"A large animal that people can ride.",example:"The horse is running."},
+{level:"A0",category:"Everyday",emoji:"📱",word:"phone",phonics:"FOHN",meaning:"A device used to call or message people.",example:"My phone is on the table."},
+{level:"A0",category:"Everyday",emoji:"📘",word:"book",phonics:"BOOK",meaning:"Pages with words or pictures that you read.",example:"This is my English book."},
+{level:"A0",category:"Everyday",emoji:"✏️",word:"pencil",phonics:"PEN-suhl",meaning:"A tool used for writing or drawing.",example:"I write with a pencil."},
+{level:"A0",category:"Everyday",emoji:"⌚",word:"watch",phonics:"WATCH",meaning:"A small clock worn on the wrist.",example:"My watch says three o'clock."},
+{level:"A0",category:"Everyday",emoji:"🔑",word:"key",phonics:"KEE",meaning:"A small object used to open a lock.",example:"Where is my key?"},
+
+{level:"A1",category:"Food",emoji:"🥪",word:"sandwich",phonics:"SAND-wich",meaning:"Food made with bread and a filling.",example:"I have a sandwich for lunch."},
+{level:"A1",category:"Food",emoji:"🥗",word:"salad",phonics:"SAL-uhd",meaning:"A cold dish usually made with vegetables.",example:"She ordered a salad."},
+{level:"A1",category:"Food",emoji:"🍚",word:"rice",phonics:"RYS",meaning:"Small white or brown grains cooked as food.",example:"We eat rice with dinner."},
+{level:"A1",category:"Home",emoji:"🛋️",word:"sofa",phonics:"SOH-fuh",meaning:"A long comfortable seat for more than one person.",example:"We sit on the sofa."},
+{level:"A1",category:"Home",emoji:"🧹",word:"broom",phonics:"BROOM",meaning:"A tool used for sweeping floors.",example:"The broom is in the kitchen."},
+{level:"A1",category:"People",emoji:"👩‍⚕️",word:"doctor",phonics:"DOK-tur",meaning:"A person trained to treat sick or injured people.",example:"The doctor works at the hospital."},
+{level:"A1",category:"People",emoji:"👩‍🏫",word:"teacher",phonics:"TEE-chur",meaning:"A person who helps students learn.",example:"My English teacher is friendly."},
+{level:"A1",category:"Transport",emoji:"🚆",word:"train",phonics:"TRAYN",meaning:"A vehicle that travels on rails.",example:"The train leaves at nine."},
+{level:"A1",category:"Transport",emoji:"🚉",word:"station",phonics:"STAY-shuhn",meaning:"A place where buses or trains stop for passengers.",example:"Meet me at the station."},
+{level:"A1",category:"Animals",emoji:"🐘",word:"elephant",phonics:"EL-uh-fuhnt",meaning:"A very large animal with a long trunk.",example:"The elephant is very big."},
+{level:"A1",category:"Animals",emoji:"🐒",word:"monkey",phonics:"MUNG-kee",meaning:"An animal that can climb and has a long tail.",example:"The monkey is in the tree."},
+{level:"A1",category:"Everyday",emoji:"☂️",word:"umbrella",phonics:"um-BREL-uh",meaning:"An object used to protect you from rain.",example:"Take an umbrella. It is raining."},
+{level:"A1",category:"Everyday",emoji:"🎒",word:"backpack",phonics:"BAK-pak",meaning:"A bag carried on your back.",example:"My books are in my backpack."},
+{level:"A1",category:"Everyday",emoji:"🧥",word:"jacket",phonics:"JAK-it",meaning:"A short coat worn over other clothes.",example:"Wear your jacket. It is cold."},
+{level:"A1",category:"Everyday",emoji:"💳",word:"card",phonics:"KARD",meaning:"A small plastic card used for payment or identification.",example:"Can I pay by card?"}
+];
+
+const USED_KEY="lcePictureEnglishUsedV1";
+const BEST_KEY="lcePictureEnglishBestV1";
+const $=id=>document.getElementById(id);
+
+let session=[],index=0,points=0,answered=false,currentVoice=null;
+
+function best(){return Number(localStorage.getItem(BEST_KEY)||0)}
+function updateBest(){$("best").textContent=`🏆 Best: ${best()}%`}
+
+function chooseVoice(){
+  const voices=speechSynthesis.getVoices();
+  currentVoice=
+    voices.find(v=>/google us english/i.test(v.name))||
+    voices.find(v=>/^en-US$/i.test(v.lang))||
+    voices.find(v=>/^en/i.test(v.lang))||null;
+}
+speechSynthesis.onvoiceschanged=chooseVoice;
+chooseVoice();
+
+function speak(word,slow=false){
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(word);
+  u.lang="en-US";u.rate=slow?.64:.82;
+  if(currentVoice)u.voice=currentVoice;
+  speechSynthesis.speak(u);
+}
+
+function selectItems(){
+  const level=$("level").value,cat=$("category").value;
+  let pool=ITEMS.filter(x=>x.level===level&&(cat==="all"||x.category===cat));
+  if(pool.length<4){$("category").value="all";pool=ITEMS.filter(x=>x.level===level)}
+  session=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));
+}
+
+function start(){
+  selectItems();index=0;points=0;
+  $("setup").classList.add("hidden");
+  $("summary").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  render();
+}
+
+function distractors(item){
+  return ITEMS
+    .filter(x=>x.word!==item.word&&x.level===item.level)
+    .sort(()=>Math.random()-.5)
+    .slice(0,3);
+}
+
+function render(){
+  answered=false;
+  const item=session[index];
+  $("picture").textContent=item.emoji;
+  $("picture").setAttribute("aria-label",item.word);
+  $("progress").textContent=`Question ${index+1} of ${session.length}`;
+  $("score").textContent=`Score: ${points}`;
+  $("levelPill").textContent=`${item.level} · ${item.category}`;
+  $("feedback").className="feedback";
+  $("wordCard").className="word-card";
+  $("next").classList.add("hidden");
+
+  const choices=[item,...distractors(item)].sort(()=>Math.random()-.5);
+  const root=$("answers");root.innerHTML="";
+  choices.forEach(choice=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="answer";b.textContent=choice.word;
+    b.addEventListener("click",()=>answer(choice,b,choices));
+    root.appendChild(b);
+  });
+
+  // For true beginners, play the word once automatically after a short pause.
+  setTimeout(()=>speak(item.word,false),400);
+}
+
+function answer(choice,button,choices){
+  if(answered)return;answered=true;
+  const item=session[index];
+  const buttons=[...$("answers").querySelectorAll(".answer")];
+  buttons.forEach(b=>b.disabled=true);
+  const correctButton=buttons[choices.findIndex(x=>x.word===item.word)];
+  correctButton.classList.add("correct");
+
+  const ok=choice.word===item.word;
+  const fb=$("feedback");
+
+  if(ok){
+    points++;
+    button.classList.add("correct");
+    fb.className="feedback show good";
+    fb.innerHTML=`<strong>✅ Correct!</strong> ${item.word}`;
+  }else{
+    button.classList.add("wrong");
+    fb.className="feedback show bad";
+    fb.innerHTML=`<strong>❌ Not quite.</strong> This is <strong>${item.word}</strong>.`;
+
+    const data={
+      activityId:"picture-english-a0-a1",
+      activityTitle:"Picture English A0–A1",
+      questionId:`${item.level}-${item.word}`,
+      prompt:`Choose the English word for ${item.emoji}`,
+      selectedAnswer:choice.word,
+      correctAnswer:item.word,
+      category:`${item.level} · ${item.category}`
+    };
+    if(window.LCEActivityTracker?.wrong)window.LCEActivityTracker.wrong(data);
+    else window.LCEMistakes?.record?.({...data,isCorrect:false});
+  }
+
+  $("score").textContent=`Score: ${points}`;
+  $("wordTitle").textContent=item.word;
+  $("phonics").textContent=item.phonics;
+  $("meaning").textContent=item.meaning;
+  $("example").textContent=item.example;
+  $("wordCard").className="word-card show";
+  $("next").textContent=index===session.length-1?"See Results →":"Next →";
+  $("next").classList.remove("hidden");
+}
+
+function next(){
+  if(index<session.length-1){index++;render()}
+  else finish();
+}
+
+function finish(){
+  speechSynthesis.cancel();
+  $("game").classList.add("hidden");
+  $("summary").classList.remove("hidden");
+  const percent=Math.round(points/session.length*100);
+  $("finalScore").textContent=percent+"%";
+  $("summaryText").textContent=`You got ${points} of ${session.length} words correct.`;
+  if(percent>best())localStorage.setItem(BEST_KEY,String(percent));
+  updateBest();
+}
+
+$("start").addEventListener("click",start);
+$("hear").addEventListener("click",()=>speak(session[index].word,false));
+$("slow").addEventListener("click",()=>speak(session[index].word,true));
+$("next").addEventListener("click",next);
+$("again").addEventListener("click",()=>{
+  $("summary").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+});
+updateBest();
+</script>
+
+<script src="vocabulary-highlighter.js?v=20260826-10"></script>
+</body>
+</html>

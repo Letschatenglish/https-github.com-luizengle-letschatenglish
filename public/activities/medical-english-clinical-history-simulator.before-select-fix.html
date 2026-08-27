@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medical English: Clinical History Simulator | Let's Chat English</title>
+<meta name="description" content="Interactive Medical English practice for medical students. Practice patient history, symptoms, family history, medications, allergies, social history, empathy, and case presentation.">
+<style>
+:root{
+  --navy:#08265f;
+  --navy2:#0d397d;
+  --red:#d7193f;
+  --cream:#f7f4ec;
+  --white:#fff;
+  --text:#172b4d;
+  --muted:#66758b;
+  --green:#16794b;
+  --greenbg:#ecf8f1;
+  --redbg:#fff0f2;
+  --border:#dfe6ef;
+  --yellow:#ffd43b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:var(--cream);
+}
+a{color:inherit}
+.topbar{
+  background:var(--navy);
+  color:white;
+  padding:14px 20px;
+}
+.topbar-inner{
+  width:min(1100px,100%);
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{
+  font-weight:900;
+  letter-spacing:.02em;
+}
+.back{
+  color:white;
+  text-decoration:none;
+  font-weight:800;
+  padding:9px 13px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:11px;
+}
+.hero{
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;
+  padding:58px 20px;
+}
+.hero-inner{
+  width:min(1000px,100%);
+  margin:auto;
+}
+.eyebrow{
+  color:var(--yellow);
+  font-size:.8rem;
+  font-weight:900;
+  letter-spacing:.14em;
+}
+h1{
+  font-size:clamp(2.2rem,6vw,4rem);
+  line-height:1.02;
+  margin:12px 0 18px;
+}
+.hero p{
+  max-width:800px;
+  font-size:1.08rem;
+  line-height:1.7;
+  opacity:.94;
+}
+.hero-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:22px;
+}
+.hero-badges span{
+  background:rgba(255,255,255,.11);
+  border:1px solid rgba(255,255,255,.2);
+  padding:8px 11px;
+  border-radius:999px;
+  font-weight:750;
+  font-size:.9rem;
+}
+main{
+  width:min(1000px,calc(100% - 32px));
+  margin:34px auto 70px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:26px;
+  box-shadow:0 10px 30px rgba(16,39,79,.07);
+}
+.setup-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin:22px 0;
+}
+label{
+  display:grid;
+  gap:7px;
+  font-weight:800;
+}
+select{
+  min-height:48px;
+  width:100%;
+  border:1px solid #cbd5e1;
+  border-radius:12px;
+  padding:0 12px;
+  font:inherit;
+  background:white;
+  color:var(--text);
+}
+button,.button{
+  min-height:46px;
+  border:0;
+  border-radius:12px;
+  padding:11px 18px;
+  font:inherit;
+  font-weight:900;
+  cursor:pointer;
+}
+.primary{
+  background:var(--red);
+  color:white;
+}
+.secondary{
+  background:white;
+  color:var(--navy);
+  border:1px solid var(--border);
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.notice{
+  background:#fff8df;
+  border:1px solid #f1d980;
+  padding:14px 16px;
+  border-radius:13px;
+  line-height:1.55;
+  margin-top:18px;
+}
+.hidden{display:none!important}
+.quiz-top{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-bottom:16px;
+}
+.pill{
+  background:#eef3fa;
+  color:var(--navy);
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:.88rem;
+  font-weight:850;
+}
+.progress-track{
+  height:10px;
+  background:#e9edf3;
+  border-radius:999px;
+  overflow:hidden;
+  margin:12px 0 24px;
+}
+.progress-bar{
+  height:100%;
+  width:0;
+  background:var(--red);
+  transition:width .25s ease;
+}
+.patient{
+  background:#f6f8fb;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:17px 18px;
+  margin-bottom:20px;
+}
+.patient strong{
+  color:var(--navy);
+}
+.patient-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px 18px;
+  margin-top:8px;
+  color:var(--muted);
+  font-size:.94rem;
+}
+.question{
+  font-size:clamp(1.3rem,3vw,1.8rem);
+  line-height:1.35;
+  margin:10px 0 22px;
+  color:var(--navy);
+}
+.answers{
+  display:grid;
+  gap:11px;
+}
+.answer{
+  width:100%;
+  text-align:left;
+  background:white;
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:15px 16px;
+  border-radius:14px;
+  min-height:58px;
+  transition:.15s ease;
+}
+.answer:hover:not(:disabled){
+  border-color:#91a4c0;
+  transform:translateY(-1px);
+}
+.answer.correct{
+  background:var(--greenbg);
+  border-color:#78c69b;
+  color:#105c39;
+}
+.answer.wrong{
+  background:var(--redbg);
+  border-color:#e593a2;
+  color:#94233a;
+}
+.answer:disabled{
+  cursor:default;
+}
+.feedback{
+  margin-top:19px;
+  padding:17px;
+  border-radius:14px;
+  line-height:1.6;
+}
+.feedback.good{
+  background:var(--greenbg);
+  border:1px solid #96d5b1;
+}
+.feedback.try{
+  background:var(--redbg);
+  border:1px solid #efb0bb;
+}
+.feedback h3{
+  margin:0 0 6px;
+}
+.feedback p{
+  margin:6px 0;
+}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.result{
+  text-align:center;
+  padding:20px 5px;
+}
+.result-icon{
+  font-size:3.2rem;
+}
+.result h2{
+  color:var(--navy);
+  font-size:clamp(2rem,5vw,3rem);
+  margin:12px 0;
+}
+.big-score{
+  font-size:2rem;
+  font-weight:950;
+  color:var(--red);
+}
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:24px 0;
+}
+.stat{
+  background:#f6f8fb;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+}
+.stat strong{
+  display:block;
+  color:var(--navy);
+  font-size:1.5rem;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:0 20px 35px;
+  font-size:.88rem;
+}
+@media(max-width:760px){
+  .setup-grid,.stat-grid{grid-template-columns:1fr}
+  .hero{padding:42px 18px}
+  .card{padding:19px}
+  main{width:min(100% - 20px,1000px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">🩺 Let's Chat English</div>
+    <a class="back" href="/exercises/">← Return to Practice</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">MEDICAL ENGLISH • MEDICAL SCHOOL</div>
+    <h1>Clinical History Simulator</h1>
+    <p>
+      Practice the English used by medical students when interviewing patients,
+      taking a clinical history, asking about family and social history, showing
+      empathy, and presenting a case to an attending physician.
+    </p>
+    <div class="hero-badges">
+      <span>800 questions</span>
+      <span>No repeats until pool completion</span>
+      <span>B1 • B2 • C1</span>
+      <span>Mistakes saved to your account</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="setup" class="card">
+    <h2>Choose your clinical focus</h2>
+    <p>
+      Every question practices professional English communication. This activity
+      teaches language and history-taking communication, not diagnosis or treatment.
+    </p>
+
+    <div class="setup-grid">
+      <label>
+        Focus
+        <select id="mode">
+          <option value="all">Mixed Clinical History</option>
+          <option value="opening">Opening the Interview</option>
+          <option value="hpi">History of Present Illness</option>
+          <option value="medical">Medical History & Allergies</option>
+          <option value="family-social">Family & Social History</option>
+          <option value="communication">Empathy & Clarification</option>
+          <option value="presentation">Present to the Attending</option>
+        </select>
+      </label>
+
+      <label>
+        English level
+        <select id="level">
+          <option value="all">All levels</option>
+          <option value="B1">B1 Intermediate</option>
+          <option value="B2">B2 Upper-Intermediate</option>
+          <option value="C1">C1 Advanced</option>
+        </select>
+      </label>
+
+      <label>
+        Session
+        <select id="sessionSize">
+          <option value="10">10 questions</option>
+          <option value="20">20 questions</option>
+        </select>
+      </label>
+    </div>
+
+    <button id="startButton" class="primary" type="button">
+      Start Clinical Interview →
+    </button>
+
+    <div class="notice">
+      🔐 <strong>Non-repeating bank:</strong> your browser remembers which questions
+      you have already seen. In Mixed mode, all 800 eligible questions are used
+      before the bank starts a new cycle.
+    </div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="quiz-top">
+      <span id="counter" class="pill"></span>
+      <span id="score" class="pill"></span>
+      <span id="bankStatus" class="pill"></span>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <div class="patient">
+      <strong>Patient snapshot</strong>
+      <div id="patientGrid" class="patient-grid"></div>
+    </div>
+
+    <div id="category" class="eyebrow" style="color:#d7193f"></div>
+    <h2 id="question" class="question"></h2>
+
+    <div id="answers" class="answers"></div>
+    <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+
+    <div class="actions">
+      <button id="nextButton" class="primary hidden" type="button">
+        Next question →
+      </button>
+    </div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <div class="result">
+      <div class="result-icon">🎓</div>
+      <h2>Clinical English session complete</h2>
+      <div id="finalScore" class="big-score"></div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <strong id="correctStat">0</strong>
+          Correct
+        </div>
+        <div class="stat">
+          <strong id="accuracyStat">0%</strong>
+          Accuracy
+        </div>
+        <div class="stat">
+          <strong id="bestStat">0%</strong>
+          Best
+        </div>
+      </div>
+
+      <div class="actions" style="justify-content:center">
+        <button id="againButton" class="primary" type="button">New session</button>
+        <a class="secondary button" href="/practice-mistakes/">Practice My Mistakes</a>
+        <a class="secondary button" href="/exercises/">Return to Practice</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Medical English communication practice only. This activity does not provide medical diagnosis or treatment advice.
+</footer>
+
+<script src="mistake-store.js"></script>
+<script src="activity-account-tracker.js"></script>
+
+<script>
+(function(){
+"use strict";
+
+const ACTIVITY_ID="medical-english-clinical-history";
+const ACTIVITY_TITLE="Medical English: Clinical History Simulator";
+const USED_KEY="lceMedicalClinicalHistoryUsedV1";
+const BEST_KEY="lceMedicalClinicalHistoryBestV1";
+
+const CASES=[
+["c01",45,"man","chest discomfort","three days","pressure","center of the chest","6/10","shortness of breath","hypertension","appendectomy","lisinopril","penicillin","father had a heart attack","does not smoke; drinks socially","accountant"],
+["c02",28,"woman","abdominal pain","since last night","cramping","lower abdomen","7/10","nausea","none reported","none","oral contraceptive","none known","mother has diabetes","does not smoke; occasional alcohol","teacher"],
+["c03",67,"man","shortness of breath","one week","tightness","chest","5/10","cough","COPD","hernia repair","inhalers","sulfa drugs","brother has asthma","former smoker","retired mechanic"],
+["c04",34,"woman","headache","two days","throbbing","right side of head","8/10","light sensitivity","migraine","none","sumatriptan","none known","mother has migraines","does not smoke","graphic designer"],
+["c05",52,"man","dizziness","this morning","spinning sensation","head","6/10","nausea","high cholesterol","knee surgery","atorvastatin","none known","father had a stroke","smokes five cigarettes a day","driver"],
+["c06",23,"woman","fever","three days","intermittent","general","7/10","sore throat","none reported","none","acetaminophen","none known","no major family history reported","does not smoke or drink","student"],
+["c07",61,"woman","fatigue","one month","persistent","general","5/10","reduced appetite","type 2 diabetes","gallbladder surgery","metformin","latex","sister has thyroid disease","does not smoke","shop owner"],
+["c08",39,"man","back pain","two weeks","aching","lower back","6/10","stiffness","none reported","none","ibuprofen as needed","none known","father has arthritis","does not smoke; drinks on weekends","warehouse supervisor"],
+["c09",71,"woman","cough","ten days","dry","chest","4/10","fatigue","hypertension","hip replacement","amlodipine","codeine","mother had breast cancer","never smoked","retired nurse"],
+["c10",31,"man","knee pain","four days","sharp with movement","right knee","7/10","swelling","none reported","ACL repair","naproxen","none known","family history noncontributory","does not smoke","football coach"],
+["c11",48,"woman","palpitations","two weeks","racing heartbeat","chest","6/10","anxiety","hypothyroidism","cesarean section","levothyroxine","none known","father has atrial fibrillation","drinks coffee frequently","office manager"],
+["c12",56,"man","heartburn","three months","burning","upper abdomen and chest","5/10","bloating","GERD","none","omeprazole","none known","mother has hypertension","does not smoke","sales manager"],
+["c13",19,"woman","sore throat","four days","burning","throat","6/10","fever","none reported","none","none","amoxicillin","no major family history reported","does not smoke or drink","university student"],
+["c14",43,"man","shoulder pain","three weeks","dull ache","left shoulder","5/10","limited movement","none reported","none","ibuprofen","none known","father has osteoarthritis","does not smoke","electrician"],
+["c15",64,"woman","leg swelling","five days","heavy feeling","both ankles","4/10","mild shortness of breath","hypertension","hysterectomy","hydrochlorothiazide","none known","mother had heart failure","never smoked","retired administrator"],
+["c16",36,"man","diarrhea","three days","watery","abdomen","5/10","cramping","none reported","none","none","none known","no major family history reported","does not smoke","chef"],
+["c17",58,"woman","numbness in hand","one week","tingling","right hand","4/10","weak grip","type 2 diabetes","carpal tunnel surgery","metformin","none known","father had diabetes","does not smoke","hairdresser"],
+["c18",26,"man","ankle pain","yesterday","sharp","left ankle","8/10","swelling","none reported","none","acetaminophen","none known","family history noncontributory","does not smoke","delivery worker"],
+["c19",73,"man","confusion","today","intermittent","general","6/10","weakness","hypertension","prostate surgery","amlodipine","none known","brother had a stroke","former smoker","retired teacher"],
+["c20",42,"woman","neck pain","one week","tight","back of neck","5/10","headache","none reported","none","ibuprofen","none known","mother has arthritis","does not smoke","lawyer"],
+["c21",50,"man","frequent urination","one month","increased frequency","urinary","4/10","increased thirst","none reported","none","none","none known","mother has diabetes","overweight; does not smoke","construction manager"],
+["c22",29,"woman","rash","five days","itchy","arms and torso","5/10","redness","eczema","none","antihistamine","shellfish","sister has eczema","does not smoke","pharmacist"],
+["c23",62,"man","constipation","two weeks","hard stools","abdomen","4/10","bloating","hypertension","none","amlodipine","none known","father had colon cancer","former smoker","retired engineer"],
+["c24",37,"woman","wrist pain","one month","aching","right wrist","5/10","tingling","none reported","none","naproxen","none known","mother has rheumatoid arthritis","does not smoke","software developer"],
+["c25",55,"man","difficulty sleeping","six weeks","frequent waking","general","5/10","daytime tiredness","hypertension","none","losartan","none known","no major family history reported","drinks two coffees daily","business owner"],
+["c26",68,"woman","loss of appetite","three weeks","persistent","general","5/10","weight loss","osteoporosis","cataract surgery","calcium supplement","none known","sister had stomach cancer","never smoked","retired librarian"],
+["c27",33,"man","ear pain","three days","sharp","left ear","6/10","reduced hearing","none reported","none","acetaminophen","none known","family history noncontributory","does not smoke","musician"],
+["c28",47,"woman","hand stiffness","three months","aching","both hands","6/10","morning stiffness","none reported","none","ibuprofen","none known","mother has rheumatoid arthritis","does not smoke","dentist"],
+["c29",60,"man","hoarse voice","three weeks","persistent","throat","4/10","dry cough","GERD","none","omeprazole","none known","father had lung disease","former smoker","retired police officer"],
+["c30",24,"woman","nausea","two days","intermittent","upper abdomen","5/10","vomiting","none reported","none","none","none known","no major family history reported","does not smoke","graduate student"],
+["c31",46,"man","foot pain","two months","burning","right foot","5/10","tingling","type 2 diabetes","none","metformin","none known","mother has diabetes","does not smoke","security guard"],
+["c32",40,"woman","sinus pressure","one week","pressure","face and forehead","6/10","nasal congestion","seasonal allergies","none","antihistamine","none known","sister has asthma","does not smoke","architect"],
+["c33",57,"man","tremor","six months","shaking","both hands","4/10","worse with stress","hypertension","none","losartan","none known","father had a tremor","drinks alcohol occasionally","bank manager"],
+["c34",32,"woman","pelvic discomfort","four days","dull ache","lower pelvis","5/10","urinary frequency","none reported","none","none","none known","mother has endometriosis","does not smoke","journalist"],
+["c35",69,"man","difficulty swallowing","one month","food sticking","throat and chest","6/10","weight loss","GERD","none","omeprazole","none known","brother had esophageal cancer","former smoker","retired carpenter"],
+["c36",44,"woman","eye redness","two days","irritation","left eye","4/10","watery eye","none reported","none","none","none known","family history noncontributory","does not smoke","receptionist"],
+["c37",53,"man","calf pain","three days","aching","left calf","6/10","swelling","hypertension","knee arthroscopy","amlodipine","none known","father had a blood clot","does not smoke","airline employee"],
+["c38",27,"woman","fainting episode","today","brief loss of consciousness","general","7/10","lightheadedness","none reported","none","none","none known","mother has low blood pressure","does not smoke","medical student"],
+["c39",65,"man","memory concerns","six months","gradual","general","4/10","repeating questions","high cholesterol","none","atorvastatin","none known","mother had dementia","former smoker","retired accountant"],
+["c40",35,"woman","generalized weakness","two weeks","persistent","general","5/10","fatigue","iron deficiency in the past","cesarean section","iron supplement","none known","sister has anemia","does not smoke","physical therapist"]
+].map(x=>({
+  id:x[0],age:x[1],sex:x[2],complaint:x[3],duration:x[4],quality:x[5],
+  location:x[6],severity:x[7],associated:x[8],pmh:x[9],surgery:x[10],
+  meds:x[11],allergy:x[12],family:x[13],social:x[14],occupation:x[15]
+}));
+
+const TASKS=[
+{
+ mode:"opening",label:"Opening the Interview",
+ q:c=>`You are meeting this ${c.age}-year-old ${c.sex} for the first time. Which opening is most professional?`,
+ correct:c=>"Hello, my name is Alex. I'm a medical student working with the clinical team. Is it okay if I ask you some questions about what brought you in today?",
+ wrong:c=>[
+   "Hi. I'm basically your doctor today, so tell me everything.",
+   "What's wrong with you?",
+   "Before we start, I need you to answer all of my questions quickly."
+ ],
+ exp:"Introduce yourself clearly, explain your role as a medical student, ask permission, and use an open, respectful opening."
+},
+{
+ mode:"hpi",label:"Chief Complaint",
+ q:c=>`The patient reports ${c.complaint}. Which question best opens the history of the present illness?`,
+ correct:c=>`Can you tell me more about the ${c.complaint}?`,
+ wrong:c=>[
+   `Why do you have ${c.complaint}?`,
+   `Is the ${c.complaint} serious?`,
+   `You have had this before, haven't you?`
+ ],
+ exp:"An open question allows the patient to describe the problem in their own words without leading them."
+},
+{
+ mode:"hpi",label:"Onset",
+ q:c=>`You need to establish when the ${c.complaint} began. Which question is best?`,
+ correct:c=>`When did the ${c.complaint} start?`,
+ wrong:c=>[
+   `The ${c.complaint} started recently, right?`,
+   `How long are you sick?`,
+   `Why did it start?`
+ ],
+ exp:"'When did it start?' is direct, natural, and clinically useful without making assumptions."
+},
+{
+ mode:"hpi",label:"Progression",
+ q:c=>`You want to know how the ${c.complaint} has changed over time. What should you ask?`,
+ correct:c=>`Has the ${c.complaint} changed since it started?`,
+ wrong:c=>[
+   `It is getting worse, isn't it?`,
+   `Did the problem change itself?`,
+   `Is everything the same forever?`
+ ],
+ exp:"This asks about progression neutrally and lets the patient describe improvement, worsening, or fluctuation."
+},
+{
+ mode:"hpi",label:"Character",
+ q:c=>`You want the patient to describe the quality of the ${c.complaint}. Which question is best?`,
+ correct:c=>`How would you describe the ${c.complaint}?`,
+ wrong:c=>[
+   `Is it definitely ${c.quality}?`,
+   `What type is your pain exactly medically?`,
+   `Does it feel bad?`
+ ],
+ exp:"'How would you describe it?' invites the patient's own language before offering examples."
+},
+{
+ mode:"hpi",label:"Location & Radiation",
+ q:c=>`You need more information about where the symptom is felt. Which wording is most natural?`,
+ correct:c=>`Where exactly do you feel it? Does it move or spread anywhere else?`,
+ wrong:c=>[
+   `Point the disease location.`,
+   `It stays in one place, correct?`,
+   `Where is your diagnosis located?`
+ ],
+ exp:"Ask about location first, then whether the sensation travels or radiates."
+},
+{
+ mode:"hpi",label:"Severity",
+ q:c=>`You want to ask about severity. Which question is clearest?`,
+ correct:c=>"On a scale from 0 to 10, where 0 is no discomfort and 10 is the worst you can imagine, how severe is it?",
+ wrong:c=>[
+   "How much pain percentage do you have?",
+   "Is it very terrible?",
+   "It's probably about a 7, right?"
+ ],
+ exp:"A clearly defined 0-to-10 scale gives the patient a consistent way to describe symptom severity."
+},
+{
+ mode:"hpi",label:"Aggravating Factors",
+ q:c=>`Which question best asks what makes the ${c.complaint} worse?`,
+ correct:c=>`Have you noticed anything that makes the ${c.complaint} worse?`,
+ wrong:c=>[
+   `Exercise makes it worse, doesn't it?`,
+   `What are you doing wrong when it happens?`,
+   `Why are you making the symptom worse?`
+ ],
+ exp:"Neutral wording avoids blaming the patient or suggesting an answer."
+},
+{
+ mode:"hpi",label:"Relieving Factors",
+ q:c=>`Which question best explores what relieves the symptom?`,
+ correct:c=>`Is there anything that makes it feel better?`,
+ wrong:c=>[
+   `Medicine fixes it, correct?`,
+   `Why don't you make it better?`,
+   `Nothing helps, does it?`
+ ],
+ exp:"This is simple, neutral, and gives the patient space to mention rest, position, medication, food, or other factors."
+},
+{
+ mode:"hpi",label:"Associated Symptoms",
+ q:c=>`The patient has ${c.complaint}. How should you ask about other symptoms?`,
+ correct:c=>`Have you noticed any other symptoms along with the ${c.complaint}?`,
+ wrong:c=>[
+   `You also have ${c.associated}, don't you?`,
+   `What other diseases do you have from this?`,
+   `Are all your symptoms related?`
+ ],
+ exp:"Start broadly before asking targeted review-of-systems questions."
+},
+{
+ mode:"medical",label:"Past Medical History",
+ q:c=>`You need the patient's past medical history. Which question is most appropriate?`,
+ correct:c=>"Do you have any ongoing medical conditions or important health problems I should know about?",
+ wrong:c=>[
+   "What diseases do you possess?",
+   "You are healthy except for this, right?",
+   "List every illness you have ever had immediately."
+ ],
+ exp:"Professional history-taking uses respectful, understandable language and avoids assuming the patient is otherwise healthy."
+},
+{
+ mode:"medical",label:"Hospitalizations & Surgery",
+ q:c=>`Which question best asks about previous operations and hospital admissions?`,
+ correct:c=>"Have you ever had any operations or been admitted to the hospital before?",
+ wrong:c=>[
+   "How many times did doctors cut you?",
+   "You have never been hospitalized, correct?",
+   "Which medical buildings have you visited?"
+ ],
+ exp:"This phrasing covers both surgery and previous hospital admissions in clear patient-friendly English."
+},
+{
+ mode:"medical",label:"Medications",
+ q:c=>`You need a complete medication history. Which question is best?`,
+ correct:c=>"What medications do you take regularly, including prescriptions, over-the-counter medicines, vitamins, or supplements?",
+ wrong:c=>[
+   "Which pills are you on?",
+   "You only take the medicine in your chart, right?",
+   "Do you consume pharmacy products?"
+ ],
+ exp:"A complete medication history should invite prescription, non-prescription, vitamin, and supplement information."
+},
+{
+ mode:"medical",label:"Allergies",
+ q:c=>`You need to ask about allergies safely and clearly. Which question is best?`,
+ correct:c=>"Do you have any allergies to medications, foods, latex, or anything else? What kind of reaction do you get?",
+ wrong:c=>[
+   "Are you allergic, yes or no?",
+   "You don't have medication allergies, correct?",
+   "Which medicines are dangerous for you?"
+ ],
+ exp:"Ask what the allergy is and what reaction occurs. A reported allergy and its reaction are both important parts of the history."
+},
+{
+ mode:"family-social",label:"Family History",
+ q:c=>`Which question best opens the family medical history?`,
+ correct:c=>"Do any close family members have important medical conditions such as heart disease, diabetes, stroke, cancer, or other conditions that run in the family?",
+ wrong:c=>[
+   "What diseases did your family give you?",
+   "Your parents are healthy, right?",
+   "Does everyone in your family have the same health problems?"
+ ],
+ exp:"Family-history questions should be neutral and easy for patients to understand."
+},
+{
+ mode:"family-social",label:"Smoking & Alcohol",
+ q:c=>`Which wording is most professional when asking about tobacco and alcohol use?`,
+ correct:c=>"Do you currently smoke or use any tobacco or nicotine products? How about alcohol?",
+ wrong:c=>[
+   "You don't smoke, do you?",
+   "How bad are your drinking habits?",
+   "Are you a smoker person?"
+ ],
+ exp:"Use neutral, nonjudgmental language. Sensitive history is easier to obtain when the patient does not feel criticized."
+},
+{
+ mode:"family-social",label:"Occupation & Living Situation",
+ q:c=>`You want to understand the patient's social context. Which question is best?`,
+ correct:c=>"What kind of work do you do, and who do you live with at home?",
+ wrong:c=>[
+   "Why is your job relevant to your illness?",
+   "Are you living alone because of your health?",
+   "Tell me your social status."
+ ],
+ exp:"Occupation and living arrangements can be asked naturally without making assumptions about the patient's circumstances."
+},
+{
+ mode:"communication",label:"Review of Systems",
+ q:c=>`After discussing the main complaint, which transition sounds most professional?`,
+ correct:c=>"I'd like to ask a few questions about other symptoms, just to make sure we haven't missed anything important.",
+ wrong:c=>[
+   "Now I need to check every disease you might have.",
+   "Let's see what else is wrong with you.",
+   "The main problem is finished, so answer these unrelated questions."
+ ],
+ exp:"A clear transition explains why you are changing topics and helps the interview feel organized."
+},
+{
+ mode:"communication",label:"Empathy & Clarification",
+ q:c=>`The patient says the ${c.complaint} has been difficult to deal with. Which response shows empathy while keeping the interview moving?`,
+ correct:c=>`I'm sorry you've been dealing with that. It sounds uncomfortable. I'd like to ask a few more questions so I understand it clearly.`,
+ wrong:c=>[
+   "Don't worry, I'm sure it's nothing.",
+   "You need to stay calm so I can finish the questions.",
+   "Everyone feels like that sometimes."
+ ],
+ exp:"Empathy acknowledges the patient's experience without minimizing symptoms or making unsupported reassurance."
+},
+{
+ mode:"presentation",label:"Present to the Attending",
+ q:c=>`Which opening best summarizes this patient to the attending physician?`,
+ correct:c=>`This is a ${c.age}-year-old ${c.sex} presenting with ${c.duration} of ${c.complaint}, described as ${c.quality}, located in the ${c.location}, with a reported severity of ${c.severity}.`,
+ wrong:c=>[
+   `This patient has ${c.complaint} and probably has a serious diagnosis.`,
+   `The ${c.age}-year-old is sick and has many medical things going on.`,
+   `I talked to the patient and the main issue is basically ${c.complaint}.`
+ ],
+ exp:"A concise presentation starts with age, relevant patient descriptor, chief complaint, duration, and key symptom characteristics without jumping to a diagnosis."
+}
+];
+
+const LEVELS=["B1","B2","C1"];
+
+const POOL=[];
+CASES.forEach((patient,caseIndex)=>{
+  TASKS.forEach((task,taskIndex)=>{
+    const id=`med-${String(caseIndex*TASKS.length+taskIndex+1).padStart(3,"0")}`;
+    const correct=task.correct(patient);
+    const answers=[correct,...task.wrong(patient)];
+
+    POOL.push({
+      id,
+      patient,
+      mode:task.mode,
+      category:task.label,
+      level:LEVELS[(caseIndex+taskIndex)%3],
+      prompt:task.q(patient),
+      correct,
+      answers,
+      explanation:task.exp
+    });
+  });
+});
+
+if(POOL.length!==800) throw new Error("Medical English pool must contain exactly 800 questions.");
+if(new Set(POOL.map(x=>x.id)).size!==800) throw new Error("Medical English IDs must be unique.");
+if(new Set(POOL.map(x=>x.prompt)).size!==800) throw new Error("Medical English prompts must be unique.");
+
+const $=id=>document.getElementById(id);
+
+let session=[];
+let current=0;
+let score=0;
+let answered=false;
+
+function shuffle(items){
+  const copy=[...items];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function loadUsed(){
+  try{
+    const data=JSON.parse(localStorage.getItem(USED_KEY)||"[]");
+    return Array.isArray(data)?data:[];
+  }catch{
+    return[];
+  }
+}
+
+function saveUsed(ids){
+  try{localStorage.setItem(USED_KEY,JSON.stringify(ids));}catch{}
+}
+
+function eligiblePool(){
+  const mode=$("mode").value;
+  const level=$("level").value;
+
+  return POOL.filter(item=>{
+    const modeOk=mode==="all"||item.mode===mode;
+    const levelOk=level==="all"||item.level===level;
+    return modeOk&&levelOk;
+  });
+}
+
+function selectNonRepeating(eligible,size){
+  let used=new Set(loadUsed());
+  const chosen=[];
+  const chosenIds=new Set();
+
+  while(chosen.length<size){
+    let available=eligible.filter(item=>!used.has(item.id)&&!chosenIds.has(item.id));
+
+    if(!available.length){
+      eligible.forEach(item=>used.delete(item.id));
+      available=eligible.filter(item=>!chosenIds.has(item.id));
+      if(!available.length) break;
+    }
+
+    const shuffled=shuffle(available);
+    const needed=size-chosen.length;
+    const take=shuffled.slice(0,needed);
+
+    take.forEach(item=>{
+      chosen.push(item);
+      chosenIds.add(item.id);
+      used.add(item.id);
+    });
+  }
+
+  saveUsed([...used]);
+  return chosen;
+}
+
+function recordAnswer(item,selected,isCorrect){
+  const details={
+    activity:ACTIVITY_ID,
+    activityTitle:ACTIVITY_TITLE,
+    questionId:item.id,
+    prompt:item.prompt,
+    selected:selected,
+    correct:item.correct,
+    explanation:item.explanation,
+    category:`Medical English · ${item.category}`,
+    isCorrect
+  };
+
+  if(window.LCEMistakes&&typeof window.LCEMistakes.record==="function"){
+    window.LCEMistakes.record(details);
+    return;
+  }
+
+  if(window.LCEActivityTracker){
+    const base={
+      activityId:ACTIVITY_ID,
+      activityTitle:ACTIVITY_TITLE,
+      questionId:item.id,
+      prompt:item.prompt,
+      category:`Medical English · ${item.category}`
+    };
+
+    if(isCorrect){
+      window.LCEActivityTracker.correct(base);
+    }else{
+      window.LCEActivityTracker.wrong({
+        ...base,
+        selectedAnswer:selected,
+        correctAnswer:item.correct,
+        metadata:{level:item.level,focus:item.mode}
+      });
+    }
+  }
+}
+
+function start(){
+  const eligible=eligiblePool();
+  const size=Math.min(Number($("sessionSize").value)||10,eligible.length);
+
+  if(!eligible.length){
+    alert("No questions match those filters.");
+    return;
+  }
+
+  session=selectNonRepeating(eligible,size);
+  current=0;
+  score=0;
+  answered=false;
+
+  $("setup").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+
+  render();
+}
+
+function render(){
+  answered=false;
+  const item=session[current];
+  const p=item.patient;
+
+  $("counter").textContent=`Question ${current+1} of ${session.length}`;
+  $("score").textContent=`Score: ${score}`;
+  $("bankStatus").textContent=`800-question bank`;
+  $("progressBar").style.width=`${(current/session.length)*100}%`;
+
+  $("patientGrid").innerHTML=
+    `<span><strong>Age:</strong> ${p.age}</span>`+
+    `<span><strong>Patient:</strong> ${p.sex}</span>`+
+    `<span><strong>Main concern:</strong> ${p.complaint}</span>`+
+    `<span><strong>Occupation:</strong> ${p.occupation}</span>`;
+
+  $("category").textContent=`${item.category} • ${item.level}`;
+  $("question").textContent=item.prompt;
+
+  $("feedback").className="feedback hidden";
+  $("feedback").innerHTML="";
+  $("nextButton").classList.add("hidden");
+
+  const box=$("answers");
+  box.replaceChildren();
+
+  shuffle(item.answers).forEach(text=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="answer";
+    button.textContent=text;
+    button.addEventListener("click",()=>answer(text,button));
+    box.appendChild(button);
+  });
+}
+
+function answer(selected,button){
+  if(answered) return;
+  answered=true;
+
+  const item=session[current];
+  const isCorrect=selected===item.correct;
+  const buttons=[...document.querySelectorAll(".answer")];
+
+  buttons.forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===item.correct) b.classList.add("correct");
+  });
+
+  if(isCorrect){
+    score++;
+    button.classList.add("correct");
+  }else{
+    button.classList.add("wrong");
+  }
+
+  recordAnswer(item,selected,isCorrect);
+
+  const feedback=$("feedback");
+  feedback.className=`feedback ${isCorrect?"good":"try"}`;
+  feedback.innerHTML=
+    `<h3>${isCorrect?"✅ Correct":"❌ Not quite"}</h3>`+
+    `<p><strong>Best answer:</strong> ${item.correct}</p>`+
+    `<p><strong>Why:</strong> ${item.explanation}</p>`;
+
+  $("score").textContent=`Score: ${score}`;
+  $("nextButton").textContent=current===session.length-1?"See my result →":"Next question →";
+  $("nextButton").classList.remove("hidden");
+  $("nextButton").focus();
+}
+
+function next(){
+  if(!answered) return;
+
+  if(current<session.length-1){
+    current++;
+    render();
+  }else{
+    finish();
+  }
+}
+
+function finish(){
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+
+  const accuracy=Math.round((score/session.length)*100);
+  let best=0;
+
+  try{
+    best=Math.max(Number(localStorage.getItem(BEST_KEY)||0),accuracy);
+    localStorage.setItem(BEST_KEY,String(best));
+  }catch{
+    best=accuracy;
+  }
+
+  $("finalScore").textContent=`${score} / ${session.length}`;
+  $("correctStat").textContent=String(score);
+  $("accuracyStat").textContent=`${accuracy}%`;
+  $("bestStat").textContent=`${best}%`;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function reset(){
+  $("result").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("startButton").addEventListener("click",start);
+$("nextButton").addEventListener("click",next);
+$("againButton").addEventListener("click",reset);
+
+})();
+</script>
+
+<script src="vocabulary-highlighter.js?v=20260826-4"></script>
+</body>
+</html>
