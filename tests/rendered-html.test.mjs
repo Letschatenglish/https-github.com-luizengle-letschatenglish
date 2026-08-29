@@ -133,6 +133,18 @@ test("vocabulary definitions preserve grammatical form and reject vague dictiona
   assert.match(definitionApi, /preferredBasePartOfSpeech/);
   assert.match(definitionApi, /const CONTEXTUAL_MEANINGS/);
   assert.match(definitionApi, /contextualLearnerMeaning/);
+  assert.match(
+    definitionApi,
+    /regularly:\s*\{[\s\S]*?meaning: "Often, or at repeated or usual times\."[\s\S]*?partOfSpeech: "Adverb"/,
+  );
+  assert.match(
+    definitionApi,
+    /original\.endsWith\("ly"\) && form !== original && !fallback/,
+  );
+  assert.match(
+    definitionApi,
+    /rawDefinition[\s\S]{0,500}mw-parser-output/,
+  );
   for (const word of [
     "professionally", "respectfully", "gradually", "breathing", "medication",
     "medications", "radiating", "occupation", "severity", "allergy", "allergies",
