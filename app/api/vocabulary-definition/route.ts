@@ -6,6 +6,13 @@ function clean(value: string) {
     .replace(/^[^a-z'-]+|[^a-z'-]+$/g, "");
 }
 
+function cleanContext(value: string, maxLength = 1500) {
+  return value
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
 function plainText(value: string) {
   return value
     .replace(/<[^>]*>/g, "")
@@ -42,6 +49,137 @@ const LEARNER_MEANINGS: Record<string, {
   phonics?: string;
   partOfSpeech?: string;
 }> = {
+  regularly: {
+    meaning: "Often, or at repeated or usual times.",
+    phonics: "REG-yuh-ler-lee",
+    partOfSpeech: "Adverb"
+  },
+  professionally: {
+    meaning: "In a polite, calm, respectful, and appropriate way, especially at work.",
+    phonics: "pruh-FESH-uh-nuh-lee",
+    partOfSpeech: "Adverb"
+  },
+  professional: {
+    meaning: "Showing the skill, respectful behavior, and standards expected at work.",
+    phonics: "pruh-FESH-uh-nuhl",
+    partOfSpeech: "Adjective"
+  },
+  respectfully: {
+    meaning: "In a polite way that shows consideration for another person.",
+    phonics: "rih-SPEKT-fuh-lee",
+    partOfSpeech: "Adverb"
+  },
+  gradually: {
+    meaning: "Slowly over time or through a series of small changes.",
+    phonics: "GRAJ-oo-uh-lee",
+    partOfSpeech: "Adverb"
+  },
+  breathing: {
+    meaning: "The process of taking air into the lungs and letting it out.",
+    phonics: "BREE-thing",
+    partOfSpeech: "Noun"
+  },
+  medication: {
+    meaning: "A medicine used to prevent, control, or treat a health problem.",
+    phonics: "med-ih-KAY-shuhn",
+    partOfSpeech: "Noun"
+  },
+  medications: {
+    meaning: "Medicines used to prevent, control, or treat health problems.",
+    phonics: "med-ih-KAY-shuhnz",
+    partOfSpeech: "Noun"
+  },
+  radiating: {
+    meaning: "Spreading or travelling outward from one place to another, especially pain.",
+    phonics: "RAY-dee-ay-ting",
+    partOfSpeech: "Verb"
+  },
+  occupation: {
+    meaning: "A person’s job or usual type of work.",
+    phonics: "ok-yuh-PAY-shuhn",
+    partOfSpeech: "Noun"
+  },
+  severity: {
+    meaning: "How serious, intense, or strong a symptom or problem is.",
+    phonics: "suh-VAIR-uh-tee",
+    partOfSpeech: "Noun"
+  },
+  allergy: {
+    meaning: "A harmful immune reaction to something that is usually harmless, such as a medicine or food.",
+    phonics: "AL-er-jee",
+    partOfSpeech: "Noun"
+  },
+  allergies: {
+    meaning: "Harmful immune reactions to things that are usually harmless, such as medicines or foods.",
+    phonics: "AL-er-jeez",
+    partOfSpeech: "Noun"
+  },
+  intermittent: {
+    meaning: "Stopping and starting again at different times; not continuous.",
+    phonics: "in-ter-MIT-uhnt",
+    partOfSpeech: "Adjective"
+  },
+  nauseated: {
+    meaning: "Feeling sick and as if you might vomit.",
+    phonics: "NAW-zee-ay-tid",
+    partOfSpeech: "Adjective"
+  },
+  wheezing: {
+    meaning: "Breathing with a high-pitched whistling sound, often because the airways are narrowed.",
+    phonics: "WEE-zing",
+    partOfSpeech: "Verb"
+  },
+  concern: {
+    meaning: "A worry or something that a person considers important.",
+    phonics: "kuhn-SURN",
+    partOfSpeech: "Noun"
+  },
+  expectation: {
+    meaning: "A belief or hope about what will happen or what someone will receive.",
+    phonics: "ek-spek-TAY-shuhn",
+    partOfSpeech: "Noun"
+  },
+  expectations: {
+    meaning: "Beliefs or hopes about what will happen or what someone will receive.",
+    phonics: "ek-spek-TAY-shuhnz",
+    partOfSpeech: "Noun"
+  },
+  confidential: {
+    meaning: "Intended to be kept private and shared only with authorized people.",
+    phonics: "kon-fih-DEN-shuhl",
+    partOfSpeech: "Adjective"
+  },
+  history: {
+    meaning: "Information about past events; in healthcare, details about a patient’s past and present health.",
+    phonics: "HIS-tuh-ree",
+    partOfSpeech: "Noun"
+  },
+  dose: {
+    meaning: "A measured amount of medicine taken or given at one time.",
+    phonics: "DOHS",
+    partOfSpeech: "Noun"
+  },
+  frequency: {
+    meaning: "How often something happens within a period of time.",
+    phonics: "FREE-kwuhn-see",
+    partOfSpeech: "Noun"
+  },
+  symptom: {
+    meaning: "A physical or mental change that may indicate an illness or health problem.",
+    phonics: "SIMP-tuhm",
+    partOfSpeech: "Noun"
+  },
+  symptoms: {
+    meaning: "Physical or mental changes that may indicate an illness or health problem.",
+    phonics: "SIMP-tuhmz",
+    partOfSpeech: "Noun"
+  },
+  evaporation: {
+    meaning: "When liquid water changes into a gas and goes into the air, usually because of heat.",
+    phonics: "ih-vap-uh-RAY-shuhn",
+    partOfSpeech: "Noun"
+  },
+
   practice: {
     meaning: "Repeated activity that helps you improve a skill.",
     phonics: "PRAK-tis",
@@ -107,8 +245,286 @@ const LEARNER_MEANINGS: Record<string, {
     meaning: "Light that comes from the sun.",
     phonics: "SUN-light",
     partOfSpeech: "Noun"
+  },
+
+  assumption: {
+    meaning: "An idea you accept as true even though it has not been fully proven.",
+    phonics: "uh-SUMP-shuhn",
+    partOfSpeech: "Noun"
+  },
+
+  assumptions: {
+    meaning: "Ideas accepted as true even though they have not been fully proven.",
+    phonics: "uh-SUMP-shuhnz",
+    partOfSpeech: "Noun"
+  },
+
+  evidence: {
+    meaning: "Facts or information that help show whether an idea or claim is true.",
+    phonics: "EV-uh-duhns",
+    partOfSpeech: "Noun"
+  },
+
+  rigorous: {
+    meaning: "Very careful, thorough, and based on clear rules or strong reasoning.",
+    phonics: "RIG-er-us",
+    partOfSpeech: "Adjective"
+  },
+
+  evaluation: {
+    meaning: "A careful judgment of something after examining its quality, value, or evidence.",
+    phonics: "ih-val-yoo-AY-shuhn",
+    partOfSpeech: "Noun"
+  },
+
+  interpretation: {
+    meaning: "A particular way of understanding or explaining something.",
+    phonics: "in-tur-pruh-TAY-shuhn",
+    partOfSpeech: "Noun"
+  },
+
+  interpretations: {
+    meaning: "Different ways of understanding or explaining something.",
+    phonics: "in-tur-pruh-TAY-shuhnz",
+    partOfSpeech: "Noun"
+  },
+
+  distribution: {
+    meaning: "The way something is shared or spread among people, groups, or places.",
+    phonics: "dis-truh-BYOO-shuhn",
+    partOfSpeech: "Noun"
+  },
+
+  incentive: {
+    meaning: "Something that encourages a person or organization to act in a particular way.",
+    phonics: "in-SEN-tiv",
+    partOfSpeech: "Noun"
+  },
+
+  incentives: {
+    meaning: "Things that encourage people or organizations to act in particular ways.",
+    phonics: "in-SEN-tivz",
+    partOfSpeech: "Noun"
+  },
+
+  consequence: {
+    meaning: "A result or effect of an action, decision, or situation.",
+    phonics: "KON-suh-kwens",
+    partOfSpeech: "Noun"
+  },
+
+  consequences: {
+    meaning: "Results or effects caused by actions, decisions, or situations.",
+    phonics: "KON-suh-kwen-siz",
+    partOfSpeech: "Noun"
+  },
+
+  unintended: {
+    meaning: "Not planned or expected.",
+    phonics: "un-in-TEN-did",
+    partOfSpeech: "Adjective"
+  },
+
+  uncertainty: {
+    meaning: "A situation in which something is not known or cannot be predicted with confidence.",
+    phonics: "un-SUR-tuhn-tee",
+    partOfSpeech: "Noun"
+  },
+
+  limitation: {
+    meaning: "A condition or weakness that restricts what something can do or prove.",
+    phonics: "lim-uh-TAY-shuhn",
+    partOfSpeech: "Noun"
+  },
+
+  limitations: {
+    meaning: "Conditions or weaknesses that restrict what something can do or prove.",
+    phonics: "lim-uh-TAY-shuhnz",
+    partOfSpeech: "Noun"
+  },
+
+  prediction: {
+    meaning: "A statement about what you think will happen in the future.",
+    phonics: "prih-DIK-shuhn",
+    partOfSpeech: "Noun"
+  },
+
+  explanation: {
+    meaning: "Information or reasoning that helps show why or how something happens.",
+    phonics: "ek-spluh-NAY-shuhn",
+    partOfSpeech: "Noun"
+  },
+
+  causation: {
+    meaning: "A relationship in which one thing actually causes another thing to happen.",
+    phonics: "kaw-ZAY-shuhn",
+    partOfSpeech: "Noun"
+  },
+
+  correlation: {
+    meaning: "A relationship in which two things change together, without necessarily proving that one causes the other.",
+    phonics: "kor-uh-LAY-shuhn",
+    partOfSpeech: "Noun"
+  },
+
+  stakeholder: {
+    meaning: "A person or group affected by a decision or able to influence it.",
+    phonics: "STAYK-hohl-dur",
+    partOfSpeech: "Noun"
+  },
+
+  stakeholders: {
+    meaning: "People or groups affected by a decision or able to influence it.",
+    phonics: "STAYK-hohl-durz",
+    partOfSpeech: "Noun"
+  },
+
+  tradeoff: {
+    meaning: "A situation where gaining one benefit requires accepting a disadvantage somewhere else.",
+    phonics: "TRAYD-awf",
+    partOfSpeech: "Noun"
+  },
+
+  "trade-off": {
+    meaning: "A situation where gaining one benefit requires accepting a disadvantage somewhere else.",
+    phonics: "TRAYD-awf",
+    partOfSpeech: "Noun"
+  },
+
+  calibrated: {
+    meaning: "Carefully adjusted to match the strength of the available evidence or information.",
+    phonics: "KAL-uh-bray-tid",
+    partOfSpeech: "Adjective"
+  },
+
+  making: {
+    meaning: "Creating, producing, or preparing something.",
+    phonics: "MAY-king",
+    partOfSpeech: "Verb"
+  },
+
+  writing: {
+    meaning: "Creating words, sentences, or text by hand or on a computer.",
+    phonics: "RY-ting",
+    partOfSpeech: "Verb"
+  },
+
+  using: {
+    meaning: "Doing something with a tool, method, or object for a particular purpose.",
+    phonics: "YOO-zing",
+    partOfSpeech: "Verb"
+  },
+
+  reading: {
+    meaning: "Looking at written words and understanding their meaning.",
+    phonics: "REE-ding",
+    partOfSpeech: "Verb"
+  },
+
+  working: {
+    meaning: "Doing a job, task, or activity that requires effort.",
+    phonics: "WUR-king",
+    partOfSpeech: "Verb"
+  },
+
+  prioritize: {
+    meaning: "To decide that something is more important and should receive attention first.",
+    phonics: "prye-OR-uh-tize",
+    partOfSpeech: "Verb"
+  },
+
+  prioritizing: {
+    meaning: "Deciding that some goals, risks, or values deserve more attention than others.",
+    phonics: "prye-OR-uh-ty-zing",
+    partOfSpeech: "Verb"
+  },
+
+  plausible: {
+    meaning: "Reasonable enough that it could be true, although it has not been proven.",
+    phonics: "PLAW-zuh-buhl",
+    partOfSpeech: "Adjective"
+  },
+
+  generalize: {
+    meaning: "To apply a conclusion from some cases to a wider group or situation.",
+    phonics: "JEN-er-uh-lyze",
+    partOfSpeech: "Verb"
+  },
+
+  generalization: {
+    meaning: "A broad conclusion made from a smaller number of examples or observations.",
+    phonics: "jen-er-uh-luh-ZAY-shuhn",
+    partOfSpeech: "Noun"
   }
 };
+
+const CONTEXTUAL_MEANINGS: Record<string, Array<{
+  context: RegExp;
+  meaning: string;
+  phonics: string;
+  partOfSpeech: string;
+}>> = {
+  monitor: [
+    {
+      context: /\b(?:to|will|would|should|can|could|we|they)\s+monitor\b|\bmonitor\s+(?:your|the|these|those|symptoms|condition)/i,
+      meaning: "To watch and check something regularly so that changes or problems can be noticed.",
+      phonics: "MON-ih-tur",
+      partOfSpeech: "Verb"
+    },
+    {
+      context: /\b(?:computer|screen|display)\s+monitor\b|\bmonitor\s+(?:screen|display)/i,
+      meaning: "A screen used to display information from a computer or another device.",
+      phonics: "MON-ih-tur",
+      partOfSpeech: "Noun"
+    }
+  ],
+  patient: [
+    {
+      context: /\b(?:a|the|this|that|each|every)\s+patient\b|\bpatient(?:'s|s')\b/i,
+      meaning: "A person who receives medical care or advice.",
+      phonics: "PAY-shuhnt",
+      partOfSpeech: "Noun"
+    },
+    {
+      context: /\b(?:be|remain|stay)\s+patient\b|\bpatient\s+with\b/i,
+      meaning: "Able to wait or deal with difficulty calmly without becoming annoyed.",
+      phonics: "PAY-shuhnt",
+      partOfSpeech: "Adjective"
+    }
+  ],
+  record: [
+    {
+      context: /\b(?:to|will|would|should|can|could|please)\s+record\b/i,
+      meaning: "To save information, sound, or images so they can be used later.",
+      phonics: "rih-KORD",
+      partOfSpeech: "Verb"
+    },
+    {
+      context: /\b(?:a|the|medical|health|patient)\s+record\b/i,
+      meaning: "Stored information about events, facts, or a person’s medical care.",
+      phonics: "REK-urd",
+      partOfSpeech: "Noun"
+    }
+  ],
+  discharge: [
+    {
+      context: /\b(?:to|will|may|can|ready to)\s+discharge\b|\bdischarge\s+(?:the|a|this)\s+patient\b/i,
+      meaning: "To formally allow a patient to leave a hospital or other place of care.",
+      phonics: "dis-CHARJ",
+      partOfSpeech: "Verb"
+    },
+    {
+      context: /\b(?:wound|vaginal|nasal|ear|unusual)\s+discharge\b/i,
+      meaning: "Fluid that comes out of the body, a wound, or an opening.",
+      phonics: "DIS-charj",
+      partOfSpeech: "Noun"
+    }
+  ]
+};
+
+function contextualLearnerMeaning(word: string, context: string) {
+  return CONTEXTUAL_MEANINGS[word]?.find(item => item.context.test(context)) || null;
+}
 
 function preferredPartOfSpeech(word: string, context: string) {
   const w = word.toLowerCase();
@@ -141,6 +557,8 @@ function preferredPartOfSpeech(word: string, context: string) {
     }
   }
 
+  if (/(tion|sion|ment|ness|ity|ance|ence|ship|hood)$/i.test(w)) return "noun";
+
   return "";
 }
 
@@ -156,15 +574,29 @@ function baseForms(word: string) {
   }
 
   if (word.endsWith("ing") && word.length > 5) {
-    forms.push(word.slice(0, -3));
-
     const base = word.slice(0, -3);
+
+    // Doubled consonants should be tried first:
+    // running -> run, sitting -> sit
     if (
       base.length > 2 &&
       base[base.length - 1] === base[base.length - 2]
     ) {
       forms.push(base.slice(0, -1));
     }
+
+    // Try restoring a silent e BEFORE the raw stripped form.
+    // This prevents valid but unrelated words such as:
+    // making -> mak and writing -> writ.
+    // Desired: making -> make, writing -> write,
+    // using -> use, prioritizing -> prioritize.
+    if (!base.endsWith("e")) {
+      forms.push(base + "e");
+    }
+
+    // Finally try the direct form:
+    // working -> work, reading -> read
+    forms.push(base);
   }
 
   if (word.endsWith("ed") && word.length > 4) {
@@ -210,12 +642,57 @@ function isGrammarDefinition(value: string) {
   );
 }
 
+function learnerFriendlyMeaning(word: string, meaning: string) {
+  let text = meaning.trim();
+  const w = word.toLowerCase();
+
+  if (!text) return "";
+
+  const stem = w.replace(/(ation|ition|ment|ness|ing|ed|er|or|s)$/i, "");
+  const lower = text.toLowerCase();
+
+  if (stem.length >= 4 && lower.includes(stem)) {
+    if (/^(the )?(act|action|process|state|condition) of\b/i.test(text)) return "";
+    if (/^(one|someone|a person) who\b/i.test(text)) return "";
+  }
+
+  text = text
+    .replace(/gaseous state/gi, "gas")
+    .replace(/liquid state/gi, "liquid")
+    .replace(/solid state/gi, "solid")
+    .replace(/utilize/gi, "use")
+    .replace(/approximately/gi, "about")
+    .replace(/commence/gi, "start")
+    .replace(/terminate/gi, "end");
+
+  return text;
+}
+
 function contextualFormMeaning(original: string, base: string, meaning: string) {
   const cleanMeaning = meaning.trim();
 
   if (original.endsWith("ly")) {
     if (base === "slow") return "At a slow pace; not quickly.";
-    return cleanMeaning;
+    const withoutPeriod = cleanMeaning.replace(/[.!?]+$/, "");
+
+    if (/^in\b/i.test(withoutPeriod)) return cleanMeaning;
+    if (/^showing\s+/i.test(withoutPeriod)) {
+      return withoutPeriod.replace(/^showing\s+/i, "In a way that shows ") + ".";
+    }
+    if (/^having\s+/i.test(withoutPeriod)) {
+      return withoutPeriod.replace(/^having\s+/i, "In a way that shows or has ") + ".";
+    }
+    if (/^able to\s+/i.test(withoutPeriod)) {
+      return withoutPeriod.replace(/^able to\s+/i, "In a way that can ") + ".";
+    }
+    if (/^not\s+/i.test(withoutPeriod)) {
+      return "In a way that is " + withoutPeriod.toLowerCase() + ".";
+    }
+
+    return "In a way that is " +
+      withoutPeriod.charAt(0).toLowerCase() +
+      withoutPeriod.slice(1) +
+      ".";
   }
 
   if (original.endsWith("ing")) {
@@ -239,6 +716,68 @@ function contextualFormMeaning(original: string, base: string, meaning: string) 
   }
 
   return cleanMeaning;
+}
+
+function normalizedPartOfSpeech(value: string) {
+  const text = value.toLowerCase();
+  if (text.includes("adverb") || text === "adv") return "adverb";
+  if (text.includes("adjective") || text === "adj") return "adjective";
+  if (text.includes("verb")) return "verb";
+  if (text.includes("noun")) return "noun";
+  return text.trim();
+}
+
+function contextWords(value: string) {
+  const stop = new Set([
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from",
+    "how", "i", "in", "is", "it", "of", "on", "or", "that", "the",
+    "this", "to", "was", "we", "what", "when", "with", "you", "your"
+  ]);
+
+  return new Set(
+    value.toLowerCase().match(/[a-z]{3,}/g)?.filter(word => !stop.has(word)) || []
+  );
+}
+
+function definitionQualityScore(
+  word: string,
+  definition: string,
+  partOfSpeech: string,
+  preferredPOS: string,
+  context = "",
+  example = ""
+) {
+  let score = 0;
+  const words = definition.split(/\s+/).filter(Boolean).length;
+  const actualPOS = normalizedPartOfSpeech(partOfSpeech);
+  const wantedPOS = normalizedPartOfSpeech(preferredPOS);
+
+  if (words >= 4 && words <= 18) score += 7;
+  else if (words <= 28) score += 3;
+  else if (words > 40) score -= 8;
+
+  if (wantedPOS && actualPOS) {
+    score += actualPOS === wantedPOS ? 18 : -18;
+  }
+
+  if (isGrammarDefinition(definition)) score -= 100;
+  if (/^(see|compare|variant of|chiefly|archaic|obsolete)\b/i.test(definition)) score -= 40;
+  if (/^(of,? relating to,? or|of or relating to|relating to|pertaining to)\b/i.test(definition)) score -= 24;
+  if (/^(the )?(act|action|process|state|condition) of\b/i.test(definition)) score -= 18;
+  if (/^(one|someone|a person|something) (who|that|which)\b/i.test(definition)) score -= 10;
+  if (new RegExp(`\\b${word.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&")}\\b`, "i").test(definition)) score -= 8;
+
+  if (context) {
+    const sentenceTerms = contextWords(context);
+    const candidateTerms = contextWords(`${definition} ${example}`);
+    let overlap = 0;
+    sentenceTerms.forEach(term => {
+      if (candidateTerms.has(term)) overlap++;
+    });
+    score += Math.min(overlap * 2, 8);
+  }
+
+  return score;
 }
 
 
@@ -302,28 +841,7 @@ function scoreMerriamDefinition(
   partOfSpeech: string,
   preferredPOS: string
 ) {
-  let score = 0;
-
-  const words = definition.split(/\s+/).length;
-
-  // Short, clear meanings are better for ESL students.
-  if (words <= 12) score += 5;
-  else if (words <= 20) score += 3;
-  else if (words > 35) score -= 4;
-
-  if (
-    preferredPOS &&
-    partOfSpeech.toLowerCase().includes(preferredPOS.toLowerCase())
-  ) {
-    score += 12;
-  }
-
-  // Avoid dictionary definitions that merely send the student elsewhere.
-  if (/^(see|compare|variant of|chiefly|archaic|obsolete)\b/i.test(definition)) {
-    score -= 15;
-  }
-
-  return score;
+  return definitionQualityScore("", definition, partOfSpeech, preferredPOS);
 }
 
 async function merriamDictionary(
@@ -348,7 +866,8 @@ async function merriamDictionary(
 
     if (!response.ok) return null;
 
-    const data = await response.json<any[]>();
+    const data = await response.json() as any[];
+
 
     if (!Array.isArray(data) || !data.length) return null;
 
@@ -370,21 +889,20 @@ async function merriamDictionary(
       const definitions = merriamDefinitions(entry);
 
       for (const definition of definitions) {
+        const learnerMeaning = learnerFriendlyMeaning(word, definition);
+        if (!learnerMeaning) continue;
+
         candidates.push({
-          meaning: definition,
+          meaning: learnerMeaning,
           partOfSpeech,
-          score: scoreMerriamDefinition(
-            definition,
-            partOfSpeech,
-            preferredPOS
-          )
+          score: scoreMerriamDefinition(learnerMeaning, partOfSpeech, preferredPOS)
         });
       }
     }
 
     candidates.sort((a, b) => b.score - a.score);
 
-    if (!candidates.length) return null;
+    if (!candidates.length || candidates[0].score < 0) return null;
 
     return {
       meaning: candidates[0].meaning,
@@ -428,7 +946,7 @@ async function merriamWebster(
 }
 
 
-async function freeDictionary(word: string) {
+async function freeDictionary(word: string, preferredPOS = "", context = "") {
   try {
     const response = await fetch(
       "https://api.dictionaryapi.dev/api/v2/entries/en/" +
@@ -440,8 +958,7 @@ async function freeDictionary(word: string) {
 
     const data = await response.json() as any[];
 
-    let bestDefinition = "";
-    let partOfSpeech = "";
+    const candidates: Array<{meaning: string; partOfSpeech: string; score: number}> = [];
     let phonetic = "";
 
     for (const entry of data || []) {
@@ -459,35 +976,44 @@ async function freeDictionary(word: string) {
         for (const definition of meaning?.definitions || []) {
           if (!definition?.definition) continue;
 
-          const text = shorten(String(definition.definition));
+          const text = learnerFriendlyMeaning(word, shorten(String(definition.definition)));
 
           if (isGrammarDefinition(text)) continue;
 
-          if (
-            !bestDefinition ||
-            text.length < bestDefinition.length
-          ) {
-            bestDefinition = text;
-            partOfSpeech = String(meaning.partOfSpeech || "");
-          }
+          if (!text) continue;
+          const partOfSpeech = String(meaning.partOfSpeech || "");
+          candidates.push({
+            meaning: text,
+            partOfSpeech,
+            score: definitionQualityScore(
+              word,
+              text,
+              partOfSpeech,
+              preferredPOS,
+              context,
+              String(definition.example || "")
+            )
+          });
         }
       }
     }
 
-    if (!bestDefinition) return null;
+    candidates.sort((a, b) => b.score - a.score);
+    if (!candidates.length || candidates[0].score < 0) return null;
 
     return {
       word,
-      meaning: bestDefinition,
+      meaning: candidates[0].meaning,
       phonetic,
-      partOfSpeech
+      partOfSpeech: candidates[0].partOfSpeech,
+      source: "dictionaryapi"
     };
   } catch {
     return null;
   }
 }
 
-async function wiktionary(word: string) {
+async function wiktionary(word: string, preferredPOS = "", context = "") {
   try {
     const response = await fetch(
       "https://en.wiktionary.org/api/rest_v1/page/definition/" +
@@ -514,35 +1040,82 @@ async function wiktionary(word: string) {
 
     if (!Array.isArray(english)) return null;
 
+    const candidates: Array<{meaning: string; partOfSpeech: string; score: number}> = [];
+
     for (const entry of english) {
       for (const item of entry?.definitions || []) {
         if (!item?.definition) continue;
 
-        const meaning = shorten(String(item.definition));
+        const rawDefinition = String(item.definition);
 
-        if (meaning && !isGrammarDefinition(meaning)) {
-          return {
+        // Reject malformed Wiktionary output containing stylesheet/CSS text.
+        if (
+          /\.mw-parser-output|@media|font-size\s*:|display\s*:|margin\s*:|padding\s*:/i.test(
+            rawDefinition
+          )
+        ) {
+          continue;
+        }
+
+        const meaning = learnerFriendlyMeaning(word, shorten(rawDefinition));
+
+        if (!meaning || isGrammarDefinition(meaning)) continue;
+        const partOfSpeech = String(entry?.partOfSpeech || "");
+        candidates.push({
+          meaning,
+          partOfSpeech,
+          score: definitionQualityScore(
             word,
             meaning,
-            phonetic: "",
-            partOfSpeech: String(entry?.partOfSpeech || "")
-          };
-        }
+            partOfSpeech,
+            preferredPOS,
+            context,
+            plainText(JSON.stringify(item?.examples || ""))
+          )
+        });
       }
     }
 
-    return null;
+    candidates.sort((a, b) => b.score - a.score);
+    if (!candidates.length || candidates[0].score < 0) return null;
+
+    return {
+      word,
+      meaning: candidates[0].meaning,
+      phonetic: "",
+      partOfSpeech: candidates[0].partOfSpeech,
+      source: "wiktionary"
+    };
   } catch {
     return null;
   }
 }
 
-function friendlyFallback(original: string, base: string) {
+function friendlyFallback(original: string, base: string, meaning = "") {
   if (original.endsWith("ly") && base !== original) {
-    return `In a ${base} way.`;
+    return contextualFormMeaning(original, base, meaning);
   }
 
   return "";
+}
+
+function preferredBasePartOfSpeech(original: string, preferredPOS: string) {
+  if (original.endsWith("ly")) return "adjective";
+  if (original.endsWith("ing") || original.endsWith("ed")) return "verb";
+  if (original.endsWith("s") && preferredPOS === "noun") return "noun";
+  return preferredPOS;
+}
+
+function builtInResult(word: string) {
+  const learner = LEARNER_MEANINGS[word];
+  if (!learner) return null;
+  return {
+    word,
+    meaning: learner.meaning,
+    phonetic: learner.phonics || "",
+    partOfSpeech: learner.partOfSpeech || "",
+    source: "learner"
+  };
 }
 
 
@@ -684,7 +1257,7 @@ async function pronunciationFallback(word: string) {
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const original = clean(url.searchParams.get("word") || "");
-  const context = clean(url.searchParams.get("context") || "", 1500);
+  const context = cleanContext(url.searchParams.get("context") || "", 1500);
   const preferredPOS = preferredPartOfSpeech(original, context);
 
   if (!original || original.length > 60) {
@@ -698,7 +1271,8 @@ export async function GET(request: Request) {
     );
   }
 
-  const learner = LEARNER_MEANINGS[original.toLowerCase()];
+  const contextual = contextualLearnerMeaning(original.toLowerCase(), context);
+  const learner = contextual || LEARNER_MEANINGS[original.toLowerCase()];
 
   if (learner) {
     return Response.json({
@@ -708,7 +1282,8 @@ export async function GET(request: Request) {
       meaning: learner.meaning,
       phonetic: learner.phonics || "",
       phonics: learner.phonics || "",
-      partOfSpeech: learner.partOfSpeech || preferredPOS || ""
+      partOfSpeech: learner.partOfSpeech || preferredPOS || "",
+      source: contextual ? "contextual-learner" : "learner"
     });
   }
 
@@ -744,9 +1319,11 @@ export async function GET(request: Request) {
   // dictionary sense for the inflected form.
   if (forms.length > 1) {
     for (const form of forms.slice(1)) {
+      const basePOS = preferredBasePartOfSpeech(original, preferredPOS);
       const baseResult =
-        await freeDictionary(form) ||
-        await wiktionary(form);
+        builtInResult(form) ||
+        await freeDictionary(form, basePOS, context) ||
+        await wiktionary(form, basePOS, context);
 
       if (baseResult) {
         const meaning =
@@ -763,15 +1340,16 @@ export async function GET(request: Request) {
           word: form,
           meaning,
           phonetic,
-          partOfSpeech: baseResult.partOfSpeech || "",
-          baseForm: form
+          partOfSpeech: preferredPOS || baseResult.partOfSpeech || "",
+          baseForm: form,
+          source: baseResult.source || "derived"
         });
       }
     }
   }
 
   // Exact form next
-  const exactDictionary = await freeDictionary(original);
+  const exactDictionary = await freeDictionary(original, preferredPOS, context);
 
   if (exactDictionary) {
     return Response.json({
@@ -781,7 +1359,7 @@ export async function GET(request: Request) {
     });
   }
 
-  const exactWiktionary = await wiktionary(original);
+  const exactWiktionary = await wiktionary(original, preferredPOS, context);
 
   if (exactWiktionary) {
     return Response.json({
@@ -793,12 +1371,20 @@ export async function GET(request: Request) {
 
   // Then try base forms
   for (const form of forms.slice(1)) {
+    const basePOS = preferredBasePartOfSpeech(original, preferredPOS);
     const result =
-      await freeDictionary(form) ||
-      await wiktionary(form);
+      builtInResult(form) ||
+      await freeDictionary(form, basePOS, context) ||
+      await wiktionary(form, basePOS, context);
 
     if (result) {
-      const fallback = friendlyFallback(original, form);
+      const fallback = friendlyFallback(original, form, result.meaning);
+
+      // Never give an -ly adverb the raw meaning of its base adjective.
+      // Example: "regularly" must not inherit an unrelated meaning of "regular".
+      if (original.endsWith("ly") && form !== original && !fallback) {
+        continue;
+      }
 
       const phonetic =
         result.phonetic ||
@@ -811,8 +1397,9 @@ export async function GET(request: Request) {
         word: form,
         meaning: fallback || contextualFormMeaning(original, form, result.meaning),
         phonetic,
-        partOfSpeech: result.partOfSpeech || "",
-        baseForm: form
+        partOfSpeech: preferredPOS || result.partOfSpeech || "",
+        baseForm: form,
+        source: result.source || "derived"
       });
     }
   }
