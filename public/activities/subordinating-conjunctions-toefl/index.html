@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Subordinating Conjunctions TOEFL & Meetings Practice | Let's Chat English</title>
+
+<style>
+:root{
+  --bg:#f5f7fb;
+  --card:#fff;
+  --text:#18202a;
+  --muted:#65717d;
+  --line:#dbe2e9;
+  --accent:#173b62;
+  --soft:#eaf1f8;
+  --good:#1b6f4d;
+  --bad:#a33a3a;
+}
+[data-theme="dark"]{
+  --bg:#10161d;
+  --card:#171f28;
+  --text:#eef3f7;
+  --muted:#aab5c0;
+  --line:#2c3743;
+  --accent:#79afe6;
+  --soft:#1c2a38;
+  --good:#79d2a4;
+  --bad:#ff9a9a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.6;
+}
+.shell{
+  width:min(1050px,calc(100% - 24px));
+  margin:auto;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:14px 0;
+  flex-wrap:wrap;
+}
+button,a.button,select,textarea{
+  font:inherit;
+}
+button,a.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--card);
+  color:var(--text);
+  padding:10px 15px;
+  cursor:pointer;
+  text-decoration:none;
+  font-weight:800;
+}
+.primary{
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+}
+.hero,.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:26px;
+  margin-bottom:20px;
+}
+.hero{
+  background:linear-gradient(135deg,#173b62,#102944);
+  color:white;
+}
+.hero h1{
+  margin:.2rem 0 .5rem;
+  font-size:clamp(2rem,5vw,3.7rem);
+  line-height:1;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+.stat{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:15px;
+  padding:13px;
+}
+.stat strong{
+  display:block;
+  font-size:1.45rem;
+}
+select,textarea{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--card);
+  color:var(--text);
+  padding:12px;
+}
+textarea{
+  min-height:130px;
+  resize:vertical;
+}
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+.task{
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  margin-top:14px;
+}
+.task h3{margin-top:0}
+.soft{
+  background:var(--soft);
+}
+.feedback{
+  margin-top:9px;
+  font-weight:800;
+}
+.correct{color:var(--good)}
+.incorrect{color:var(--bad)}
+.hidden{display:none!important}
+.progress{
+  height:9px;
+  border-radius:999px;
+  background:var(--soft);
+  overflow:hidden;
+}
+.progress span{
+  display:block;
+  height:100%;
+  background:var(--accent);
+}
+.score{
+  font-size:3rem;
+  font-weight:900;
+  color:var(--accent);
+}
+.mic-row{
+  display:flex;
+  gap:9px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.status{
+  color:var(--muted);
+  font-size:.92rem;
+}
+@media(max-width:720px){
+  .stats,.grid2{grid-template-columns:1fr}
+  .hero,.panel{padding:20px;border-radius:18px}
+}
+</style>
+</head>
+
+<body>
+<div class="shell">
+
+<div class="topbar">
+  <a class="button" href="/workbooks/subordinating-conjunctions-toefl/">
+    ← Workbook
+  </a>
+
+  <div>
+    <button id="themeToggle">🌙 Theme</button>
+  </div>
+</div>
+
+<section class="hero">
+  <div>LET'S CHAT ENGLISH · TOEFL & PROFESSIONAL ENGLISH</div>
+
+  <h1>
+    Subordinating Conjunctions Practice
+  </h1>
+
+  <p>
+    TOEFL reading, grammar, sentence building,
+    professional meetings, writing, and speaking.
+  </p>
+
+  <div class="stats">
+    <div class="stat"><strong>12</strong>units</div>
+    <div class="stat"><strong>TOEFL</strong>reading</div>
+    <div class="stat"><strong>Meetings</strong>speaking</div>
+    <div class="stat"><strong>/100</strong>session score</div>
+  </div>
+</section>
+
+<section class="panel" id="setupPanel">
+  <h2>Choose a Unit</h2>
+
+  <label for="unitSelect"><strong>Practice area</strong></label>
+  <select id="unitSelect"></select>
+
+  <div style="margin-top:14px">
+    <button class="primary" id="startBtn">
+      Start Practice
+    </button>
+  </div>
+</section>
+
+<section class="panel hidden" id="practicePanel">
+
+  <div class="progress">
+    <span id="progressBar"></span>
+  </div>
+
+  <p id="progressText"></p>
+
+  <h2 id="unitTitle"></h2>
+  <p id="unitExplanation"></p>
+
+  <div class="task soft">
+    <h3>1. TOEFL Reading</h3>
+    <h4 id="readingTitle"></h4>
+    <p id="readingText"></p>
+
+    <div id="readingQuestions"></div>
+  </div>
+
+  <div class="task">
+    <h3>2. Sentence Combining</h3>
+    <div id="combineTask"></div>
+
+    <textarea
+      id="combineAnswer"
+      placeholder="Combine the two sentences..."
+    ></textarea>
+
+    <button id="checkCombine">
+      Check Sentence
+    </button>
+
+    <div
+      class="feedback"
+      id="combineFeedback"
+      aria-live="polite"
+    ></div>
+  </div>
+
+  <div class="task">
+    <h3>3. Error Correction</h3>
+
+    <p id="errorSentence"></p>
+
+    <textarea
+      id="errorAnswer"
+      placeholder="Rewrite the sentence correctly..."
+    ></textarea>
+
+    <button id="checkError">
+      Check Correction
+    </button>
+
+    <div
+      class="feedback"
+      id="errorFeedback"
+      aria-live="polite"
+    ></div>
+  </div>
+
+  <div class="task soft">
+    <h3>4. Professional Meeting Challenge</h3>
+
+    <p id="meetingPrompt"></p>
+
+    <textarea
+      id="meetingAnswer"
+      placeholder="Respond professionally using subordinating conjunctions..."
+    ></textarea>
+
+    <div class="mic-row">
+      <button id="meetingMic">
+        🎙️ Speak Response
+      </button>
+      <span class="status" id="meetingStatus">
+        You can speak or type.
+      </span>
+    </div>
+  </div>
+
+  <div class="task">
+    <h3>5. TOEFL Writing Challenge</h3>
+
+    <p id="writingPrompt"></p>
+
+    <textarea
+      id="writingAnswer"
+      placeholder="Write your response here..."
+    ></textarea>
+  </div>
+
+  <div class="task">
+    <h3>6. Quick Quiz</h3>
+
+    <div id="quizArea"></div>
+  </div>
+
+  <div style="margin-top:18px">
+    <button class="primary" id="gradeBtn">
+      Grade Practice /100
+    </button>
+  </div>
+</section>
+
+<section class="panel hidden" id="resultPanel">
+
+  <h2>Practice Feedback</h2>
+
+  <div class="score">
+    <span id="scoreValue">0</span>/100
+  </div>
+
+  <p id="scoreMessage"></p>
+
+  <div class="grid2" id="scoreBreakdown"></div>
+
+  <div style="margin-top:18px">
+    <button id="retryBtn">
+      Retry Unit
+    </button>
+
+    <button class="primary" id="nextBtn">
+      Next Unit →
+    </button>
+  </div>
+</section>
+
+</div>
+
+<script src="/workbooks/subordinating-conjunctions-toefl/workbook-data.js"></script>
+<script src="/activities/lce-buddy-speech.js"></script>
+<script src="/activities/voice-selector.js"></script>
+
+<script>
+(() => {
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const workbook =
+  window.LCESubordinatingConjunctionsWorkbook;
+
+const units = workbook.units;
+
+let currentIndex = 0;
+let currentUnit = null;
+let currentCombine = null;
+let currentError = null;
+let combineCorrect = false;
+let errorCorrect = false;
+let quizScore = 0;
+let quizTotal = 0;
+
+function normalize(text){
+  return String(text)
+    .toLowerCase()
+    .replace(/[.,!?;:'"]/g,"")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function populateUnits(){
+
+  $("unitSelect").innerHTML =
+    units.map(unit =>
+      `<option value="${unit.id}">
+        Unit ${unit.number} · ${unit.title}
+      </option>`
+    ).join("");
+}
+
+function getRequestedUnit(){
+
+  const params =
+    new URLSearchParams(window.location.search);
+
+  const requested =
+    params.get("unit");
+
+  return units.some(unit => unit.id === requested)
+    ? requested
+    : null;
+}
+
+function selectedUnitIndex(){
+
+  return units.findIndex(
+    unit => unit.id === $("unitSelect").value
+  );
+}
+
+function renderReadingQuestions(unit){
+
+  $("readingQuestions").innerHTML =
+    unit.toeflQuestions.map((item,index) => `
+      <div class="task">
+        <strong>${index + 1}. ${item.q}</strong>
+
+        <div style="margin-top:8px">
+          <button
+            type="button"
+            class="readingReveal"
+            data-answer="${item.a.replaceAll('"',"&quot;")}"
+          >
+            Reveal Answer
+          </button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+    `).join("");
+}
+
+function renderQuiz(unit){
+
+  quizScore = 0;
+  quizTotal = unit.quiz.length;
+
+  $("quizArea").innerHTML =
+    unit.quiz.map((item,qIndex) => `
+
+      <div
+        class="task"
+        data-quiz-question="${qIndex}"
+      >
+
+        <strong>
+          ${qIndex + 1}. ${item.q}
+        </strong>
+
+        <div style="margin-top:10px">
+
+          ${item.options.map(option => `
+            <button
+              type="button"
+              class="quizOption"
+              data-answer="${item.answer.replaceAll('"',"&quot;")}"
+              data-value="${option.replaceAll('"',"&quot;")}"
+            >
+              ${option}
+            </button>
+          `).join(" ")}
+
+        </div>
+
+        <div class="feedback"></div>
+
+      </div>
+
+    `).join("");
+}
+
+function renderUnit(){
+
+  currentUnit = units[currentIndex];
+
+  $("unitSelect").value =
+    currentUnit.id;
+
+  $("unitTitle").textContent =
+    `Unit ${currentUnit.number} · ${currentUnit.title}`;
+
+  $("unitExplanation").textContent =
+    currentUnit.explanation;
+
+  $("readingTitle").textContent =
+    currentUnit.toeflReading.title;
+
+  $("readingText").textContent =
+    currentUnit.toeflReading.text;
+
+  renderReadingQuestions(currentUnit);
+
+  currentCombine =
+    currentUnit.combine[
+      Math.floor(Math.random()*currentUnit.combine.length)
+    ];
+
+  $("combineTask").innerHTML =
+    `<p>${currentCombine.a}</p>
+     <p>${currentCombine.b}</p>`;
+
+  currentError =
+    currentUnit.errors[
+      Math.floor(Math.random()*currentUnit.errors.length)
+    ];
+
+  $("errorSentence").textContent =
+    currentError.bad;
+
+  $("meetingPrompt").textContent =
+    currentUnit.speaking;
+
+  $("writingPrompt").textContent =
+    currentUnit.writing;
+
+  $("combineAnswer").value = "";
+  $("errorAnswer").value = "";
+  $("meetingAnswer").value = "";
+  $("writingAnswer").value = "";
+
+  $("combineFeedback").textContent = "";
+  $("errorFeedback").textContent = "";
+
+  combineCorrect = false;
+  errorCorrect = false;
+
+  renderQuiz(currentUnit);
+
+  $("progressText").textContent =
+    `Unit ${currentUnit.number} of ${units.length}`;
+
+  $("progressBar").style.width =
+    `${(currentUnit.number / units.length) * 100}%`;
+
+  $("setupPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+  $("practicePanel").classList.remove("hidden");
+}
+
+$("startBtn").addEventListener("click",()=>{
+
+  currentIndex =
+    selectedUnitIndex();
+
+  renderUnit();
+});
+
+document.addEventListener("click",event=>{
+
+  const reveal =
+    event.target.closest(".readingReveal");
+
+  if(reveal){
+
+    const box =
+      reveal.closest(".task");
+
+    box.querySelector(".feedback").textContent =
+      reveal.dataset.answer;
+
+    return;
+  }
+
+  const option =
+    event.target.closest(".quizOption");
+
+  if(!option) return;
+
+  const question =
+    option.closest("[data-quiz-question]");
+
+  if(question.dataset.answered === "true"){
+    return;
+  }
+
+  question.dataset.answered = "true";
+
+  const feedback =
+    question.querySelector(".feedback");
+
+  const correct =
+    option.dataset.value === option.dataset.answer;
+
+  if(correct){
+    quizScore++;
+    feedback.textContent = "✅ Correct";
+    feedback.className =
+      "feedback correct";
+  }else{
+    feedback.textContent =
+      `❌ Correct answer: ${option.dataset.answer}`;
+
+    feedback.className =
+      "feedback incorrect";
+  }
+
+  question
+    .querySelectorAll(".quizOption")
+    .forEach(btn => btn.disabled = true);
+});
+
+$("checkCombine").addEventListener("click",()=>{
+
+  const answer =
+    normalize($("combineAnswer").value);
+
+  const target =
+    normalize(currentCombine.answer);
+
+  combineCorrect =
+    answer === target;
+
+  $("combineFeedback").textContent =
+    combineCorrect
+      ? "✅ Correct"
+      : `Suggested answer: ${currentCombine.answer}`;
+
+  $("combineFeedback").className =
+    combineCorrect
+      ? "feedback correct"
+      : "feedback incorrect";
+});
+
+$("checkError").addEventListener("click",()=>{
+
+  const answer =
+    normalize($("errorAnswer").value);
+
+  const target =
+    normalize(currentError.good);
+
+  errorCorrect =
+    answer === target;
+
+  $("errorFeedback").textContent =
+    errorCorrect
+      ? "✅ Correct"
+      : `Correct version: ${currentError.good}`;
+
+  $("errorFeedback").className =
+    errorCorrect
+      ? "feedback correct"
+      : "feedback incorrect";
+});
+
+function countWords(text){
+
+  return text
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .length;
+}
+
+function countConjunctions(text){
+
+  const lower = text.toLowerCase();
+
+  const conjunctions = [
+    "because",
+    "since",
+    "although",
+    "though",
+    "even though",
+    "whereas",
+    "while",
+    "if",
+    "unless",
+    "provided that",
+    "as long as",
+    "when",
+    "before",
+    "after",
+    "until",
+    "once",
+    "so that",
+    "in order that",
+    "where",
+    "wherever",
+    "as if",
+    "as though"
+  ];
+
+  return conjunctions.filter(
+    item => lower.includes(item)
+  ).length;
+}
+
+$("gradeBtn").addEventListener("click",()=>{
+
+  const meeting =
+    $("meetingAnswer").value.trim();
+
+  const writing =
+    $("writingAnswer").value.trim();
+
+  let structure = 0;
+  let meetingScore = 0;
+  let writingScore = 0;
+  let quizPoints = 0;
+  let accuracy = 0;
+
+  structure =
+    (combineCorrect ? 15 : 5) +
+    (errorCorrect ? 15 : 5);
+
+  const meetingWords =
+    countWords(meeting);
+
+  const meetingConjunctions =
+    countConjunctions(meeting);
+
+  meetingScore =
+    meetingWords >= 35 ? 15 :
+    meetingWords >= 18 ? 10 : 5;
+
+  if(meetingConjunctions >= 2){
+    meetingScore += 10;
+  }else if(meetingConjunctions >= 1){
+    meetingScore += 5;
+  }
+
+  meetingScore =
+    Math.min(25,meetingScore);
+
+  const writingWords =
+    countWords(writing);
+
+  const writingConjunctions =
+    countConjunctions(writing);
+
+  writingScore =
+    writingWords >= 80 ? 15 :
+    writingWords >= 40 ? 10 :
+    writingWords >= 20 ? 6 : 2;
+
+  if(writingConjunctions >= 4){
+    writingScore += 10;
+  }else if(writingConjunctions >= 2){
+    writingScore += 6;
+  }else if(writingConjunctions >= 1){
+    writingScore += 3;
+  }
+
+  writingScore =
+    Math.min(25,writingScore);
+
+  quizPoints =
+    quizTotal
+      ? Math.round((quizScore/quizTotal)*15)
+      : 0;
+
+  accuracy =
+    combineCorrect && errorCorrect
+      ? 5
+      : combineCorrect || errorCorrect
+        ? 3
+        : 1;
+
+  const total =
+    Math.min(
+      100,
+      structure +
+      meetingScore +
+      writingScore +
+      quizPoints +
+      accuracy
+    );
+
+  $("scoreValue").textContent =
+    total;
+
+  $("scoreMessage").textContent =
+    total >= 85
+      ? "Excellent control of complex sentences."
+      : total >= 70
+        ? "Good work. Keep building variety and accuracy."
+        : "Review the unit and focus on the relationship between ideas.";
+
+  $("scoreBreakdown").innerHTML = `
+    <div class="task">
+      <strong>Grammar Accuracy</strong><br>
+      ${structure}/30
+    </div>
+
+    <div class="task">
+      <strong>Meeting Response</strong><br>
+      ${meetingScore}/25
+    </div>
+
+    <div class="task">
+      <strong>TOEFL Writing</strong><br>
+      ${writingScore}/25
+    </div>
+
+    <div class="task">
+      <strong>Quiz</strong><br>
+      ${quizPoints}/15
+    </div>
+
+    <div class="task">
+      <strong>Overall Accuracy</strong><br>
+      ${accuracy}/5
+    </div>
+  `;
+
+  $("resultPanel").classList.remove("hidden");
+
+  $("resultPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+});
+
+$("retryBtn").addEventListener("click",()=>{
+  renderUnit();
+});
+
+$("nextBtn").addEventListener("click",()=>{
+
+  currentIndex =
+    (currentIndex + 1) % units.length;
+
+  renderUnit();
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+});
+
+
+const Recognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+let recognition = null;
+
+if(Recognition){
+
+  recognition =
+    new Recognition();
+
+  recognition.lang = "en-US";
+  recognition.interimResults = true;
+  recognition.continuous = true;
+
+  let baseText = "";
+
+  recognition.onstart = ()=>{
+    baseText =
+      $("meetingAnswer").value.trim();
+
+    if(baseText){
+      baseText += " ";
+    }
+
+    $("meetingStatus").textContent =
+      "Listening...";
+  };
+
+  recognition.onresult = event => {
+
+    let finalText = "";
+    let interim = "";
+
+    for(
+      let i=event.resultIndex;
+      i<event.results.length;
+      i++
+    ){
+
+      const text =
+        event.results[i][0].transcript;
+
+      if(event.results[i].isFinal){
+        finalText += text + " ";
+      }else{
+        interim += text;
+      }
+    }
+
+    if(finalText){
+      baseText += finalText;
+    }
+
+    $("meetingAnswer").value =
+      `${baseText}${interim}`.trimStart();
+  };
+
+  recognition.onerror = event => {
+
+    $("meetingStatus").textContent =
+      `Microphone error: ${event.error}. You can type instead.`;
+  };
+
+  recognition.onend = ()=>{
+
+    $("meetingStatus").textContent =
+      "Microphone stopped. You can continue typing.";
+  };
+}
+
+$("meetingMic").addEventListener("click",()=>{
+
+  if(!Recognition || !recognition){
+
+    $("meetingStatus").textContent =
+      "Speech recognition is unavailable in this browser. Please type your response.";
+
+    $("meetingAnswer").focus();
+
+    return;
+  }
+
+  try{
+    recognition.start();
+  }catch{
+
+    $("meetingStatus").textContent =
+      "Microphone is already active.";
+  }
+});
+
+
+const themeKey =
+  "lce-theme-v1";
+
+function applyTheme(theme){
+
+  document.documentElement.dataset.theme =
+    theme;
+
+  $("themeToggle").textContent =
+    theme === "dark"
+      ? "☀️ Theme"
+      : "🌙 Theme";
+}
+
+applyTheme(
+  localStorage.getItem(themeKey) === "dark"
+    ? "dark"
+    : "light"
+);
+
+$("themeToggle").addEventListener("click",()=>{
+
+  const next =
+    document.documentElement.dataset.theme === "dark"
+      ? "light"
+      : "dark";
+
+  localStorage.setItem(themeKey,next);
+
+  applyTheme(next);
+});
+
+populateUnits();
+
+const requestedUnit =
+  getRequestedUnit();
+
+if(requestedUnit){
+
+  $("unitSelect").value =
+    requestedUnit;
+
+  currentIndex =
+    selectedUnitIndex();
+
+  renderUnit();
+}
+
+})();
+</script>
+
+<script src="../activity-back.js"></script>
+<script src="/activities/activity-account-tracker.js"></script>
+<script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+<script src="/app-device-tracker.js"></script>
+
+</body>
+</html>

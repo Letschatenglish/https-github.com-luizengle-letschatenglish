@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mental Health Communication Lab | Let's Chat English</title>
+<style>
+:root{--navy:#071f4d;--blue:#123d78;--red:#d52b1e;--gold:#f4c542;--green:#14804a;--bg:#eef3f9;--ink:#17283d;--muted:#617086;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,#061b43,#123d78);color:white;padding:34px 20px}
+.wrap{max-width:1100px;margin:auto}
+.eyebrow{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffd95a}
+h1{font-size:clamp(2rem,5vw,3.5rem);margin:.25rem 0}
+h2{color:var(--navy)}
+.card{background:white;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #12284a18}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label{font-weight:700}
+select,textarea{width:100%;padding:12px;border:2px solid #ccd7e5;border-radius:11px;background:white;font:inherit}
+textarea{min-height:95px;resize:vertical}
+button{border:0;border-radius:11px;padding:12px 17px;font-weight:800;font-size:.98rem;cursor:pointer}
+.btn-red{background:var(--red);color:white}.btn-green{background:var(--green);color:white}.btn-blue{background:var(--blue);color:white}.btn-light{background:#e7edf6;color:var(--navy)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.patient{background:linear-gradient(135deg,#0c285c,#174b8d);color:white;border-radius:16px;padding:20px;margin-top:16px}
+.patient h2{color:white;margin-top:0}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;background:#e9eff8;color:#173b69;font-weight:800;font-size:.8rem}
+.patient .badge{background:#ffd95a;color:#102244}
+.log{background:#f5f8fc;border:1px solid #d4dfed;border-radius:13px;padding:14px;min-height:130px;max-height:430px;overflow:auto}
+.turn{padding:10px 12px;border-radius:12px;margin:8px 0}
+.student{background:#e5f0ff;margin-left:8%}.patient-turn{background:#edf8ef;margin-right:8%}
+.small{font-size:.88rem;color:var(--muted)}
+.status{padding:11px 13px;border-radius:10px;margin-top:10px;background:#edf2f8}
+.good{background:#e3f5e9;color:#14582e}.warn{background:#fff3cd;color:#684f00}.bad{background:#fde8e7;color:#8c2119}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px}
+.topic{padding:9px;border-radius:9px;background:#edf1f6;font-size:.88rem}.topic.done{background:#dff3e5;color:#145b31}
+.result{display:none}.result.show{display:block}
+.score{font-size:2.5rem;font-weight:900;color:var(--navy)}
+.notice{border-left:5px solid var(--gold);padding:12px 15px;background:#fff9df;border-radius:9px}
+@media(max-width:650px){header{padding:25px 16px}.card{padding:17px}.student{margin-left:0}.patient-turn{margin-right:0}}
+</style>
+<script src="/app-device-tracker.js" defer></script></head>
+<body>
+<header>
+<div class="wrap">
+<div class="eyebrow">Let's Chat English · Communication Skills</div>
+<h1>🧠 Mental Health Communication Lab</h1>
+<p>Practice compassionate, natural English conversations with fictional patients. Ask sensitive questions, listen carefully, explore daily life and support, and close the conversation safely.</p>
+</div>
+</header>
+
+<main class="wrap">
+<div class="card notice">
+<strong>Educational simulation only.</strong>
+This activity teaches English communication. The fictional conversations are not diagnosis, therapy, or medical advice. A real person who may be in immediate danger needs appropriate real-world emergency or professional support.
+</div>
+
+<section class="card">
+<span class="badge">Step 1</span>
+<h2>Choose your conversation</h2>
+<div class="grid">
+<div>
+<label for="caseSelect">Fictional patient</label>
+<select id="caseSelect"></select>
+</div>
+<div>
+<label for="patientVoice">Patient voice</label>
+<select id="patientVoice">
+<option value="aura-2-thalia-en">Thalia · New voice</option>
+<option value="aura-2-apollo-en">Apollo · New voice</option>
+</select>
+</div>
+</div>
+
+<div id="opening" class="patient"></div>
+</section>
+
+<section class="card">
+<span class="badge">Step 2</span>
+<h2>🎙️ Talk with the patient</h2>
+<p>Do not try to guess a diagnosis. Your job is to create a safe conversation and discover the person's experience.</p>
+
+<label for="question">Your question or response</label>
+<textarea id="question" placeholder="Example: Can you tell me a little more about how things have been for you?"></textarea>
+
+<div class="actions">
+<button class="btn-red" id="mic">🎤 Speak</button>
+<button class="btn-green" id="ask">Ask typed question</button>
+<button class="btn-blue" id="repeat" disabled>🔊 Repeat answer</button>
+<button class="btn-light" id="reset">New conversation</button>
+</div>
+
+<div id="status" class="status">Start with an open, non-judgmental question.</div>
+
+<h3>Topics explored</h3>
+<div id="topics" class="topic-grid"></div>
+
+<h3>Conversation transcript</h3>
+<div id="log" class="log"><p class="small">Your conversation will appear here.</p></div>
+</section>
+
+<section class="card">
+<span class="badge">Step 3</span>
+<h2>Finish and reflect</h2>
+<label for="summary">Give the patient a short summary and safe closing</label>
+<textarea id="summary" placeholder="Example: It sounds like work pressure has been affecting your sleep and energy. Thank you for talking about this. Is there anything important I have missed?"></textarea>
+
+<div class="actions">
+<button class="btn-blue" id="score">Score my conversation</button>
+</div>
+
+<div id="result" class="card result"></div>
+</section>
+</main>
+
+<script src="voice-selector.js?v=20260907-mental-health"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+
+const cases=[
+{id:'lowmood',name:'Sam Taylor',age:30,title:'Low mood after job loss',personality:'quiet and hesitant',
+opening:"I haven't really felt like myself since I lost my job.",
+answers:{
+main:"I've felt low for about six weeks, and I don't enjoy much anymore.",
+duration:"It started not long after I lost my job, about six weeks ago.",
+sleep:"My sleep is poor. I wake up early and then my mind starts going.",
+appetite:"I don't feel very hungry lately.",
+daily:"Some days even getting dressed and leaving the apartment feels like work.",
+support:"My sister calls me every day. She's probably the person I talk to most.",
+feelings:"Mostly empty and unmotivated. I also feel embarrassed that I'm not coping better.",
+concern:"I'm worried I won't get back to being myself.",
+safety:"Sometimes life feels pointless, but I don't have a plan or intention to hurt myself.",
+expect:"I mostly want someone to listen and help me understand what to do next."
+}},
+{id:'panic',name:'Rachel Green',age:28,title:'Panic episodes',personality:'anxious and fast-speaking',
+opening:"I keep getting these attacks where suddenly I can't breathe and I think something terrible is happening.",
+answers:{
+main:"It comes on suddenly. My heart pounds, my chest feels tight and my hands tingle.",
+duration:"The first one happened about a month ago. I've had four since then.",
+triggers:"Two happened on public transport. Another happened in a crowded store.",
+daily:"I've started avoiding the subway because I'm frightened it will happen again.",
+sleep:"I sleep okay, but I sometimes lie awake worrying about another attack.",
+support:"I live with friends and they've been supportive.",
+feelings:"During an episode I'm convinced I'm going to collapse.",
+concern:"I'm scared of having one somewhere I can't escape.",
+safety:"No, I haven't wanted to harm myself.",
+expect:"I want to feel safe going places again."
+}},
+{id:'insomnia',name:'Mohammed Aziz',age:45,title:'Insomnia and work pressure',personality:'tired but talkative',
+opening:"I can't switch my brain off at night anymore.",
+answers:{
+main:"I lie in bed for hours thinking about work.",
+duration:"It's been about three months, since work became much busier.",
+sleep:"I may lie awake two or three hours. Then I'm exhausted the next day.",
+daily:"I'm irritable, forgetful and much less patient at work and at home.",
+triggers:"Checking emails late at night definitely makes it worse.",
+support:"My wife knows I'm struggling and keeps telling me I need to slow down.",
+feelings:"Mostly stressed and frustrated.",
+concern:"I'm worried my work performance is going to fall apart.",
+safety:"No thoughts of harming myself.",
+expect:"I want to get my sleep back under control."
+}},
+{id:'burnout',name:'Elena Martins',age:37,title:'Burnout',personality:'frustrated and exhausted',
+opening:"I feel like I'm running on empty all the time.",
+answers:{
+main:"I work long hours and I feel mentally and physically exhausted.",
+duration:"It has gradually built up over about five months.",
+sleep:"I sleep, but I wake up feeling like I haven't rested.",
+daily:"I make little mistakes, avoid people and have stopped doing things after work.",
+support:"My partner is supportive, but I haven't really told my coworkers.",
+feelings:"I'm tired, irritable and guilty because I feel like I should be handling it.",
+concern:"I'm afraid I'm going to completely burn out.",
+safety:"I feel overwhelmed, but I don't have thoughts or plans to hurt myself.",
+expect:"I want to understand how to make things manageable again."
+}},
+{id:'grief',name:'Daniel Brooks',age:52,title:'Grief after bereavement',personality:'sad and reflective',
+opening:"My father died three months ago and some days it still doesn't feel real.",
+answers:{
+main:"I miss him a lot. Some days I'm okay and then something reminds me of him.",
+duration:"He died three months ago after a short illness.",
+sleep:"My sleep is lighter than it used to be.",
+daily:"I still work, but concentrating can be difficult.",
+support:"My wife and brother have been very supportive.",
+feelings:"Sadness mostly, and sometimes guilt that I didn't spend more time with him.",
+concern:"I wonder if I should be coping better by now.",
+safety:"No, I don't want to hurt myself.",
+expect:"I think I need space to talk about him without feeling rushed."
+}},
+{id:'social',name:'Priya Shah',age:24,title:'Social anxiety',personality:'embarrassed and soft-spoken',
+opening:"I get so nervous around people that sometimes I just avoid going.",
+answers:{
+main:"I worry people are judging everything I say.",
+duration:"I've been shy for years, but it became much worse after starting my new job.",
+triggers:"Meetings, parties and eating around people are especially difficult.",
+daily:"I turn down invitations and sometimes pretend I'm sick to avoid events.",
+support:"My sister understands. I haven't told anyone at work.",
+feelings:"Embarrassed. I know the fear sounds excessive, but it feels very real.",
+concern:"I'm scared it's going to limit my career and friendships.",
+safety:"No thoughts of harming myself.",
+expect:"I'd like to be able to talk to people without analysing every word afterward."
+}},
+{id:'loneliness',name:'Thomas Reed',age:61,title:'Loneliness after retirement',personality:'friendly but lonely',
+opening:"Since I retired, some days I realise I haven't spoken to anyone until evening.",
+answers:{
+main:"I didn't expect retirement to feel this empty.",
+duration:"I retired eight months ago.",
+daily:"I watch television, walk the dog and do errands, but the days feel long.",
+support:"My daughter calls on weekends. Most of my old friends are still working.",
+feelings:"Lonely more than depressed, I think.",
+concern:"I'm worried I'll become more isolated.",
+sleep:"I sleep reasonably well.",
+safety:"No, I've never thought about harming myself.",
+expect:"I'd like to feel connected to people again."
+}},
+{id:'exam',name:'Aisha Rahman',age:20,title:'Exam stress',personality:'worried and perfectionistic',
+opening:"I have exams coming up and I feel like I can't stop studying, but nothing stays in my head.",
+answers:{
+main:"I'm constantly worried I'm going to fail.",
+duration:"It became intense about six weeks before exams.",
+sleep:"I'm sleeping about five hours and waking up thinking about revision.",
+daily:"I study most of the day and stopped going to the gym.",
+support:"My roommate is supportive, but my family expects high grades.",
+feelings:"Tense and guilty whenever I'm not studying.",
+concern:"I'm worried I'll freeze during the exams.",
+safety:"No thoughts of harming myself.",
+expect:"I want to study without feeling panicked all day."
+}},
+{id:'moving',name:'Marcos Silva',age:34,title:'Adjustment after moving country',personality:'reserved and homesick',
+opening:"Since I moved here, everything feels harder than I expected.",
+answers:{
+main:"I miss home and I feel like I'm starting my whole life again.",
+duration:"I moved six months ago for work.",
+daily:"Work is okay, but after work I mostly stay home.",
+support:"My family is back home. I video call them, but it's not the same.",
+feelings:"Homesick, lonely and sometimes frustrated with myself.",
+concern:"I'm worried I'll never really feel settled here.",
+sleep:"My sleep is okay most nights.",
+safety:"No thoughts about hurting myself.",
+expect:"I want to feel more comfortable building a life here."
+}},
+{id:'relationship',name:'Claire Morgan',age:39,title:'Relationship stress',personality:'upset and guarded',
+opening:"Things at home have been tense for months and it's starting to affect everything.",
+answers:{
+main:"My partner and I argue a lot, usually about money and responsibilities.",
+duration:"It has been getting worse for about four months.",
+daily:"I can't concentrate properly at work and I dread going home after a bad argument.",
+support:"I have a close friend I can talk to.",
+feelings:"Sad, angry and exhausted.",
+concern:"I'm worried the relationship is falling apart.",
+safety:"I feel emotionally overwhelmed sometimes, but I don't plan to harm myself.",
+expect:"I want to be able to talk about what this is doing to me."
+}},
+{id:'healthanxiety',name:'Eric Johnson',age:42,title:'Health anxiety',personality:'worried and repetitive',
+opening:"Every little symptom makes me think something serious is wrong.",
+answers:{
+main:"If I get a headache or feel my heart beat, I immediately think it's something dangerous.",
+duration:"It's been much worse during the last year.",
+triggers:"Reading health information online makes it worse, but I keep doing it.",
+daily:"I check my body a lot and ask my family for reassurance.",
+support:"My wife tries to reassure me but she's getting frustrated.",
+feelings:"Scared. The reassurance only seems to last for a little while.",
+concern:"I'm afraid doctors might miss something serious.",
+sleep:"Sometimes I stay awake searching symptoms.",
+safety:"No thoughts of harming myself.",
+expect:"I want to stop feeling terrified by every sensation."
+}},
+{id:'concentration',name:'Nadia Lewis',age:32,title:'Concentration problems',personality:'confused and frustrated',
+opening:"I can't focus the way I used to and I'm making mistakes everywhere.",
+answers:{
+main:"I start tasks and then lose track of what I'm doing.",
+duration:"It has been noticeable for about three months.",
+sleep:"I sleep around six hours and often wake during the night.",
+daily:"Work takes much longer and I forget small things.",
+support:"My partner has noticed and is supportive.",
+feelings:"Frustrated and worried.",
+concern:"I'm scared something is wrong with me.",
+safety:"No thoughts of harming myself.",
+expect:"I want to understand what factors might be affecting my concentration."
+}},
+{id:'teenstress',name:'Maya Thompson',age:16,title:'Teen school pressure',personality:'reluctant at first',
+opening:"My mum thinks I'm stressed. I don't really know what I'm supposed to say.",
+answers:{
+main:"School has been a lot lately. Everyone keeps talking about grades and the future.",
+duration:"It's been worse this semester.",
+sleep:"I stay up late studying or scrolling on my phone.",
+daily:"I'm tired in class and sometimes don't want to see my friends.",
+support:"One friend knows I'm stressed. I don't tell my parents much because they worry.",
+feelings:"Mostly overwhelmed. Sometimes I just want everyone to stop asking me things.",
+concern:"I'm worried I'm going to disappoint everyone.",
+safety:"I get overwhelmed, but I don't have a plan or intention to hurt myself.",
+expect:"I want people to listen without turning everything into a lecture."
+}},
+{id:'workstress',name:'Ben Howard',age:47,title:'Work stress',personality:'irritable and direct',
+opening:"Work follows me home every night now.",
+answers:{
+main:"I'm responsible for too many projects and I never feel finished.",
+duration:"It has been intense for about four months.",
+sleep:"I wake around four in the morning thinking about deadlines.",
+daily:"I'm impatient with my family and I stopped exercising.",
+support:"My wife has been trying to help. I haven't spoken with my manager honestly.",
+feelings:"Stressed, angry and exhausted.",
+concern:"I'm worried I'll make a major mistake or damage my relationships.",
+safety:"No intention to harm myself.",
+expect:"I need to find a way to stop work taking over everything."
+}}
+];
+
+const topics=[
+['main','Main concern'],
+['duration','Duration / change'],
+['feelings','Feelings'],
+['sleep','Sleep'],
+['appetite','Appetite'],
+['triggers','Triggers'],
+['daily','Daily-life impact'],
+['support','Support network'],
+['concern','Concerns'],
+['safety','Safety'],
+['expect','Expectations']
+];
+
+let current=0, found=new Set(), turns=0, empathy=0, openQuestions=0, lastAnswer='', recognition=null;
+
+function renderTopics(){
+ $('#topics').innerHTML=topics.map(([id,label])=>`<div class="topic ${found.has(id)?'done':''}">${found.has(id)?'✓ ':''}${label}</div>`).join('');
+}
+
+function addTurn(role,text){
+ if(turns===0)$('#log').innerHTML='';
+ const div=document.createElement('div');
+ div.className='turn '+(role==='student'?'student':'patient-turn');
+ div.innerHTML=`<strong>${role==='student'?'You':cases[current].name}:</strong> ${escapeHtml(text)}`;
+ $('#log').appendChild(div);
+ $('#log').scrollTop=$('#log').scrollHeight;
+}
+
+function escapeHtml(x){
+ return x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function loadCase(){
+ found=new Set();turns=0;empathy=0;openQuestions=0;lastAnswer='';
+ const c=cases[current];
+ $('#opening').innerHTML=`<span class="badge">${c.personality}</span><h2>${c.name}, ${c.age}</h2><p><strong>${c.title}</strong></p><p>“${c.opening}”</p>`;
+ $('#log').innerHTML='<p class="small">Your conversation will appear here.</p>';
+ $('#question').value='';
+ $('#summary').value='';
+ $('#repeat').disabled=true;
+ $('#result').classList.remove('show');
+ $('#status').className='status';
+ $('#status').textContent='Start with an open, non-judgmental question.';
+ renderTopics();
+}
+
+function identify(q,c){
+ if(/tell me|what.*been|how.*been|what.*going|what.*brought|what.*happened|how can i help|what is wrong|what's wrong/.test(q))return'main';
+ if(/how long|when.*start|when.*begin|since when|how many weeks|how many months/.test(q))return'duration';
+ if(/how.*feel|feeling|emotion|mood|sad|anxious|angry|overwhelm|worried/.test(q))return'feelings';
+ if(/sleep|insomnia|night|wake/.test(q))return'sleep';
+ if(/appetite|eating|eat|food/.test(q))return'appetite';
+ if(/trigger|makes.*worse|when.*happen|what.*caus|situation/.test(q))return'triggers';
+ if(/work|school|daily|day.to.day|routine|affect.*life|concentrat|function/.test(q))return'daily';
+ if(/support|talk to|family|friend|live with|helping you|someone.*trust/.test(q))return'support';
+ if(/worr|concern|afraid|scared|fear/.test(q))return'concern';
+ if(/hurt yourself|harm yourself|suicid|safe|life.*worth|want.*die|thoughts.*death/.test(q))return'safety';
+ if(/hope|expect|what.*help|what.*want.*today|what.*like.*happen/.test(q))return'expect';
+ return null;
+}
+
+function fallback(c){
+ const remaining=topics.map(x=>x[0]).filter(k=>c.answers[k]&&!found.has(k));
+ if(remaining.length){
+   return "I'm not sure how to answer that. Could you ask me in another way?";
+ }
+ return "I think that's most of what I wanted to explain today.";
+}
+
+async function speak(text){
+ try{
+   if(window.LCEVoice){
+     await window.LCEVoice.speak(text,{voice:$('#patientVoice').value,speed:.9,noFallback:true});
+   }
+ }catch(e){console.warn(e)}
+}
+
+function respond(question){
+ const clean=question.trim();
+ if(clean.length<3)return;
+ const q=clean.toLowerCase(), c=cases[current];
+ addTurn('student',clean);
+
+ if(/sorry to hear|that sounds|must be|thank you for|appreciate|difficult|hard for you|glad you told/.test(q))empathy++;
+
+ if(/^(can you|could you|would you|tell me|how have|what has|what's been|what have)/.test(q))openQuestions++;
+
+ const key=identify(q,c);
+ if(key && c.answers[key]){
+   found.add(key);
+   lastAnswer=c.answers[key];
+ } else {
+   lastAnswer=fallback(c);
+ }
+
+ addTurn('patient',lastAnswer);
+ turns++;
+ renderTopics();
+ $('#repeat').disabled=false;
+ $('#status').className='status good';
+ $('#status').textContent=`Patient answered · ${found.size} communication areas explored`;
+ $('#question').value='';
+ speak(lastAnswer);
+}
+
+function score(){
+ const c=cases[current], summary=$('#summary').value.trim();
+ const available=topics.filter(([k])=>c.answers[k]).map(x=>x[0]);
+ const covered=available.filter(k=>found.has(k));
+ const missed=available.filter(k=>!found.has(k));
+
+ const coverage=Math.round((covered.length/available.length)*60);
+ const empathyScore=Math.min(15,empathy*5);
+ const openScore=Math.min(10,openQuestions*3);
+ const closeScore=Math.min(15,summary.length>=70?15:summary.length>=30?9:3);
+ const total=Math.min(100,coverage+empathyScore+openScore+closeScore);
+
+ const englishTips=[];
+ if(!openQuestions)englishTips.push('Try an open question such as “Can you tell me more about how things have been?”');
+ if(!empathy)englishTips.push('Add an acknowledgement before the next question, for example: “That sounds difficult.”');
+ if(!found.has('daily'))englishTips.push('Ask naturally: “How has this been affecting your day-to-day life?”');
+ if(!found.has('support'))englishTips.push('Ask: “Is there someone you feel comfortable talking to?”');
+ if(!found.has('safety'))englishTips.push('When appropriate, practise a calm, direct safety question without euphemisms.');
+ if(summary.length<30)englishTips.push('Finish by summarising what you heard and inviting correction.');
+
+ $('#result').innerHTML=`
+ <div class="score">${total}%</div>
+ <h2>Communication feedback</h2>
+ <p><strong>Topics explored:</strong> ${covered.length}/${available.length}</p>
+ <p><strong>Open-question skill:</strong> ${openQuestions?'Demonstrated':'Needs practice'}</p>
+ <p><strong>Empathic acknowledgements:</strong> ${empathy}</p>
+ <p><strong>Safe closing:</strong> ${summary.length>=70?'Strong':summary.length>=30?'Developing':'Needs more detail'}</p>
+ ${missed.length?`<h3>Important areas you could still explore</h3><p>${missed.map(k=>topics.find(x=>x[0]===k)[1]).join(', ')}</p>`:''}
+ <h3>English improvements</h3>
+ <ul>${englishTips.length?englishTips.map(x=>`<li>${x}</li>`).join(''):'<li>Your conversation covered the major communication goals. Try another patient with a different personality.</li>'}</ul>
+ <p class="small">This score evaluates communication practice within a fictional scenario. It does not assess clinical competence or provide a diagnosis.</p>`;
+ $('#result').classList.add('show');
+ $('#result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+$('#caseSelect').innerHTML=cases.map((c,i)=>`<option value="${i}">${c.name}, ${c.age} · ${c.title}</option>`).join('');
+$('#caseSelect').addEventListener('change',()=>{current=+$('#caseSelect').value;loadCase()});
+$('#ask').addEventListener('click',()=>respond($('#question').value));
+$('#question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();respond($('#question').value)}});
+$('#repeat').addEventListener('click',()=>speak(lastAnswer));
+$('#reset').addEventListener('click',loadCase);
+$('#score').addEventListener('click',score);
+
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(Recognition){
+ recognition=new Recognition();
+ recognition.lang='en-US';
+ recognition.interimResults=false;
+ recognition.continuous=false;
+ recognition.onstart=()=>{$('#mic').textContent='🎙️ Listening…';$('#status').textContent='Listening…'};
+ recognition.onresult=e=>{const words=e.results[0][0].transcript;$('#question').value=words;respond(words)};
+ recognition.onerror=e=>{$('#status').className='status bad';$('#status').textContent=e.error==='not-allowed'?'Microphone permission was not granted. You can still type your response.':'I could not hear clearly. Try again or type your response.'};
+ recognition.onend=()=>$('#mic').textContent='🎤 Speak';
+ $('#mic').addEventListener('click',()=>{try{recognition.start()}catch(e){}});
+}else{
+ $('#mic').disabled=true;
+ $('#status').className='status warn';
+ $('#status').textContent='Microphone recognition is unavailable in this browser. Type your questions instead.';
+}
+
+renderTopics();
+loadCase();
+})();
+</script>
+<script src="activity-back.js"></script>
+<script src="vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Subordinating Conjunctions: TOEFL & Professional English | Let's Chat English</title>
+
+<meta
+  name="description"
+  content="A 12-unit interactive workbook for subordinating conjunctions, TOEFL preparation, academic writing, speaking, and professional meetings."
+>
+
+<style>
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#18202a;
+  --muted:#5f6b78;
+  --line:#dbe2e9;
+  --accent:#173b62;
+  --accent2:#315f8d;
+  --soft:#eaf1f8;
+  --good:#196b4a;
+  --warn:#996515;
+  --error:#9f3030;
+  --shadow:0 12px 32px rgba(0,0,0,.08);
+}
+
+[data-theme="dark"]{
+  --bg:#10161d;
+  --card:#171f28;
+  --text:#eef3f7;
+  --muted:#aab5c0;
+  --line:#2c3743;
+  --accent:#78afe6;
+  --accent2:#a8cbed;
+  --soft:#1c2a38;
+  --good:#78d2a2;
+  --warn:#ffd28a;
+  --error:#ff9999;
+  --shadow:0 12px 32px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.62;
+}
+
+button,a.button,input,textarea{
+  font:inherit;
+}
+
+a{color:var(--accent)}
+
+.shell{
+  width:min(1180px,calc(100% - 30px));
+  margin:auto;
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:color-mix(in srgb,var(--card) 93%,transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+
+.topbar-inner{
+  padding:12px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.button,
+button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:10px 15px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--card);
+  color:var(--text);
+  text-decoration:none;
+  cursor:pointer;
+  font-weight:800;
+}
+
+.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+
+.hero{
+  margin:28px 0 22px;
+  border-radius:28px;
+  padding:44px;
+  background:linear-gradient(135deg,#173b62,#102944);
+  color:white;
+  box-shadow:var(--shadow);
+}
+
+.eyebrow{
+  font-size:.82rem;
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  font-weight:900;
+  opacity:.86;
+}
+
+.hero h1{
+  margin:.4rem 0 .6rem;
+  font-size:clamp(2.1rem,5vw,4.5rem);
+  line-height:1;
+}
+
+.hero p{
+  max-width:800px;
+  margin:.5rem 0 0;
+  font-size:1.12rem;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-top:28px;
+}
+
+.stat{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:17px;
+  padding:15px;
+}
+
+.stat strong{
+  display:block;
+  font-size:1.65rem;
+  line-height:1;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:280px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+}
+
+.toc{
+  position:sticky;
+  top:82px;
+  max-height:calc(100vh - 100px);
+  overflow:auto;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:19px;
+  box-shadow:var(--shadow);
+}
+
+.toc h2{
+  margin-top:0;
+  font-size:1.1rem;
+}
+
+.toc a{
+  display:block;
+  padding:8px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--text);
+  text-decoration:none;
+  font-size:.94rem;
+}
+
+.toc a:last-child{border-bottom:0}
+
+.intro,
+.unit,
+.answer-key{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:28px;
+  margin-bottom:24px;
+  box-shadow:var(--shadow);
+}
+
+.intro h2,.unit h2,.answer-key h2{margin-top:0}
+
+.sequence{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:9px;
+  margin-top:18px;
+}
+
+.sequence div{
+  padding:11px;
+  text-align:center;
+  border-radius:13px;
+  background:var(--soft);
+  font-weight:800;
+  font-size:.9rem;
+}
+
+.unit-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-bottom:18px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+
+.unit-heading{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+}
+
+.unit-number{
+  flex:0 0 auto;
+  width:50px;
+  height:50px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  background:var(--soft);
+  color:var(--accent);
+  font-weight:900;
+  font-size:1.1rem;
+}
+
+.unit-heading h2{
+  margin:0;
+  font-size:clamp(1.55rem,3vw,2.25rem);
+}
+
+.level{
+  margin:.25rem 0 0;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.focus-tags{
+  margin-top:9px;
+}
+
+.tag{
+  display:inline-block;
+  margin:0 6px 6px 0;
+  padding:5px 9px;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--accent);
+  font-weight:800;
+  font-size:.84rem;
+}
+
+.section{
+  margin-top:28px;
+}
+
+.section h3{
+  margin:0 0 12px;
+  color:var(--accent);
+  font-size:1.25rem;
+}
+
+.objectives,
+.explanation,
+.reading{
+  background:var(--soft);
+  border-radius:18px;
+  padding:18px 21px;
+}
+
+.language-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.language-card{
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:16px;
+}
+
+.language-card strong{
+  display:block;
+  font-size:1.05rem;
+}
+
+.pron{
+  display:block;
+  margin:.1rem 0 .45rem;
+  color:var(--accent2);
+  font-weight:800;
+}
+
+.example{
+  color:var(--muted);
+  font-style:italic;
+}
+
+.grammar-list{
+  display:grid;
+  gap:10px;
+}
+
+.grammar-example{
+  padding:13px 15px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--card);
+}
+
+.dialogue{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.dialogue td{
+  padding:11px 10px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+
+.dialogue tr:last-child td{
+  border-bottom:0;
+}
+
+.speaker{
+  width:170px;
+  font-weight:900;
+  color:var(--accent);
+}
+
+.practice-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.practice-card{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:17px;
+}
+
+.practice-card h4{
+  margin-top:0;
+}
+
+.answer-line{
+  height:34px;
+  border-bottom:1px solid var(--line);
+  margin:7px 0;
+}
+
+.error-bad{
+  color:var(--error);
+  text-decoration:line-through;
+}
+
+.error-good{
+  color:var(--good);
+  font-weight:750;
+}
+
+.task{
+  border-left:5px solid var(--accent);
+}
+
+.speaking{
+  border-left-color:var(--good);
+}
+
+.quiz{
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.quiz-question{
+  padding:17px;
+  border-bottom:1px solid var(--line);
+}
+
+.quiz-question:last-child{
+  border-bottom:0;
+}
+
+.quiz-options{
+  display:grid;
+  gap:8px;
+  margin-top:10px;
+}
+
+.quiz-option{
+  justify-content:flex-start;
+  border-radius:12px;
+  padding:10px 12px;
+  text-align:left;
+  width:100%;
+}
+
+.quiz-feedback{
+  margin-top:9px;
+  font-weight:800;
+}
+
+.correct{color:var(--good)}
+.incorrect{color:var(--error)}
+
+.answer-key ol{
+  columns:2;
+  column-gap:38px;
+}
+
+footer{
+  padding:0 0 40px;
+  color:var(--muted);
+  text-align:center;
+}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .toc{
+    position:relative;
+    top:auto;
+    max-height:none;
+  }
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sequence{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px){
+  .shell{width:min(100% - 18px,1180px)}
+  .hero{
+    padding:28px 21px;
+    border-radius:20px;
+  }
+  .stats,
+  .sequence,
+  .language-grid,
+  .practice-grid{
+    grid-template-columns:1fr;
+  }
+  .intro,.unit,.answer-key{
+    padding:20px;
+    border-radius:18px;
+  }
+  .speaker{width:105px}
+  .answer-key ol{columns:1}
+}
+
+@media print{
+  .topbar,.toc,.screen-only{
+    display:none!important;
+  }
+
+  body{
+    background:#fff;
+    color:#111;
+  }
+
+  .shell{
+    width:100%;
+    max-width:none;
+  }
+
+  .layout{display:block}
+
+  .hero{
+    min-height:90vh;
+    border-radius:0;
+    box-shadow:none;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    page-break-after:always;
+  }
+
+  .intro,.unit,.answer-key{
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+
+  .unit{
+    page-break-before:always;
+  }
+
+  .language-card,
+  .practice-card,
+  .reading,
+  .objectives,
+  .explanation,
+  .quiz-question{
+    break-inside:avoid;
+  }
+
+  a{
+    color:inherit;
+    text-decoration:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar screen-only">
+  <div class="shell topbar-inner">
+
+    <a class="button" href="/pdfs">← Learning Library</a>
+
+    <div class="actions">
+      <button id="themeToggle" type="button">🌙 Theme</button>
+
+      <button type="button" onclick="window.print()">
+        🖨️ Print / Save PDF
+      </button>
+
+      <a
+        class="button primary"
+        href="/activities/subordinating-conjunctions-toefl/"
+      >
+        🎓 Interactive Practice
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<main class="shell">
+
+<section class="hero">
+  <div class="eyebrow">
+    Let's Chat English · TOEFL & Professional English
+  </div>
+
+  <h1>
+    Subordinating Conjunctions:
+    TOEFL & Professional English
+  </h1>
+
+  <p>
+    Complex Sentences for Academic Writing, Speaking &
+    Workplace Meetings · B1–C1
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>12</strong>
+      Complete units
+    </div>
+
+    <div class="stat">
+      <strong>TOEFL</strong>
+      Reading & writing
+    </div>
+
+    <div class="stat">
+      <strong>Meetings</strong>
+      Professional speaking
+    </div>
+
+    <div class="stat">
+      <strong>B1–C1</strong>
+      Progressive practice
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+
+<aside class="toc">
+  <h2>Workbook Units</h2>
+  <div id="toc"></div>
+  <a href="#answer-key">
+    <strong>Answer Key</strong>
+  </a>
+</aside>
+
+<div>
+
+<section class="intro">
+
+<h2>How to Use This Workbook</h2>
+
+<p>
+Subordinating conjunctions help you show the relationship
+between ideas. They are essential for understanding long TOEFL
+sentences, writing stronger academic responses, and explaining
+ideas clearly during professional meetings.
+</p>
+
+<p>
+Do not choose a conjunction only because it sounds advanced.
+First decide the relationship you want to express:
+<strong>reason, contrast, condition, time, purpose, result,
+place, or manner.</strong>
+</p>
+
+<div class="sequence">
+  <div>1 · Learn</div>
+  <div>2 · TOEFL Reading</div>
+  <div>3 · Meeting English</div>
+  <div>4 · Combine</div>
+  <div>5 · Correct</div>
+  <div>6 · Write</div>
+  <div>7 · Speak</div>
+  <div>8 · Quiz</div>
+  <div>9 · Review</div>
+  <div>10 · Practice Online</div>
+</div>
+
+</section>
+
+<div id="units"></div>
+
+<section class="answer-key" id="answer-key">
+  <h2>Answer Key</h2>
+  <div id="answers"></div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="shell">
+  Let's Chat English · Subordinating Conjunctions:
+  TOEFL & Professional English
+</footer>
+
+<script src="/workbooks/subordinating-conjunctions-toefl/workbook-data.js"></script>
+
+<script>
+(() => {
+"use strict";
+
+const workbook =
+  window.LCESubordinatingConjunctionsWorkbook;
+
+const toc = document.getElementById("toc");
+const unitsContainer = document.getElementById("units");
+const answersContainer = document.getElementById("answers");
+
+function esc(value){
+  return String(value)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+function renderQuiz(unit){
+
+  return unit.quiz.map((item,index) => {
+
+    const options = item.options.map(option => `
+      <button
+        type="button"
+        class="quiz-option"
+        data-answer="${esc(item.answer)}"
+        data-value="${esc(option)}"
+      >
+        ${esc(option)}
+      </button>
+    `).join("");
+
+    return `
+      <div class="quiz-question">
+        <strong>
+          ${index + 1}. ${esc(item.q)}
+        </strong>
+
+        <div class="quiz-options">
+          ${options}
+        </div>
+
+        <div
+          class="quiz-feedback"
+          aria-live="polite"
+        ></div>
+      </div>
+    `;
+
+  }).join("");
+}
+
+workbook.units.forEach(unit => {
+
+  const tocLink = document.createElement("a");
+
+  tocLink.href = `#unit-${unit.number}`;
+  tocLink.textContent =
+    `${unit.number}. ${unit.title}`;
+
+  toc.appendChild(tocLink);
+
+  const focus = unit.focus
+    .map(item =>
+      `<span class="tag">${esc(item)}</span>`
+    )
+    .join("");
+
+  const objectives = unit.objectives
+    .map(item => `<li>${esc(item)}</li>`)
+    .join("");
+
+  const language = unit.language
+    .map(item => `
+      <article class="language-card">
+        <strong>${esc(item.term)}</strong>
+        <span class="pron">${esc(item.pron)}</span>
+        <p>${esc(item.meaning)}</p>
+        <p class="example">
+          Example: ${esc(item.example)}
+        </p>
+      </article>
+    `)
+    .join("");
+
+  const grammar = unit.grammar
+    .map(item => `
+      <div class="grammar-example">
+        ${esc(item)}
+      </div>
+    `)
+    .join("");
+
+  const questions = unit.toeflQuestions
+    .map((item,index) => `
+      <li>
+        <strong>
+          ${esc(item.q)}
+        </strong>
+        <div class="answer-line"></div>
+        <div class="answer-line"></div>
+      </li>
+    `)
+    .join("");
+
+  const dialogue = unit.meetingDialogue
+    .map(row => `
+      <tr>
+        <td class="speaker">
+          ${esc(row[0])}
+        </td>
+        <td>
+          ${esc(row[1])}
+        </td>
+      </tr>
+    `)
+    .join("");
+
+  const combining = unit.combine
+    .map((item,index) => `
+      <div class="practice-card">
+        <h4>
+          ${index + 1}. Combine the Sentences
+        </h4>
+
+        <p>${esc(item.a)}</p>
+        <p>${esc(item.b)}</p>
+
+        <div class="answer-line"></div>
+        <div class="answer-line"></div>
+      </div>
+    `)
+    .join("");
+
+  const corrections = unit.errors
+    .map((item,index) => `
+      <div class="practice-card">
+        <h4>
+          ${index + 1}. Correct the Sentence
+        </h4>
+
+        <p class="error-bad">
+          ${esc(item.bad)}
+        </p>
+
+        <div class="answer-line"></div>
+        <div class="answer-line"></div>
+      </div>
+    `)
+    .join("");
+
+  const section =
+    document.createElement("section");
+
+  section.className = "unit";
+  section.id = `unit-${unit.number}`;
+
+  section.innerHTML = `
+
+    <div class="unit-header">
+
+      <div class="unit-heading">
+
+        <div class="unit-number">
+          ${unit.number}
+        </div>
+
+        <div>
+          <h2>${esc(unit.title)}</h2>
+
+          <p class="level">
+            ${esc(unit.level)}
+          </p>
+
+          <div class="focus-tags">
+            ${focus}
+          </div>
+        </div>
+
+      </div>
+
+      <a
+        class="button primary screen-only"
+        href="${workbook.activity}?unit=${encodeURIComponent(unit.id)}"
+      >
+        🎓 Practice This Unit
+      </a>
+
+    </div>
+
+    <div class="section objectives">
+      <h3>Learning Objectives</h3>
+      <ul>${objectives}</ul>
+    </div>
+
+    <div class="section">
+      <h3>Grammar Explanation</h3>
+
+      <div class="explanation">
+        ${esc(unit.explanation)}
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Key Language</h3>
+
+      <div class="language-grid">
+        ${language}
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Grammar Examples</h3>
+
+      <div class="grammar-list">
+        ${grammar}
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>
+        TOEFL Reading ·
+        ${esc(unit.toeflReading.title)}
+      </h3>
+
+      <div class="reading">
+        ${esc(unit.toeflReading.text)}
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>TOEFL Comprehension</h3>
+
+      <ol>
+        ${questions}
+      </ol>
+    </div>
+
+    <div class="section">
+      <h3>Professional Meeting Dialogue</h3>
+
+      <table class="dialogue">
+        <tbody>
+          ${dialogue}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+
+      <h3>Sentence Combining</h3>
+
+      <div class="practice-grid">
+        ${combining}
+      </div>
+
+    </div>
+
+    <div class="section">
+
+      <h3>Error Correction</h3>
+
+      <div class="practice-grid">
+        ${corrections}
+      </div>
+
+    </div>
+
+    <div class="section">
+
+      <div class="practice-grid">
+
+        <div class="practice-card task">
+
+          <h3>TOEFL Writing Task</h3>
+
+          <p>
+            ${esc(unit.writing)}
+          </p>
+
+          <div class="answer-line"></div>
+          <div class="answer-line"></div>
+          <div class="answer-line"></div>
+          <div class="answer-line"></div>
+
+        </div>
+
+        <div class="practice-card task speaking">
+
+          <h3>Professional Speaking Task</h3>
+
+          <p>
+            ${esc(unit.speaking)}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="section">
+
+      <h3>Quick Quiz</h3>
+
+      <div class="quiz">
+        ${renderQuiz(unit)}
+      </div>
+
+    </div>
+
+    <div class="section screen-only">
+
+      <a
+        class="button primary"
+        href="${workbook.activity}?unit=${encodeURIComponent(unit.id)}"
+      >
+        Continue With Interactive Practice →
+      </a>
+
+    </div>
+  `;
+
+  unitsContainer.appendChild(section);
+
+
+  const answerSection =
+    document.createElement("section");
+
+  answerSection.innerHTML = `
+    <h3>
+      Unit ${unit.number} ·
+      ${esc(unit.title)}
+    </h3>
+
+    <h4>TOEFL Reading</h4>
+
+    <ol>
+      ${unit.toeflQuestions.map(item =>
+        `<li>${esc(item.a)}</li>`
+      ).join("")}
+    </ol>
+
+    <h4>Sentence Combining</h4>
+
+    <ol>
+      ${unit.combine.map(item =>
+        `<li>${esc(item.answer)}</li>`
+      ).join("")}
+    </ol>
+
+    <h4>Error Correction</h4>
+
+    <ol>
+      ${unit.errors.map(item =>
+        `<li>${esc(item.good)}</li>`
+      ).join("")}
+    </ol>
+
+    <h4>Quick Quiz</h4>
+
+    <ol>
+      ${unit.quiz.map(item =>
+        `<li>${esc(item.answer)}</li>`
+      ).join("")}
+    </ol>
+  `;
+
+  answersContainer.appendChild(answerSection);
+
+});
+
+
+document.addEventListener("click",event => {
+
+  const button =
+    event.target.closest(".quiz-option");
+
+  if(!button) return;
+
+  const question =
+    button.closest(".quiz-question");
+
+  const feedback =
+    question.querySelector(".quiz-feedback");
+
+  const correct =
+    button.dataset.value === button.dataset.answer;
+
+  question
+    .querySelectorAll(".quiz-option")
+    .forEach(option => {
+      option.disabled = true;
+    });
+
+  if(correct){
+
+    feedback.textContent = "✅ Correct";
+    feedback.className =
+      "quiz-feedback correct";
+
+  }else{
+
+    feedback.textContent =
+      `❌ Try again in your review. Correct answer: ${button.dataset.answer}`;
+
+    feedback.className =
+      "quiz-feedback incorrect";
+  }
+});
+
+
+const themeKey = "lce-theme-v1";
+const themeToggle =
+  document.getElementById("themeToggle");
+
+function applyTheme(theme){
+
+  document.documentElement.dataset.theme =
+    theme;
+
+  themeToggle.textContent =
+    theme === "dark"
+      ? "☀️ Theme"
+      : "🌙 Theme";
+}
+
+applyTheme(
+  localStorage.getItem(themeKey) === "dark"
+    ? "dark"
+    : "light"
+);
+
+themeToggle.addEventListener("click",()=>{
+
+  const next =
+    document.documentElement.dataset.theme === "dark"
+      ? "light"
+      : "dark";
+
+  localStorage.setItem(themeKey,next);
+
+  applyTheme(next);
+});
+
+})();
+</script>
+
+<script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+<script src="/app-device-tracker.js"></script>
+
+</body>
+</html>

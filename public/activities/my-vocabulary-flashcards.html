@@ -216,22 +216,31 @@ button,a.button{border:0;border-radius:11px;min-height:45px;padding:10px 16px;fo
 "use strict";
 
 const KEY="lceVocabularyFlashcardsV1";
+const CLEAR_MEANINGS={
+  professionally:"In a polite, calm, respectful, and appropriate way, especially at work.",
+  professional:"Showing the skill, respectful behavior, and standards expected at work."
+};
 
 let cards=[];
 let index=0;
 let signedIn=false;
 let nickname="";
+const checkedDefinitions=new Set();
 
 const $=id=>document.getElementById(id);
 
 function normalizeCard(card){
+  const term=String(card?.term || "").trim();
+  const storedMeaning=String(card?.meaning || "").trim();
+
   return {
     id:String(card?.id || crypto.randomUUID()),
-    term:String(card?.term || "").trim(),
+    term,
     phonics:String(card?.phonics || card?.phonetic || "").trim(),
-    meaning:String(card?.meaning || "").trim(),
+    meaning:CLEAR_MEANINGS[term.toLocaleLowerCase("en")] || storedMeaning,
     sentence:String(card?.sentence || "").trim(),
     source:String(card?.source || "").trim(),
+    partOfSpeech:String(card?.partOfSpeech || card?.part_of_speech || "").trim(),
     savedAt:String(
       card?.savedAt ||
       card?.updated_at ||
@@ -244,10 +253,15 @@ function normalizeCard(card){
 function readLocal(){
   try{
     const data=JSON.parse(localStorage.getItem(KEY)||"[]");
-
-    return Array.isArray(data)
-      ? data.map(normalizeCard).filter(card=>card.term)
-      : [];
+    if(!Array.isArray(data)) return [];
+    const unique=new Map();
+    for(const raw of data){
+      const card=normalizeCard(raw);
+      const key=card.term.replace(/\s+/g," ").toLocaleLowerCase("en");
+      if(!key) continue;
+      unique.set(key,Object.assign({},unique.get(key)||{},card));
+    }
+    return [...unique.values()];
   }catch{
     return [];
   }
@@ -320,7 +334,8 @@ async function uploadLocalCard(card){
           phonics:card.phonics,
           meaning:card.meaning || "Review this word in context.",
           sentence:card.sentence,
-          source:card.source
+          source:card.source,
+          partOfSpeech:card.partOfSpeech
         })
       }
     );
@@ -332,24 +347,24 @@ async function uploadLocalCard(card){
 }
 
 async function importLocalCards(localCards,accountCards){
-  const accountTerms=new Set(
-    accountCards.map(card=>
-      card.term.toLocaleLowerCase("en")
-    )
-  );
+  const accountByTerm=new Map(accountCards.map(card=>[
+    card.term.replace(/\s+/g," ").toLocaleLowerCase("en"),card
+  ]));
+  const needsMerge=localCards.filter(card=>{
+    const account=accountByTerm.get(
+      card.term.replace(/\s+/g," ").toLocaleLowerCase("en")
+    );
+    if(!account) return true;
+    return ["meaning","phonics","partOfSpeech","sentence","source"].some(
+      field=>String(card[field]||"").trim() && String(card[field]||"").trim()!==String(account[field]||"").trim()
+    );
+  });
 
-  const missing=localCards.filter(card=>
-    card.term &&
-    !accountTerms.has(
-      card.term.toLocaleLowerCase("en")
-    )
-  );
-
-  if(!missing.length) return 0;
+  if(!needsMerge.length) return 0;
 
   let imported=0;
 
-  for(const card of missing){
+  for(const card of needsMerge){
     if(await uploadLocalCard(card)){
       imported++;
     }
@@ -439,6 +454,7 @@ function render(){
   if(index<0) index=0;
 
   const card=cards[index];
+  void refreshDefinition(card);
 
   $("counter").textContent=
     `Card ${index+1} of ${cards.length}`;
@@ -448,6 +464,9 @@ function render(){
   $("meaning").innerHTML=
     (card.phonics
       ? "<strong>Phonics: "+escapeHtml(card.phonics)+"</strong><br><br>"
+      : "") +
+    (card.partOfSpeech
+      ? "<strong>Part of speech: "+escapeHtml(card.partOfSpeech)+"</strong><br><br>"
       : "") +
     escapeHtml(card.meaning);
 
@@ -465,6 +484,45 @@ function render(){
   $("show").classList.remove("hidden");
   $("again").classList.add("hidden");
   $("know").classList.add("hidden");
+}
+
+function meaningNeedsHelp(meaning){
+  return !meaning ||
+    /meaning unavailable|definition (?:temporarily )?unavailable|review this word in context/i.test(meaning) ||
+    /^(?:of,? relating to,? or|of or relating to|relating to|pertaining to|see|compare|variant of)\b/i.test(meaning);
+}
+
+async function refreshDefinition(card){
+  if(!card?.term) return;
+
+  const checkKey=[card.term.toLocaleLowerCase("en"),card.sentence].join("|");
+  if(checkedDefinitions.has(checkKey)) return;
+  checkedDefinitions.add(checkKey);
+
+  try{
+    const response=await fetch(
+      "/api/vocabulary-definition?word="+
+        encodeURIComponent(card.term)+
+        "&context="+
+        encodeURIComponent(card.sentence || ""),
+      {cache:"no-store"}
+    );
+    const data=await response.json();
+    const improved=String(data.meaning || "").trim();
+    const trusted=data.source==="learner" || data.source==="contextual-learner";
+
+    if(!response.ok || !data.ok || !improved || (!trusted && !meaningNeedsHelp(card.meaning))) return;
+    if(improved===card.meaning && !data.phonics && !data.phonetic) return;
+
+    card.meaning=improved;
+    card.phonics=String(data.phonics || data.phonetic || card.phonics || "").trim();
+    card.partOfSpeech=String(data.partOfSpeech || card.partOfSpeech || "").trim();
+    card.savedAt=new Date().toISOString();
+    writeLocal(cards);
+    if(signedIn) await uploadLocalCard(card);
+
+    if(cards[index]?.id===card.id) render();
+  }catch{}
 }
 
 function escapeHtml(value){
@@ -810,37 +868,49 @@ start();
     }
   });
 
-  hear.addEventListener("click",event=>{
+  hear.addEventListener("click",async event=>{
     event.preventDefault();
     event.stopPropagation();
 
     const word=term.textContent.trim();
+    if(!word) return;
 
-    if(!word || !("speechSynthesis" in window)) return;
+    try{
+      const response=await fetch("/api/pronunciation",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({text:word})
+      });
 
-    speechSynthesis.cancel();
+      if(!response.ok) throw new Error("Pronunciation unavailable");
 
-    const utterance=
-      new SpeechSynthesisUtterance(word);
+      const blob=await response.blob();
+      const url=URL.createObjectURL(blob);
+      const audio=new Audio(url);
 
-    utterance.lang="en-US";
-    utterance.rate=.82;
+      audio.addEventListener("ended",()=>URL.revokeObjectURL(url),{once:true});
+      audio.addEventListener("error",()=>URL.revokeObjectURL(url),{once:true});
 
-    const voices=speechSynthesis.getVoices();
+      await audio.play();
+    }catch(error){
+      if(!("speechSynthesis" in window)) return;
 
-    utterance.voice=
-      voices.find(v=>
-        /google us english/i.test(v.name)
-      ) ||
-      voices.find(v=>
-        /^en-US$/i.test(v.lang)
-      ) ||
-      voices.find(v=>
-        /^en/i.test(v.lang)
-      ) ||
-      null;
+      speechSynthesis.cancel();
 
-    speechSynthesis.speak(utterance);
+      const utterance=new SpeechSynthesisUtterance(word);
+      utterance.lang="en-US";
+      utterance.rate=.82;
+
+      const voices=speechSynthesis.getVoices();
+
+      utterance.voice=
+        voices.find(v=>/google us english/i.test(v.name)) ||
+        voices.find(v=>/^en-US$/i.test(v.lang)) ||
+        voices.find(v=>/^en/i.test(v.lang)) ||
+        null;
+
+      speechSynthesis.speak(utterance);
+    }
   });
 
   const observer=
@@ -870,5 +940,8 @@ start();
 })();
 </script>
 
+  <script src="/app-device-tracker.js"></script>
+  <script src="activity-back.js"></script>
+  <script src="vocabulary-highlighter.js?v=20260910-hubs-1"></script>
 </body>
 </html>

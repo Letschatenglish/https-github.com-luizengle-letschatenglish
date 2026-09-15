@@ -1,4 +1,10 @@
 import { env } from "cloudflare:workers";
+import { selectPhrasalVerbSense } from "../../../lib/phrasal-verb-senses";
+import {
+  selectLaunchContextualMeaning,
+  selectMatchContextualMeaning,
+  selectTurnContextualMeaning
+} from "../../../lib/vocabulary-contextual-meanings";
 function clean(value: string) {
   return value
     .trim()
@@ -231,6 +237,18 @@ const LEARNER_MEANINGS: Record<string, {
     phonics: "SLOH-lee",
     partOfSpeech: "Adverb"
   },
+  small: {
+    meaning: "Little in size, amount, number, or degree; not large.",
+    phonics: "SMAWL",
+    partOfSpeech: "Adjective"
+  },
+
+  "small talk": {
+    meaning: "Friendly, casual conversation about ordinary topics, such as the weather, work, or weekend plans.",
+    phonics: "SMAWL TAWK",
+    partOfSpeech: "Noun phrase"
+  },
+
   urban: {
     meaning: "Related to a city or city life.",
     phonics: "UR-buhn",
@@ -265,6 +283,66 @@ const LEARNER_MEANINGS: Record<string, {
     partOfSpeech: "Noun"
   },
 
+  inference: {
+    meaning: "A conclusion you reach by using evidence and reasoning rather than direct information.",
+    phonics: "IN-fur-uhns",
+    partOfSpeech: "Noun"
+  },
+
+  inferences: {
+    meaning: "Conclusions reached by using evidence and reasoning rather than direct information.",
+    phonics: "IN-fur-uhn-siz",
+    partOfSpeech: "Noun"
+  },
+
+  implication: {
+    meaning: "A possible meaning, result, or effect suggested by evidence or an idea.",
+    phonics: "im-pluh-KAY-shuhn",
+    partOfSpeech: "Noun"
+  },
+
+  implications: {
+    meaning: "Possible meanings, results, or effects suggested by evidence or an idea.",
+    phonics: "im-pluh-KAY-shuhnz",
+    partOfSpeech: "Noun"
+  },
+
+  significance: {
+    meaning: "The importance or meaning of a result, event, or piece of evidence.",
+    phonics: "sig-NIF-uh-kuhns",
+    partOfSpeech: "Noun"
+  },
+
+  finding: {
+    meaning: "A result or conclusion discovered through research or investigation.",
+    phonics: "FYN-ding",
+    partOfSpeech: "Noun"
+  },
+
+  findings: {
+    meaning: "Results or conclusions discovered through research or investigation.",
+    phonics: "FYN-dingz",
+    partOfSpeech: "Noun"
+  },
+
+  conclusion: {
+    meaning: "A judgment or explanation reached after considering evidence or results.",
+    phonics: "kuhn-KLOO-zhuhn",
+    partOfSpeech: "Noun"
+  },
+
+  conclusions: {
+    meaning: "Judgments or explanations reached after considering evidence or results.",
+    phonics: "kuhn-KLOO-zhuhnz",
+    partOfSpeech: "Noun"
+  },
+
+  validity: {
+    meaning: "The degree to which a claim, test, or conclusion is well supported and trustworthy.",
+    phonics: "vuh-LID-uh-tee",
+    partOfSpeech: "Noun"
+  },
+
   rigorous: {
     meaning: "Very careful, thorough, and based on clear rules or strong reasoning.",
     phonics: "RIG-er-us",
@@ -278,13 +356,13 @@ const LEARNER_MEANINGS: Record<string, {
   },
 
   interpretation: {
-    meaning: "A particular way of understanding or explaining something.",
+    meaning: "The way a person or researcher explains what evidence, results, or information mean.",
     phonics: "in-tur-pruh-TAY-shuhn",
     partOfSpeech: "Noun"
   },
 
   interpretations: {
-    meaning: "Different ways of understanding or explaining something.",
+    meaning: "Different ways people or researchers explain what evidence, results, or information mean.",
     phonics: "in-tur-pruh-TAY-shuhnz",
     partOfSpeech: "Noun"
   },
@@ -478,6 +556,46 @@ const CONTEXTUAL_MEANINGS: Record<string, Array<{
       partOfSpeech: "Noun"
     }
   ],
+  talk: [
+    {
+      context: /\bsmall\s+talk\b/i,
+      meaning: "Friendly, casual conversation about ordinary everyday topics.",
+      phonics: "TAWK",
+      partOfSpeech: "Noun"
+    },
+    {
+      context: /\btalk\s+(?:to|with|about)\b|\b(?:can|could|will|would|should|let's|we|you|they)\s+talk\b/i,
+      meaning: "To speak with someone or discuss something.",
+      phonics: "TAWK",
+      partOfSpeech: "Verb"
+    },
+    {
+      context: /\b(?:a|the|our|your|their)\s+talk\b/i,
+      meaning: "A conversation or a period of speaking with someone.",
+      phonics: "TAWK",
+      partOfSpeech: "Noun"
+    }
+  ],
+  work: [
+    {
+      context: /\bat work\b|\bworkplace\b|\bwork environment\b/i,
+      meaning: "The place where you do your job, or the environment connected with your job.",
+      phonics: "WURK",
+      partOfSpeech: "Noun"
+    },
+    {
+      context: /\bwork\s+(?:experience|schedule|day|week|meeting|skills)\b|\b(?:my|your|his|her|our|their)\s+work\b/i,
+      meaning: "The activities or responsibilities you do as part of your job.",
+      phonics: "WURK",
+      partOfSpeech: "Noun"
+    },
+    {
+      context: /\bwork\s+(?:on|with|for|as|in)\b/i,
+      meaning: "To do a job or spend time and effort doing a task.",
+      phonics: "WURK",
+      partOfSpeech: "Verb"
+    }
+  ],
   patient: [
     {
       context: /\b(?:a|the|this|that|each|every)\s+patient\b|\bpatient(?:'s|s')\b/i,
@@ -522,8 +640,70 @@ const CONTEXTUAL_MEANINGS: Record<string, Array<{
   ]
 };
 
+const CURATED_CONTEXTUAL_EXPRESSIONS: Array<{
+  selections: RegExp;
+  context: RegExp;
+  word: string;
+  meaning: string;
+  phonics: string;
+  partOfSpeech: string;
+}> = [
+  { selections: /^(?:cost(?:s|ing)?|costed)\s+an\s+arm\s+and\s+a\s+leg$/i, context: /\bcost(?:s|ing|ed)?\s+an\s+arm\s+and\s+a\s+leg\b/i, word: "cost an arm and a leg", meaning: "To be very expensive.", phonics: "KAWST an ARM and a LEG", partOfSpeech: "Idiom" },
+  { selections: /^(?:from|drawn(?:\s+from(?:\s+.*)?)?)$/i, context: /\bdrawn\s+from\b.*\b(?:bank|pool|source|group|collection)\b/i, word: "drawn from", meaning: "Selected or taken from a larger group or source.", phonics: "DRAWN FROM", partOfSpeech: "Verb phrase" },
+  { selections: /^look(?:\s+after(?:\s+.*)?)?$/i, context: /\blook\s+after\b.*\b(?:grandmother|grandfather|child|children|baby|patient|pet|dog|cat|someone|him|her|them)\b/i, word: "look after", meaning: "To take care of someone or something.", phonics: "LOOK AF-tur", partOfSpeech: "Phrasal verb" },
+  { selections: /^account(?:\s+for(?:\s+.*)?)?$/i, context: /\baccount\s+for\b.*(?:%|percent|percentage|total|exports|sales|costs)/i, word: "account for", meaning: "To make up or form part of a total.", phonics: "uh-KOWNT FOR", partOfSpeech: "Phrasal verb" },
+  { selections: /^work(?:\s+out(?:\s+.*)?)?$/i, context: /\bwork\s+out\b.*\b(?:gym|exercise|fitness|fit|weights|treadmill)\b/i, word: "work out", meaning: "To exercise, especially to improve fitness.", phonics: "WURK OWT", partOfSpeech: "Phrasal verb" },
+  { selections: /^work(?:\s+out(?:\s+.*)?)?$/i, context: /\bwork\s+out\b.*\b(?:answer|solution|problem|calculation|puzzle)\b/i, word: "work out", meaning: "To solve or find the answer to something.", phonics: "WURK OWT", partOfSpeech: "Phrasal verb" },
+  { selections: /^take(?:\s+off(?:\s+.*)?)?$/i, context: /\btake\s+off\b.*\b(?:coat|jacket|shirt|shoes|hat|clothes|clothing)\b/i, word: "take off", meaning: "To remove a piece of clothing.", phonics: "TAYK OFF", partOfSpeech: "Phrasal verb" },
+  { selections: /^(?:(?:the\s+)?(?:plane|aircraft|helicopter|jet)\s+)?took(?:\s+off)?$|^take\s+off$/i, context: /\b(?:plane|aircraft|helicopter|jet)\b.*\b(?:take|takes|took|taken)\s+off\b|\b(?:take|takes|took|taken)\s+off\b.*\b(?:plane|aircraft|helicopter|jet|ground|flying)\b/i, word: "take off", meaning: "For an aircraft, to leave the ground and start flying.", phonics: "TAYK OFF", partOfSpeech: "Phrasal verb" },
+  { selections: /^(?:small\s+)?talk(?:\s+at\s+work)?$/i, context: /\bsmall\s+talk\b/i, word: "small talk", meaning: "Friendly, casual conversation about ordinary topics.", phonics: "SMAWL TAWK", partOfSpeech: "Noun phrase" }
+];
+
+function curatedContextualExpression(selection: string, context: string) {
+  return CURATED_CONTEXTUAL_EXPRESSIONS.find(item =>
+    item.selections.test(selection) && item.context.test(context)
+  ) || null;
+}
+
 function contextualLearnerMeaning(word: string, context: string) {
-  return CONTEXTUAL_MEANINGS[word]?.find(item => item.context.test(context)) || null;
+  const c = context.toLowerCase();
+
+  const possessiveDeterminers: Record<string, string> = {
+    my: "Belonging to or connected with the person who is speaking.",
+    your: "Belonging to or connected with the person being spoken to.",
+    his: "Belonging to or connected with a male person already mentioned.",
+    her: "Belonging to or connected with a female person already mentioned.",
+    our: "Belonging to or connected with the speaker and one or more other people.",
+    their: "Belonging to or connected with people or things already mentioned."
+  };
+
+  if (
+    possessiveDeterminers[word] &&
+    new RegExp(`\\b${word}\\s+[a-z]`, "i").test(context)
+  ) {
+    return {
+      meaning: possessiveDeterminers[word],
+      phonics: "",
+      partOfSpeech: "Possessive determiner"
+    };
+  }
+
+  if (
+    word === "ready" &&
+    /\bready\s+to\s+[a-z]+\b/.test(c)
+  ) {
+    return {
+      meaning: "Prepared and able to do something.",
+      phonics: "REHD-ee",
+      partOfSpeech: "Adjective"
+    };
+  }
+
+  return selectLaunchContextualMeaning(word, context) ||
+    selectTurnContextualMeaning(word, context) ||
+    selectMatchContextualMeaning(word, context) ||
+    CONTEXTUAL_MEANINGS[word]?.find(item => item.context.test(context)) ||
+    null;
 }
 
 function preferredPartOfSpeech(word: string, context: string) {
@@ -780,10 +960,20 @@ function definitionQualityScore(
   return score;
 }
 
+function minimumDefinitionScore(context: string) {
+  // With sentence context, a merely plausible first sense is not safe enough
+  // for learners. Require evidence from part of speech, context, or exactness.
+  return context ? 8 : 0;
+}
+
 
 type MerriamResult = {
   meaning: string;
   partOfSpeech: string;
+  meanings?: Array<{
+    meaning: string;
+    partOfSpeech: string;
+  }>;
 };
 
 function cleanMerriamText(value: unknown) {
@@ -847,6 +1037,7 @@ function scoreMerriamDefinition(
 async function merriamDictionary(
   word: string,
   preferredPOS: string,
+  context: string,
   reference: "sd3" | "sd2",
   key: string
 ): Promise<MerriamResult | null> {
@@ -895,18 +1086,39 @@ async function merriamDictionary(
         candidates.push({
           meaning: learnerMeaning,
           partOfSpeech,
-          score: scoreMerriamDefinition(learnerMeaning, partOfSpeech, preferredPOS)
+          score: definitionQualityScore(
+            word,
+            learnerMeaning,
+            partOfSpeech,
+            preferredPOS,
+            context
+          )
         });
       }
     }
 
     candidates.sort((a, b) => b.score - a.score);
 
-    if (!candidates.length || candidates[0].score < 0) return null;
+    if (!candidates.length || candidates[0].score < minimumDefinitionScore(context)) return null;
+
+    const seen = new Set<string>();
+    const meanings = candidates
+      .filter(candidate => {
+        const key = candidate.meaning.toLowerCase().trim();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .slice(0, 3)
+      .map(candidate => ({
+        meaning: candidate.meaning,
+        partOfSpeech: candidate.partOfSpeech
+      }));
 
     return {
       meaning: candidates[0].meaning,
-      partOfSpeech: candidates[0].partOfSpeech
+      partOfSpeech: candidates[0].partOfSpeech,
+      meanings
     };
   } catch {
     return null;
@@ -915,7 +1127,8 @@ async function merriamDictionary(
 
 async function merriamWebster(
   word: string,
-  preferredPOS: string
+  preferredPOS: string,
+  context: string
 ): Promise<MerriamResult | null> {
   const secrets =
     env as unknown as Record<string, string | undefined>;
@@ -930,6 +1143,7 @@ async function merriamWebster(
   const intermediate = await merriamDictionary(
     word,
     preferredPOS,
+    context,
     "sd3",
     intermediateKey
   );
@@ -940,6 +1154,7 @@ async function merriamWebster(
   return await merriamDictionary(
     word,
     preferredPOS,
+    context,
     "sd2",
     elementaryKey
   );
@@ -999,7 +1214,7 @@ async function freeDictionary(word: string, preferredPOS = "", context = "") {
     }
 
     candidates.sort((a, b) => b.score - a.score);
-    if (!candidates.length || candidates[0].score < 0) return null;
+    if (!candidates.length || candidates[0].score < minimumDefinitionScore(context)) return null;
 
     return {
       word,
@@ -1007,6 +1222,221 @@ async function freeDictionary(word: string, preferredPOS = "", context = "") {
       phonetic,
       partOfSpeech: candidates[0].partOfSpeech,
       source: "dictionaryapi"
+    };
+  } catch {
+    return null;
+  }
+}
+
+
+
+type LocalPhrasalResult = {
+  word: string;
+  meaning: string;
+  phonetic: string;
+  partOfSpeech: string;
+  source: string;
+};
+
+async function localPhrasalVerb(
+  word: string,
+  context: string,
+  requestUrl: string
+): Promise<LocalPhrasalResult | null> {
+  const phrase = clean(word);
+
+  // Only use this dataset for genuine multiword selections.
+  if (!phrase.includes(" ")) return null;
+
+  const first = phrase[0]?.toLowerCase() || "";
+
+  if (!/^[a-z]$/.test(first)) return null;
+
+  try {
+    const assetUrl = new URL(
+      `/data/phrasal-verbs/${first}.json`,
+      requestUrl
+    );
+
+    const response = await env.ASSETS.fetch(
+      new Request(assetUrl)
+    );
+
+    if (!response.ok) return null;
+
+    const dictionary = await response.json() as Record<
+      string,
+      {
+        meanings?: string[];
+        examples?: string[];
+      }
+    >;
+
+    const entry = dictionary[phrase];
+
+    if (!entry || !Array.isArray(entry.meanings)) {
+      return null;
+    }
+
+    const meanings = [...new Set(
+      entry.meanings
+        .map(value => shorten(String(value || "")))
+        .filter(Boolean)
+    )];
+
+    if (!meanings.length) return null;
+
+    const selectedMeaning = selectPhrasalVerbSense(
+      phrase,
+      meanings,
+      context
+    );
+
+    if (!selectedMeaning) return null;
+
+    return {
+      word: phrase,
+      meaning: selectedMeaning,
+      phonetic: "",
+      partOfSpeech: "Phrasal verb",
+      source: "local-phrasal-verbs"
+    };
+  } catch {
+    return null;
+  }
+}
+
+function wordNetPartOfSpeech(value: string) {
+  switch (String(value || "").toLowerCase()) {
+    case "n":
+      return "Noun";
+    case "v":
+      return "Verb";
+    case "a":
+    case "s":
+      return "Adjective";
+    case "r":
+      return "Adverb";
+    default:
+      return "";
+  }
+}
+
+async function openEnglishWordNet(
+  word: string,
+  preferredPOS = "",
+  context = ""
+) {
+  try {
+    const response = await fetch(
+      "https://en-word.net/api/lemma/" + encodeURIComponent(word),
+      {
+        headers: {
+          Accept: "application/json",
+          "User-Agent": "LetsChatEnglish/1.0"
+        },
+        signal: AbortSignal.timeout(2500)
+      }
+    );
+
+    if (!response.ok) return null;
+
+    const data = await response.json() as any[];
+
+    if (!Array.isArray(data)) return null;
+
+    const candidates: Array<{
+      meaning: string;
+      partOfSpeech: string;
+      score: number;
+    }> = [];
+
+    for (const entry of data) {
+      const partOfSpeech =
+        wordNetPartOfSpeech(String(entry?.partOfSpeech || ""));
+
+      const definitions = Array.isArray(entry?.definition)
+        ? entry.definition
+        : entry?.definition
+          ? [entry.definition]
+          : [];
+
+      const exampleText = plainText(
+        JSON.stringify(
+          entry?.example ||
+          entry?.examples ||
+          entry?.sentence ||
+          entry?.sentences ||
+          ""
+        )
+      );
+
+      const exactMember = Array.isArray(entry?.members) &&
+        entry.members.some((member: any) =>
+          String(member?.lemma || "")
+            .replace(/_/g, " ")
+            .toLowerCase() === word.toLowerCase()
+        );
+
+      for (const definition of definitions) {
+        const raw = String(definition || "").trim();
+
+        if (!raw) continue;
+
+        const meaning =
+          learnerFriendlyMeaning(word, shorten(raw));
+
+        if (!meaning || isGrammarDefinition(meaning)) continue;
+
+        let score = definitionQualityScore(
+          word,
+          meaning,
+          partOfSpeech,
+          preferredPOS,
+          context,
+          exampleText
+        );
+
+        if (exactMember) score += 8;
+
+        const contextTerms = contextWords(context);
+        const senseTerms = contextWords(`${meaning} ${exampleText}`);
+        let contextOverlap = 0;
+
+        if (context) {
+          contextTerms.forEach(term => {
+            if (senseTerms.has(term)) contextOverlap++;
+          });
+        }
+
+        candidates.push({
+          meaning,
+          partOfSpeech,
+          score,
+          contextOverlap
+        });
+      }
+    }
+
+    candidates.sort((a, b) => b.score - a.score);
+
+    if (!candidates.length || candidates[0].score < minimumDefinitionScore(context)) {
+      return null;
+    }
+
+    // WordNet is a broad lexical resource, not a learner dictionary.
+    // With sentence context, reject a sense that has no evidence tying it
+    // to the sentence. It is safer to return no meaning than a wrong one.
+    if (context && candidates[0].contextOverlap === 0) {
+      return null;
+    }
+
+    return {
+      word,
+      meaning: candidates[0].meaning,
+      phonetic: "",
+      partOfSpeech: candidates[0].partOfSpeech,
+      source: "open-english-wordnet"
     };
   } catch {
     return null;
@@ -1077,7 +1507,7 @@ async function wiktionary(word: string, preferredPOS = "", context = "") {
     }
 
     candidates.sort((a, b) => b.score - a.score);
-    if (!candidates.length || candidates[0].score < 0) return null;
+    if (!candidates.length || candidates[0].score < minimumDefinitionScore(context)) return null;
 
     return {
       word,
@@ -1271,6 +1701,22 @@ export async function GET(request: Request) {
     );
   }
 
+  const curatedExpression = curatedContextualExpression(original, context);
+
+  if (curatedExpression) {
+    return Response.json({
+      ok: true,
+      original,
+      word: curatedExpression.word,
+      meaning: curatedExpression.meaning,
+      phonetic: curatedExpression.phonics,
+      phonics: curatedExpression.phonics,
+      partOfSpeech: curatedExpression.partOfSpeech,
+      source: "curated-contextual-expression",
+      confidence: "high"
+    });
+  }
+
   const contextual = contextualLearnerMeaning(original.toLowerCase(), context);
   const learner = contextual || LEARNER_MEANINGS[original.toLowerCase()];
 
@@ -1288,9 +1734,35 @@ export async function GET(request: Request) {
   }
 
   // Student dictionaries first.
+
+  // Check our local open phrasal-verb library before remote dictionaries.
+  // Multiple-sense expressions are returned only when context is strong.
+  const phrasal = await localPhrasalVerb(
+    original,
+    context,
+    request.url
+  );
+
+  if (phrasal) {
+    const phonics =
+      await pronunciationFallback(original);
+
+    return Response.json({
+      ok: true,
+      original,
+      ...phrasal,
+      phonetic: phonics,
+      phonics,
+      source: "local-phrasal-verbs"
+    });
+  }
+
+  // Prefer the learner dictionary for ordinary words.
+  // Contextual LCE meanings and complete phrasal verbs are checked first.
   const merriam = await merriamWebster(
     original,
-    preferredPOS
+    preferredPOS,
+    context
   );
 
   if (merriam) {
@@ -1308,9 +1780,33 @@ export async function GET(request: Request) {
         merriam.partOfSpeech ||
         preferredPOS ||
         "",
+      meanings: merriam.meanings || [{ meaning: merriam.meaning, partOfSpeech: merriam.partOfSpeech || preferredPOS || "" }],
       source: "merriam-webster"
     });
   }
+
+  // Open English WordNet remains a broad-coverage backup when
+  // the learner dictionary cannot give us a safe contextual meaning.
+  const exactWordNet = await openEnglishWordNet(
+    original,
+    preferredPOS,
+    context
+  );
+
+  if (exactWordNet) {
+    const phonics =
+      await pronunciationFallback(original);
+
+    return Response.json({
+      ok: true,
+      original,
+      ...exactWordNet,
+      phonetic: phonics,
+      phonics,
+      source: "open-english-wordnet"
+    });
+  }
+
 
   const forms = baseForms(original);
 
@@ -1322,6 +1818,7 @@ export async function GET(request: Request) {
       const basePOS = preferredBasePartOfSpeech(original, preferredPOS);
       const baseResult =
         builtInResult(form) ||
+        await openEnglishWordNet(form, basePOS, context) ||
         await freeDictionary(form, basePOS, context) ||
         await wiktionary(form, basePOS, context);
 
@@ -1374,7 +1871,8 @@ export async function GET(request: Request) {
     const basePOS = preferredBasePartOfSpeech(original, preferredPOS);
     const result =
       builtInResult(form) ||
-      await freeDictionary(form, basePOS, context) ||
+      await openEnglishWordNet(form, basePOS, context) ||
+        await freeDictionary(form, basePOS, context) ||
       await wiktionary(form, basePOS, context);
 
     if (result) {
@@ -1409,8 +1907,10 @@ export async function GET(request: Request) {
     original,
     word: original,
     meaning:
-      "Meaning unavailable right now. Try another word or use the sentence below for context.",
+      "Meaning unavailable for this context. Try selecting the complete phrase or ask your teacher.",
     phonetic: "",
-    partOfSpeech: ""
+    partOfSpeech: "",
+    source: "safe-context-fallback",
+    confidence: "low"
   });
 }

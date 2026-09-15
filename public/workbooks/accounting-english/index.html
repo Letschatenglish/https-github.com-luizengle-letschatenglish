@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Accounting English: Real-World Workbook | Let's Chat English</title>
+<meta name="description" content="A B1-C1 Accounting English workbook with professional vocabulary, workplace readings, dialogues, calculations, speaking practice and interactive simulator activities.">
+
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef3f8;
+  --paper:#ffffff;
+  --text:#172033;
+  --muted:#667085;
+  --line:#d8e1eb;
+  --accent:#185abd;
+  --accent2:#0f766e;
+  --soft:#eef5ff;
+  --soft2:#edf8f5;
+  --warning:#fff8e7;
+  --shadow:0 16px 40px rgba(17,35,60,.10);
+}
+[data-theme="dark"]{
+  --bg:#0f1724;
+  --paper:#172033;
+  --text:#f4f7fb;
+  --muted:#bac5d3;
+  --line:#344258;
+  --accent:#81adff;
+  --accent2:#63d3c4;
+  --soft:#1e2b44;
+  --soft2:#173633;
+  --warning:#3b331e;
+  --shadow:0 16px 40px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+}
+button,a{font:inherit}
+a{color:inherit}
+.wrap{width:min(1080px,94%);margin:auto}
+.toolbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:color-mix(in srgb,var(--paper) 94%,transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.toolbar-inner{
+  min-height:62px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{font-weight:900}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  border:0;
+  border-radius:12px;
+  padding:10px 15px;
+  font-weight:800;
+  cursor:pointer;
+  background:var(--accent);
+  color:white;
+}
+.btn.secondary{
+  background:var(--soft);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+.cover{
+  min-height:760px;
+  margin:28px auto;
+  padding:70px clamp(28px,7vw,80px);
+  background:
+    radial-gradient(circle at 85% 18%,rgba(24,90,189,.15),transparent 30%),
+    radial-gradient(circle at 15% 85%,rgba(15,118,110,.15),transparent 28%),
+    var(--paper);
+  border:1px solid var(--line);
+  border-radius:26px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.cover-badge{
+  display:inline-block;
+  width:max-content;
+  padding:7px 12px;
+  border-radius:999px;
+  background:var(--soft2);
+  color:var(--accent2);
+  font-weight:900;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-size:.8rem;
+}
+.cover h1{
+  font-size:clamp(3rem,8vw,5.7rem);
+  line-height:.96;
+  margin:22px 0;
+  max-width:850px;
+}
+.cover h2{
+  margin:0;
+  font-size:clamp(1.25rem,3vw,2rem);
+  color:var(--muted);
+  font-weight:650;
+}
+.cover-stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:34px;
+}
+.stat{
+  padding:9px 13px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-weight:800;
+}
+.cover-footer{
+  margin-top:70px;
+  font-weight:800;
+}
+.sheet{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  padding:clamp(22px,5vw,52px);
+  margin:24px auto;
+}
+.section-label{
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:.8rem;
+  font-weight:950;
+}
+h1,h2,h3,h4{line-height:1.15}
+h2{font-size:clamp(1.8rem,4vw,2.7rem)}
+h3{margin-top:28px}
+.contents{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.contents a{
+  display:block;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  text-decoration:none;
+  background:var(--soft);
+}
+.contents strong{color:var(--accent)}
+.unit-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:25px;
+}
+.unit-number{
+  min-width:76px;
+  height:76px;
+  display:grid;
+  place-items:center;
+  border-radius:18px;
+  background:var(--accent);
+  color:white;
+  font-size:1.7rem;
+  font-weight:950;
+}
+.objectives{
+  background:var(--soft);
+  border-left:5px solid var(--accent);
+  padding:16px 20px;
+  border-radius:12px;
+}
+.objectives li{margin:6px 0}
+.vocab-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.vocab-card{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  break-inside:avoid;
+}
+.vocab-term{
+  font-size:1.15rem;
+  font-weight:900;
+}
+.pron{
+  color:var(--accent);
+  font-weight:800;
+  margin:3px 0 8px;
+}
+.meaning{margin-bottom:8px}
+.example{
+  color:var(--muted);
+  font-style:italic;
+}
+.reading{
+  background:var(--soft2);
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:14px;
+}
+.questions{
+  counter-reset:q;
+  padding:0;
+  list-style:none;
+}
+.questions li{
+  counter-increment:q;
+  margin:10px 0;
+  padding:12px 14px 12px 46px;
+  position:relative;
+  border-bottom:1px solid var(--line);
+}
+.questions li:before{
+  content:counter(q);
+  position:absolute;
+  left:8px;
+  top:10px;
+  width:27px;
+  height:27px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--accent);
+  color:white;
+  font-size:.8rem;
+  font-weight:900;
+}
+.answer-lines{
+  min-height:68px;
+  margin-top:8px;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    var(--line) 28px
+  );
+}
+.dialogue{
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+}
+.dialogue-row{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  border-bottom:1px solid var(--line);
+}
+.dialogue-row:last-child{border-bottom:0}
+.speaker{
+  padding:12px;
+  background:var(--soft);
+  font-weight:900;
+}
+.dialogue-text{padding:12px}
+.task-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.task{
+  border:1px solid var(--line);
+  padding:18px;
+  border-radius:14px;
+}
+.task h3{margin-top:0}
+.calculation{
+  background:var(--warning);
+  border:1px solid var(--line);
+  padding:18px;
+  border-radius:14px;
+}
+.practice-online{
+  margin-top:30px;
+  padding:22px;
+  background:var(--soft2);
+  border:2px solid var(--accent2);
+  border-radius:16px;
+}
+.practice-online h3{margin-top:0}
+.practice-online .btn{background:var(--accent2)}
+.answer-key details{
+  border:1px solid var(--line);
+  border-radius:12px;
+  margin:10px 0;
+  overflow:hidden;
+}
+.answer-key summary{
+  padding:14px;
+  cursor:pointer;
+  font-weight:900;
+  background:var(--soft);
+}
+.answer-key .answer{padding:15px}
+.note{
+  border-left:4px solid var(--accent2);
+  padding:12px 16px;
+  background:var(--soft2);
+  border-radius:8px;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:25px 0 50px;
+}
+@media(max-width:720px){
+  .contents,.vocab-grid,.task-grid{grid-template-columns:1fr}
+  .dialogue-row{grid-template-columns:1fr}
+  .speaker{padding-bottom:5px}
+  .unit-head{flex-direction:column}
+  .toolbar-inner{align-items:flex-start;padding:10px 0}
+  .cover{min-height:620px}
+}
+@media print{
+  :root{
+    --bg:#fff;
+    --paper:#fff;
+    --text:#111;
+    --muted:#444;
+    --line:#bbb;
+    --soft:#f4f7fb;
+    --soft2:#f1f8f6;
+    --warning:#fff9e9;
+  }
+  body{background:#fff;font-size:10.5pt}
+  .toolbar,.screen-only{display:none!important}
+  .wrap{width:100%;max-width:none}
+  .cover,.sheet{
+    box-shadow:none;
+    border:0;
+    border-radius:0;
+    margin:0;
+  }
+  .cover{
+    min-height:100vh;
+    page-break-after:always;
+  }
+  .toc-page{page-break-after:always}
+  .unit{
+    page-break-before:always;
+  }
+  .unit-head,.vocab-card,.reading,.dialogue,.task,.calculation,.practice-online{
+    break-inside:avoid;
+  }
+  a{text-decoration:none}
+  .answer-key{page-break-before:always}
+}
+</style>
+</head>
+
+<body>
+
+<header class="toolbar">
+  <div class="wrap toolbar-inner">
+    <div class="brand">📘 Let’s Chat English · Accounting Workbook</div>
+    <div class="actions">
+      <a class="btn secondary" href="/pdfs">← Learning Library</a>
+      <button class="btn secondary" id="themeBtn" type="button">◐ Theme</button>
+      <button class="btn" id="printBtn" type="button">🖨️ Print / Save PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="cover">
+  <div class="cover-badge">Let's Chat English · Professional English</div>
+  <h1>Accounting English</h1>
+  <h2>Real-World Workbook · B1–C1</h2>
+
+  <p style="max-width:720px;font-size:1.15rem;margin-top:28px">
+    Learn the language accountants use to explain numbers, investigate problems,
+    communicate with managers, work with auditors, discuss budgets and make
+    professional recommendations.
+  </p>
+
+  <div class="cover-stats">
+    <span class="stat">12 Units</span>
+    <span class="stat">96 Core Terms</span>
+    <span class="stat">12 Readings</span>
+    <span class="stat">12 Dialogues</span>
+    <span class="stat">12 Calculations</span>
+    <span class="stat">300 Online Scenarios</span>
+  </div>
+
+  <div class="cover-footer">
+    Let’s Chat English<br>
+    Professional English Series
+  </div>
+</section>
+
+<section class="sheet toc-page">
+  <div class="section-label">Workbook guide</div>
+  <h2>How to Use This Workbook</h2>
+
+  <p>
+    Each unit develops both accounting vocabulary and workplace communication.
+    Students first learn the language, then read and discuss a realistic situation,
+    practice professional dialogue, complete a calculation, and finally use the
+    Accounting Workplace Simulator.
+  </p>
+
+  <div class="note">
+    <strong>Recommended sequence:</strong><br>
+    Vocabulary → Reading → Comprehension → Dialogue → Calculation →
+    Writing → Speaking → Online Simulator
+  </div>
+
+  <h2>Contents</h2>
+  <div class="contents" id="contents"></div>
+</section>
+
+<div id="units"></div>
+
+<section class="sheet answer-key" id="answer-key">
+  <div class="section-label">Reference</div>
+  <h2>Calculation Answer Key</h2>
+  <p>
+    Use this section after completing the calculations in each unit.
+    Speaking and writing tasks are open-response activities and can have more than
+    one strong professional answer.
+  </p>
+  <div id="answers"></div>
+</section>
+
+</main>
+
+<footer>
+  Accounting English: Real-World Workbook · Let’s Chat English
+</footer>
+
+<script src="/workbooks/accounting-english/workbook-data.js"></script>
+
+<script>
+(() => {
+"use strict";
+
+const workbook=window.LCEAccountingWorkbook;
+const units=workbook.units;
+
+const escapeHtml=value=>String(value)
+  .replaceAll("&","&amp;")
+  .replaceAll("<","&lt;")
+  .replaceAll(">","&gt;")
+  .replaceAll('"',"&quot;");
+
+document.getElementById("contents").innerHTML=units.map(unit=>`
+  <a href="#unit-${unit.number}">
+    <strong>Unit ${unit.number}</strong><br>
+    ${escapeHtml(unit.title)}
+  </a>
+`).join("");
+
+document.getElementById("units").innerHTML=units.map(unit=>`
+<section class="sheet unit" id="unit-${unit.number}">
+
+  <div class="unit-head">
+    <div>
+      <div class="section-label">Unit ${unit.number} · B1–C1</div>
+      <h2>${escapeHtml(unit.title)}</h2>
+    </div>
+    <div class="unit-number">${unit.number}</div>
+  </div>
+
+  <div class="objectives">
+    <strong>Learning Objectives</strong>
+    <ul>
+      ${unit.objectives.map(item=>`<li>${escapeHtml(item)}</li>`).join("")}
+    </ul>
+  </div>
+
+  <h3>1 · Professional Vocabulary</h3>
+
+  <div class="vocab-grid">
+    ${unit.vocabulary.map(item=>`
+      <article class="vocab-card">
+        <div class="vocab-term">${escapeHtml(item.term)}</div>
+        <div class="pron">🔊 ${escapeHtml(item.pron)}</div>
+        <div class="meaning">${escapeHtml(item.meaning)}</div>
+        <div class="example"><strong>Example:</strong> ${escapeHtml(item.example)}</div>
+      </article>
+    `).join("")}
+  </div>
+
+  <h3>2 · Workplace Reading</h3>
+
+  <article class="reading">
+    <h4>${escapeHtml(unit.reading.title)}</h4>
+    <p>${escapeHtml(unit.reading.text)}</p>
+  </article>
+
+  <h3>3 · Reading Comprehension</h3>
+
+  <ol class="questions">
+    ${unit.comprehension.map(question=>`
+      <li>
+        ${escapeHtml(question)}
+        <div class="answer-lines"></div>
+      </li>
+    `).join("")}
+  </ol>
+
+  <h3>4 · Workplace Dialogue</h3>
+
+  <div class="dialogue">
+    ${unit.dialogue.map(([speaker,text])=>`
+      <div class="dialogue-row">
+        <div class="speaker">${escapeHtml(speaker)}</div>
+        <div class="dialogue-text">${escapeHtml(text)}</div>
+      </div>
+    `).join("")}
+  </div>
+
+  <h3>5 · Accounting Calculation</h3>
+
+  <div class="calculation">
+    <strong>Calculate and explain:</strong>
+    <p>${escapeHtml(unit.calculation.prompt)}</p>
+    <p><strong>Your calculation:</strong></p>
+    <div class="answer-lines"></div>
+    <p><strong>Explain the result in a complete professional sentence:</strong></p>
+    <div class="answer-lines"></div>
+  </div>
+
+  <h3>6 · Communication Practice</h3>
+
+  <div class="task-grid">
+    <article class="task">
+      <h3>✉️ Writing Task</h3>
+      <p>${escapeHtml(unit.writing)}</p>
+      <div class="answer-lines" style="min-height:140px"></div>
+    </article>
+
+    <article class="task">
+      <h3>🎙️ Speaking Task</h3>
+      <p>${escapeHtml(unit.speaking)}</p>
+      <p class="screen-only">
+        Practice aloud before opening the interactive simulator.
+      </p>
+    </article>
+  </div>
+
+  <div class="practice-online">
+    <h3>🌐 Practice This Unit Online</h3>
+    <p>
+      Continue with 25 realistic ${escapeHtml(unit.title)} workplace scenarios.
+      Speak or type your answers, respond to counterarguments and receive a
+      professional communication score out of 100.
+    </p>
+
+    <a
+      class="btn screen-only"
+      href="/activities/accounting-workplace-simulator.html?area=${encodeURIComponent(unit.simulatorArea)}"
+    >
+      Open ${escapeHtml(unit.title)} Simulator →
+    </a>
+  </div>
+
+</section>
+`).join("");
+
+document.getElementById("answers").innerHTML=units.map(unit=>`
+  <details>
+    <summary>Unit ${unit.number} · ${escapeHtml(unit.title)}</summary>
+    <div class="answer">
+      <strong>Calculation:</strong> ${escapeHtml(unit.calculation.answer)}
+    </div>
+  </details>
+`).join("");
+
+const THEME_KEY="lce-theme-v1";
+
+function syncTheme(){
+  const saved=localStorage.getItem(THEME_KEY);
+
+  if(saved==="dark"||saved==="light"){
+    document.documentElement.dataset.theme=saved;
+  }else{
+    document.documentElement.dataset.theme=
+      matchMedia("(prefers-color-scheme: dark)").matches
+        ?"dark"
+        :"light";
+  }
+}
+
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=
+    document.documentElement.dataset.theme==="dark"
+      ?"light"
+      :"dark";
+
+  document.documentElement.dataset.theme=next;
+  localStorage.setItem(THEME_KEY,next);
+});
+
+document.getElementById("printBtn").addEventListener("click",()=>{
+  window.print();
+});
+
+syncTheme();
+
+})();
+</script>
+
+<script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+<script src="/app-device-tracker.js"></script>
+
+</body>
+</html>

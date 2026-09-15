@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {questions} from '../public/learning-hubs/interview/questions.js';
+const page=fs.readFileSync('public/learning-hubs/interview/index.html','utf8');
+test('interview rehearsal pool has 108 unique prompts and all behavioral themes',()=>{assert.equal(questions.length,108);assert.equal(new Set(questions.map(q=>q.id)).size,108);assert.equal(new Set(questions.map(q=>q.prompt)).size,108);assert.equal(questions.filter(q=>q.type==='behavioral').length,96);assert.equal(new Set(questions.filter(q=>q.type==='behavioral').map(q=>q.theme)).size,12);});
+test('hub links and static assets resolve to existing pages and anchors',()=>{for(const [,link] of page.matchAll(/(?:href|src)="([^"]+)"/g)){if(link.startsWith('#')){assert.ok(page.includes(`id="${link.slice(1)}"`),link);continue;}if(link==='/')continue;const path=link.endsWith('/')?link+'index.html':link;assert.ok(fs.existsSync('public'+path)||fs.existsSync('app'+path+'/page.tsx'),link);}});
+test('teaching pathway is catalogued and links the existing simulator',()=>{assert.equal((page.match(/data-complete=/g)||[]).length,15);assert.match(page,/CAR = Challenge/);assert.match(page,/PAR = Problem/);assert.match(page,/Present → Past → Future/);assert.match(page,/A2–B1/);assert.match(page,/not an official hiring score/);assert.match(page,/job-interview-speaking-practice.html/);assert.ok(fs.readFileSync('lib/site-catalog.ts','utf8').includes('/learning-hubs/interview/'));assert.ok(fs.readFileSync('public/activities/job-interview-speaking-practice.html','utf8').includes('/learning-hubs/interview/'));});

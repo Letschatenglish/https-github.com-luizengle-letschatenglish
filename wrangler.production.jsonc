@@ -1,29 +1,46 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "letschatenglish",
-  "main": "dist/server/index.js",
-  "compatibility_date": "2026-08-11",
-  "compatibility_flags": ["nodejs_compat"],
-  "no_bundle": true,
-  "rules": [
-    {
-      "type": "ESModule",
-      "globs": ["**/*.js", "**/*.mjs"]
-    }
-  ],
-  "assets": {
-    "directory": "dist/client",
-    "binding": "ASSETS"
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "letschatenglish-challenge",
-      "database_id": "062db168-3005-4cc9-8054-8fcffb0402f8",
-      "migrations_dir": "drizzle"
-    }
-  ],
-  "observability": {
-    "enabled": true
-  }
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "letschatenglish",
+	"main": "dist/server/index.js",
+	"compatibility_date": "2026-08-11",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"no_bundle": true,
+	"rules": [
+		{
+			"type": "ESModule",
+			"globs": [
+				"**/*.js",
+				"**/*.mjs"
+			]
+		}
+	],
+	"assets": {
+		"directory": "dist/client",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "letschatenglish-challenge",
+			"database_id": "062db168-3005-4cc9-8054-8fcffb0402f8",
+			"migrations_dir": "drizzle"
+		}
+	],
+	"observability": {
+		"enabled": true,
+		"redact_query_string": false
+	},
+	"routes": [
+		{
+			"pattern": "letschatenglish.net",
+			"zone_name": "letschatenglish.net",
+			"custom_domain": true,
+			"enabled": true,
+			"previews_enabled": false
+		}
+	],
+	"workers_dev": true,
+	"preview_urls": true
 }

@@ -43,7 +43,7 @@
     .test-body{padding:clamp(23px,5vw,48px)}.task-card{max-width:820px;margin:0 auto}.task-type{display:inline-flex;margin-bottom:13px;padding:6px 10px;border-radius:8px;color:var(--blue);background:#e9f1fb;font-size:.75rem;font-weight:950;letter-spacing:.08em;text-transform:uppercase}
     .task-card h2{margin-bottom:9px;color:var(--navy);font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.18;letter-spacing:-.035em}.directions{margin-bottom:20px;color:var(--muted);line-height:1.55}
     .source{margin-bottom:22px;padding:19px 21px;border-left:5px solid var(--yellow);border-radius:0 14px 14px 0;background:#fffbea;font-family:Georgia,"Times New Roman",serif;font-size:1.04rem;line-height:1.72;white-space:pre-line}
-    .audio-box{margin-bottom:21px;padding:17px;border:1px solid #cfdbe9;border-radius:15px;background:#f6f9fc}.audio-row{display:flex;flex-wrap:wrap;align-items:center;gap:11px}.audio-note{margin:9px 0 0;color:var(--muted);font-size:.79rem}.listen-btn{min-height:44px;padding:9px 15px;color:#fff;border:0;border-radius:11px;background:var(--green);font-weight:900}.listen-btn:hover{background:#056c32}.transcript{display:none;margin:14px 0 0;padding:13px;border-radius:10px;background:#fff;line-height:1.55}.transcript.show{display:block}
+    .audio-box{margin-bottom:21px;padding:17px;border:1px solid #cfdbe9;border-radius:15px;background:#f6f9fc}.audio-row{display:flex;flex-wrap:wrap;align-items:center;gap:11px}.audio-note{margin:9px 0 0;color:var(--muted);font-size:.79rem}.audio-status{min-height:1.2em}.listen-btn{min-height:44px;padding:9px 15px;color:#fff;border:0;border-radius:11px;background:var(--green);font-weight:900}.listen-btn:hover{background:#056c32}.listen-btn:disabled{cursor:wait;opacity:.72}.transcript{display:none;margin:14px 0 0;padding:13px;border-radius:10px;background:#fff;line-height:1.55}.transcript.show{display:block}
     .options{display:grid;gap:11px;margin-bottom:18px}.option{width:100%;min-height:52px;padding:13px 15px;display:grid;grid-template-columns:33px 1fr;align-items:center;gap:10px;color:var(--ink);text-align:left;border:2px solid var(--line);border-radius:13px;background:#fff}.option:hover:not(:disabled){border-color:#9fb6d0;background:#f5f9fd}.option.selected{border-color:var(--blue);background:#edf4fc}.option.correct{border-color:var(--green);background:var(--ok-bg)}.option.wrong{border-color:var(--red);background:var(--bad-bg)}.letter{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:var(--blue);background:#e8eff8;font-size:.82rem;font-weight:950}.option.correct .letter{color:#fff;background:var(--green)}.option.wrong .letter{color:#fff;background:var(--red)}
     .answer-area{width:100%;min-height:150px;padding:15px;border:2px solid var(--line);border-radius:13px;resize:vertical;line-height:1.55}.word-row{display:flex;justify-content:space-between;gap:12px;margin:8px 0 16px;color:var(--muted);font-size:.8rem}.sentence-box{min-height:61px;margin-bottom:13px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;border:2px dashed #b8c8d9;border-radius:13px;background:#f8fafc}.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tile{padding:8px 11px;color:var(--blue);border:1px solid #b8c9dd;border-radius:9px;background:#fff;font-weight:800}.tile.used{opacity:.42}.built-word{padding:7px 10px;color:#fff;border:0;border-radius:8px;background:var(--blue);font-weight:800}
     .record-box{padding:18px;border:1px solid #cad7e5;border-radius:15px;background:#f7f9fc}.timer{margin-bottom:12px;color:var(--navy);font-size:3rem;font-weight:950;font-variant-numeric:tabular-nums}.record-actions{display:flex;flex-wrap:wrap;gap:9px}.record-btn{min-height:43px;padding:8px 14px;color:#fff;border:0;border-radius:10px;background:var(--red);font-weight:900}.record-btn.stop{background:var(--navy)}audio{width:100%;margin-top:13px}.privacy{margin:10px 0 0;color:var(--muted);font-size:.76rem}
@@ -143,6 +143,7 @@
     const POOL_SIZE=300;
     const SESSION_SIZE=20;
     const HISTORY_KEY='lceToeflQuestionHistoryV2';
+    const SECTION_ORDER=['Reading','Listening','Writing','Speaking'];
     const SECTION_COUNTS={Reading:8,Listening:6,Writing:3,Speaking:3};
     const campuses=[
       ['science library','5:30 p.m.','main library','Environmental Chemistry','Thursday','Wednesday at noon','lab outline'],
@@ -249,7 +250,11 @@
     };
 
     function rotatedOptions(correct,distractors,seed){const answer=seed%4,options=distractors.slice(0,3);options.splice(answer,0,correct);return {options,answer}}
-    function mcq(base,correct,distractors,seed){return Object.assign(base,rotatedOptions(correct,distractors,seed))}
+    function mcq(base,correct,distractors,seed){
+      return Object.assign(base,rotatedOptions(correct,distractors,seed),{
+        explanation:'The passage or recording supports this answer: “'+correct+'”'
+      })
+    }
     function scrambleWords(words,seed){const shift=(seed%Math.max(1,words.length-1))+1;return words.slice(shift).concat(words.slice(0,shift)).reverse()}
     function generatedForm(i){
       const n=i+1,c=campuses[i],a=academicTopics[i],lecture=lectureFacts[i],discussion=discussionTopics[i],items=[];
@@ -257,19 +262,19 @@
       const notice=c[0].toUpperCase()+' NOTICE\nThe '+c[0]+' will close at '+c[1]+' tomorrow so technicians can complete maintenance that cannot be performed while the building is occupied. Materials already checked out will not become due during the closure. Students who need a quiet place may use the '+c[2]+', which will remain open until 9:00 p.m.; however, its group rooms must still be reserved online.';
       items.push(mcq({id:'toefl-'+n+'-r-notice',section:'Reading',type:'Read in Daily Life',kind:'mcq',title:'Read the campus notice.',source:notice,prompt:'A student needs to meet classmates after '+c[1]+' What should the student do?'},'Reserve a group room in the '+c[2]+' online',['Go to the '+c[2]+' after '+c[1]+' and ask whether an unreserved group room is free','Reserve a group room in the '+c[0]+' online before the closure begins','Use the '+c[2]+' for individual study and make the group reservation after 9:00 p.m.'],i+2));
       const message='Hello class,\nBecause a guest researcher can join us only later in the week, our '+c[3]+' class will meet on '+c[4]+' instead of its usual day. Please upload your '+c[6]+' by '+c[5]+'. Bring a printed copy to class as well, but do not revise it after the upload; we will compare the preliminary version with your in-class analysis.\n—Professor Morgan';
-      items.push(mcq({id:'toefl-'+n+'-r-message',section:'Reading',type:'Read in Daily Life',kind:'mcq',title:'Read the professor’s message.',source:message,prompt:'Why does Professor Morgan tell students not to revise the document after uploading it?'},'The class will compare the submitted version with later analysis',['The guest researcher needs to review the uploaded version before students discuss it','The professor wants the printed and uploaded copies to remain identical for administrative reasons','The upload serves as a fixed preliminary version that students will later evaluate in class'],i+3));
+      items.push(mcq({id:'toefl-'+n+'-r-message',section:'Reading',type:'Read in Daily Life',kind:'mcq',title:'Read the professor’s message.',source:message,prompt:'Why does Professor Morgan tell students not to revise the document after uploading it?'},'The class will compare the submitted version with later analysis',['The guest researcher will grade the document before the rescheduled class','The upload system prevents students from replacing a file','The printed copy is required only to confirm attendance'],i+3));
       const passage='Research on '+a[0]+' has attracted growing attention in '+a[1]+' because investigators need evidence that can inform decisions beyond the laboratory. A recent study reported that '+a[2]+'. The team investigated the issue by '+a[3]+'. This design allowed the researchers to compare observations under broadly similar conditions rather than rely on a single striking case. Even so, a comparison can reveal an association without proving that the intervention alone caused the outcome; unmeasured differences may still contribute. The investigators characterized the result as '+a[6]+'; nevertheless, '+a[4]+'. That qualification matters because a clear pattern in one study may not apply equally in every setting. Rather than treating the finding as definitive, the authors present it as a basis for the next phase of inquiry. Accordingly, '+a[5]+'. Their cautious interpretation illustrates a broader principle of academic research: practical recommendations are strongest when investigators explain both what their evidence supports and what remains uncertain. On balance, the evidence suggests that '+a[8].charAt(0).toLowerCase()+a[8].slice(1);
-      items.push(mcq({id:'toefl-'+n+'-r-main',section:'Reading',type:'Academic Passage',kind:'mcq',title:'Read the academic passage.',source:passage,prompt:'Which statement best expresses the author’s main purpose?'},'To evaluate a study of '+a[0]+' while emphasizing both its implications and limitations',['To summarize a promising finding and argue that it already justifies broad practical action','To focus mainly on a methodological weakness that prevents the study from offering useful evidence','To explain how the study produced a useful result while showing why that result still requires cautious interpretation'],i+4));
+      items.push(mcq({id:'toefl-'+n+'-r-main',section:'Reading',type:'Academic Passage',kind:'mcq',title:'Read the academic passage.',source:passage,prompt:'Which statement best expresses the author’s main purpose?'},'To evaluate a study of '+a[0]+' while emphasizing both its implications and limitations',['To argue that the reported finding already justifies broad action','To dismiss the study because every comparison contains uncertainty','To provide technical instructions for reproducing the investigation'],i+4));
       items.push(mcq({id:'toefl-'+n+'-r-vocab',section:'Reading',type:'Academic Passage',kind:'mcq',title:'Refer to the academic passage.',source:passage,prompt:'As used in the passage, the word “'+a[6]+'” is closest in meaning to:'},a[7],vocabDistractors[a[6]],i+5));
       items.push(mcq({id:'toefl-'+n+'-r-method',section:'Reading',type:'Academic Passage',kind:'mcq',title:'Refer to the academic passage.',source:passage,prompt:'Why does the author describe how the team investigated the issue?'},'To establish that the finding came from comparative evidence rather than a single observation',['To show that the comparison design was strong enough to establish the intervention as the only cause','To explain why the investigators considered the observed association more informative than an isolated example','To demonstrate that the researchers controlled all unmeasured differences between the comparison groups'],i+6));
       items.push(mcq({id:'toefl-'+n+'-r-infer',section:'Reading',type:'Academic Passage',kind:'mcq',title:'Make an inference from the passage.',source:passage,prompt:'Which conclusion is best supported by the passage?'},a[8],['The result should be treated as conclusive because the study used broadly similar comparison conditions.','The limitation means the observed pattern is useful only if later research produces exactly the same numerical result.','The finding may be informative, but its practical value depends partly on whether follow-up evidence addresses the stated limitation.'],i+7));
-      items.push(mcq({id:'toefl-'+n+'-l-response-hours',section:'Listening',type:'Listen and Choose a Response',kind:'audioMcq',title:'Listen to a campus question.',audio:'I was planning to work at the '+c[0]+' after '+c[1]+', but someone told me the schedule has changed. Do you know what my alternatives are?',prompt:'Choose the response that most directly addresses the speaker’s concern.'},'The '+c[2]+' stays open later, although you may need to reserve a space.',['The university website lists the new closing time, so I would check it before deciding where to work.','The '+c[2]+' should still be open, but I would confirm whether its individual seats require reservations.','You could arrive at the '+c[0]+' earlier and finish as much work as possible before it closes.'],i+8));
-      items.push(mcq({id:'toefl-'+n+'-l-response-notes',section:'Listening',type:'Listen and Choose a Response',kind:'audioMcq',title:'Listen to a classmate.',audio:'I understood the examples in '+c[3]+', but I missed how the professor connected them to the main theory. Could I compare my notes with yours?',prompt:'Choose the most appropriate response.'},'Of course—I marked that transition, so let’s look at both sets after class.',['Sure—I can send you my notes, although I mainly wrote down the examples rather than the connection to the theory.','I remember the transition, but the professor also explained the theory during the first week.','Of course—let’s compare the section where the professor moved from the examples to the theory.'],i+9));
+      items.push(mcq({id:'toefl-'+n+'-l-response-hours',section:'Listening',type:'Listen and Choose a Response',kind:'audioMcq',title:'Listen to a campus question.',audio:'I was planning to work at the '+c[0]+' after '+c[1]+', but someone told me the schedule has changed. Do you know what my alternatives are?',prompt:'Choose the response that most directly addresses the speaker’s concern.'},'The '+c[2]+' stays open later, although you may need to reserve a space.',['The schedule usually changes at the beginning of each semester.','The '+c[0]+' has several useful reference books.','You could ask your professor to extend the assignment deadline.'],i+8));
+      items.push(mcq({id:'toefl-'+n+'-l-response-notes',section:'Listening',type:'Listen and Choose a Response',kind:'audioMcq',title:'Listen to a classmate.',audio:'I understood the examples in '+c[3]+', but I missed how the professor connected them to the main theory. Could I compare my notes with yours?',prompt:'Choose the most appropriate response.'},'Of course—I marked that transition, so let’s look at both sets after class.',['The professor posts the final grades at the end of the term.','I prefer examples because theories are always unnecessary.','The lecture room is on the other side of campus.'],i+9));
       const conversation='Student: I want to take '+c[3]+', but the registration system says the class is full. I need it before applying for a research placement next term. Advisor: Join the waiting list and attend the first meeting. The professor sometimes adds students who are present, especially when others fail to confirm their enrollment. Student: So joining the list does not guarantee a seat? Advisor: Correct. I would also register temporarily for the alternative seminar, since dropping it later is safer than having no course at all. Student: That makes sense; I had assumed the waiting list was basically a reservation.';
-      items.push(mcq({id:'toefl-'+n+'-l-conversation-advice',section:'Listening',type:'Campus Conversation',kind:'audioMcq',title:'Listen to a student and an advisor.',audio:conversation,prompt:'What two-part strategy does the advisor recommend?'},'Pursue the preferred course while temporarily securing an alternative',['Stay on the waiting list and avoid another registration so that the preferred course remains the only option','Join the waiting list and attend the first meeting, but delay registering for the alternative until the preferred course is officially denied','Join the waiting list and attend the first meeting while holding a place in the alternative seminar temporarily'],i+10));
-      items.push(mcq({id:'toefl-'+n+'-l-conversation-purpose',section:'Listening',type:'Campus Conversation',kind:'audioMcq',title:'Listen again to the conversation.',audio:conversation,prompt:'What misunderstanding does the student reveal at the end?'},'The student believed the waiting list offered more certainty than it actually does',['The student believed being on the waiting list was nearly equivalent to having a seat reserved','The student thought attending the first class would automatically move them to the top of the waiting list','The student assumed registering for the alternative would permanently remove them from the waiting list'],i+11));
+      items.push(mcq({id:'toefl-'+n+'-l-conversation-advice',section:'Listening',type:'Campus Conversation',kind:'audioMcq',title:'Listen to a student and an advisor.',audio:conversation,prompt:'What two-part strategy does the advisor recommend?'},'Join the waiting list and attend the first meeting while holding a place in the alternative seminar temporarily',['Drop the preferred course and take only the alternative seminar','Wait for an email before attending either course','Ask the research-placement office to guarantee a seat'],i+10));
+      items.push(mcq({id:'toefl-'+n+'-l-conversation-purpose',section:'Listening',type:'Campus Conversation',kind:'audioMcq',title:'Listen again to the conversation.',audio:conversation,prompt:'What misunderstanding does the student reveal at the end?'},'The student believed the waiting list was nearly equivalent to a reservation',['The student believed the alternative seminar was already full','The student thought the research placement began before the course','The student assumed the advisor could add students directly'],i+11));
       const announcement='Attention students. The '+c[0]+' will close at '+c[1]+' tomorrow because maintenance workers need access to the building. The '+c[2]+' will remain open until 9:00 p.m., but its reservable rooms are expected to fill quickly. Materials due tomorrow may be returned through the exterior drop box; electronic renewals will be processed normally. Please plan your study time accordingly.';
-      items.push(mcq({id:'toefl-'+n+'-l-announcement',section:'Listening',type:'Campus Announcement',kind:'audioMcq',title:'Listen to the announcement.',audio:announcement,prompt:'Why does the speaker say that reservable rooms may fill quickly?'},'To encourage students to arrange an alternative study space in advance',['To warn that students who wait may have difficulty finding a reservable study space','To explain that the alternative building will close earlier because of increased demand','To encourage students to return materials before trying to reserve a room'],i+12));
+      items.push(mcq({id:'toefl-'+n+'-l-announcement',section:'Listening',type:'Campus Announcement',kind:'audioMcq',title:'Listen to the announcement.',audio:announcement,prompt:'Why does the speaker say that reservable rooms may fill quickly?'},'To encourage students to arrange an alternative study space in advance',['To announce that every group room is closed for maintenance','To explain why electronic renewals will stop working','To require students to return all materials before the closure'],i+12));
       items.push(mcq({id:'toefl-'+n+'-l-lecture',section:'Listening',type:'Academic Talk',kind:'audioMcq',title:'Listen to part of a '+lecture[0]+' lecture.',audio:'Professor: '+lecture[1],prompt:lecture[2]},lecture[3],lecture[4],i+13));
       const answerText=sentenceAnswers[i],words=scrambleWords(answerText.split(' '),i);
       items.push({id:'toefl-'+n+'-w-sentence',section:'Writing',type:'Build a Sentence',kind:'sentence',title:'Arrange the words into a correct sentence.',prompt:'Use every word. Select a word to add it; select it again in the answer area to remove it.',words,answerText,explanation:'The sentence uses standard academic word order and punctuation.'});
@@ -281,7 +286,16 @@
       return items
     }
     const taskPool=campuses.flatMap((_,i)=>generatedForm(i));
-    if(taskPool.length!==POOL_SIZE||new Set(taskPool.map(t=>t.id)).size!==POOL_SIZE)throw new Error('The TOEFL pool must contain exactly 300 unique tasks.');
+    function assertTaskPoolIntegrity(pool){
+      if(pool.length!==POOL_SIZE||new Set(pool.map(t=>t.id)).size!==POOL_SIZE)throw new Error('The TOEFL pool must contain exactly 300 unique tasks.');
+      const expectedKinds={Reading:new Set(['mcq']),Listening:new Set(['audioMcq']),Writing:new Set(['sentence','writing']),Speaking:new Set(['speaking'])};
+      pool.forEach(t=>{
+        if(!SECTION_ORDER.includes(t.section)||!expectedKinds[t.section].has(t.kind))throw new Error('Task '+t.id+' is assigned to the wrong section.');
+        if((t.kind==='mcq'||t.kind==='audioMcq')&&(!Array.isArray(t.options)||t.options.length!==4||t.answer<0||t.answer>=t.options.length))throw new Error('Task '+t.id+' has an invalid answer key.');
+        if((t.kind==='audioMcq'||t.kind==='speaking')&&!t.audio)throw new Error('Task '+t.id+' is missing audio.');
+      })
+    }
+    assertTaskPoolIntegrity(taskPool);
     function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
     function balanceAnswerPositions(list){
       const objectiveCount=list.filter(t=>t.kind==='mcq'||t.kind==='audioMcq').length;
@@ -301,7 +315,8 @@
       const needsReset=Object.entries(SECTION_COUNTS).some(([section,count])=>taskPool.filter(t=>t.section===section&&!used.has(t.id)).length<count);
       if(needsReset){history=[];used=new Set()}
       const selected=[];
-      Object.entries(SECTION_COUNTS).forEach(([section,count])=>{
+      SECTION_ORDER.forEach(section=>{
+        const count=SECTION_COUNTS[section];
         let candidates=taskPool.filter(t=>t.section===section&&!used.has(t.id));
         if(needsReset){const withoutLast=candidates.filter(t=>!lastSession.includes(t.id));if(withoutLast.length>=count)candidates=withoutLast}
         selected.push(...shuffle(candidates).slice(0,count));
@@ -309,18 +324,27 @@
       history.push(...selected.map(t=>t.id));
       localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
       poolRemaining=POOL_SIZE-history.length;
-      return balanceAnswerPositions(selected)
+      const balanced=balanceAnswerPositions(selected);
+      let offset=0;
+      SECTION_ORDER.forEach(section=>{
+        const count=SECTION_COUNTS[section];
+        if(balanced.slice(offset,offset+count).some(t=>t.section!==section))throw new Error('TOEFL session sections are out of order.');
+        offset+=count;
+      });
+      return balanced
     }
     let tasks=selectSessionTasks();
-    const state={index:0,answers:Array(tasks.length).fill(null),ratings:Array(tasks.length).fill(null),selected:null,submitted:false,timed:true,timeLeft:35*60,clock:null,built:[],mediaRecorder:null,chunks:[],audioUrl:null,taskTimer:null,taskTime:0,recognition:null,currentTranscript:'',recordingStartedAt:0,recordingDuration:0};
+    const promptAudioCache=new Map();
+    const state={index:0,answers:Array(tasks.length).fill(null),ratings:Array(tasks.length).fill(null),selected:null,submitted:false,timed:true,timeLeft:35*60,clock:null,built:[],mediaRecorder:null,chunks:[],audioUrl:null,promptAudio:null,taskTimer:null,taskTime:0,recognition:null,currentTranscript:'',recordingStartedAt:0,recordingDuration:0,renderToken:0};
     const $=id=>document.getElementById(id);
     const startScreen=$('startScreen'),testScreen=$('testScreen'),resultScreen=$('resultScreen'),taskCard=$('taskCard');
     const escapeHtml=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
     const showScreen=el=>{[startScreen,testScreen,resultScreen].forEach(s=>s.classList.remove('active'));el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})};
     const formatTime=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
     function updatePoolStatus(){$('scorePill').textContent=tasks.length+' of '+POOL_SIZE;$('poolStatus').textContent=poolRemaining?poolRemaining+' unseen tasks remain after this session. No repeats before the full 300-question cycle is complete.':'This session completes the 300-question cycle. Your next test begins a fresh non-repeating cycle.'}
-    function startTest(){state.timed=$('timerToggle').checked;state.timeLeft=35*60;$('restartTop').hidden=false;showScreen(testScreen);if(state.timed){$('timerPill').textContent=formatTime(state.timeLeft);state.clock=setInterval(()=>{state.timeLeft--;$('timerPill').textContent=formatTime(Math.max(0,state.timeLeft));if(state.timeLeft<=0){clearInterval(state.clock);finishTest()}},1000)}else{$('timerPill').textContent='Untimed practice'}renderTask()}
-    function renderTask(){cleanupMedia();state.selected=state.answers[state.index]?.choice??null;state.submitted=Boolean(state.answers[state.index]);state.built=state.answers[state.index]?.built||[];const t=tasks[state.index];$('sectionName').textContent=t.section;$('questionCount').textContent='Task '+(state.index+1)+' of '+tasks.length;$('progressFill').style.width=((state.index)/tasks.length*100)+'%';let html='<span class="task-type">'+escapeHtml(t.type)+' • B2–C1</span><h2>'+escapeHtml(t.title)+'</h2><p class="directions">'+escapeHtml(t.prompt)+'</p>';
+    function startTest(){state.timed=$('timerToggle').checked;state.timeLeft=35*60;$('restartTop').hidden=false;showScreen(testScreen);if(state.timed){$('timerPill').textContent=formatTime(state.timeLeft);state.clock=setInterval(()=>{state.timeLeft--;$('timerPill').textContent=formatTime(Math.max(0,state.timeLeft));if(state.timeLeft<=0){clearInterval(state.clock);finishTest()}},1000)}else{$('timerPill').textContent='Untimed practice'}primeUpcomingAudio(0);renderTask()}
+    function currentAnswer(){const answer=state.answers[state.index];return answer?.taskId===tasks[state.index].id?answer:null}
+    function renderTask(){cleanupMedia();state.renderToken++;const savedAnswer=currentAnswer();state.selected=savedAnswer?.choice??null;state.submitted=Boolean(savedAnswer);state.built=savedAnswer?.built||[];const t=tasks[state.index];$('sectionName').textContent=t.section;$('questionCount').textContent='Task '+(state.index+1)+' of '+tasks.length;$('progressFill').style.width=((state.index)/tasks.length*100)+'%';let html='<span class="task-type">'+escapeHtml(t.type)+' • B2–C1</span><h2>'+escapeHtml(t.title)+'</h2><p class="directions">'+escapeHtml(t.prompt)+'</p>';
       if(t.source)html+='<div class="source">'+escapeHtml(t.source)+'</div>';
       if(t.kind==='audioMcq'||t.kind==='speaking')html+=audioBox(t);
       if(t.kind==='mcq'||t.kind==='audioMcq')html+=mcqHtml(t);
@@ -328,16 +352,16 @@
       if(t.kind==='writing')html+=writingHtml(t);
       if(t.kind==='speaking')html+=speakingHtml(t);
       html+='<div id="feedbackHost"></div><div class="nav-row"><button class="skip" id="skipBtn" type="button">'+(state.index===tasks.length-1?'Finish later':'Skip for now')+'</button><button class="primary" id="submitBtn" type="button">'+buttonLabel(t)+'</button></div>';
-      taskCard.innerHTML=html;if($('toeflVoiceSelector'))window.LCEVoice.mount('toeflVoiceSelector');wireTask(t);if(state.submitted)showExistingFeedback(t)
+      taskCard.innerHTML=html;if($('toeflVoiceSelector'))window.LCEVoice.mount('toeflVoiceSelector');wireTask(t);primeUpcomingAudio(state.index);if(state.submitted)showExistingFeedback(t)
     }
-    function audioBox(t){return '<div class="audio-box"><div id="toeflVoiceSelector"></div><div class="audio-row"><button class="listen-btn" id="listenBtn" type="button">▶ Play audio</button><button class="secondary" id="transcriptBtn" type="button">Show transcript</button></div><p class="audio-note">Audio uses the computer voice you selected. You may replay it during this practice.</p><div class="transcript" id="transcript">'+escapeHtml(t.audio)+'</div></div>'}
+    function audioBox(t){return '<div class="audio-box"><div id="toeflVoiceSelector"></div><div class="audio-row"><button class="listen-btn" id="listenBtn" type="button">▶ Play audio</button><button class="secondary" id="transcriptBtn" type="button">Show transcript</button></div><p class="audio-note audio-status" id="audioStatus" aria-live="polite">Preparing audio…</p><p class="audio-note">Audio uses the computer voice you selected. You may replay it during this practice.</p><div class="transcript" id="transcript">'+escapeHtml(t.audio)+'</div></div>'}
     function mcqHtml(t){return '<div class="options" role="radiogroup" aria-label="Answer choices">'+t.options.map((o,i)=>'<button class="option '+(state.selected===i?'selected ':'')+'" type="button" data-choice="'+i+'" role="radio" aria-checked="'+(state.selected===i)+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+escapeHtml(o)+'</span></button>').join('')+'</div>'}
     function sentenceHtml(t){return '<div class="sentence-box" id="sentenceBox" aria-live="polite">'+state.built.map((w,i)=>'<button class="built-word" type="button" data-built="'+i+'">'+escapeHtml(w)+'</button>').join('')+'</div><div class="tiles">'+t.words.map((w,i)=>'<button class="tile '+(state.built.includes(w)&&t.words.filter(x=>x===w).length===1?'used':'')+'" type="button" data-word="'+escapeHtml(w)+'" data-word-index="'+i+'">'+escapeHtml(w)+'</button>').join('')+'</div>'}
     function writingHtml(t){const val=state.answers[state.index]?.text||'';return '<label class="sr-only" for="writingArea">Your response</label><textarea class="answer-area" id="writingArea" placeholder="Write your response here...">'+escapeHtml(val)+'</textarea><div class="word-row"><span>Suggested minimum: '+t.minWords+' words</span><strong id="wordCount">'+countWords(val)+' words</strong></div>'}
     function speakingHtml(t){const saved=state.answers[state.index]?.text||state.currentTranscript||'';return '<div class="record-box"><div class="timer" id="taskTimer">'+formatTime(t.seconds)+'</div><div class="record-actions"><button class="record-btn" id="recordBtn" type="button">● Start recording</button><button class="secondary" id="practiceTimerBtn" type="button">Start '+t.seconds+'-second timer</button></div><div id="audioPlayback"></div><label for="speechTranscript"><strong>Speaking transcript</strong></label><textarea class="speech-transcript" id="speechTranscript" placeholder="Your browser may create a transcript while you speak. You can correct it or type what you said here.">'+escapeHtml(saved)+'</textarea><div class="speech-tools"><button class="grade-btn" id="gradeSpeakingBtn" type="button">Grade my speaking</button></div><p class="privacy">The recording stays on this device and is erased when you leave or restart. The practice estimate uses the transcript, response length, and timing; it is not an official ETS score.</p></div>'}
     function buttonLabel(t){if(state.submitted)return state.index===tasks.length-1?'See results':'Next task';if(t.kind==='speaking')return 'Grade speaking';if(t.kind==='writing')return 'Grade writing';return 'Check answer'}
     function wireTask(t){
-      if($('listenBtn'))$('listenBtn').onclick=()=>speak(t.audio);
+      if($('listenBtn'))$('listenBtn').onclick=()=>playPromptAudio(t);
       if($('transcriptBtn'))$('transcriptBtn').onclick=()=>{const tr=$('transcript');tr.classList.toggle('show');$('transcriptBtn').textContent=tr.classList.contains('show')?'Hide transcript':'Show transcript'};
       taskCard.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{if(state.submitted)return;state.selected=Number(b.dataset.choice);taskCard.querySelectorAll('[data-choice]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-checked',x===b)})});
       taskCard.querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>{if(state.submitted)return;state.built.push(b.dataset.word);renderSentenceOnly(t)});
@@ -354,19 +378,145 @@
       else if(t.kind==='sentence'){if(!state.built.length)return gentleAlert('Build the sentence first.');const text=state.built.join(' ');answer={built:[...state.built],text,correct:text===t.answerText}}
       else if(t.kind==='writing'){const text=$('writingArea').value.trim();if(!text)return gentleAlert('Write a response before grading the task.');answer={text,words:countWords(text),grade:gradeWriting(t,text)}}
       else if(t.kind==='speaking'){const text=$('speechTranscript').value.trim();if(!text)return gentleAlert('Record your answer or type what you said before grading.');answer={completed:true,text,duration:state.recordingDuration,grade:gradeSpeaking(t,text,state.recordingDuration)}}
-      state.answers[state.index]=answer;state.submitted=true;showFeedback(t,answer);$('submitBtn').textContent=state.index===tasks.length-1?'See results':'Next task';lockObjective(t)
+      answer.taskId=t.id;state.answers[state.index]=answer;state.submitted=true;showFeedback(t,answer);$('submitBtn').textContent=state.index===tasks.length-1?'See results':'Next task';lockObjective(t)
     }
     function gentleAlert(msg){$('feedbackHost').innerHTML='<div class="feedback neutral show"><strong>Almost ready</strong>'+escapeHtml(msg)+'</div>'}
-    function showFeedback(t,a){let cls='neutral',title='Reflect on your response',body='ESL reason: '+(t.model||t.explanation);if('correct'in a){cls=a.correct?'good':'bad';title=a.correct?'Correct!':'Not quite.';body='ESL reason: '+t.explanation+(a.correct?'':' Correct answer: '+(t.answerText||t.options[t.answer])+'.')}
-      if(t.kind==='speaking'&&a.grade){$('feedbackHost').innerHTML=speakingGradeHtml(a.grade);wireTeacherReview();return}
-      if(t.kind==='writing'&&a.grade){$('feedbackHost').innerHTML=writingGradeHtml(a.grade);wireTeacherReview();return}
-      $('feedbackHost').innerHTML='<div class="feedback '+cls+' show"><strong>'+title+'</strong>'+escapeHtml(body)+'</div>';if(t.kind==='mcq'||t.kind==='audioMcq')taskCard.querySelectorAll('[data-choice]').forEach((b,i)=>{b.disabled=true;if(i===t.answer)b.classList.add('correct');if(i===a.choice&&!a.correct)b.classList.add('wrong')})
+    function completionWordDetails(t,a){
+      const source=[t.prompt,t.title,t.audio].filter(Boolean).join(" ");
+      const match=source.match(/([A-Za-z'-]+)_{2,}/);
+      if(!match)return null;
+
+      const stem=match[1];
+      const correctRaw=String(t.answerText||t.options?.[t.answer]||"").trim();
+      const correctEnding=correctRaw.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,"");
+      if(!correctEnding)return null;
+
+      const fullWord=(stem+correctEnding).toLowerCase();
+      const selectedRaw=String(t.options?.[a.choice]||"").trim();
+      const selectedEnding=selectedRaw.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,"");
+
+      const completedSentence=String(t.prompt||"").replace(
+        /([A-Za-z'-]+)_{2,}/,
+        fullWord
+      );
+
+      return {
+        stem,
+        correctEnding,
+        fullWord,
+        selectedEnding,
+        completedSentence
+      };
     }
-    function ratingHtml(){return '<div class="self-rate show"><h3>Self-rating: how effectively did you complete this task?</h3><div class="rating-row">'+[0,1,2,3,4].map(n=>'<button class="rate '+(state.ratings[state.index]===n?'selected':'')+'" type="button" data-rate="'+n+'">'+n+'</button>').join('')+'</div><p class="audio-note">0 = no usable response · 4 = clear, complete, and well developed</p></div>'}
-    function wireRatings(){taskCard.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{state.ratings[state.index]=Number(b.dataset.rate);taskCard.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('selected',x===b))})}
-    function normalizeSpeech(s){return String(s).toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
-    function wordDistance(a,b){const x=normalizeSpeech(a).split(' ').filter(Boolean),y=normalizeSpeech(b).split(' ').filter(Boolean),d=Array.from({length:x.length+1},()=>Array(y.length+1).fill(0));for(let i=0;i<=x.length;i++)d[i][0]=i;for(let j=0;j<=y.length;j++)d[0][j]=j;for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));return {distance:d[x.length][y.length],expected:x.length,spoken:y.length}}
-    function clampScore(n){return Math.max(0,Math.min(5,Math.round(n)))}
+
+    async function completionWordMeaning(word,context){
+      try{
+        const response=await fetch(
+          "/api/vocabulary-definition?word="+encodeURIComponent(word)+
+          "&context="+encodeURIComponent(context||""),
+          {cache:"no-store"}
+        );
+
+        if(!response.ok)return null;
+
+        const data=await response.json();
+        const meaning=String(data.meaning||"").trim();
+
+        if(!meaning || /meaning unavailable|definition unavailable/i.test(meaning)){
+          return null;
+        }
+
+        return {
+          meaning,
+          phonics:String(data.phonics||data.phonetic||"").trim(),
+          partOfSpeech:String(data.partOfSpeech||"").trim()
+        };
+      }catch(error){
+        console.error("TOEFL dictionary lookup failed:",error);
+        return null;
+      }
+    }
+
+    async function showFeedback(t,a){
+      const feedbackIndex=state.index;
+      const feedbackRenderToken=state.renderToken;
+      let cls='neutral';
+      let title='Reflect on your response';
+      let body=t.model||t.explanation||'Review the task and compare your response with the model answer.';
+      let bodyHtml='';
+
+      if('correct'in a){
+        cls=a.correct?'good':'bad';
+        title=a.correct?'Correct!':'Not quite.';
+
+        const word=completionWordDetails(t,a);
+
+        if(word){
+          const definition=await completionWordMeaning(
+            word.fullWord,
+            word.completedSentence
+          );
+
+          const vocabularyAttributes=
+            ' data-lce-vocabulary-term="'+escapeHtml(word.fullWord)+'"'+
+            ' data-lce-vocabulary-context="'+escapeHtml(word.completedSentence)+'"'+
+            ' data-lce-vocabulary-meaning="'+escapeHtml(definition?.meaning||'')+'"'+
+            ' data-lce-vocabulary-phonics="'+escapeHtml(definition?.phonics||'')+'"'+
+            ' data-lce-vocabulary-part-of-speech="'+escapeHtml(definition?.partOfSpeech||'')+'"';
+          const completedWord='<span class="lce-completed-word" tabindex="0"'+vocabularyAttributes+'>'+escapeHtml(word.fullWord)+'</span>';
+          const correctEnding='<span class="lce-completed-word" tabindex="0"'+vocabularyAttributes+'>'+escapeHtml(word.correctEnding)+'</span>';
+
+          bodyHtml=
+            '<p><b>Correct word:</b> '+completedWord+'</p>'+
+            (definition?.meaning
+              ? '<p><b>Meaning here:</b> '+escapeHtml(definition.meaning)+'</p>'
+              : '')+
+            '<p><b>Why:</b> '+
+            escapeHtml(
+              a.correct
+                ? 'The correct ending completes the academic word that fits this sentence.'
+                : 'The selected ending does not form the academic word that fits this sentence.'
+            )+
+            ' Correct ending: '+correctEnding+'.'+
+            '</p>'+
+            '<p><b>Word building:</b> '+
+            escapeHtml(word.stem+' + ')+correctEnding+' = '+completedWord+
+            '</p>';
+        }else{
+          const explanation=t.explanation||t.model||'Review why the correct answer fits the sentence.';
+          body='ESL reason: '+explanation+
+            (a.correct?'':' Correct answer: '+(t.answerText||t.options[t.answer])+'.');
+        }
+      }
+
+      if(state.index!==feedbackIndex||state.renderToken!==feedbackRenderToken||state.answers[feedbackIndex]!==a)return;
+
+      if(t.kind==='speaking'&&a.grade){
+        $('feedbackHost').innerHTML=speakingGradeHtml(a.grade);
+        wireTeacherReview();
+        return;
+      }
+
+      if(t.kind==='writing'&&a.grade){
+        $('feedbackHost').innerHTML=writingGradeHtml(a.grade);
+        wireTeacherReview();
+        return;
+      }
+
+      $('feedbackHost').innerHTML=
+        '<div class="feedback '+cls+' show"><strong>'+title+'</strong>'+
+        (bodyHtml||'<p>'+escapeHtml(body)+'</p>')+
+        '</div>';
+
+      if(t.kind==='mcq'||t.kind==='audioMcq'){
+        taskCard.querySelectorAll('[data-choice]').forEach((b,i)=>{
+          b.disabled=true;
+          if(i===t.answer)b.classList.add('correct');
+          if(i===a.choice&&!a.correct)b.classList.add('wrong');
+        });
+      }
+    }
+
     function gradeSpeaking(t,text,duration){const words=normalizeSpeech(text).split(' ').filter(Boolean),fillers=(normalizeSpeech(text).match(/\b(um|uh|like|actually|basically)\b/g)||[]).length;let delivery,language,development,notes=[];
       if(t.type==='Listen and Repeat'){const match=wordDistance(t.audio,text),accuracy=Math.max(0,1-match.distance/Math.max(1,match.expected));delivery=clampScore(accuracy*5-(fillers>0?1:0));language=clampScore(accuracy*5);development=clampScore(accuracy*5);notes.push(Math.round(accuracy*100)+'% of the target wording was recognized.');if(accuracy<.8)notes.push('Listen again and repeat the complete sentence in meaningful groups.');else notes.push('Strong repetition: keep the same accuracy with natural stress and rhythm.')}
       else{const unique=new Set(words).size/Math.max(1,words.length),connectors=(normalizeSpeech(text).match(/\b(because|however|therefore|although|while|when|so|which|that|for example|for instance|as a result)\b/g)||[]).length,examples=(normalizeSpeech(text).match(/\b(for example|for instance|when i|one time|specifically|such as)\b/g)||[]).length;delivery=clampScore((words.length>=60?4:words.length>=42?3:words.length>=28?2:1)+(fillers<=1?1:0));language=clampScore((unique>.68?3:unique>.56?2:1)+(connectors>=3?2:connectors>=2?1:0));development=clampScore((words.length>=60?3:words.length>=42?2:1)+(examples>=1?1:0)+(connectors>=3?1:0));if(words.length<42)notes.push('Develop the answer further: aim for a specific example plus a clear consequence or result.');else notes.push('Your answer has enough detail to show development.');if(connectors<3)notes.push('Use several clear logical links, not just one connector.');if(fillers>3)notes.push('Reduce filler words by pausing silently before your next idea.')}
@@ -380,22 +530,108 @@
     function showExistingFeedback(t){showFeedback(t,state.answers[state.index]);$('submitBtn').textContent=state.index===tasks.length-1?'See results':'Next task'}
     function nextTask(){if(state.index<tasks.length-1){state.index++;renderTask()}else finishTest()}
     function practiceBand(value){return Math.max(1,Math.min(6,Math.round((1+5*value)*2)/2))}
-    function sectionBand(section){const items=tasks.map((t,i)=>({t,a:state.answers[i]})).filter(x=>x.t.section===section);if(section==='Reading'||section==='Listening'){const scored=items.filter(x=>'correct'in(x.a||{}));return practiceBand(scored.filter(x=>x.a.correct).length/Math.max(1,items.length))}const points=items.map(x=>{if(x.a?.grade)return x.a.teacherScore??x.a.grade.score;if('correct'in(x.a||{}))return x.a.correct?5:1;return 0});return practiceBand(points.reduce((a,b)=>a+b,0)/(Math.max(1,items.length)*5))}
-    function finishTest(){clearInterval(state.clock);cleanupMedia();$('progressFill').style.width='100%';const sections=['Reading','Listening','Writing','Speaking'],bands=sections.map(sectionBand),overall=Math.round((bands.reduce((a,b)=>a+b,0)/bands.length)*2)/2,objective=tasks.map((t,i)=>({t,a:state.answers[i]})).filter(x=>x.t.kind==='mcq'||x.t.kind==='audioMcq'||x.t.kind==='sentence'),correct=objective.filter(x=>x.a?.correct).length,completed=state.answers.filter(Boolean).length;$('scoreRing').textContent=overall.toFixed(1)+'/6';$('resultTitle').textContent=overall>=5.5?'Advanced performance':overall>=4.5?'Strong upper-intermediate performance':overall>=3.5?'Developing intermediate performance':'Keep building your foundation';$('resultMessage').textContent='Overall TOEFL-style practice band: '+overall.toFixed(1)+' out of 6. All four sections are included. You completed '+completed+' of '+tasks.length+' tasks; unfinished tasks lower the estimate.';
+    function sectionBand(section){const items=tasks.map((t,i)=>({t,a:state.answers[i]?.taskId===t.id?state.answers[i]:null})).filter(x=>x.t.section===section);if(section==='Reading'||section==='Listening'){const scored=items.filter(x=>'correct'in(x.a||{}));return practiceBand(scored.filter(x=>x.a.correct).length/Math.max(1,items.length))}const points=items.map(x=>{if(x.a?.grade)return x.a.teacherScore??x.a.grade.score;if('correct'in(x.a||{}))return x.a.correct?5:1;return 0});return practiceBand(points.reduce((a,b)=>a+b,0)/(Math.max(1,items.length)*5))}
+    function finishTest(){clearInterval(state.clock);cleanupMedia();$('progressFill').style.width='100%';const sections=SECTION_ORDER,bands=sections.map(sectionBand),overall=Math.round((bands.reduce((a,b)=>a+b,0)/bands.length)*2)/2,matchedAnswers=tasks.map((t,i)=>state.answers[i]?.taskId===t.id?state.answers[i]:null),objective=tasks.map((t,i)=>({t,a:matchedAnswers[i]})).filter(x=>x.t.kind==='mcq'||x.t.kind==='audioMcq'||x.t.kind==='sentence'),correct=objective.filter(x=>x.a?.correct).length,completed=matchedAnswers.filter(Boolean).length;$('scoreRing').textContent=overall.toFixed(1)+'/6';$('resultTitle').textContent=overall>=5.5?'Advanced performance':overall>=4.5?'Strong upper-intermediate performance':overall>=3.5?'Developing intermediate performance':'Keep building your foundation';$('resultMessage').textContent='Overall TOEFL-style practice band: '+overall.toFixed(1)+' out of 6. All four sections are included. You completed '+completed+' of '+tasks.length+' tasks; unfinished tasks lower the estimate.';
       $('resultGrid').innerHTML=sections.map((s,i)=>'<div class="result-card"><strong>'+bands[i].toFixed(1)+'/6</strong><span>'+s+' practice band</span></div>').join('');
-      $('reviewList').innerHTML=tasks.map((t,i)=>{const a=state.answers[i];let cls='practice',status='Practice response';if(a&&'correct'in a){cls=a.correct?'ok':'missed';status=a.correct?'Correct':'Review this item'}else if(!a){cls='missed';status='Not completed'}else if(a?.grade){status=t.section+' estimate: '+(a.teacherScore??a.grade.score)+'/5'}let detail=t.explanation;if(a?.text)detail='Your response: '+a.text+(t.kind==='writing'?' ('+countWords(a.text)+' words)':'');if(a?.grade?.notes?.length)detail+=' Feedback: '+a.grade.notes.join(' ');return '<article class="review-item '+cls+'"><strong>'+(i+1)+'. '+escapeHtml(t.type)+' — '+status+'</strong><p>'+escapeHtml(detail)+'</p></article>'}).join('');
+      $('reviewList').innerHTML=tasks.map((t,i)=>{const a=matchedAnswers[i];let cls='practice',status='Practice response';if(a&&'correct'in a){cls=a.correct?'ok':'missed';status=a.correct?'Correct':'Review this item'}else if(!a){cls='missed';status='Not completed'}else if(a?.grade){status=t.section+' estimate: '+(a.teacherScore??a.grade.score)+'/5'}let detail=t.explanation;if(a?.text)detail='Your response: '+a.text+(t.kind==='writing'?' ('+countWords(a.text)+' words)':'');if(a?.grade?.notes?.length)detail+=' Feedback: '+a.grade.notes.join(' ');return '<article class="review-item '+cls+'"><strong>'+(i+1)+'. '+escapeHtml(t.type)+' — '+status+'</strong><p>'+escapeHtml(detail)+'</p></article>'}).join('');
       $('timerPill').textContent='Complete';$('scorePill').textContent=overall.toFixed(1)+'/6 overall';showScreen(resultScreen)
     }
     function countWords(s){const m=String(s).trim().match(/\b[\w’'-]+\b/g);return m?m.length:0}
-    function speak(text){if(!('speechSynthesis'in window))return gentleAlert('Speech playback is not supported in this browser. Use “Show transcript” instead.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);window.LCEVoice.apply(u);u.rate=.92;speechSynthesis.speak(u)}
+    // Labels stay in the transcript; only spoken turns are sent to speech synthesis.
+    function promptAudioTurns(t){
+      const text=t?.audio||'';
+      if(t?.section!=='Listening')return [{text,voice:'aura-2-thalia-en',speaker:0}];
+      const labels=[...text.matchAll(/(?:^|\s)(Student|Advisor|Speaker [AB]|[AB]|Professor|Librarian|Woman|Man):\s*/gi)];
+      const names=[...new Set(labels.map(m=>m[1].toLowerCase()))];
+      if(names.length!==2||text.slice(0,labels[0].index).trim())return [{text,voice:'aura-2-thalia-en',speaker:0}];
+      return labels.map((m,i)=>{
+        const speaker=names.indexOf(m[1].toLowerCase());
+        return {text:text.slice(m.index+m[0].length,labels[i+1]?.index??text.length).trim(),speaker,voice:speaker===0?'aura-2-thalia-en':'aura-2-apollo-en'}
+      }).filter(turn=>turn.text)
+    }
+    function preloadAudioTurn(turn){
+      const key=JSON.stringify([turn.voice,turn.text,.92]);
+      const existing=promptAudioCache.get(key);
+      if(existing)return existing.promise;
+      const item={url:null,promise:null};
+      item.promise=fetch('/api/pronunciation',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({text:turn.text,voice:turn.voice,speed:.92}),
+        signal:AbortSignal.timeout(12000)
+      }).then(response=>{
+        if(!response.ok)throw new Error('Prompt audio unavailable');
+        return response.blob()
+      }).then(blob=>{
+        item.url=URL.createObjectURL(blob);
+        if(item.cancelled){URL.revokeObjectURL(item.url);item.url=null;return null}
+        return item.url
+      }).catch(()=>{item.failed=true;return null});
+      promptAudioCache.set(key,item);
+      return item.promise
+    }
+    function preloadPromptAudio(t){
+      if(!t?.audio)return Promise.resolve(null);
+      return Promise.all(promptAudioTurns(t).map(preloadAudioTurn)).then(urls=>urls.every(Boolean)?urls:null)
+    }
+    function primeUpcomingAudio(fromIndex){
+      tasks.slice(fromIndex).filter(t=>t.audio).slice(0,2).forEach(t=>{
+        preloadPromptAudio(t).then(url=>{
+          if(tasks[state.index]?.id===t.id&&$('audioStatus'))$('audioStatus').textContent=url?'Audio ready.':'Browser voice ready.'
+        })
+      })
+    }
+    async function playPromptAudio(t){
+      const token=state.renderToken,playbackToken=(state.playbackToken||0)+1,btn=$('listenBtn'),status=$('audioStatus');
+      state.playbackToken=playbackToken;
+      const active=()=>state.renderToken===token&&state.playbackToken===playbackToken&&tasks[state.index]?.id===t.id;
+      if(!btn)return;
+      btn.disabled=true;btn.textContent='Loading audio…';if(status)status.textContent='Loading audio…';
+      const urls=await preloadPromptAudio(t),turns=promptAudioTurns(t);
+      if(!active())return;
+      const voices=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang));
+      const browserVoices=[voices[0],voices.find(v=>v.voiceURI!==voices[0]?.voiceURI)||voices[0]];
+      let browserFallback=!urls;
+      for(let i=0;i<turns.length;i++){
+        if(!active())return;
+        btn.textContent='■ Playing';if(status)status.textContent='Playing audio…';
+        if(!browserFallback){
+          const played=await new Promise(resolve=>{
+            const audio=new Audio(urls[i]);state.promptAudio=audio;
+            const finish=ok=>{if(state.promptAudio===audio)state.promptAudio=null;if(state.cancelPromptTurn===cancel)state.cancelPromptTurn=null;resolve(ok)};
+            const cancel=()=>finish(false);state.cancelPromptTurn=cancel;
+            audio.addEventListener('ended',()=>finish(true),{once:true});
+            audio.addEventListener('error',()=>finish(false),{once:true});
+            audio.play().catch(()=>finish(false))
+          });
+          if(!active())return;
+          if(played)continue;
+          browserFallback=true
+        }
+        const played=await new Promise(resolve=>{
+          const utterance=window.LCEVoice?.speakBrowser?.(turns[i].text,{rate:.92,voice:turns.length>1?browserVoices[turns[i].speaker]:undefined});
+          if(!utterance){resolve(false);return}
+          const finish=ok=>{if(state.cancelPromptTurn===cancel)state.cancelPromptTurn=null;resolve(ok)};
+          const cancel=()=>finish(false);state.cancelPromptTurn=cancel;
+          utterance.onend=()=>finish(true);utterance.onerror=()=>finish(false)
+        });
+        if(!active())return;
+        if(!played){btn.disabled=false;btn.textContent='▶ Play audio';if(status)status.textContent='Audio could not start. Use “Show transcript” instead.';return}
+      }
+      if(active()){btn.disabled=false;btn.textContent='▶ Play audio';if(status)status.textContent='Audio ready to replay.'}
+    }
+    function clearPromptAudioCache(){
+      promptAudioCache.forEach(item=>{item.cancelled=true;if(item.url)URL.revokeObjectURL(item.url)});
+      promptAudioCache.clear()
+    }
     function startTaskTimer(seconds){clearInterval(state.taskTimer);state.taskTime=seconds;if($('taskTimer'))$('taskTimer').textContent=formatTime(state.taskTime);state.taskTimer=setInterval(()=>{state.taskTime--;if($('taskTimer'))$('taskTimer').textContent=formatTime(Math.max(0,state.taskTime));if(state.taskTime<=0){clearInterval(state.taskTimer);if(navigator.vibrate)navigator.vibrate(180)}},1000)}
     async function toggleRecording(){const btn=$('recordBtn');if(state.mediaRecorder&&state.mediaRecorder.state==='recording'){state.recordingDuration=Math.round((Date.now()-state.recordingStartedAt)/1000);state.mediaRecorder.stop();if(state.recognition)try{state.recognition.stop()}catch(e){}btn.textContent='● Record again';btn.classList.remove('stop');return}if(!navigator.mediaDevices?.getUserMedia)return gentleAlert('Microphone recording is unavailable here. You can still type what you said and receive transcript-based feedback.');try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});state.chunks=[];state.currentTranscript='';state.recordingStartedAt=Date.now();state.recordingDuration=0;const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(Recognition){state.recognition=new Recognition();state.recognition.lang='en-US';state.recognition.continuous=true;state.recognition.interimResults=true;state.recognition.onresult=e=>{let text='';for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+' ';state.currentTranscript=text.trim();if($('speechTranscript'))$('speechTranscript').value=state.currentTranscript};try{state.recognition.start()}catch(e){}}
         state.mediaRecorder=new MediaRecorder(stream);state.mediaRecorder.ondataavailable=e=>state.chunks.push(e.data);state.mediaRecorder.onstop=()=>{stream.getTracks().forEach(x=>x.stop());if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);state.audioUrl=URL.createObjectURL(new Blob(state.chunks,{type:state.mediaRecorder.mimeType}));$('audioPlayback').innerHTML='<audio controls src="'+state.audioUrl+'"></audio>'};state.mediaRecorder.start();btn.textContent='■ Stop recording';btn.classList.add('stop');startTaskTimer(tasks[state.index].seconds)}catch(e){gentleAlert('Microphone permission was not granted. You can type what you said and still receive transcript-based feedback.') }}
-    function cleanupMedia(){clearInterval(state.taskTimer);if('speechSynthesis'in window)speechSynthesis.cancel();if(state.recognition)try{state.recognition.stop()}catch(e){}state.recognition=null;if(state.mediaRecorder&&state.mediaRecorder.state==='recording')state.mediaRecorder.stop();state.mediaRecorder=null;if(state.audioUrl){URL.revokeObjectURL(state.audioUrl);state.audioUrl=null}state.currentTranscript='';state.recordingDuration=0}
-    function reset(){clearInterval(state.clock);cleanupMedia();tasks=selectSessionTasks();state.index=0;state.answers=Array(tasks.length).fill(null);state.ratings=Array(tasks.length).fill(null);state.selected=null;state.submitted=false;state.built=[];$('restartTop').hidden=true;$('timerPill').textContent='Practice test';updatePoolStatus();showScreen(startScreen)}
-    updatePoolStatus();$('startBtn').onclick=startTest;$('restartBtn').onclick=reset;$('restartTop').onclick=()=>{if(confirm('Start a new unseen test? Your current answers will be cleared.'))reset()};$('printBtn').onclick=()=>window.print();
+    function cleanupMedia(){state.playbackToken=(state.playbackToken||0)+1;if(state.cancelPromptTurn)state.cancelPromptTurn();clearInterval(state.taskTimer);if(state.promptAudio){try{state.promptAudio.pause()}catch(e){}state.promptAudio=null}if('speechSynthesis'in window)speechSynthesis.cancel();if(state.recognition)try{state.recognition.stop()}catch(e){}state.recognition=null;if(state.mediaRecorder&&state.mediaRecorder.state==='recording')state.mediaRecorder.stop();state.mediaRecorder=null;if(state.audioUrl){URL.revokeObjectURL(state.audioUrl);state.audioUrl=null}state.currentTranscript='';state.recordingDuration=0}
+    function reset(){clearInterval(state.clock);cleanupMedia();clearPromptAudioCache();tasks=selectSessionTasks();state.index=0;state.answers=Array(tasks.length).fill(null);state.ratings=Array(tasks.length).fill(null);state.selected=null;state.submitted=false;state.built=[];$('restartTop').hidden=true;$('timerPill').textContent='Practice test';updatePoolStatus();primeUpcomingAudio(0);showScreen(startScreen)}
+    updatePoolStatus();primeUpcomingAudio(0);window.addEventListener('pagehide',clearPromptAudioCache,{once:true});$('startBtn').onclick=startTest;$('restartBtn').onclick=reset;$('restartTop').onclick=()=>{if(confirm('Start a new unseen test? Your current answers will be cleared.'))reset()};$('printBtn').onclick=()=>window.print();
   </script>
   <script src="activity-back.js"></script>
-<script src="vocabulary-highlighter.js?v=20260826-4"></script>
+<script src="vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+  <script src="/app-device-tracker.js"></script>
 </body>
 </html>

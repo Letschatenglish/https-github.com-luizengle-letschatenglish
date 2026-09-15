@@ -1,0 +1,29 @@
+import {chromium} from '/Users/luiz/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import {createServer} from 'node:http';
+import {readFile,mkdir} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+import assert from 'node:assert/strict';
+const root=resolve(process.env.INTERVIEW_PUBLIC_ROOT||'public');
+const server=createServer(async(req,res)=>{try{const pathname=new URL(req.url,'http://localhost').pathname;if(pathname.startsWith('/api/')){res.writeHead(401,{'Content-Type':'application/json'});return res.end('{"loggedIn":false}');}const file=resolve(root,'.'+pathname+(pathname.endsWith('/')?'index.html':''));if(!file.startsWith(root+'/'))throw Error();res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg'})[extname(file)]||'application/octet-stream');res.end(await readFile(file));}catch{res.writeHead(404);res.end();}});
+if(!process.env.INTERVIEW_BASE)await new Promise(r=>server.listen(0,'127.0.0.1',r));
+
+let browser;
+try {
+ browser=await chromium.launch({channel:'chrome',headless:true});
+ const page=await browser.newPage({viewport:{width:1366,height:900}}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ const base='http://127.0.0.1:'+server.address().port;
+ await page.route('**/api/pilot-interview',async route=>{const req=route.request();if(req.method()==='PUT')return route.fulfill({json:{saved:true}});const b=req.postDataJSON();const ids=['relevance','structure','star','evidence','safety','clarity','language','delivery'];await route.fulfill({json:{feedback:{criteria:ids.map(id=>({id,score:id==='delivery'?null:3,evidence:b.answer.slice(0,20),feedback:'Explain your personal action.'})),score:60,strengths:['Clear context'],improvements:['Add the outcome'],languageIssues:[],starQuality:'Add the result',followUp:'What did you personally do?',recommendedNext:'Rehearse your result.'}}});});
+ await page.goto(base+'/learning-hubs/interview/pilot/');await page.locator('[data-practice]').first().waitFor();assert.equal(await page.locator('[data-practice]').count(),70);
+ await page.locator('#company').selectOption('Flydubai');await page.locator('#search').fill('1.17');assert.match(await page.locator('#questionList').innerText(),/Flydubai/);await page.locator('#company').selectOption('Generic airline');assert.doesNotMatch(await page.locator('#questionList').innerText(),/Flydubai/);
+ await page.locator('#search').fill('2.1');await page.locator('[data-practice="2.1"]').click();assert.match(await page.locator('#question').innerText(),/failed/);
+ await page.locator('#planner summary').click();for(let i=0;i<4;i++)await page.locator('#plan'+i).fill(['During training','I needed to improve','I requested feedback','I corrected the issue'][i]);await page.locator('#combine').click();assert.match(await page.locator('#answer').inputValue(),/requested feedback/);
+ await page.reload();await page.locator('#resume').click();assert.match(await page.locator('#answer').inputValue(),/requested feedback/);await page.locator('#grade').click();await page.locator('#next').waitFor({state:'visible'});assert.match(await page.locator('#feedback').innerText(),/60\/100/);await page.locator('#next').click();assert.equal(await page.locator('#question').innerText(),'What did you personally do?');assert.equal(await page.locator('#planner').isVisible(),false);
+ await page.locator('#answer').fill('I asked for feedback and corrected my mistake.');await page.locator('#ungraded').click();await page.locator('#next').click();assert.equal(await page.locator('#room').isVisible(),false);assert.match(await page.locator('#summary').innerText(),/2 responses saved/);await page.locator('[data-retry]').first().click();assert.match(await page.locator('#question').innerText(),/failed/);
+ await page.route('**/api/pilot-interview',route=>route.fulfill({status:503,json:{error:'AI feedback is unavailable. Your answer is preserved.'}}));await page.locator('#answer').fill('Preserve this answer');await page.locator('#grade').click();await page.locator('#assessmentStatus').filter({hasText:'unavailable'}).waitFor();assert.equal(await page.locator('#answer').inputValue(),'Preserve this answer');assert.equal(await page.locator('#grade').isEnabled(),true);
+ await page.locator('#preset').selectOption('Mixed Panel');await page.locator('#difficulty').selectOption('high-pressure');await page.locator('#start').click();for(let i=0;i<4;i++){await page.locator('#answer').fill('My specific response');await page.locator('#ungraded').click();await page.locator('#next').click();}assert.match(await page.locator('#position').innerText(),/Main question 2 of 6/);
+ await mkdir('work/pilot-qa',{recursive:true});await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:'work/pilot-qa/desktop.png'});
+ for(const width of [375,390,768]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width);}await page.setViewportSize({width:390,height:844});await page.screenshot({path:'work/pilot-qa/mobile.png'});await page.locator('#theme').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await page.screenshot({path:'work/pilot-qa/mobile-dark.png'});
+ const blocked=await browser.newPage();await blocked.addInitScript(()=>{Storage.prototype.setItem=()=>{throw Error('blocked');};});await blocked.goto(base+'/learning-hubs/interview/pilot/');await blocked.locator('#storage').filter({hasText:'Storage unavailable'}).waitFor();
+ assert.deepEqual(errors,[]);console.log('PASS pilot desktop/mobile, 70 prompts, company variants, STAR, resume, mocked grading, follow-up, summary, retry, provider failure, pressure probes, blocked storage and no page errors.');
+}finally{await browser?.close();server.close();}

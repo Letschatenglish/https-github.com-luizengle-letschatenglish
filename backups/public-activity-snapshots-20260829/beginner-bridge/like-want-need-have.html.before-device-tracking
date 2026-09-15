@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I Like / Want / Need / Have | English Starter Path</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#10233f}.wrap{max-width:900px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.back{color:#123a68;text-decoration:none;font-weight:700}.pill{background:#e7f0fb;padding:8px 12px;border-radius:999px;font-weight:700}.hero{background:linear-gradient(135deg,#123a68,#2874ad);color:white;border-radius:24px;padding:28px}.hero h1{font-size:clamp(29px,7vw,48px);margin:0 0 8px}.section{background:white;margin-top:18px;border-radius:20px;padding:22px;box-shadow:0 7px 20px rgba(16,35,63,.07)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{border:1px solid #dde5ef;border-radius:17px;padding:17px}.card h3{font-size:24px;margin:0 0 7px}.pt{color:#596879}.example{background:#eaf7ef;border-radius:12px;padding:11px;margin-top:10px;line-height:1.5}.speak{margin-top:10px;border:0;background:#e7f0fb;color:#123a68;padding:9px 12px;border-radius:10px;font-weight:700;cursor:pointer}.tip{background:#fff7dc;border-radius:14px;padding:16px;line-height:1.6}.q{border-top:1px solid #e5eaf0;padding:20px 0}.answers{display:grid;gap:9px}.answer{border:2px solid #dce4ed;background:white;border-radius:13px;padding:13px;text-align:left;font-size:16px;cursor:pointer}.correct{background:#e7f7ed;border-color:#35a25b}.wrong{background:#fff0ef;border-color:#d9534f}.feedback{font-weight:700;margin-top:9px;min-height:22px}.finish{display:none;text-align:center;background:#eaf7ef;border-radius:18px;padding:24px;margin-top:20px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;background:#123a68;color:white;text-decoration:none;font-weight:700;cursor:pointer}.restart{background:#eef2f6;color:#123a68;margin-left:7px}.progress{height:10px;background:#dfe6ee;border-radius:20px;overflow:hidden;margin-top:14px}.progress span{display:block;height:100%;width:0;background:#2c7a4b}.footer{text-align:center;color:#76818f;margin:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top"><a class="back" href="index.html">← Starter Path</a><span class="pill">Activity 6 of 12</span></div>
+
+<section class="hero">
+<div>🇧🇷 → 🇺🇸</div>
+<h1>❤️ I like / I want / I need / I have</h1>
+<p>Quatro padrões simples para falar sobre sua vida e suas necessidades.</p>
+<div class="progress"><span id="progressBar"></span></div>
+</section>
+
+<section class="section">
+<h2>Four powerful patterns · Quatro padrões úteis</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>❤️ I like...</h3>
+<span class="pt">Eu gosto de...</span>
+<div class="example"><b>I like coffee.</b><br>Eu gosto de café.</div>
+<div class="example"><b>I like music.</b><br>Eu gosto de música.</div>
+<button class="speak" data-say="I like coffee. I like music.">🔊 Hear it</button>
+</div>
+
+<div class="card">
+<h3>🎯 I want...</h3>
+<span class="pt">Eu quero...</span>
+<div class="example"><b>I want water.</b><br>Eu quero água.</div>
+<div class="example"><b>I want a coffee.</b><br>Eu quero um café.</div>
+<button class="speak" data-say="I want water. I want a coffee.">🔊 Hear it</button>
+</div>
+
+<div class="card">
+<h3>🆘 I need...</h3>
+<span class="pt">Eu preciso de...</span>
+<div class="example"><b>I need help.</b><br>Eu preciso de ajuda.</div>
+<div class="example"><b>I need a taxi.</b><br>Eu preciso de um táxi.</div>
+<button class="speak" data-say="I need help. I need a taxi.">🔊 Hear it</button>
+</div>
+
+<div class="card">
+<h3>🎒 I have...</h3>
+<span class="pt">Eu tenho...</span>
+<div class="example"><b>I have a car.</b><br>Eu tenho um carro.</div>
+<div class="example"><b>I have two children.</b><br>Eu tenho dois filhos.</div>
+<button class="speak" data-say="I have a car. I have two children.">🔊 Hear it</button>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="tip">
+<b>💡 Atenção:</b><br><br>
+<b>I have a car.</b> ✅ Eu tenho um carro.<br>
+<b>I have two children.</b> ✅ Eu tenho dois filhos.<br><br>
+Mas para idade:<br>
+<b>I am 30 years old.</b> ✅<br>
+<b>I have 30 years.</b> ❌
+</div>
+</section>
+
+<section class="section">
+<h2>Mini conversation · Mini conversa</h2>
+<div class="example">
+<b>A:</b> Do you want coffee?<br>
+<span class="pt">Você quer café?</span><br><br>
+<b>B:</b> Yes, please. I like coffee.<br>
+<span class="pt">Sim, por favor. Eu gosto de café.</span><br><br>
+<b>A:</b> Do you need sugar?<br>
+<span class="pt">Você precisa de açúcar?</span><br><br>
+<b>B:</b> No, thank you.<br>
+<span class="pt">Não, obrigado/obrigada.</span>
+</div>
+<button class="speak" data-say="Do you want coffee? Yes please. I like coffee. Do you need sugar? No thank you.">🔊 Hear conversation</button>
+</section>
+
+<section class="section">
+<h2>Practice · Pratique</h2>
+<p>Escolha a melhor resposta. Você precisa de <b>8 de 10</b>.</p>
+<div id="quiz"></div>
+
+<div class="finish" id="finish">
+<h2 id="resultTitle">🎉 Great job!</h2>
+<p id="resultText"></p>
+<a class="btn" href="index.html">Continue Starter Path →</a>
+<button class="btn restart" onclick="location.reload()">Try again</button>
+</div>
+</section>
+
+<div class="footer">Let&#39;s Chat English · Beginner Bridge</div>
+</div>
+
+<script>
+const questions=[
+{q:"How do you say Eu gosto de café?",pt:"Escolha a frase correta.",a:["I like coffee.","I need coffee.","I have coffee years."],c:0},
+{q:"How do you say Eu quero água?",pt:"Escolha a frase correta.",a:["I have water.","I want water.","I am water."],c:1},
+{q:"How do you say Eu preciso de ajuda?",pt:"Escolha a frase correta.",a:["I like help.","I need help.","I want age."],c:1},
+{q:"How do you say Eu tenho um carro?",pt:"Escolha a frase correta.",a:["I have a car.","I am a car.","I need car years."],c:0},
+{q:"Which sentence means Eu gosto de música?",pt:"Escolha a resposta.",a:["I want music.","I like music.","I have music."],c:1},
+{q:"You are thirsty. Which sentence is useful?",pt:"Você está com sede.",a:["I need water.","I have 30 years.","I like taxi."],c:0},
+{q:"Which sentence is correct for age?",pt:"Qual frase está correta para idade?",a:["I have 40 years.","I am 40 years old.","I want 40 years."],c:1},
+{q:"What does I have two children mean?",pt:"Escolha o significado.",a:["Eu quero dois filhos.","Eu tenho dois filhos.","Eu gosto de duas crianças."],c:1},
+{q:"What does I want a coffee mean?",pt:"Escolha o significado.",a:["Eu quero um café.","Eu tenho um café.","Eu preciso trabalhar."],c:0},
+{q:"You cannot understand something. What can you say?",pt:"Você precisa de ajuda.",a:["I need help.","I like help years.","I have Brazilian."],c:0}
+];
+
+let answered=0,score=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach((x,i)=>{
+ const d=document.createElement("div");
+ d.className="q";
+ d.innerHTML="<h3>"+(i+1)+". "+x.q+"</h3><p class=pt>"+x.pt+"</p><div class=answers>"+x.a.map((a,j)=>"<button class=answer data-i="+i+" data-j="+j+">"+a+"</button>").join("")+"</div><div class=feedback id=f"+i+"></div>";
+ quiz.appendChild(d);
+});
+
+document.querySelectorAll("[data-say]").forEach(b=>{
+ b.onclick=()=>{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(b.dataset.say);
+  u.lang="en-US";
+  u.rate=.8;
+  speechSynthesis.speak(u);
+ };
+});
+
+document.querySelectorAll(".answer").forEach(btn=>{
+ btn.onclick=()=>{
+  const i=Number(btn.dataset.i),j=Number(btn.dataset.j);
+  const parent=btn.parentElement;
+  if(parent.dataset.done)return;
+  parent.dataset.done="1";
+  answered++;
+
+  const feedback=document.getElementById("f"+i);
+
+  if(j===questions[i].c){
+   score++;
+   btn.classList.add("correct");
+   feedback.textContent="✅ Correct! Muito bem!";
+  }else{
+   btn.classList.add("wrong");
+   parent.children[questions[i].c].classList.add("correct");
+   feedback.textContent="❌ Not quite. Veja a resposta correta.";
+  }
+
+  document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+
+  if(answered===questions.length)finishQuiz();
+ };
+});
+
+function finishQuiz(){
+ const box=document.getElementById("finish");
+ box.style.display="block";
+
+ if(score>=8){
+  document.getElementById("resultTitle").textContent="🎉 Activity completed!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Excelente! Você concluiu I like / I want / I need / I have.";
+  const current=Number(localStorage.getItem("lceBeginnerCompleted")||0);
+  if(current<6)localStorage.setItem("lceBeginnerCompleted","6");
+ }else{
+  document.getElementById("resultTitle").textContent="🌱 Keep practicing!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Tente novamente e chegue a 8 respostas corretas.";
+ }
+
+ box.scrollIntoView({behavior:"smooth"});
+}
+</script>
+<script src="/activities/voice-selector.js"></script>
+</body>
+</html>

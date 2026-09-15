@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Footer, Header } from "../site-chrome";
+import { GAMES_CATALOG } from "../../lib/site-catalog";
 
 export const metadata: Metadata = {
   title: "Interactive ESL Games & English Learning Games | Let’s Chat English",
@@ -41,118 +42,7 @@ export const metadata: Metadata = {
   }
 };
 
-const GAMES = [
-
-
-  {
-    title: "Vocabulary Battle",
-    topic: "Vocabulary · Context · Phrasal Verbs",
-    level: "Elementary–Advanced",
-    minutes: "10–15",
-    href: "/activities/vocabulary-battle.html",
-    description: "Defeat 10 vocabulary challenges, learn from immediate explanations, and score 8/10 to earn the Word Warrior badge.",
-  },
-  {
-    title: "Grammar Speed Challenge",
-    topic: "Grammar · Accuracy · Timed Play",
-    level: "Elementary–Advanced",
-    minutes: "5–10",
-    href: "/activities/grammar-speed-challenge.html",
-    description: "Answer 10 grammar questions before the two-minute timer ends and score 8/10 to earn the Grammar Sprinter badge.",
-  },
-  {
-    title: "Conversation Roulette",
-    topic: "Speaking · Conversation · Natural English",
-    level: "Elementary–Advanced",
-    minutes: "10–15",
-    href: "/activities/conversation-roulette.html",
-    description: "Spin through real-life conversations, choose and practice natural responses, and earn the Conversation Champion badge.",
-  },
-  {
-    title: "English Escape Room",
-    topic: "Grammar · Vocabulary · Puzzle Challenge",
-    level: "Elementary–Intermediate",
-    minutes: "10–15",
-    href: "/activities/english-escape-room.html",
-    description: "Solve 10 language locks, collect keys, and escape the library with immediate explanations after every answer.",
-  },
-  {
-    title: "Speaking Arena",
-    topic: "Speaking · Conversation · Fluency",
-    level: "Elementary–Advanced",
-    minutes: "10–15",
-    href: "/activities/speaking-arena.html",
-    description: "Choose and practice natural phrases for introductions, opinions, meetings, presentations, and everyday conversations.",
-  },
-  {
-    title: "English Detective",
-    topic: "Grammar · Vocabulary · Investigation",
-    level: "Intermediate–Advanced",
-    minutes: "10–15",
-    href: "/activities/english-detective.html",
-    description: "Investigate 10 language cases, identify the strongest evidence, and learn from clear grammar and vocabulary explanations.",
-  },
-  {
-    title: "NFL Pick'em 2026",
-    topic: "NFL · Predictions · Shared Leaderboard",
-    level: "All levels",
-    minutes: "5–10 weekly",
-    href: "/nfl-pickem",
-    description: "Choose each week's winners before kickoff, follow live results, and compete on the shared Let’s Chat English leaderboard.",
-  },
-  {
-    title: "ESL Millionaire",
-    topic: "Grammar · Vocabulary · Idioms",
-    level: "All levels",
-    minutes: "15–30",
-    href: "/activities/esl-millionaire.html",
-    description: "Answer 15 questions selected from a bank of 100, use three lifelines, and climb the money ladder to $1,000,000.",
-  },
-  {
-    title: "100 English Idioms Challenge",
-    topic: "Idioms · Everyday English",
-    level: "Intermediate–Advanced",
-    minutes: "15–40",
-    href: "/activities/english-idioms-challenge.html",
-    description: "Choose a 25, 50, 75, or 100-question game and learn common English idioms with immediate feedback.",
-  },
-
-  {
-    title: "Let’s Chat English Jeopardy",
-    topic: "Grammar · Vocabulary · Classroom Play",
-    level: "All levels",
-    minutes: "15–45",
-    href: "https://lets-chat-english-jeopardy.lets-chatenglish.chatgpt.site/",
-    description: "Choose categories, answer English questions, and build your score in an interactive classroom-style Jeopardy game.",
-  },
-
-{
-  title: "ESL Movie Challenge",
-  topic: "Movies / Vocabulary / Grammar / Expressions",
-  level: "All levels",
-  minutes: "10-45",
-  href: "/activities/esl-movie-challenge.html",
-  description: "Learn English through movies with random questions selected from a pool of 300. Choose Easy, Medium, Advanced, or mixed difficulty and build your score.",
-},
-
-  {
-    title: "Phrasal Verb Word Search",
-    topic: "Vocabulary · Phrasal Verbs · Word Game",
-    level: "All levels",
-    minutes: "10–20",
-    href: "/activities/phrasal-verb-word-search.html",
-    description: "Search a 16×16 puzzle for hidden phrasal verbs. Find words horizontally, vertically, diagonally, forward, or backward, then reveal the meaning and a natural English example.",
-  },
-
-  {
-    title: "English Word Wheel",
-    topic: "Vocabulary · Phrases · Idioms · Phrasal Verbs",
-    level: "A1–C2",
-    minutes: "10–25",
-    href: "/activities/english-word-wheel.html",
-    description: "Spin the wheel, choose consonants, buy vowels, solve English phrases, earn points, learn meanings and examples, and save useful vocabulary to your flashcards.",
-  },
-];
+const GAMES = GAMES_CATALOG;
 
 export default function GamesPage() {
   return <>

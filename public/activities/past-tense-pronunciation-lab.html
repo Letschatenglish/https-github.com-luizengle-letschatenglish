@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's Chat English | Past Tense Pronunciation Lab</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#182033;--muted:#63708a;--line:#dfe5ef;--accent:#315efb;--accent2:#7a3cff;--good:#16803d;--bad:#b42318;--shadow:0 10px 28px rgba(25,40,80,.10)}
+[data-theme="dark"]{--bg:#0f1422;--card:#171e2f;--text:#f2f5ff;--muted:#aeb9cf;--line:#2a3550;--accent:#7f9fff;--accent2:#b28cff;--good:#4ade80;--bad:#ff918b;--shadow:0 12px 30px rgba(0,0,0,.28)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button{font:inherit}.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0 18px}.brand{font-weight:900;font-size:1.4rem}.brand small{display:block;font-size:.72rem;color:var(--muted)}.btn,.tab,.answer{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:10px 14px;cursor:pointer}.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:800}.hero{background:linear-gradient(135deg,rgba(49,94,251,.12),rgba(122,60,255,.12));border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}.hero h1{font-size:clamp(2rem,7vw,4rem);margin:0 0 8px;letter-spacing:-.04em}.hero p{color:var(--muted);line-height:1.6;max-width:820px}.badges{display:flex;flex-wrap:wrap;gap:8px}.badge{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 10px;font-weight:700}.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:3}.tab.active{background:var(--text);color:var(--bg);font-weight:850}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{grid-column:span 12;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}.half{grid-column:span 6}.two-thirds{grid-column:span 8}.third{grid-column:span 4}@media(max-width:800px){.half,.two-thirds,.third{grid-column:span 12}.top{align-items:flex-start}.answers{grid-template-columns:1fr!important}}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:760px){.rules{grid-template-columns:1fr}}.rule{border:1px solid var(--line);border-radius:18px;padding:16px}.rule .big{font-size:2rem;font-weight:900}.muted{color:var(--muted)}.notice{border-left:4px solid var(--accent);padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,var(--card))}.word{font-size:clamp(2.1rem,7vw,4.4rem);font-weight:950;letter-spacing:-.04em;margin:10px 0}.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.answer{font-size:1.15rem;font-weight:850;min-height:54px}.answer.correct{outline:3px solid color-mix(in srgb,var(--good) 55%,transparent)}.answer.wrong{outline:3px solid color-mix(in srgb,var(--bad) 55%,transparent)}.feedback{padding:12px;border-radius:14px;background:color-mix(in srgb,var(--line) 40%,transparent);min-height:48px;line-height:1.5}.feedback.good{color:var(--good);font-weight:800}.feedback.bad{color:var(--bad);font-weight:800}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.score{color:var(--muted);font-weight:850}.hidden{display:none!important}.progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0}.review{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.review div{border:1px solid var(--line);border-radius:14px;padding:12px}.footer{text-align:center;color:var(--muted);padding:30px}
+select{font:inherit;max-width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}button:focus-visible,select:focus-visible{outline:3px solid var(--accent)}.word{overflow-wrap:anywhere}.mastery{margin-top:16px}.mastery .review{margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="/lets-chat-english-logo.jpg" alt="Let’s Chat English" width="114" height="76"><br>Let’s Chat English<small>Past Tense Pronunciation Lab</small></div>
+    <div class="row"><button class="btn" id="theme">🌙 Dark</button><button class="btn" id="reset">↻ Reset</button></div>
+  </header>
+
+  <section class="hero">
+    <h1>/t/, /d/, or /ɪd/? 🎙️</h1>
+    <p>Learn why regular past-tense <strong>-ed</strong> changes sound. First feel voiced and unvoiced sounds, then listen, choose, speak, record, and finish with a 20-word sprint.</p>
+    <div class="badges"><span class="badge">🎧 American English</span><span class="badge">🎙️ Recording</span><span class="badge">🧠 Immediate feedback</span><span class="badge">⚡ Non-repeating practice</span></div>
+  </section>
+
+  <section class="card mastery" aria-label="Adaptive mastery">
+    <label for="level"><strong>Practice level</strong></label>
+    <select id="level"><option value="A2">A2 Foundation</option><option value="B1">B1 Conversation</option><option value="B2">B2 Natural Speech</option><option value="C1">C1 Speed Challenge</option></select>
+    <p id="levelHelp" class="muted"></p><div class="review" id="mastery"></div>
+    <p id="adaptiveHint" role="status"></p><p class="muted" id="storageStatus">Progress is saved in this browser. Recordings are temporary and stay on this device.</p>
+  </section>
+  <p id="audioStatus" role="status">Model audio uses the current LCE Buddy voice.</p><button class="btn" id="stopModel">Stop model audio</button><label><input type="checkbox" id="listenOnly"> Listening challenge: hide the word until answered</label><nav class="tabs">
+    <button class="tab active" data-tab="learn">1. Learn</button>
+    <button class="tab" data-tab="voice">2. Voiced / Unvoiced</button>
+    <button class="tab" data-tab="ed">3. -ED Challenge</button>
+    <button class="tab" data-tab="speak">4. Speak & Record</button>
+    <button class="tab" data-tab="final">5. Final Sprint</button>
+  </nav>
+
+  <section class="panel active" id="learn">
+    <div class="grid">
+      <div class="card">
+        <h2>Feel the difference ✋</h2>
+        <p>Put two fingers lightly on your throat. Say <strong>ssss</strong>, then <strong>zzzz</strong>.</p>
+        <p><strong>/s/</strong> = unvoiced. Little or no vibration.</p>
+        <p><strong>/z/</strong> = voiced. You can feel vibration.</p>
+        <div class="notice"><strong>Key idea:</strong> the past-tense ending depends on the <em>final sound</em> of the base verb, not simply the final letter.</div>
+      </div>
+
+      <div class="card">
+        <h2>The three regular -ED sounds</h2>
+        <div class="rules">
+          <div class="rule"><div class="big">/t/ 🔇</div><p>After a <strong>voiceless</strong> sound, except /t/.</p><p class="muted">worked, laughed, washed, watched</p></div>
+          <div class="rule"><div class="big">/d/ 🔊</div><p>After a <strong>voiced</strong> sound or vowel, except /d/.</p><p class="muted">played, called, loved, cleaned</p></div>
+          <div class="rule"><div class="big">/ɪd/ ➕</div><p>After final <strong>/t/</strong> or <strong>/d/</strong>.</p><p class="muted">wanted, needed, started, decided</p></div>
+        </div>
+      </div>
+
+      <div class="card half">
+        <h3>Common unvoiced sounds → /t/</h3>
+        <p>/p/ stopped · /k/ worked · /f/ laughed · /s/ kissed · /ʃ/ washed · /tʃ/ watched</p>
+      </div>
+      <div class="card half">
+        <h3>Common voiced sounds → /d/</h3>
+        <p>vowels played · /b/ robbed · /g/ begged · /v/ loved · /z/ used · /m/ seemed · /n/ opened · /ŋ/ belonged · /l/ called · /r/ answered</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="voice">
+    <div class="grid">
+      <div class="card two-thirds">
+        <div class="row" style="justify-content:space-between"><h2>Voiced or Unvoiced?</h2><span class="score" id="voiceScore"></span></div>
+        <p>Focus on the final sound of the base verb.</p>
+        <div class="word" id="voiceWord">kiss</div>
+        <p class="muted" id="voiceHint">Final sound: ?</p>
+        <div class="row"><button class="btn" id="voiceListen">🔊 Listen</button><button class="btn" id="voiceSlow">🐢 Slow</button></div>
+        <div class="answers">
+          <button class="answer" data-voice="unvoiced">🔇 Unvoiced</button>
+          <button class="answer" data-voice="voiced">🔊 Voiced</button>
+          <button class="answer" data-voice="special">➕ /t/ or /d/</button>
+        </div>
+        <div class="feedback" id="voiceFeedback">Choose an answer.</div>
+        <button class="btn primary hidden" id="voiceNext">Next →</button>
+      </div>
+      <div class="card third"><h3>Throat test</h3><p>Say the final sound slowly. Vibration means voiced.</p><p>/s/ vs /z/<br>/f/ vs /v/<br>/k/ vs /g/</p><p class="muted">Final /t/ and /d/ use the special /ɪd/ rule.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="ed">
+    <div class="grid">
+      <div class="card two-thirds">
+        <div class="row" style="justify-content:space-between"><h2>Choose the -ED sound</h2><span class="score" id="edScore"></span></div>
+        <div class="word" id="edWord">worked</div>
+        <p class="muted">Base verb: <strong id="edBase">work</strong></p>
+        <div class="row"><button class="btn" id="edListen">🔊 Listen</button><button class="btn" id="edSlow">🐢 Slow</button></div>
+        <div class="answers"><button class="answer" data-ed="t">/t/</button><button class="answer" data-ed="d">/d/</button><button class="answer" data-ed="id">/ɪd/</button></div>
+        <div class="feedback" id="edFeedback">Choose the sound.</div>
+        <button class="btn primary hidden" id="edNext">Next →</button>
+      </div>
+      <div class="card third"><h3>Shortcut</h3><p><strong>1.</strong> Final /t/ or /d/? → <strong>/ɪd/</strong></p><p><strong>2.</strong> Otherwise unvoiced? → <strong>/t/</strong></p><p><strong>3.</strong> Otherwise → <strong>/d/</strong></p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="speak">
+    <div class="grid">
+      <div class="card two-thirds">
+        <h2>Speak & Record 🎙️</h2><p>Self-check: Did I add a syllable only after /t/ or /d/? Did I keep consonant clusters clear? Can I repeat at natural speed?</p>
+        <p>Listen to the model, record yourself, and compare the ending.</p>
+        <div class="word" id="speakSentence" style="font-size:clamp(1.7rem,5vw,3.2rem)">I worked late yesterday.</div>
+        <p class="muted" id="speakFocus"></p>
+        <div class="row">
+          <button class="btn" id="speakListen">🔊 Model</button><button class="btn" id="speakSlow">🐢 Slow</button>
+          <button class="btn primary" id="record">🎙️ Record</button><button class="btn" id="stop" disabled>⏹ Stop</button>
+          <button class="btn" id="clear">✓ Ending felt clear</button><button class="btn" id="retrySound">↻ Ending needs practice</button>
+        </div>
+        <button class="btn" id="deleteRecording">Delete recording</button><p class="score" id="recordStatus">Recording is optional and stays on this device.</p>
+        <audio id="playback" controls hidden style="width:100%"></audio>
+        <p id="compareTip" class="notice"></p><div class="feedback" role="status" id="speakFeedback">Listen, record, compare, then continue.</div>
+        <button class="btn primary" id="speakNext">New sentence →</button>
+      </div>
+      <div class="card third"><h3>Speaking tips</h3><p><strong>/t/</strong>: no extra syllable. “worked” is one syllable.</p><p><strong>/d/</strong>: keep your voice on. “played” is one syllable.</p><p><strong>/ɪd/</strong>: this ending adds a syllable. “wanted” has two syllables.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="final">
+    <div class="grid">
+      <div class="card two-thirds">
+        <div class="row" style="justify-content:space-between"><h2>Final Sprint ⚡</h2><span class="score" id="finalScore"></span></div>
+        <div class="progress"><div id="progress"></div></div>
+        <button class="btn" id="finalListen">🔊 Listen to model</button><button class="btn" id="restartSprint">Start a new challenge</button><p id="sprintHelp" class="muted"></p><div class="word" id="finalWord">finished</div>
+        <div class="answers"><button class="answer" data-final="t">/t/</button><button class="answer" data-final="d">/d/</button><button class="answer" data-final="id">/ɪd/</button></div>
+        <div class="feedback" id="finalFeedback">Choose quickly.</div>
+        <button class="btn primary hidden" id="finalNext">Next →</button>
+        <div id="finalResult"></div>
+      </div>
+      <div class="card third"><h3>Lesson progress</h3><div class="review" id="summary"></div></div>
+    </div>
+  </section>
+
+  <div class="footer">Let’s Chat English • Pronunciation Lab • Practice the sound, not the spelling.</div>
+</div>
+
+<script type="module">
+import {speakModel,stopModel,recorder} from "./practice-audio.js";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let state;try{state=JSON.parse(localStorage.getItem('lce_ed_lab')||'{}')||{}}catch{state={}}
+if(typeof state!=='object'||Array.isArray(state))state={};
+for(const [k,v] of Object.entries({voiceScore:0,voiceDone:0,edScore:0,edDone:0,speakDone:0,finalScore:0,finalDone:0,seenVoice:[],seenEd:[],seenSpeak:[],seenFinal:[]})) if(state[k]===undefined) state[k]=v;
+const voiceBank=[
+{w:'kiss',f:'/s/',k:'unvoiced'},{w:'laugh',f:'/f/',k:'unvoiced'},{w:'work',f:'/k/',k:'unvoiced'},{w:'wash',f:'/ʃ/',k:'unvoiced'},{w:'watch',f:'/tʃ/',k:'unvoiced'},{w:'stop',f:'/p/',k:'unvoiced'},
+{w:'love',f:'/v/',k:'voiced'},{w:'call',f:'/l/',k:'voiced'},{w:'clean',f:'/n/',k:'voiced'},{w:'play',f:'vowel',k:'voiced'},{w:'seem',f:'/m/',k:'voiced'},{w:'use',f:'/z/',k:'voiced'},{w:'arrive',f:'/v/',k:'voiced'},{w:'answer',f:'/r/',k:'voiced'},{w:'belong',f:'/ŋ/',k:'voiced'},
+{w:'want',f:'/t/',k:'special'},{w:'need',f:'/d/',k:'special'},{w:'start',f:'/t/',k:'special'},{w:'decide',f:'/d/',k:'special'}];
+const edBank=[
+['work','worked','t','/k/'],['stop','stopped','t','/p/'],['laugh','laughed','t','/f/'],['kiss','kissed','t','/s/'],['wash','washed','t','/ʃ/'],['watch','watched','t','/tʃ/'],['help','helped','t','/p/'],['cook','cooked','t','/k/'],['dance','danced','t','/s/'],['finish','finished','t','/ʃ/'],['miss','missed','t','/s/'],['pack','packed','t','/k/'],['push','pushed','t','/ʃ/'],['fix','fixed','t','/s/'],['reach','reached','t','/tʃ/'],
+['play','played','d','vowel'],['call','called','d','/l/'],['love','loved','d','/v/'],['clean','cleaned','d','/n/'],['open','opened','d','/n/'],['arrive','arrived','d','/v/'],['seem','seemed','d','/m/'],['answer','answered','d','/r/'],['belong','belonged','d','/ŋ/'],['save','saved','d','/v/'],['rain','rained','d','/n/'],['stay','stayed','d','vowel'],['learn','learned','d','/n/'],['move','moved','d','/v/'],['use','used','d','/z/'],['change','changed','d','/dʒ/'],
+['want','wanted','id','/t/'],['need','needed','id','/d/'],['start','started','id','/t/'],['decide','decided','id','/d/'],['wait','waited','id','/t/'],['invite','invited','id','/t/'],['repeat','repeated','id','/t/'],['accept','accepted','id','/t/'],['visit','visited','id','/t/'],['end','ended','id','/d/'],['add','added','id','/d/'],['include','included','id','/d/'],['avoid','avoided','id','/d/'],['depend','depended','id','/d/']
+].map(x=>({base:x[0],past:x[1],type:x[2],final:x[3]}));
+const extra = {t:'ask asked /k/;check checked /k/;develop developed /p/;establish established /ʃ/;launch launched /tʃ/;notice noticed /s/;practice practiced /s/;reduce reduced /s/;replace replaced /s/;search searched /tʃ/;switch switched /tʃ/;testify testified vowel',d:'allow allowed vowel;analyze analyzed /z/;approve approved /v/;assemble assembled /l/;deliver delivered /r/;design designed /n/;examine examined /n/;improve improved /v/;measure measured /r/;monitor monitored /r/;repair repaired /r/;resolve resolved /v/;review reviewed vowel;schedule scheduled /l/;train trained /n/',id:'adjust adjusted /t/;calculate calculated /t/;complete completed /t/;demonstrate demonstrated /t/;detect detected /t/;document documented /t/;evaluate evaluated /t/;inspect inspected /t/;install installed /l/;investigate investigated /t/;record recorded /d/;report reported /t/;test tested /t/;update updated /t/;validate validated /t/'};
+// Classification follows the final sound, including the two voiced exceptions below.
+for(const [type,rows] of Object.entries(extra))for(const row of rows.split(';')){const [base,past,final]=row.split(' ');edBank.push({base,past,final,type:['testify','install'].includes(base)?'d':type})}
+const speakBank=[
+['I worked late yesterday.','worked','t'],['We finished the project on Friday.','finished','t'],['She watched the training video.','watched','t'],['They laughed during the meeting.','laughed','t'],['I helped the new employee.','helped','t'],
+['The team called the supplier.','called','d'],['We played the presentation twice.','played','d'],['The company moved its office.','moved','d'],['She answered every question.','answered','d'],['They changed the schedule.','changed','d'],
+['The client wanted a lower price.','wanted','id'],['We needed more information.','needed','id'],['The meeting started at nine.','started','id'],['They decided to wait.','decided','id'],['I visited the new warehouse.','visited','id']
+].map(x=>({s:x[0],focus:x[1],type:x[2]}));
+
+const sentenceContexts={"work": "We worked through the revised schedule together.", "stop": "The driver stopped beside the entrance.", "laugh": "Everyone laughed at the unexpected ending.", "kiss": "She kissed her daughter before leaving.", "wash": "We washed the equipment after the demonstration.", "watch": "They watched the demonstration twice.", "help": "I helped a colleague prepare the report.", "cook": "He cooked dinner after a long shift.", "dance": "They danced until the music stopped.", "finish": "We finished the inspection before lunch.", "miss": "She missed the early train.", "pack": "I packed the samples in separate boxes.", "push": "They pushed the delivery date back.", "fix": "The technician fixed the loose handle.", "reach": "We reached an agreement after the meeting.", "play": "She played the recording for the team.", "call": "I called the supplier about the delay.", "love": "They loved the practical examples.", "clean": "We cleaned the workspace before the visit.", "open": "He opened the revised drawing.", "arrive": "The replacement parts arrived this morning.", "seem": "The first proposal seemed more practical.", "answer": "She answered the client's main question.", "belong": "The old drawings belonged to another project.", "save": "I saved a copy of the original report.", "rain": "It rained throughout the site visit.", "stay": "We stayed to discuss the final point.", "learn": "They learned how to explain the diagram.", "move": "The team moved the meeting to Friday.", "use": "We used the latest available figures.", "change": "The supplier changed the delivery time.", "want": "They wanted a clearer explanation.", "need": "We needed written confirmation.", "start": "The presentation started ten minutes late.", "decide": "She decided to ask for more evidence.", "wait": "We waited for the updated instructions.", "invite": "He invited the design team to the review.", "repeat": "I repeated the question more slowly.", "accept": "The client accepted the revised proposal.", "visit": "They visited the manufacturing plant.", "end": "The meeting ended with a clear action list.", "add": "She added a note about the uncertainty.", "include": "The report included the latest readings.", "avoid": "We avoided making an unsupported claim.", "depend": "The schedule depended on supplier availability.", "ask": "I asked whether the figures were comparable.", "check": "We checked the labels against the records.", "develop": "They developed a new reporting template.", "establish": "The team established a clear review process.", "launch": "We launched the pilot after the final review.", "notice": "She noticed a difference between the drawings.", "practice": "We practiced explaining the process aloud.", "reduce": "They reduced the number of unnecessary steps.", "replace": "The technician replaced the damaged component.", "search": "I searched the archive for the original record.", "switch": "We switched to the revised presentation.", "testify": "The witness testified about the sequence of events.", "allow": "The extra time allowed us to review the figures.", "analyze": "We analyzed the results from both shifts.", "approve": "The manager approved the revised schedule.", "assemble": "They assembled the prototype in the workshop.", "deliver": "The supplier delivered the samples yesterday.", "design": "She designed a simpler user interface.", "examine": "We examined the available evidence carefully.", "improve": "The new layout improved access to the controls.", "measure": "They measured the gap between the components.", "monitor": "We monitored the trend over several days.", "repair": "The maintenance team repaired the damaged fixture.", "resolve": "The discussion resolved the document discrepancy.", "review": "She reviewed the supplier's test report.", "schedule": "We scheduled a follow-up for next week.", "train": "The team trained new staff on the reporting process.", "adjust": "We adjusted the presentation for a wider audience.", "calculate": "She calculated the difference between the two readings.", "complete": "They completed the checklist before the review.", "demonstrate": "He demonstrated the prototype to the visitors.", "detect": "The test detected a difference between the samples.", "document": "We documented the reason for the change.", "evaluate": "The team evaluated three possible explanations.", "inspect": "They inspected the packaging on arrival.", "install": "The team installed the approved update.", "investigate": "We investigated the unexplained variation.", "record": "She recorded the time of each observation.", "report": "They reported the discrepancy to the lead.", "test": "We tested the revised interface with volunteers.", "update": "I updated the action list after the meeting.", "validate": "The review validated our initial estimate."};
+for(const w of edBank)speakBank.push({s:sentenceContexts[w.base],focus:w.past,type:w.type});
+const advanced=[['We inspected the joints, checked the drawings, and approved the repair.','inspected / checked / approved','id'],['The team tested the sensor that failed and documented the revised procedure.','tested / failed / documented','id'],['Although demand increased, we reduced waste and improved delivery.','increased / reduced / improved','t'],['She reviewed the readings, adjusted the settings, and monitored the result.','reviewed / adjusted / monitored','d'],['We launched the update after the client accepted the changes.','launched / accepted','t'],['They measured the clearance and reported that the revised part fitted.','measured / reported / fitted','d']].map(x=>({s:x[0],focus:x[1],type:x[2],advanced:true}));
+speakBank.push(...advanced);
+function save(){try{localStorage.setItem('lce_ed_lab',JSON.stringify(state))}catch{$('#storageStatus').textContent='Browser storage is unavailable. Progress lasts for this visit only.'}summary();renderMastery()}
+const levels={A2:'Single words • build ending awareness.',B1:'Real-life sentences • focus on the highlighted verb.',B2:'Longer sentences • keep the ending clear in connected speech.',C1:'Natural speech • aim for an answer within 8 seconds; accuracy comes first.'};
+state.level=Object.hasOwn(levels,state.level)?state.level:'A2';
+if(!state.mastery||typeof state.mastery!=='object')state.mastery={};
+for(const l of Object.keys(levels)){if(!state.mastery[l]||typeof state.mastery[l]!=='object')state.mastery[l]={};for(const t of ['t','d','id']){const v=state.mastery[l][t];state.mastery[l][t]={recent:Array.isArray(v?.recent)?v.recent.filter(x=>typeof x==='boolean').slice(-20):[],spoken:Array.isArray(v?.spoken)?v.spoken.filter(x=>typeof x==='boolean').slice(-20):[]}}}
+$('#level').value=state.level;
+function track(type,ok,spoken=false){const v=state.mastery[state.level][type][spoken?'spoken':'recent'];v.push(ok);if(v.length>20)v.shift()}
+function weight(type){const m=state.mastery[state.level][type],r=m.recent;return 1+(r.length?1-r.filter(Boolean).length/r.length:0.5)*4+(m.spoken.length&&!m.spoken.at(-1)?2:0)}
+function adaptive(bank,key){if(!Array.isArray(state[key]))state[key]=[];let available=bank.map((_,i)=>i).filter(i=>!state[key].includes(i));if(!available.length){state[key]=[];available=bank.map((_,i)=>i);if(available.length>1)available=available.filter(i=>i!==state[key+'_last'])}let n=Math.random()*available.reduce((sum,i)=>sum+weight(bank[i].type),0);const i=available.find(i=>(n-=weight(bank[i].type))<0)??available.at(-1);state[key].push(i);state[key+'_last']=i;save();return bank[i]}
+function renderMastery(){$('#levelHelp').textContent=levels[state.level];$('#mastery').innerHTML=['t','d','id'].map(t=>{const m=state.mastery[state.level][t],r=m.recent;return `<div><strong>${label(t)}</strong><br>${r.length?Math.round(r.filter(Boolean).length/r.length*100)+'% identification':'Not assessed'}<br><small>${r.length}/20 recent answers • ${m.spoken.length} speaking self-checks</small></div>`}).join('');const weak=['t','d','id'].sort((a,b)=>weight(b)-weight(a))[0];$('#adaptiveHint').textContent=`Adaptive focus: ${label(weak)}. We favor weaker endings while keeping every question fresh until the level’s pool is exhausted.`}
+function sentenceBank(){return edBank.map(w=>({...w,focus:w.past,s:state.level==='A2'?w.past:state.level==='B1'?(speakBank.find(q=>q.focus===w.past&&!q.advanced)?.s||sentenceContexts[w.base]):state.level==='B2'?sentenceContexts[w.base]:`Yesterday, ${sentenceContexts[w.base][0].toLowerCase()+sentenceContexts[w.base].slice(1)} Then we discussed the next step.`}))}
+function tip(type){return type==='id'?'Add one syllable /ɪd/ after /t/ or /d/. Keep the main word stress unchanged.':type==='t'?'Use a short, voiceless /t/. Join it to the preceding consonant without adding a vowel.':'Keep voicing through /d/. Do not add a syllable; link smoothly to the next word.'}
+function pick(bank,key){if(!Array.isArray(state[key]))state[key]=[];if(state[key].length>=bank.length)state[key]=[];let a=bank.map((_,i)=>i).filter(i=>!state[key].includes(i));if(a.length>1&&!state[key].length)a=a.filter(i=>i!==state[key+'_last']);const i=a[Math.floor(Math.random()*a.length)];state[key].push(i);state[key+'_last']=i;save();return bank[i]}
+function say(t,r=.9){recording?.end();speakModel(t,r<.8,text=>$('#audioStatus').textContent=text)}
+function label(x){return x==='t'?'/t/':x==='d'?'/d/':'/ɪd/'}
+function clear(sel){$$(sel).forEach(b=>b.classList.remove('correct','wrong'))}
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));$$('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.tab).classList.add('active')});
+try{document.documentElement.dataset.theme=localStorage.getItem('lce_theme')||'light'}catch{};function themeText(){$('#theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️ Light':'🌙 Dark'}themeText();
+$('#theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('lce_theme',document.documentElement.dataset.theme)}catch{};themeText()};
+$('#reset').onclick=()=>{if(confirm('Reset all lesson scores and question history?')){try{localStorage.removeItem('lce_ed_lab')}catch{}location.reload()}};
+
+let vq;function newVoice(){vq=pick(voiceBank,'seenVoice');$('#voiceWord').textContent=vq.w;$('#voiceHint').textContent='Final sound: ?';$('#voiceFeedback').textContent='Choose an answer.';$('#voiceFeedback').className='feedback';$('#voiceNext').classList.add('hidden');clear('[data-voice]');$('#voiceScore').textContent=`Score ${state.voiceScore} • ${state.voiceDone} attempts`}
+$$('[data-voice]').forEach(b=>b.onclick=()=>{if(!$('#voiceNext').classList.contains('hidden'))return;const ok=b.dataset.voice===vq.k;b.classList.add(ok?'correct':'wrong');if(!ok)$(`[data-voice="${vq.k}"]`).classList.add('correct');state.voiceDone++;if(ok)state.voiceScore++;$('#voiceHint').textContent='Final sound: '+vq.f;$('#voiceFeedback').textContent=(ok?'Correct! ✅ ':'Not quite. ')+(vq.k==='special'?`Final ${vq.f} uses the special /ɪd/ rule.`:`${vq.f} is ${vq.k}.`);$('#voiceFeedback').className='feedback '+(ok?'good':'bad');$('#voiceNext').classList.remove('hidden');save();$('#voiceScore').textContent=`Score ${state.voiceScore} • ${state.voiceDone} attempts`});
+$('#voiceNext').onclick=newVoice;$('#voiceListen').onclick=()=>say(vq.w,.9);$('#voiceSlow').onclick=()=>say(vq.w,.62);
+
+let eq;function newEd(){eq=adaptive(sentenceBank(),'adaptiveEd_'+state.level);$('#edWord').textContent=$('#listenOnly').checked?'Listen and choose':eq.s;$('#edBase').textContent=$('#listenOnly').checked?'Hidden':eq.base;$('#edFeedback').textContent='Choose the sound.';$('#edFeedback').className='feedback';$('#edNext').classList.add('hidden');clear('[data-ed]');$('#edScore').textContent=`Score ${state.edScore} • ${state.edDone} attempts`}
+$$('[data-ed]').forEach(b=>b.onclick=()=>{if(!$('#edNext').classList.contains('hidden'))return;$('#edWord').textContent=eq.s;$('#edBase').textContent=eq.base;const ok=b.dataset.ed===eq.type;b.classList.add(ok?'correct':'wrong');if(!ok)$(`[data-ed="${eq.type}"]`).classList.add('correct');track(eq.type,ok);state.edDone++;if(ok)state.edScore++;const why=eq.type==='id'?`The base ends in ${eq.final}, so -ed adds a syllable: /ɪd/.`:`The base ends in ${eq.final}, so -ed is ${label(eq.type)}.`;$('#edFeedback').textContent=(ok?'Correct! ✅ ':'Not quite. ')+why;$('#edFeedback').className='feedback '+(ok?'good':'bad');$('#edNext').classList.remove('hidden');save();$('#edScore').textContent=`Score ${state.edScore} • ${state.edDone} attempts`});
+$('#edNext').onclick=newEd;$('#edListen').onclick=()=>say(eq.s,.88);$('#edSlow').onclick=()=>say(eq.s,.6);
+
+let sq;function newSpeak(){recording.erase();$('#clear').disabled=false;$('#retrySound').disabled=false;sq=adaptive(sentenceBank(),'adaptiveSpeak_'+state.level);$('#speakSentence').textContent=sq.s;$('#speakFocus').textContent=`Target: ${sq.focus} → ${label(sq.type)}`;$('#compareTip').textContent=tip(sq.type)+' Stress the important words and keep smaller words light.';$('#speakFeedback').textContent='1. Listen to Buddy. 2. Speak and record. 3. Replay both and compare the target ending. Choose your self-assessment below.';$('#speakFeedback').className='feedback'}
+$('#speakListen').onclick=()=>say(sq.s,.9);$('#speakSlow').onclick=()=>say(sq.s,.62);$('#speakNext').onclick=newSpeak;
+function selfReview(ok){if($('#clear').disabled)return;$('#clear').disabled=$('#retrySound').disabled=true;track(sq.type,ok,true);state.speakDone++;save();$('#speakFeedback').textContent=(ok?'Self-check saved. ':'More practice requested. ')+tip(sq.type)+' This is your self-assessment, not an automatic audio score.'}
+$('#clear').onclick=()=>selfReview(true);$('#retrySound').onclick=()=>selfReview(false);
+const recording=recorder({record:$('#record'),stop:$('#stop'),playback:$('#playback'),status:$('#recordStatus'),remove:$('#deleteRecording')});
+$('#level').onchange=()=>{stopModel();state.level=$('#level').value;save();newEd();newSpeak();newFinal()};
+
+let fq,questionStarted=0;
+if(!state.sprints||typeof state.sprints!=='object')state.sprints={};
+function sprint(){let run=state.sprints[state.level];const bank=sentenceBank(),size=state.level==='A2'?20:10;if(!run||!Array.isArray(run.ids)||run.ids.length!==size||new Set(run.ids).size!==size||run.ids.some(i=>!Number.isInteger(i)||!bank[i])||!Number.isInteger(run.done)||run.done<0||run.done>size||!Number.isInteger(run.score)||run.score<0||run.score>run.done){const ids=[];for(let n=0;n<size;n++){const type=['t','d','id'][n%3],pool=bank.map((w,i)=>({w,i})).filter(x=>x.w.type===type&&!ids.includes(x.i));ids.push(pool[Math.floor(Math.random()*pool.length)].i)}for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}run=state.sprints[state.level]={ids,done:0,score:0}}return run}
+function newFinal(){const run=sprint();$('#finalResult').textContent='';$('#finalNext').classList.add('hidden');clear('[data-final]');$$('[data-final]').forEach(b=>b.disabled=run.done>=run.ids.length);updateFinal();if(run.done>=run.ids.length){showFinal();return}fq=sentenceBank()[run.ids[run.done]];$('#finalWord').textContent=fq.s;$('#finalFeedback').textContent=`Focus on “${fq.past}”. Choose its ending.`;$('#finalFeedback').className='feedback';$('#sprintHelp').textContent=`${run.ids.length} randomized ${state.level==='A2'?'words':'sentences'} • all three endings • 90% earns identification mastery at this level.`;questionStarted=Date.now();save()}
+function updateFinal(){const r=sprint();$('#finalScore').textContent=`Score ${r.score} • ${r.done}/${r.ids.length}`;$('#progress').style.width=`${100*r.done/r.ids.length}%`}
+$$('[data-final]').forEach(b=>b.onclick=()=>{const r=sprint();if(r.done>=r.ids.length||!fq||!$('#finalNext').classList.contains('hidden'))return;const ok=b.dataset.final===fq.type;track(fq.type,ok);r.done++;if(ok)r.score++;state.finalDone=r.done;state.finalScore=r.score;b.classList.add(ok?'correct':'wrong');$('#finalFeedback').textContent=(ok?'Correct! ':'Keep practicing. ')+`${fq.past} → ${label(fq.type)}. `+tip(fq.type)+(state.level==='C1'?` Answer time: ${((Date.now()-questionStarted)/1000).toFixed(1)}s; aim for 8s.`:'');$('#finalNext').textContent=r.done===r.ids.length?'See result':'Next →';$('#finalNext').classList.remove('hidden');save();updateFinal()});
+$('#finalNext').onclick=newFinal;
+$('#finalListen').onclick=()=>{if(fq)say(fq.s)};
+function showFinal(){fq=null;$('#finalWord').textContent='Challenge complete';$('#finalFeedback').textContent='Restart for a newly randomized challenge.';const r=sprint(),pct=Math.round(100*r.score/r.ids.length);$('#finalResult').innerHTML=`<div class="notice"><h3>${pct>=90?'🏆 '+state.level+' Ending Identification Mastered':'Keep building your ending awareness'}</h3><p>${r.score}/${r.ids.length} (${pct}%). This challenge measures identification; use Listen → Speak → Compare to practice pronunciation.</p></div>`}
+window.restartFinal=()=>{delete state.sprints[state.level];newFinal()};$('#restartSprint').onclick=window.restartFinal;
+function summary(){$('#summary').innerHTML=`<div><strong>Voicing</strong><br>${state.voiceScore}/${state.voiceDone}</div><div><strong>-ED</strong><br>${state.edScore}/${state.edDone}</div><div><strong>Speaking</strong><br>${state.speakDone} self-checks</div><div><strong>Sprint</strong><br>${state.finalScore}/${state.finalDone}</div>`}
+$('#stopModel').onclick=stopModel;$('#listenOnly').onchange=newEd;
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{stopModel();recording.end()}));
+newVoice();newEd();newSpeak();newFinal();summary();
+</script>
+<script src="vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+<script src="activity-back.js"></script>
+<script src="/app-device-tracker.js" defer></script>
+</body>
+</html>

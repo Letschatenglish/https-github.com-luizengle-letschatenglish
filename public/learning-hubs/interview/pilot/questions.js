@@ -1,0 +1,90 @@
+// User-supplied bank from Gemini Endpoint Check, 2026-09-14.
+// IDs preserve all 42 general + 28 behavioral entries. Similar prompts remain distinct.
+const general = [
+['Aviation background','Tell me about yourself.'],
+['Aviation background','Tell me about your background.'],
+['Motivation/company fit','Why did you choose our company?'],
+['Motivation/company fit','Why do you want to work with us?'],
+['Motivation/company fit','Why do you want to become part of this airline?'],
+['Motivation/company fit','Why is this job a good fit for you?'],
+['Adaptability/relocation','What challenges will you face coming to Dubai?'],
+['Motivation/company fit','Tell me about our airline and what has attracted you to us.'],
+['Motivation/company fit','What can you tell us about our airline?'],
+['Strengths/weaknesses','What are your strengths?'],
+['Motivation/company fit','Why should we hire you?'],
+['Strengths/weaknesses','What are your weaknesses?'],
+['Strengths/weaknesses','What is a negative quality you are working to improve?'],
+['Strengths/weaknesses','What are your greatest strength and weakness?'],
+['Aviation background','Explain why your background and experience would be a good fit for this job.'],
+['Teamwork/CRM','What can you bring to the flight deck team?'],
+['Motivation/company fit','What will you bring to Flydubai?'],
+['Aviation background','What has been your best work achievement so far in your career? What made it important?',true],
+['Problem solving','Describe a difficult task you faced and how you addressed it.',true],
+['Aviation background','When did you choose to become a pilot?'],
+['Motivation/company fit','Briefly describe why you chose aviation as a profession.'],
+['Teamwork/CRM','In your opinion, what qualities should a pilot have?'],
+['Customer service','Tell me about a time when you experienced good service. How did you feel?',true],
+['Leadership','What qualities are needed to be a strong leader?'],
+['Decision making','Explain the decision-making process you use when making important decisions.'],
+['Communication','As a pilot, why is it important to have strong communication skills?'],
+['Career goals','What are your interests outside work?'],
+['Strengths/weaknesses','What do people say about you?'],
+['Teamwork/CRM','As a pilot, you need strong teamwork skills. What are the qualities of an effective team player?'],
+['Decision making','Give an example of a difficult decision you made despite pressure from other people.',true],
+['Problem solving','Describe a situation where you overcame a problem.',true],
+['Leadership','Give an example of a time when you took control of a situation. How did you feel? What was the outcome?',true],
+['Leadership','Give examples of when you demonstrated leadership qualities.',true],
+['Leadership','Give us four qualities you would expect of a leader.'],
+['Conflict','How do you deal with conflicts?'],
+['Stress/pressure','What makes you angry?'],
+['Motivation/company fit','What do you like about flying?'],
+['Career goals','What will you do if you are not successful in this application?'],
+['Adaptability/relocation','How do you think you will cope with a foreign environment for an extended period?'],
+['Leadership','What is your leadership style?'],
+['SOP/compliance','Give an example of when you had to go outside SOPs. What did you do, and why? Do you think it was the right choice?',true],
+['Captain/subordinate conflict','Have you ever flown with a captain who was not following SOPs? What did you do, and why?',true]
+];
+const behavioral = [
+['Failures/mistakes','Tell me about a time when you failed at something.'],
+['Decision making','Tell me about a time when you took a stand and stuck to it when others tried to influence you in another direction.'],
+['Captain/subordinate conflict','Tell me about a time when you had problems with a superior.'],
+['Captain/subordinate conflict','Tell me about a time when you had problems with a subordinate.'],
+['Risk/protocol','Tell me about a time when you had to break a rule.'],
+['Captain/subordinate conflict','Tell me about a time when you had an argument with the captain.'],
+['Conflict','Tell me about a time when you disagreed with someone.'],
+['Teamwork/CRM','Tell me about a time when you contributed to a team working effectively.'],
+['Risk/protocol','Tell me about a time when you had to take a risk at work.'],
+['Stress/pressure','Tell me about a stressful situation. How did you deal with it?'],
+['Stress/pressure','Tell me about a time when you had to deal with extreme stress.'],
+['Difficult flights','Tell me about the most difficult situation you faced in flight.'],
+['Difficult flights','Tell me about a challenging flight.'],
+['Problem solving','Tell me about a situation where you had to solve a complex team problem.'],
+['SOP/compliance','Tell me about a time when you followed strict rules and procedures to fulfill a complex task.'],
+['Customer service','Tell me about a time when you demonstrated strong customer service skills.'],
+['Communication','Tell me about a time when you had to explain a difficult concept.'],
+['Communication','Tell me about a time when you had to convince people to follow your idea.'],
+['Teamwork/CRM','Tell me about a time when it was difficult for your team to achieve a goal.'],
+['Risk/protocol','Tell me about a time when you had to break protocol.'],
+['Failures/mistakes','Tell me about a time when you were responsible for something that went wrong.'],
+['Adaptability/relocation','Tell me about a time when you had to perform a task outside your area of responsibility.'],
+['Decision making','Tell me about a time when you had to complete a task without all the information.'],
+['Problem solving','Tell me about a time when you identified a problem before others did.'],
+['Leadership','Tell me about a time when you successfully led a team.'],
+['Leadership','Tell me about a time when you contributed to the growth of others.'],
+['Teamwork/CRM','Tell me about a time when you had to work with an unprepared partner.'],
+['Stress/pressure','Tell me about a time when you had to work in a very stressful environment.']
+];
+export const questions=[...general.map(([category,prompt,behavioral],i)=>({id:`1.${i+1}`,category,prompt,type:behavioral?'behavioral':'direct'})),...behavioral.map(([category,prompt],i)=>({id:`2.${i+1}`,category,prompt,type:'behavioral'}))].map(q=>({...q,sourceIds:[q.id],safety:['SOP/compliance','Risk/protocol','Captain/subordinate conflict','Difficult flights','Decision making','Teamwork/CRM'].includes(q.category)}));
+export function wording(q,company='Generic airline'){if(company==='Flydubai')return q.prompt;return q.prompt.replace('coming to Dubai','relocating to our international base').replace('Flydubai','our airline');}
+export const presets={
+ 'First Officer':['Aviation background','Teamwork/CRM','Communication','Captain/subordinate conflict','SOP/compliance'],
+ 'Captain/Upgrade':['Leadership','Decision making','Captain/subordinate conflict','Risk/protocol','Difficult flights'],
+ 'International Airline':['Motivation/company fit','Adaptability/relocation','Communication','Customer service','Teamwork/CRM'],
+ 'Flydubai/Dubai relocation':['Motivation/company fit','Adaptability/relocation','Aviation background','Teamwork/CRM'],
+ 'CRM/behavioral':['Teamwork/CRM','Conflict','Communication','SOP/compliance','Failures/mistakes'],
+ 'Mixed Panel':[]
+};
+export const levels={standard:{thinking:45,probes:1},challenging:{thinking:25,probes:2},'high-pressure':{thinking:10,probes:3}};
+export function selectQuestions(preset,seen=[],count=6,random=Math.random){const themes=presets[preset];if(!themes)throw Error('Invalid preset');const pool=questions.filter(q=>!themes.length||themes.includes(q.category));return pool.map(q=>({q,r:random()})).sort((a,b)=>Number(seen.includes(a.q.id))-Number(seen.includes(b.q.id))||a.r-b.r).slice(0,count).map(x=>x.q.id);}
+export const criteria={relevance:'Relevance',structure:'Answer structure',star:'STAR completeness',evidence:'Specific evidence/examples',safety:'Aviation judgment / safety mindset',clarity:'Communication clarity',language:'Grammar / vocabulary',delivery:'Delivery / fluency'};
+export function summarize(turns){const graded=turns.filter(t=>t.feedback);const dimensions=Object.keys(criteria).map(id=>{const scores=graded.flatMap(t=>t.feedback.criteria.filter(c=>c.id===id&&c.score!==null).map(c=>c.score));return {id,score:scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null};});return {dimensions,weak:graded.slice().sort((a,b)=>a.feedback.score-b.feedback.score).slice(0,3),count:graded.length};}

@@ -75,6 +75,7 @@
     window.LCEVoice.mount("medicalVoiceSelector");document.querySelectorAll(".session-btn").forEach(b=>b.addEventListener("click",()=>startSession(Number(b.dataset.count))));$("studyBtn").addEventListener("click",openStudy);$("studyLink").addEventListener("click",openStudy);$("resultStudyBtn").addEventListener("click",openStudy);$("closeStudy").addEventListener("click",()=>$("studyDialog").close());$("search").addEventListener("input",e=>renderTable(e.target.value));$("nextBtn").addEventListener("click",next);$("restartBtn").addEventListener("click",reset);$("againBtn").addEventListener("click",reset);$("speakBtn").addEventListener("click",speak);$("studyDialog").addEventListener("click",e=>{if(e.target===$("studyDialog"))$("studyDialog").close()});document.addEventListener("keydown",e=>{if(!$("quizScreen").classList.contains("hidden")&&!answered&&["1","2","3","4"].includes(e.key)){const b=$("choices").querySelectorAll("button")[Number(e.key)-1];if(b)answer(b.dataset.meaning,b)}else if(answered&&e.key==="Enter")next()});renderTable();
   </script>
   <script src="activity-back.js"></script>
-<script src="vocabulary-highlighter.js?v=20260826-4"></script>
+<script src="vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+  <script src="/app-device-tracker.js"></script>
 </body>
 </html>

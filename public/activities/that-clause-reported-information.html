@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>That-Clause as a Noun Clause | Let’s Chat English</title>
+
+  <script src="/activities/vocabulary-highlighter.js" defer></script>
+  <script src="/activities/mistake-store.js" defer></script>
+  <script src="/app-device-tracker.js" defer></script>
+  <script src="/activities/voice-selector.js"></script>
+
+  <style>
+    :root{
+      --navy:#08285f;
+      --blue:#0d4f9c;
+      --light:#f5f8fc;
+      --line:#d9e3ef;
+      --green:#157347;
+      --red:#b42318;
+      --yellow:#fff5cc;
+      --text:#1f2937;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:var(--light);
+      color:var(--text);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      padding:18px 28px;
+      background:white;
+      border-bottom:1px solid var(--line);
+    }
+
+    header img{
+      width:118px;
+      height:auto;
+    }
+
+    nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+    }
+
+    nav a{
+      color:var(--navy);
+      font-weight:800;
+      text-decoration:none;
+    }
+
+    main{
+      width:min(1100px,92%);
+      margin:32px auto 80px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,var(--navy),var(--blue));
+      color:white;
+      padding:34px;
+      border-radius:22px;
+      box-shadow:0 18px 40px rgba(8,40,95,.16);
+    }
+
+    .hero h1{
+      margin:0 0 10px;
+      font-size:clamp(32px,5vw,54px);
+    }
+
+    .hero p{
+      font-size:18px;
+      line-height:1.6;
+      max-width:850px;
+      margin-bottom:0;
+    }
+
+    .card{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:24px;
+      margin-top:24px;
+      box-shadow:0 10px 28px rgba(8,40,95,.07);
+    }
+
+    .card h2{
+      color:var(--navy);
+      margin-top:0;
+    }
+
+    .rule{
+      background:#edf5ff;
+      border-left:5px solid var(--blue);
+      padding:18px;
+      border-radius:10px;
+      margin:16px 0;
+      font-size:18px;
+    }
+
+    .example{
+      background:#f9fbfd;
+      border:1px solid var(--line);
+      padding:14px;
+      border-radius:10px;
+      margin:10px 0;
+    }
+
+    .that{
+      font-weight:900;
+      color:var(--blue);
+    }
+
+    .progress-wrap{
+      display:grid;
+      gap:8px;
+      margin-top:18px;
+    }
+
+    .progress{
+      height:12px;
+      background:#dfe7f0;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .progress span{
+      display:block;
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#0d4f9c,#2d9d78);
+      transition:.3s;
+    }
+
+    .score{
+      font-weight:800;
+      color:var(--navy);
+    }
+
+    .question{
+      border-top:1px solid var(--line);
+      padding-top:20px;
+      margin-top:20px;
+    }
+
+    .question:first-child{
+      border-top:0;
+      padding-top:0;
+    }
+
+    .question h3{
+      margin-bottom:12px;
+      color:var(--navy);
+    }
+
+    .options{
+      display:grid;
+      gap:10px;
+    }
+
+    button.option,
+    .action{
+      border:1px solid #c8d5e5;
+      background:white;
+      color:var(--text);
+      padding:13px 15px;
+      border-radius:10px;
+      font:inherit;
+      cursor:pointer;
+      text-align:left;
+    }
+
+    button.option:hover{
+      background:#f1f6fc;
+    }
+
+    .action{
+      background:var(--navy);
+      color:white;
+      border-color:var(--navy);
+      font-weight:800;
+      text-align:center;
+    }
+
+    .correct{
+      background:#eaf8ef !important;
+      border-color:#79c796 !important;
+    }
+
+    .wrong{
+      background:#fff0ef !important;
+      border-color:#e2a3a0 !important;
+    }
+
+    .feedback{
+      margin-top:12px;
+      font-weight:800;
+      min-height:24px;
+    }
+
+    .feedback.good{color:var(--green)}
+    .feedback.bad{color:var(--red)}
+
+    select,input{
+      width:100%;
+      padding:12px 14px;
+      border:1px solid #c8d5e5;
+      border-radius:10px;
+      font:inherit;
+      margin-top:8px;
+    }
+
+    .builder{
+      display:grid;
+      gap:12px;
+    }
+
+    .builder-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .hint{
+      font-size:14px;
+      color:#667085;
+      margin-top:8px;
+    }
+
+    .summary-box{
+      background:var(--yellow);
+      padding:18px;
+      border-radius:12px;
+      margin-top:14px;
+    }
+
+    .final{
+      display:none;
+      text-align:center;
+    }
+
+    .final strong{
+      font-size:42px;
+      color:var(--navy);
+    }
+
+    @media(max-width:700px){
+      header{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .builder-row{
+        grid-template-columns:1fr;
+      }
+
+      .hero,
+      .card{
+        padding:20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="/">
+    <img src="/lets-chat-english-logo.jpg" alt="Let’s Chat English">
+  </a>
+
+  <nav>
+    <a href="/exercises">Practice</a>
+    <a href="/learning-hubs/">Learning Hubs</a>
+    <a href="/academy/">Academy</a>
+    <a href="/my-progress">My Progress</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>That-Clause as a Noun Clause</h1>
+    <p>
+      Practice using <strong>that-clauses</strong> to report information,
+      facts, explanations, beliefs, discoveries, and statements.
+    </p>
+
+    <div class="progress-wrap">
+      <div class="score" id="scoreText">Score: 0 / 0</div>
+      <div class="progress"><span id="progressBar"></span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. The main idea</h2>
+
+    <div class="rule">
+      <strong>Subject + reporting verb + that + complete clause</strong>
+    </div>
+
+    <div class="example">
+      The inspector confirmed
+      <span class="that">that all materials were properly labeled.</span>
+    </div>
+
+    <p>
+      The whole part beginning with <strong>that</strong> works like a noun.
+      It tells us <strong>what was confirmed</strong>.
+    </p>
+
+    <div class="example">
+      She reported <strong>the problem.</strong>
+    </div>
+
+    <div class="example">
+      She reported
+      <span class="that">that the equipment was defective.</span>
+    </div>
+
+    <div class="summary-box">
+      Common reporting verbs:
+      <strong>say, explain, report, confirm, mention, believe, think,
+      know, admit, claim, announce, discover</strong>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Identify the that-clause</h2>
+
+    <div class="question" data-answer="b">
+      <h3>1. The manager confirmed that the shipment had arrived.</h3>
+      <div class="options">
+        <button class="option" data-choice="a">The manager confirmed</button>
+        <button class="option" data-choice="b">that the shipment had arrived</button>
+        <button class="option" data-choice="c">the shipment</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="c">
+      <h3>2. Quality Control reported that the material did not meet the specification.</h3>
+      <div class="options">
+        <button class="option" data-choice="a">Quality Control</button>
+        <button class="option" data-choice="b">reported</button>
+        <button class="option" data-choice="c">that the material did not meet the specification</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <h3>3. The employee explained that the label had been removed.</h3>
+      <div class="options">
+        <button class="option" data-choice="a">that the label had been removed</button>
+        <button class="option" data-choice="b">The employee</button>
+        <button class="option" data-choice="c">explained</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Choose the best reporting verb</h2>
+
+    <div class="question select-question" data-answer="confirmed">
+      <h3>4. The auditor ______ that all records were complete.</h3>
+      <select>
+        <option value="">Choose...</option>
+        <option value="confirmed">confirmed</option>
+        <option value="ate">ate</option>
+        <option value="carried">carried</option>
+      </select>
+      <button class="action check-select">Check</button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question select-question" data-answer="explained">
+      <h3>5. The warehouse employee ______ that the boxes were reused.</h3>
+      <select>
+        <option value="">Choose...</option>
+        <option value="explained">explained</option>
+        <option value="drove">drove</option>
+        <option value="washed">washed</option>
+      </select>
+      <button class="action check-select">Check</button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question select-question" data-answer="reported">
+      <h3>6. The inspector ______ that one pallet was damaged.</h3>
+      <select>
+        <option value="">Choose...</option>
+        <option value="reported">reported</option>
+        <option value="opened">opened</option>
+        <option value="stored">stored</option>
+      </select>
+      <button class="action check-select">Check</button>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Direct information → reported information</h2>
+
+    <div class="question transform" data-answer="that the material was ready">
+      <h3>7. Direct: “The material is ready.”</h3>
+      <p>She said...</p>
+      <input type="text" placeholder="Complete the sentence">
+      <button class="action check-input">Check</button>
+      <div class="hint">Start with: that...</div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question transform" data-answer="that the shipment was delayed">
+      <h3>8. Direct: “The shipment is delayed.”</h3>
+      <p>The manager reported...</p>
+      <input type="text" placeholder="Complete the sentence">
+      <button class="action check-input">Check</button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question transform" data-answer="that they had completed the inspection">
+      <h3>9. Direct: “We have completed the inspection.”</h3>
+      <p>They confirmed...</p>
+      <input type="text" placeholder="Complete the sentence">
+      <button class="action check-input">Check</button>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>5. Build your own reported-information sentence</h2>
+
+    <div class="builder">
+      <div class="builder-row">
+        <label>
+          Reporting subject
+          <select id="buildSubject">
+            <option>The inspector</option>
+            <option>The manager</option>
+            <option>The employee</option>
+            <option>Quality Control</option>
+            <option>The auditor</option>
+          </select>
+        </label>
+
+        <label>
+          Reporting verb
+          <select id="buildVerb">
+            <option>confirmed</option>
+            <option>reported</option>
+            <option>explained</option>
+            <option>mentioned</option>
+            <option>discovered</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Information
+        <select id="buildInfo">
+          <option>all materials were properly labeled</option>
+          <option>the shipment had been delayed</option>
+          <option>one pallet was damaged</option>
+          <option>the inspection had been completed</option>
+          <option>the records were incomplete</option>
+        </select>
+      </label>
+
+      <button class="action" id="buildSentence">Build sentence</button>
+
+      <div class="rule" id="builtOutput">
+        Your sentence will appear here.
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>6. Final challenge</h2>
+
+    <div class="question" data-answer="b">
+      <h3>
+        10. Which sentence correctly uses a that-clause to report information?
+      </h3>
+
+      <div class="options">
+        <button class="option" data-choice="a">
+          The auditor confirmed the records.
+        </button>
+
+        <button class="option" data-choice="b">
+          The auditor confirmed that the records were complete.
+        </button>
+
+        <button class="option" data-choice="c">
+          The auditor that the records confirmed complete.
+        </button>
+      </div>
+
+      <div class="feedback"></div>
+    </div>
+
+    <div class="final" id="finalResult">
+      <h2>Activity complete 🎉</h2>
+      <strong id="finalScore"></strong>
+      <p id="finalMessage"></p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  let score = 0;
+  let answered = 0;
+  const total = 10;
+
+  const scoreText = document.getElementById("scoreText");
+  const progressBar = document.getElementById("progressBar");
+
+  const identifyBank = [
+    {
+      id:"id1",
+      sentence:"The supervisor confirmed that the equipment was safe to use.",
+      choices:["The supervisor confirmed","that the equipment was safe to use","the equipment"],
+      answer:"b"
+    },
+    {
+      id:"id2",
+      sentence:"The technician explained that the machine needed maintenance.",
+      choices:["The technician","explained","that the machine needed maintenance"],
+      answer:"c"
+    },
+    {
+      id:"id3",
+      sentence:"The auditor reported that several documents were missing.",
+      choices:["that several documents were missing","The auditor","reported"],
+      answer:"a"
+    },
+    {
+      id:"id4",
+      sentence:"The manager announced that the warehouse would close early.",
+      choices:["The manager announced","that the warehouse would close early","the warehouse"],
+      answer:"b"
+    },
+    {
+      id:"id5",
+      sentence:"Quality Control discovered that one batch was contaminated.",
+      choices:["Quality Control","discovered","that one batch was contaminated"],
+      answer:"c"
+    },
+    {
+      id:"id6",
+      sentence:"The employee admitted that the label had been printed incorrectly.",
+      choices:["that the label had been printed incorrectly","The employee","admitted"],
+      answer:"a"
+    },
+    {
+      id:"id7",
+      sentence:"The inspector mentioned that the pallets were stored incorrectly.",
+      choices:["The inspector mentioned","that the pallets were stored incorrectly","the pallets"],
+      answer:"b"
+    },
+    {
+      id:"id8",
+      sentence:"The supplier confirmed that the replacement parts were available.",
+      choices:["The supplier","confirmed","that the replacement parts were available"],
+      answer:"c"
+    },
+    {
+      id:"id9",
+      sentence:"The team reported that the inspection had finished successfully.",
+      choices:["that the inspection had finished successfully","The team","reported"],
+      answer:"a"
+    },
+    {
+      id:"id10",
+      sentence:"The engineer explained that the system required an update.",
+      choices:["The engineer explained","that the system required an update","the system"],
+      answer:"b"
+    },
+    {
+      id:"id11",
+      sentence:"The director stated that the new procedure would begin Monday.",
+      choices:["The director","stated","that the new procedure would begin Monday"],
+      answer:"c"
+    },
+    {
+      id:"id12",
+      sentence:"The operator noticed that the temperature was above the limit.",
+      choices:["that the temperature was above the limit","The operator","noticed"],
+      answer:"a"
+    }
+  ];
+
+  const verbBank = [
+    {id:"v1",sentence:"The auditor ______ that all records were complete.",answer:"confirmed",wrong:["carried","painted"]},
+    {id:"v2",sentence:"The employee ______ that the boxes had been reused.",answer:"explained",wrong:["drove","washed"]},
+    {id:"v3",sentence:"The inspector ______ that one pallet was damaged.",answer:"reported",wrong:["opened","stored"]},
+    {id:"v4",sentence:"The supervisor ______ that the machine had stopped unexpectedly.",answer:"reported",wrong:["packed","borrowed"]},
+    {id:"v5",sentence:"The technician ______ that the repair would take two hours.",answer:"explained",wrong:["loaded","counted"]},
+    {id:"v6",sentence:"The manager ______ that the shipment had arrived safely.",answer:"confirmed",wrong:["lifted","cleaned"]},
+    {id:"v7",sentence:"The company ______ that a new policy would start next month.",answer:"announced",wrong:["carried","measured"]},
+    {id:"v8",sentence:"The worker ______ that he had forgotten to sign the form.",answer:"admitted",wrong:["delivered","stacked"]},
+    {id:"v9",sentence:"Quality Control ______ that the sample did not meet the standard.",answer:"discovered",wrong:["drove","wrapped"]},
+    {id:"v10",sentence:"The receptionist ______ that the meeting had been moved.",answer:"mentioned",wrong:["washed","printed"]},
+    {id:"v11",sentence:"The supplier ______ that the order would arrive Friday.",answer:"confirmed",wrong:["lifted","painted"]},
+    {id:"v12",sentence:"The supervisor ______ that the procedure had changed.",answer:"explained",wrong:["stored","carried"]}
+  ];
+
+  const transformBank = [
+    {id:"t1",direct:"The material is ready.",lead:"She said...",answer:"that the material was ready"},
+    {id:"t2",direct:"The shipment is delayed.",lead:"The manager reported...",answer:"that the shipment was delayed"},
+    {id:"t3",direct:"We have completed the inspection.",lead:"They confirmed...",answer:"that they had completed the inspection"},
+    {id:"t4",direct:"The machine is not working.",lead:"The technician explained...",answer:"that the machine was not working"},
+    {id:"t5",direct:"The documents are complete.",lead:"The auditor confirmed...",answer:"that the documents were complete"},
+    {id:"t6",direct:"The labels are incorrect.",lead:"Quality Control reported...",answer:"that the labels were incorrect"},
+    {id:"t7",direct:"We found a damaged pallet.",lead:"The employees said...",answer:"that they had found a damaged pallet"},
+    {id:"t8",direct:"The order has arrived.",lead:"The supplier confirmed...",answer:"that the order had arrived"},
+    {id:"t9",direct:"The warehouse will close early.",lead:"The manager announced...",answer:"that the warehouse would close early"},
+    {id:"t10",direct:"I forgot to sign the document.",lead:"The employee admitted...",answer:"that he had forgotten to sign the document"},
+    {id:"t11",direct:"The temperature is too high.",lead:"The operator reported...",answer:"that the temperature was too high"},
+    {id:"t12",direct:"The procedure has changed.",lead:"The supervisor explained...",answer:"that the procedure had changed"}
+  ];
+
+  const finalBank = [
+    {
+      id:"f1",
+      question:"Which sentence correctly uses a that-clause to report information?",
+      choices:[
+        "The auditor confirmed the records.",
+        "The auditor confirmed that the records were complete.",
+        "The auditor that the records confirmed complete."
+      ],
+      answer:"b"
+    },
+    {
+      id:"f2",
+      question:"Which sentence correctly reports what the manager explained?",
+      choices:[
+        "The manager explained that the delivery was delayed.",
+        "The manager that the delivery delayed.",
+        "The manager explained the delivery that delayed."
+      ],
+      answer:"a"
+    },
+    {
+      id:"f3",
+      question:"Which sentence contains a noun clause?",
+      choices:[
+        "The inspector checked the box.",
+        "The box was in the warehouse.",
+        "The inspector reported that the box was damaged."
+      ],
+      answer:"c"
+    },
+    {
+      id:"f4",
+      question:"Which sentence is grammatically correct?",
+      choices:[
+        "She confirmed that the order had arrived.",
+        "She confirmed that had arrived the order.",
+        "She that the order had arrived confirmed."
+      ],
+      answer:"a"
+    },
+    {
+      id:"f5",
+      question:"Which sentence best reports this information: “The test is complete”?",
+      choices:[
+        "He said the test complete.",
+        "He said that the test was complete.",
+        "He that said the test was complete."
+      ],
+      answer:"b"
+    },
+    {
+      id:"f6",
+      question:"Which sentence uses a reporting verb correctly?",
+      choices:[
+        "The technician explained that the system needed an update.",
+        "The technician carried that the system needed an update.",
+        "The technician opened that the system needed an update."
+      ],
+      answer:"a"
+    }
+  ];
+
+  function shuffle(items){
+    const copy=[...items];
+    for(let i=copy.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [copy[i],copy[j]]=[copy[j],copy[i]];
+    }
+    return copy;
+  }
+
+  function pickFresh(bank,count,key){
+    let used=[];
+    try{
+      used=JSON.parse(localStorage.getItem(key)||"[]");
+    }catch{}
+
+    let available=bank.filter(item=>!used.includes(item.id));
+
+    if(available.length<count){
+      used=[];
+      available=[...bank];
+    }
+
+    const picked=shuffle(available).slice(0,count);
+    const nextUsed=[...used,...picked.map(item=>item.id)].slice(-Math.max(count,bank.length-count));
+
+    try{
+      localStorage.setItem(key,JSON.stringify(nextUsed));
+    }catch{}
+
+    return picked;
+  }
+
+  function loadRandomQuestions(){
+    const questions=[...document.querySelectorAll(".question")];
+
+    const identifySlots=questions.slice(0,3);
+    const verbSlots=questions.slice(3,6);
+    const transformSlots=questions.slice(6,9);
+    const finalSlot=questions[9];
+
+    const identify=pickFresh(identifyBank,3,"lceThatClauseIdentify");
+    const verbs=pickFresh(verbBank,3,"lceThatClauseVerbs");
+    const transforms=pickFresh(transformBank,3,"lceThatClauseTransforms");
+    const finalQuestion=pickFresh(finalBank,1,"lceThatClauseFinal")[0];
+
+    identifySlots.forEach((q,index)=>{
+      const item=identify[index];
+      q.dataset.answer=item.answer;
+      q.querySelector("h3").textContent=`${index+1}. ${item.sentence}`;
+
+      const buttons=[...q.querySelectorAll(".option")];
+      buttons.forEach((button,i)=>{
+        button.dataset.choice=["a","b","c"][i];
+        button.textContent=item.choices[i];
+      });
+    });
+
+    verbSlots.forEach((q,index)=>{
+      const item=verbs[index];
+      q.dataset.answer=item.answer;
+      q.querySelector("h3").textContent=`${index+4}. ${item.sentence}`;
+
+      const select=q.querySelector("select");
+      const options=shuffle([item.answer,...item.wrong]);
+
+      select.innerHTML=
+        '<option value="">Choose...</option>'+
+        options.map(value=>`<option value="${value}">${value}</option>`).join("");
+    });
+
+    transformSlots.forEach((q,index)=>{
+      const item=transforms[index];
+      q.dataset.answer=item.answer;
+      q.querySelector("h3").textContent=`${index+7}. Direct: “${item.direct}”`;
+      q.querySelector("p").textContent=item.lead;
+      q.querySelector("input").value="";
+    });
+
+    finalSlot.dataset.answer=finalQuestion.answer;
+    finalSlot.querySelector("h3").textContent=`10. ${finalQuestion.question}`;
+
+    const finalButtons=[...finalSlot.querySelectorAll(".option")];
+    finalButtons.forEach((button,i)=>{
+      button.dataset.choice=["a","b","c"][i];
+      button.textContent=finalQuestion.choices[i];
+    });
+  }
+
+  loadRandomQuestions();
+
+  function normalize(text){
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[.,!?]/g,"")
+      .replace(/\s+/g," ")
+      .trim();
+  }
+
+  function update(){
+    scoreText.textContent = `Score: ${score} / ${answered}`;
+    progressBar.style.width = `${(answered / total) * 100}%`;
+
+    if(answered >= total){
+      const final = document.getElementById("finalResult");
+      final.style.display = "block";
+
+      const percent = Math.round((score / total) * 100);
+      document.getElementById("finalScore").textContent = percent + "%";
+
+      document.getElementById("finalMessage").textContent =
+        percent >= 90
+          ? "Excellent. You are using that-clauses very accurately."
+          : percent >= 70
+          ? "Good work. Review the tense changes and reporting verbs."
+          : "Keep practicing. Focus on: reporting verb + that + complete clause.";
+    }
+  }
+
+  function finishQuestion(q, correct, message){
+    if(q.dataset.done) return;
+
+    q.dataset.done = "1";
+    answered++;
+
+    if(correct) score++;
+
+    const fb = q.querySelector(".feedback");
+    fb.textContent = message;
+    fb.className = "feedback " + (correct ? "good" : "bad");
+
+    update();
+  }
+
+  document.querySelectorAll(".question[data-answer] .option").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const q = btn.closest(".question");
+      if(q.dataset.done) return;
+
+      const correct = btn.dataset.choice === q.dataset.answer;
+
+      btn.classList.add(correct ? "correct" : "wrong");
+
+      if(!correct){
+        const right = q.querySelector(
+          `.option[data-choice="${q.dataset.answer}"]`
+        );
+        if(right) right.classList.add("correct");
+      }
+
+      finishQuestion(
+        q,
+        correct,
+        correct
+          ? "Correct."
+          : "Not quite. Look for the complete clause that reports the information."
+      );
+    });
+  });
+
+  document.querySelectorAll(".check-select").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const q = btn.closest(".select-question");
+      if(q.dataset.done) return;
+
+      const value = q.querySelector("select").value;
+      const correct = value === q.dataset.answer;
+
+      finishQuestion(
+        q,
+        correct,
+        correct
+          ? "Correct."
+          : `The best reporting verb is “${q.dataset.answer}.”`
+      );
+    });
+  });
+
+  document.querySelectorAll(".check-input").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const q = btn.closest(".transform");
+      if(q.dataset.done) return;
+
+      const value = normalize(q.querySelector("input").value);
+      const answer = normalize(q.dataset.answer);
+
+      const correct =
+        value === answer ||
+        value === answer.replace(/^that /,"");
+
+      finishQuestion(
+        q,
+        correct,
+        correct
+          ? "Correct."
+          : `A good answer is: “${q.dataset.answer}.”`
+      );
+    });
+  });
+
+  document.getElementById("buildSentence").addEventListener("click", () => {
+    const subject = document.getElementById("buildSubject").value;
+    const verb = document.getElementById("buildVerb").value;
+    const info = document.getElementById("buildInfo").value;
+
+    document.getElementById("builtOutput").textContent =
+      `${subject} ${verb} that ${info}.`;
+  });
+
+  update();
+})();
+</script>
+
+</body>
+</html>

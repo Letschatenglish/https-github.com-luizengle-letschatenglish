@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduce Yourself | English Starter Path</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#10233f}.wrap{max-width:900px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.back{color:#123a68;text-decoration:none;font-weight:700}.pill{background:#e7f0fb;padding:8px 12px;border-radius:999px;font-weight:700}.hero{background:linear-gradient(135deg,#123a68,#2874ad);color:white;border-radius:24px;padding:28px}.hero h1{font-size:clamp(30px,7vw,48px);margin:0 0 8px}.section{background:white;margin-top:18px;border-radius:20px;padding:22px;box-shadow:0 7px 20px rgba(16,35,63,.07)}.phrase{border:1px solid #dde5ef;border-radius:16px;padding:16px;margin:12px 0}.phrase strong{font-size:21px;display:block;margin-bottom:5px}.pt{color:#596879}.speak{margin-top:10px;border:0;background:#e7f0fb;color:#123a68;padding:9px 12px;border-radius:10px;font-weight:700;cursor:pointer}.tip{background:#fff7dc;border-radius:14px;padding:16px;line-height:1.55}.example{background:#eaf7ef;border-radius:14px;padding:16px;line-height:1.65}.q{border-top:1px solid #e5eaf0;padding:20px 0}.answers{display:grid;gap:9px}.answer{border:2px solid #dce4ed;background:white;border-radius:13px;padding:13px;text-align:left;font-size:16px;cursor:pointer}.correct{background:#e7f7ed;border-color:#35a25b}.wrong{background:#fff0ef;border-color:#d9534f}.feedback{font-weight:700;margin-top:9px;min-height:22px}.finish{display:none;text-align:center;background:#eaf7ef;border-radius:18px;padding:24px;margin-top:20px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;background:#123a68;color:white;text-decoration:none;font-weight:700;cursor:pointer}.restart{background:#eef2f6;color:#123a68;margin-left:7px}.progress{height:10px;background:#dfe6ee;border-radius:20px;overflow:hidden;margin-top:14px}.progress span{display:block;height:100%;width:0;background:#2c7a4b}.footer{text-align:center;color:#76818f;margin:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top"><a class="back" href="index.html">← Starter Path</a><span class="pill">Activity 4 of 12</span></div>
+
+<section class="hero">
+<div>🇧🇷 → 🇺🇸</div>
+<h1>🙋 Introduce Yourself</h1>
+<p>Aprenda a dizer seu nome, de onde você é, onde mora e o que faz.</p>
+<div class="progress"><span id="progressBar"></span></div>
+</section>
+
+<section class="section">
+<h2>Useful phrases · Frases úteis</h2>
+
+<div class="phrase">
+<strong>My name is Ana.</strong>
+<span class="pt">Meu nome é Ana.</span><br>
+<button class="speak" data-say="My name is Ana.">🔊 Hear it</button>
+</div>
+
+<div class="phrase">
+<strong>I am from Brazil.</strong>
+<span class="pt">Eu sou do Brasil.</span><br>
+<button class="speak" data-say="I am from Brazil.">🔊 Hear it</button>
+</div>
+
+<div class="phrase">
+<strong>I live in São Paulo.</strong>
+<span class="pt">Eu moro em São Paulo.</span><br>
+<button class="speak" data-say="I live in Sao Paulo.">🔊 Hear it</button>
+</div>
+
+<div class="phrase">
+<strong>I work as a teacher.</strong>
+<span class="pt">Eu trabalho como professor/professora.</span><br>
+<button class="speak" data-say="I work as a teacher.">🔊 Hear it</button>
+</div>
+
+<div class="phrase">
+<strong>Nice to meet you.</strong>
+<span class="pt">Prazer em conhecer você.</span><br>
+<button class="speak" data-say="Nice to meet you.">🔊 Hear it</button>
+</div>
+
+<div class="phrase">
+<strong>What is your name?</strong>
+<span class="pt">Qual é o seu nome?</span><br>
+<button class="speak" data-say="What is your name?">🔊 Hear it</button>
+</div>
+
+<div class="phrase">
+<strong>Where are you from?</strong>
+<span class="pt">De onde você é?</span><br>
+<button class="speak" data-say="Where are you from?">🔊 Hear it</button>
+</div>
+
+<div class="phrase">
+<strong>Where do you live?</strong>
+<span class="pt">Onde você mora?</span><br>
+<button class="speak" data-say="Where do you live?">🔊 Hear it</button>
+</div>
+</section>
+
+<section class="section">
+<div class="tip">
+<b>💡 Dica para brasileiros:</b><br>
+Em inglês, diga <b>I am from Brazil</b>, não “I am of Brazil”.<br>
+Para cidade, use <b>I live in...</b>
+</div>
+</section>
+
+<section class="section">
+<h2>Mini introduction · Mini apresentação</h2>
+<div class="example">
+<b>Hello! My name is Carlos.</b><br>
+I am from Brazil.<br>
+I live in Santos.<br>
+I work as an engineer.<br>
+Nice to meet you!
+</div>
+<button class="speak" data-say="Hello. My name is Carlos. I am from Brazil. I live in Santos. I work as an engineer. Nice to meet you.">🔊 Hear the full introduction</button>
+</section>
+
+<section class="section">
+<h2>Practice · Pratique</h2>
+<p>Escolha a melhor resposta. Você precisa de <b>8 de 10</b>.</p>
+<div id="quiz"></div>
+
+<div class="finish" id="finish">
+<h2 id="resultTitle">🎉 Great job!</h2>
+<p id="resultText"></p>
+<a class="btn" href="index.html">Continue Starter Path →</a>
+<button class="btn restart" onclick="location.reload()">Try again</button>
+</div>
+</section>
+
+<div class="footer">Let&#39;s Chat English · Beginner Bridge</div>
+</div>
+
+<script>
+const questions=[
+{q:"What is your name?",pt:"Qual é seu nome?",a:["My name is Julia.","I live in Brazil.","I am 30."],c:0},
+{q:"Where are you from?",pt:"De onde você é?",a:["I am from Brazil.","My name is Pedro.","I am fine."],c:0},
+{q:"Where do you live?",pt:"Onde você mora?",a:["I live in Recife.","I am from Brazil.","I work as a nurse."],c:0},
+{q:"What does Nice to meet you mean?",pt:"Escolha o significado.",a:["Até amanhã.","Prazer em conhecer você.","Qual é seu nome?"],c:1},
+{q:"Choose the correct sentence.",pt:"Escolha a frase correta.",a:["I am of Brazil.","I am from Brazil.","I from Brazil."],c:1},
+{q:"How do you say Eu moro em Santos?",pt:"Escolha a tradução correta.",a:["I live in Santos.","I am Santos.","I from Santos."],c:0},
+{q:"How do you say Eu trabalho como engenheiro?",pt:"Escolha a frase correta.",a:["I work as an engineer.","I am work engineer.","I have engineer."],c:0},
+{q:"Which question asks about your city?",pt:"Qual pergunta pede onde você mora?",a:["What is your name?","Where do you live?","How old are you?"],c:1},
+{q:"Which is a good first sentence when introducing yourself?",pt:"Qual é uma boa primeira frase?",a:["My name is Rafael.","Good night forever.","I phone number."],c:0},
+{q:"Someone says Nice to meet you. What is a natural reply?",pt:"Escolha uma resposta natural.",a:["Nice to meet you too.","I have Brazil.","Thirty years."],c:0}
+];
+
+let answered=0,score=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach((x,i)=>{
+ const d=document.createElement("div");
+ d.className="q";
+ d.innerHTML="<h3>"+(i+1)+". "+x.q+"</h3><p class=pt>"+x.pt+"</p><div class=answers>"+x.a.map((a,j)=>"<button class=answer data-i="+i+" data-j="+j+">"+a+"</button>").join("")+"</div><div class=feedback id=f"+i+"></div>";
+ quiz.appendChild(d);
+});
+
+document.querySelectorAll("[data-say]").forEach(b=>{
+ b.onclick=()=>{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(b.dataset.say);
+  u.lang="en-US";
+  u.rate=.8;
+  speechSynthesis.speak(u);
+ };
+});
+
+document.querySelectorAll(".answer").forEach(btn=>{
+ btn.onclick=()=>{
+  const i=Number(btn.dataset.i),j=Number(btn.dataset.j);
+  const parent=btn.parentElement;
+  if(parent.dataset.done)return;
+  parent.dataset.done="1";
+  answered++;
+
+  const feedback=document.getElementById("f"+i);
+
+  if(j===questions[i].c){
+   score++;
+   btn.classList.add("correct");
+   feedback.textContent="✅ Correct! Muito bem!";
+  }else{
+   btn.classList.add("wrong");
+   parent.children[questions[i].c].classList.add("correct");
+   feedback.textContent="❌ Not quite. Veja a resposta correta.";
+  }
+
+  document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+
+  if(answered===questions.length)finishQuiz();
+ };
+});
+
+function finishQuiz(){
+ const box=document.getElementById("finish");
+ box.style.display="block";
+
+ if(score>=8){
+  document.getElementById("resultTitle").textContent="🎉 Activity completed!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Excelente! Você concluiu Introduce Yourself.";
+  const current=Number(localStorage.getItem("lceBeginnerCompleted")||0);
+  if(current<4)localStorage.setItem("lceBeginnerCompleted","4");
+ }else{
+  document.getElementById("resultTitle").textContent="🌱 Keep practicing!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Tente novamente e chegue a 8 respostas corretas.";
+ }
+
+ box.scrollIntoView({behavior:"smooth"});
+}
+</script>
+<script src="/activities/voice-selector.js"></script>
+<script src="/app-device-tracker.js"></script>
+  <script src="../activity-back.js"></script>
+  <script src="../vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numbers, Age & Phone | English Starter Path</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#10233f}.wrap{max-width:900px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.back{color:#123a68;text-decoration:none;font-weight:700}.pill{background:#e7f0fb;padding:8px 12px;border-radius:999px;font-weight:700}.hero{background:linear-gradient(135deg,#123a68,#2874ad);color:white;border-radius:24px;padding:28px}.hero h1{font-size:clamp(30px,7vw,48px);margin:0 0 8px}.section{background:white;margin-top:18px;border-radius:20px;padding:22px;box-shadow:0 7px 20px rgba(16,35,63,.07)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}.card{border:1px solid #dde5ef;border-radius:15px;padding:15px}.card strong{font-size:20px;display:block}.pt{color:#596879}.speak{margin-top:8px;border:0;background:#e7f0fb;color:#123a68;padding:8px 10px;border-radius:9px;font-weight:700;cursor:pointer}.tip{background:#fff7dc;border-radius:14px;padding:16px;line-height:1.55}.good{background:#eaf7ef;border-radius:14px;padding:15px;margin-top:10px}.bad{background:#fff0ef;border-radius:14px;padding:15px;margin-top:10px}.q{border-top:1px solid #e5eaf0;padding:20px 0}.answers{display:grid;gap:9px}.answer{border:2px solid #dce4ed;background:white;border-radius:13px;padding:13px;text-align:left;font-size:16px;cursor:pointer}.correct{background:#e7f7ed;border-color:#35a25b}.wrong{background:#fff0ef;border-color:#d9534f}.feedback{font-weight:700;margin-top:9px;min-height:22px}.finish{display:none;text-align:center;background:#eaf7ef;border-radius:18px;padding:24px;margin-top:20px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;background:#123a68;color:white;text-decoration:none;font-weight:700;cursor:pointer}.restart{background:#eef2f6;color:#123a68;margin-left:7px}.progress{height:10px;background:#dfe6ee;border-radius:20px;overflow:hidden;margin-top:14px}.progress span{display:block;height:100%;width:0;background:#2c7a4b}.footer{text-align:center;color:#76818f;margin:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top"><a class="back" href="index.html">← Starter Path</a><span class="pill">Activity 3 of 12</span></div>
+
+<section class="hero">
+<div>🇧🇷 → 🇺🇸</div>
+<h1>🔢 Numbers, Age & Phone</h1>
+<p>Aprenda números básicos e como falar sua idade e telefone em inglês.</p>
+<div class="progress"><span id="progressBar"></span></div>
+</section>
+
+<section class="section">
+<h2>Numbers · Números</h2>
+<div class="grid">
+<div class="card"><strong>0 · zero</strong><span class="pt">zero</span><br><button class="speak" data-say="zero">🔊 Hear</button></div>
+<div class="card"><strong>1 · one</strong><span class="pt">um</span><br><button class="speak" data-say="one">🔊 Hear</button></div>
+<div class="card"><strong>2 · two</strong><span class="pt">dois</span><br><button class="speak" data-say="two">🔊 Hear</button></div>
+<div class="card"><strong>3 · three</strong><span class="pt">três</span><br><button class="speak" data-say="three">🔊 Hear</button></div>
+<div class="card"><strong>4 · four</strong><span class="pt">quatro</span><br><button class="speak" data-say="four">🔊 Hear</button></div>
+<div class="card"><strong>5 · five</strong><span class="pt">cinco</span><br><button class="speak" data-say="five">🔊 Hear</button></div>
+<div class="card"><strong>6 · six</strong><span class="pt">seis</span><br><button class="speak" data-say="six">🔊 Hear</button></div>
+<div class="card"><strong>7 · seven</strong><span class="pt">sete</span><br><button class="speak" data-say="seven">🔊 Hear</button></div>
+<div class="card"><strong>8 · eight</strong><span class="pt">oito</span><br><button class="speak" data-say="eight">🔊 Hear</button></div>
+<div class="card"><strong>9 · nine</strong><span class="pt">nove</span><br><button class="speak" data-say="nine">🔊 Hear</button></div>
+<div class="card"><strong>10 · ten</strong><span class="pt">dez</span><br><button class="speak" data-say="ten">🔊 Hear</button></div>
+<div class="card"><strong>20 · twenty</strong><span class="pt">vinte</span><br><button class="speak" data-say="twenty">🔊 Hear</button></div>
+<div class="card"><strong>30 · thirty</strong><span class="pt">trinta</span><br><button class="speak" data-say="thirty">🔊 Hear</button></div>
+<div class="card"><strong>40 · forty</strong><span class="pt">quarenta</span><br><button class="speak" data-say="forty">🔊 Hear</button></div>
+<div class="card"><strong>50 · fifty</strong><span class="pt">cinquenta</span><br><button class="speak" data-say="fifty">🔊 Hear</button></div>
+<div class="card"><strong>100 · one hundred</strong><span class="pt">cem</span><br><button class="speak" data-say="one hundred">🔊 Hear</button></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Talking about age · Falando a idade</h2>
+
+<div class="bad"><b>❌ I have 30 years.</b><br><span class="pt">Não usamos HAVE para idade em inglês.</span></div>
+
+<div class="good"><b>✅ I am 30 years old.</b><br><span class="pt">Eu tenho 30 anos.</span><br><button class="speak" data-say="I am thirty years old.">🔊 Hear it</button></div>
+
+<div class="good"><b>✅ How old are you?</b><br><span class="pt">Quantos anos você tem?</span><br><button class="speak" data-say="How old are you?">🔊 Hear it</button></div>
+
+<div class="good"><b>✅ I am 25.</b><br><span class="pt">Também podemos responder apenas com a idade.</span><br><button class="speak" data-say="I am twenty five.">🔊 Hear it</button></div>
+</section>
+
+<section class="section">
+<h2>Phone numbers · Telefone</h2>
+
+<div class="tip">
+<b>💡 Regra simples:</b> para telefone, normalmente dizemos os números <b>um por um</b>.<br><br>
+<b>555-2031</b><br>
+five · five · five · two · zero · three · one
+</div>
+
+<div class="good">
+<b>What is your phone number?</b><br>
+<span class="pt">Qual é o seu número de telefone?</span><br>
+<button class="speak" data-say="What is your phone number?">🔊 Hear it</button>
+</div>
+</section>
+
+<section class="section">
+<h2>Practice · Pratique</h2>
+<p>Escolha a melhor resposta. Você precisa de <b>8 de 10</b>.</p>
+<div id="quiz"></div>
+
+<div class="finish" id="finish">
+<h2 id="resultTitle">🎉 Great job!</h2>
+<p id="resultText"></p>
+<a class="btn" href="index.html">Continue Starter Path →</a>
+<button class="btn restart" onclick="location.reload()">Try again</button>
+</div>
+</section>
+
+<div class="footer">Let&#39;s Chat English · Beginner Bridge</div>
+</div>
+
+<script>
+const questions=[
+{q:"What number is three?",pt:"Qual número é three?",a:["2","3","13"],c:1},
+{q:"What number is eight?",pt:"Qual número é eight?",a:["8","18","80"],c:0},
+{q:"Which means vinte?",pt:"Qual palavra significa vinte?",a:["twelve","twenty","two"],c:1},
+{q:"How do you say 30?",pt:"Como você diz 30?",a:["thirteen","three","thirty"],c:2},
+{q:"How old are you? Choose the correct answer.",pt:"Escolha a resposta correta.",a:["I have 30 years.","I am 30 years old.","I with 30 years."],c:1},
+{q:"Which sentence is wrong?",pt:"Qual frase está errada?",a:["I am 25.","I am 25 years old.","I have 25 years."],c:2},
+{q:"What does How old are you? mean?",pt:"Escolha o significado.",a:["Qual é seu nome?","Quantos anos você tem?","Qual é seu telefone?"],c:1},
+{q:"How do we usually say a phone number?",pt:"Como normalmente falamos um telefone?",a:["Number by number","As one giant number","We do not say it"],c:0},
+{q:"How do you say 555?",pt:"Em um telefone, como você pode dizer 555?",a:["five five five","fifty five five","five hundred fifty five"],c:0},
+{q:"What number is one hundred?",pt:"Qual número é one hundred?",a:["10","100","1000"],c:1}
+];
+
+let answered=0,score=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach((x,i)=>{
+ const d=document.createElement("div");
+ d.className="q";
+ d.innerHTML="<h3>"+(i+1)+". "+x.q+"</h3><p class=pt>"+x.pt+"</p><div class=answers>"+x.a.map((a,j)=>"<button class=answer data-i="+i+" data-j="+j+">"+a+"</button>").join("")+"</div><div class=feedback id=f"+i+"></div>";
+ quiz.appendChild(d);
+});
+
+document.querySelectorAll("[data-say]").forEach(b=>{
+ b.onclick=()=>{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(b.dataset.say);
+  u.lang="en-US";
+  u.rate=.8;
+  speechSynthesis.speak(u);
+ };
+});
+
+document.querySelectorAll(".answer").forEach(btn=>{
+ btn.onclick=()=>{
+  const i=Number(btn.dataset.i);
+  const j=Number(btn.dataset.j);
+  const parent=btn.parentElement;
+
+  if(parent.dataset.done)return;
+  parent.dataset.done="1";
+  answered++;
+
+  const feedback=document.getElementById("f"+i);
+
+  if(j===questions[i].c){
+   score++;
+   btn.classList.add("correct");
+   feedback.textContent="✅ Correct! Muito bem!";
+  }else{
+   btn.classList.add("wrong");
+   parent.children[questions[i].c].classList.add("correct");
+   feedback.textContent="❌ Not quite. Veja a resposta correta.";
+  }
+
+  document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+
+  if(answered===questions.length)finishQuiz();
+ };
+});
+
+function finishQuiz(){
+ const box=document.getElementById("finish");
+ box.style.display="block";
+
+ if(score>=8){
+  document.getElementById("resultTitle").textContent="🎉 Activity completed!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Excelente! Você concluiu Numbers, Age & Phone.";
+  const current=Number(localStorage.getItem("lceBeginnerCompleted")||0);
+  if(current<3)localStorage.setItem("lceBeginnerCompleted","3");
+ }else{
+  document.getElementById("resultTitle").textContent="🌱 Keep practicing!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Tente novamente e chegue a 8 respostas corretas.";
+ }
+
+ box.scrollIntoView({behavior:"smooth"});
+}
+</script>
+<script src="/activities/voice-selector.js"></script>
+</body>
+</html>

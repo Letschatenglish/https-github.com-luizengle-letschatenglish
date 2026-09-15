@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corporate Loss Prevention & Crime Investigation Simulator | Let's Chat English</title>
+
+<style>
+:root{
+  --bg:#f4f7fb;
+  --card:#fff;
+  --text:#17202a;
+  --muted:#66717f;
+  --line:#d9e1e8;
+  --accent:#173b62;
+  --soft:#eaf1f8;
+  --good:#1f6d4c;
+  --warn:#8a5a10;
+}
+[data-theme="dark"]{
+  --bg:#0f151c;
+  --card:#171f28;
+  --text:#eef3f7;
+  --muted:#a8b4c0;
+  --line:#2c3743;
+  --accent:#79afe5;
+  --soft:#1c2a38;
+  --good:#79d2a4;
+  --warn:#ffd28a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.55;
+}
+.shell{
+  width:min(1050px,calc(100% - 24px));
+  margin:auto;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  padding:14px 0;
+  flex-wrap:wrap;
+}
+button,.button,select,textarea{
+  font:inherit;
+}
+button,.button{
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:10px 16px;
+  background:var(--card);
+  color:var(--text);
+  cursor:pointer;
+  text-decoration:none;
+  font-weight:700;
+}
+.primary{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+.hero,.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:26px;
+  margin-bottom:20px;
+}
+.hero{
+  background:linear-gradient(135deg,#173b62,#102a46);
+  color:#fff;
+}
+.hero h1{
+  margin:.2rem 0 .5rem;
+  font-size:clamp(2rem,5vw,3.7rem);
+  line-height:1;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:22px;
+}
+.stat{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:16px;
+  padding:14px;
+}
+.stat strong{
+  display:block;
+  font-size:1.5rem;
+}
+label{
+  display:block;
+  font-weight:800;
+  margin-bottom:7px;
+}
+select,textarea{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--card);
+  color:var(--text);
+  padding:12px;
+}
+textarea{
+  min-height:150px;
+  resize:vertical;
+}
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.badge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--accent);
+  font-weight:800;
+  font-size:.85rem;
+  margin:0 6px 6px 0;
+}
+.scenario-title{
+  margin:.3rem 0;
+}
+.situation{
+  background:var(--soft);
+  border-radius:18px;
+  padding:18px;
+  margin:16px 0;
+}
+.challenge{
+  border-left:5px solid var(--warn);
+}
+.evidence-rule{
+  border-left:5px solid var(--good);
+}
+.mic-row,.actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.status{
+  color:var(--muted);
+  font-size:.92rem;
+}
+.hidden{display:none!important}
+.score{
+  font-size:3rem;
+  font-weight:900;
+  color:var(--accent);
+}
+.breakdown{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.breakdown div{
+  background:var(--soft);
+  border-radius:12px;
+  padding:10px;
+}
+.progress{
+  height:10px;
+  background:var(--soft);
+  border-radius:999px;
+  overflow:hidden;
+  margin-top:10px;
+}
+.progress span{
+  display:block;
+  height:100%;
+  background:var(--accent);
+}
+@media(max-width:720px){
+  .stats,.grid2,.breakdown{grid-template-columns:1fr}
+  .hero,.panel{padding:20px;border-radius:18px}
+}
+</style>
+</head>
+
+<body>
+<div class="shell">
+
+<div class="topbar">
+  <a class="button" href="/simulators">← Simulators</a>
+  <div>
+    <a class="button" href="/workbooks/corporate-loss-prevention-investigation/">📘 Workbook</a>
+    <button id="themeToggle">🌙 Theme</button>
+  </div>
+</div>
+
+<section class="hero">
+  <div>LET'S CHAT ENGLISH · PROFESSIONAL ENGLISH</div>
+  <h1>Corporate Loss Prevention & Crime Investigation Simulator</h1>
+  <p>Practice evidence-based workplace investigations, loss prevention, fraud review, interviews, reporting and professional disagreement.</p>
+
+  <div class="stats">
+    <div class="stat"><strong>300</strong>real-life scenarios</div>
+    <div class="stat"><strong>12</strong>investigation areas</div>
+    <div class="stat"><strong>60</strong>calculations</div>
+    <div class="stat"><strong>60</strong>mandatory disagreements</div>
+  </div>
+</section>
+
+<section class="panel" id="setupPanel">
+  <h2>Start Investigation Practice</h2>
+
+  <div class="grid2">
+    <div>
+      <label for="areaSelect">Investigation Area</label>
+      <select id="areaSelect"></select>
+    </div>
+
+    <div>
+      <label for="sessionLength">Session</label>
+      <select id="sessionLength">
+        <option value="10">10 scenarios</option>
+        <option value="15">15 scenarios</option>
+        <option value="25">25 scenarios</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="startBtn">Start Investigation Session</button>
+  </div>
+</section>
+
+<section class="panel hidden" id="scenarioPanel">
+
+  <div id="scenarioMeta"></div>
+  <h2 class="scenario-title" id="scenarioTitle"></h2>
+
+  <div class="progress">
+    <span id="progressBar"></span>
+  </div>
+
+  <p id="progressText"></p>
+
+  <div class="situation">
+    <strong>Situation</strong>
+    <p id="situationText"></p>
+  </div>
+
+  <h3>Your Investigation Response</h3>
+  <p id="questionText"></p>
+
+  <textarea id="opinionText" placeholder="Explain what you would investigate, verify, document or communicate..."></textarea>
+
+  <div class="mic-row">
+    <button id="opinionMic">🎙️ Speak Answer</button>
+    <span class="status" id="opinionStatus">You can speak or type.</span>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="submitFirst">Submit First Response</button>
+  </div>
+
+  <div id="challengePanel" class="hidden">
+    <div class="situation challenge">
+      <strong>Manager / Stakeholder Counterargument</strong>
+      <p id="counterText"></p>
+      <strong>Challenge</strong>
+      <p id="challengeText"></p>
+    </div>
+
+    <h3>Your Professional Response</h3>
+    <textarea id="responseText" placeholder="Respond professionally and explain what the evidence supports..."></textarea>
+
+    <div class="mic-row">
+      <button id="responseMic">🎙️ Speak Response</button>
+      <span class="status" id="responseStatus">You can speak or type.</span>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="gradeBtn">Grade Response /100</button>
+    </div>
+  </div>
+</section>
+
+<section class="panel hidden" id="resultPanel">
+  <h2>Investigation Feedback</h2>
+
+  <div class="score"><span id="scoreValue">0</span>/100</div>
+
+  <div class="breakdown" id="breakdown"></div>
+
+  <div class="situation evidence-rule">
+    <strong>Evidence-first principle</strong>
+    <p>Separate observations, verified evidence, assumptions, allegations and conclusions.</p>
+  </div>
+
+  <div id="calculationFeedback" class="hidden"></div>
+
+  <h3>Strengths</h3>
+  <p id="strengths"></p>
+
+  <h3>Improve Next</h3>
+  <p id="improve"></p>
+
+  <p><strong>Session average:</strong> <span id="averageScore">0</span>/100</p>
+
+  <div class="actions">
+    <button id="retryBtn">Retry Scenario</button>
+    <button class="primary" id="nextBtn">Next Scenario →</button>
+  </div>
+</section>
+
+</div>
+
+<script src="/activities/corporate-loss-prevention-investigation/scenario-bank.js"></script>
+<script src="/activities/lce-buddy-speech.js"></script>
+<script src="/activities/voice-selector.js"></script>
+
+<script>
+(() => {
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const meta = window.LCECorporateInvestigationScenarioMeta;
+const allScenarios = window.LCECorporateInvestigationScenarios;
+
+let session = [];
+let index = 0;
+let scores = [];
+let currentScoreRecorded = false;
+
+const seenKey = "lceCorporateInvestigationSeenV1";
+const bestKey = "lceCorporateInvestigationBestV1";
+const themeKey = "lce-theme-v1";
+
+function getSeen(){
+  try{
+    return JSON.parse(localStorage.getItem(seenKey) || "[]");
+  }catch{
+    return [];
+  }
+}
+
+function setSeen(value){
+  localStorage.setItem(seenKey,JSON.stringify(value.slice(-250)));
+}
+
+function shuffled(array){
+  return [...array].sort(()=>Math.random()-.5);
+}
+
+function populateAreas(){
+  $("areaSelect").innerHTML =
+    '<option value="mixed">Mixed Investigation Areas</option>' +
+    meta.areas.map(area =>
+      `<option value="${area.id}">${area.label}</option>`
+    ).join("");
+}
+
+function getRequestedArea(){
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get("area");
+
+  return meta.areas.some(area => area.id === requested)
+    ? requested
+    : null;
+}
+
+function buildSession(){
+  const area = $("areaSelect").value;
+  const count = Number($("sessionLength").value);
+
+  let pool = area === "mixed"
+    ? allScenarios
+    : allScenarios.filter(s => s.area === area);
+
+  const seen = new Set(getSeen());
+  const unseen = pool.filter(s => !seen.has(s.id));
+  const firstPool = unseen.length >= count ? unseen : pool;
+
+  session = shuffled(firstPool).slice(0,count);
+}
+
+function current(){
+  return session[index];
+}
+
+function renderScenario(){
+  const s = current();
+  currentScoreRecorded = false;
+
+  $("scenarioMeta").innerHTML =
+    `<span class="badge">${s.areaLabel}</span>
+     <span class="badge">${s.level}</span>
+     <span class="badge">${s.type}</span>`;
+
+  $("scenarioTitle").textContent = s.title;
+  $("situationText").textContent = s.situation;
+  $("questionText").textContent = s.question;
+  $("counterText").textContent = s.counterargument;
+  $("challengeText").textContent = s.challenge;
+
+  $("opinionText").value = "";
+  $("responseText").value = "";
+
+  $("challengePanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+  $("scenarioPanel").classList.remove("hidden");
+
+  $("progressText").textContent =
+    `Scenario ${index+1} of ${session.length}`;
+
+  $("progressBar").style.width =
+    `${((index+1)/session.length)*100}%`;
+
+  $("opinionStatus").textContent = "You can speak or type.";
+  $("responseStatus").textContent = "You can speak or type.";
+}
+
+function startSession(){
+  buildSession();
+  index = 0;
+  scores = [];
+
+  $("setupPanel").classList.add("hidden");
+  renderScenario();
+}
+
+$("startBtn").addEventListener("click",startSession);
+
+$("submitFirst").addEventListener("click",()=>{
+  if(!$("opinionText").value.trim()){
+    $("opinionStatus").textContent =
+      "Add your investigation response first.";
+    return;
+  }
+
+  $("challengePanel").classList.remove("hidden");
+  $("challengePanel").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+});
+
+function wordCount(text){
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function hasAny(text,words){
+  const lower = text.toLowerCase();
+  return words.some(word => lower.includes(word.toLowerCase()));
+}
+
+function evaluateCalculation(text,technicalAnswer){
+  if(!technicalAnswer) return null;
+
+  const nums = text
+    .replace(/,/g,"")
+    .match(/-?\d+(?:\.\d+)?/g);
+
+  if(!nums) return false;
+
+  return nums.some(value =>
+    Math.abs(Number(value)-technicalAnswer.expected)
+      <= technicalAnswer.tolerance
+  );
+}
+
+function gradeScenario(){
+  const s = current();
+  const first = $("opinionText").value.trim();
+  const second = $("responseText").value.trim();
+  const combined = `${first} ${second}`;
+  const words = wordCount(combined);
+
+  let clear = first.length >= 45 ? 15 : first.length >= 20 ? 9 : 4;
+
+  const evidenceWords = [
+    "evidence","verify","verified","record","records","document",
+    "timeline","review","investigate","investigation","confirm",
+    "corroborate","fact","facts","source","access log","cctv"
+  ];
+
+  let reasoning = hasAny(combined,evidenceWords) ? 20 : 8;
+
+  const vocabHits = s.vocabulary.filter(v =>
+    combined.toLowerCase().includes(v.toLowerCase())
+  ).length;
+
+  let vocabulary = Math.min(15,vocabHits*4);
+
+  const planWords = [
+    "review","check","compare","verify","interview","document",
+    "preserve","analyze","confirm","reconcile"
+  ];
+
+  let plan = hasAny(combined,planWords) ? 15 : 7;
+
+  let tone = hasAny(combined,[
+    "recommend","suggest","we should","I would","before concluding",
+    "based on the evidence","at this stage","currently"
+  ]) ? 10 : 6;
+
+  let counter = second.length >= 35 ? 10 : second.length >= 15 ? 6 : 2;
+
+  let risk = hasAny(combined,[
+    "risk","loss","control","policy","escalate","management",
+    "security","legal","hr","law enforcement"
+  ]) ? 10 : 5;
+
+  let completeness = words >= 85 ? 5 : words >= 45 ? 3 : 1;
+
+  if(s.mustDisagree){
+    const disagrees = hasAny(second,[
+      "I disagree","I would not","we should not","I don't think",
+      "before we conclude","not enough evidence","cannot conclude",
+      "should verify","need to verify"
+    ]);
+
+    counter = disagrees ? 10 : Math.min(counter,5);
+  }
+
+  const calculationCorrect =
+    evaluateCalculation(combined,s.technicalAnswer);
+
+  if(s.technicalAnswer && calculationCorrect === true){
+    reasoning = Math.min(20,reasoning+3);
+  }
+
+  const total =
+    clear + reasoning + vocabulary + plan +
+    tone + counter + risk + completeness;
+
+  return {
+    total:Math.min(100,total),
+    clear,
+    reasoning,
+    vocabulary,
+    plan,
+    tone,
+    counter,
+    risk,
+    completeness,
+    calculationCorrect
+  };
+}
+
+$("gradeBtn").addEventListener("click",()=>{
+  if(!$("responseText").value.trim()){
+    $("responseStatus").textContent =
+      "Respond to the counterargument before grading.";
+    return;
+  }
+
+  const result = gradeScenario();
+  const s = current();
+
+  if(currentScoreRecorded){
+    scores[scores.length-1] = result.total;
+  }else{
+    scores.push(result.total);
+    currentScoreRecorded = true;
+  }
+
+  $("scoreValue").textContent = result.total;
+
+  $("breakdown").innerHTML = `
+    <div><strong>Clear response</strong><br>${result.clear}/15</div>
+    <div><strong>Evidence reasoning</strong><br>${result.reasoning}/20</div>
+    <div><strong>Investigation vocabulary</strong><br>${result.vocabulary}/15</div>
+    <div><strong>Investigation plan</strong><br>${result.plan}/15</div>
+    <div><strong>Professional tone</strong><br>${result.tone}/10</div>
+    <div><strong>Counterargument response</strong><br>${result.counter}/10</div>
+    <div><strong>Risk & escalation</strong><br>${result.risk}/10</div>
+    <div><strong>Completeness</strong><br>${result.completeness}/5</div>
+  `;
+
+  $("strengths").textContent =
+    result.reasoning >= 18
+      ? "Strong evidence-based reasoning and professional investigation language."
+      : "You identified useful investigation steps and responded professionally.";
+
+  $("improve").textContent =
+    "Be specific about what is verified, what remains unresolved, what evidence you would review next, and why.";
+
+  const avg = Math.round(
+    scores.reduce((a,b)=>a+b,0)/scores.length
+  );
+
+  $("averageScore").textContent = avg;
+
+  if(s.technicalAnswer){
+    $("calculationFeedback").classList.remove("hidden");
+
+    $("calculationFeedback").innerHTML =
+      result.calculationCorrect
+        ? `<p>✅ <strong>Calculation correct.</strong> Expected: ${s.technicalAnswer.expected} ${s.technicalAnswer.unit}</p>`
+        : `<p>⚠️ <strong>Check the calculation.</strong> Expected: ${s.technicalAnswer.expected} ${s.technicalAnswer.unit}</p>`;
+  }else{
+    $("calculationFeedback").classList.add("hidden");
+  }
+
+  const seen = getSeen();
+  if(!seen.includes(s.id)){
+    seen.push(s.id);
+    setSeen(seen);
+  }
+
+  const previousBest = Number(localStorage.getItem(bestKey) || 0);
+  if(result.total > previousBest){
+    localStorage.setItem(bestKey,String(result.total));
+  }
+
+  $("resultPanel").classList.remove("hidden");
+  $("resultPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+});
+
+$("retryBtn").addEventListener("click",()=>{
+  $("resultPanel").classList.add("hidden");
+  $("challengePanel").classList.remove("hidden");
+  $("responseText").focus();
+});
+
+$("nextBtn").addEventListener("click",()=>{
+  if(index < session.length-1){
+    index++;
+    renderScenario();
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+
+  $("scenarioPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+  $("setupPanel").classList.remove("hidden");
+
+  alert(
+    `Session complete. Average score: ${
+      Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)
+    }/100`
+  );
+});
+
+const Recognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+let recognition = null;
+let activeTarget = null;
+let activeStatus = null;
+let activeButton = null;
+let baseText = "";
+
+if(Recognition){
+  recognition = new Recognition();
+  recognition.lang = "en-US";
+  recognition.interimResults = true;
+  recognition.continuous = true;
+
+  recognition.onresult = event => {
+    let finalText = "";
+    let interimText = "";
+
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      const transcript = event.results[i][0].transcript;
+
+      if(event.results[i].isFinal){
+        finalText += transcript + " ";
+      }else{
+        interimText += transcript;
+      }
+    }
+
+    if(finalText){
+      baseText += finalText;
+    }
+
+    if(activeTarget){
+      activeTarget.value =
+        `${baseText}${interimText}`.trimStart();
+    }
+
+    if(activeStatus){
+      activeStatus.textContent =
+        interimText ? "Listening..." : "Recording...";
+    }
+  };
+
+  recognition.onerror = event => {
+    if(activeStatus){
+      activeStatus.textContent =
+        `Microphone error: ${event.error}. You can type instead.`;
+    }
+  };
+
+  recognition.onend = () => {
+    if(activeButton){
+      activeButton.textContent =
+        activeButton.dataset.original || "🎙️ Speak";
+    }
+
+    if(activeStatus){
+      activeStatus.textContent =
+        "Microphone stopped. You can continue typing.";
+    }
+
+    activeTarget = null;
+    activeStatus = null;
+    activeButton = null;
+  };
+}
+
+function startMic(targetId,statusId,buttonId){
+  const target = $(targetId);
+  const status = $(statusId);
+  const button = $(buttonId);
+
+  if(!Recognition || !recognition){
+    status.textContent =
+      "Speech recognition is not available in this browser. Please type your answer.";
+    target.focus();
+    return;
+  }
+
+  try{
+    recognition.stop();
+  }catch{}
+
+  activeTarget = target;
+  activeStatus = status;
+  activeButton = button;
+  baseText = target.value.trim();
+
+  if(baseText){
+    baseText += " ";
+  }
+
+  button.dataset.original = button.textContent;
+  button.textContent = "⏹ Stop";
+  status.textContent = "Listening...";
+
+  setTimeout(()=>{
+    try{
+      recognition.start();
+    }catch{
+      status.textContent =
+        "Microphone is already active. You can keep speaking or type.";
+    }
+  },120);
+}
+
+$("opinionMic").addEventListener("click",()=>{
+  startMic("opinionText","opinionStatus","opinionMic");
+});
+
+$("responseMic").addEventListener("click",()=>{
+  startMic("responseText","responseStatus","responseMic");
+});
+
+function applyTheme(theme){
+  document.documentElement.dataset.theme = theme;
+  $("themeToggle").textContent =
+    theme === "dark" ? "☀️ Theme" : "🌙 Theme";
+}
+
+applyTheme(
+  localStorage.getItem(themeKey) === "dark"
+    ? "dark"
+    : "light"
+);
+
+$("themeToggle").addEventListener("click",()=>{
+  const next =
+    document.documentElement.dataset.theme === "dark"
+      ? "light"
+      : "dark";
+
+  localStorage.setItem(themeKey,next);
+  applyTheme(next);
+});
+
+populateAreas();
+
+const requestedArea = getRequestedArea();
+
+if(requestedArea){
+  $("areaSelect").value = requestedArea;
+  buildSession();
+  index = 0;
+  scores = [];
+  $("setupPanel").classList.add("hidden");
+  renderScenario();
+}
+
+})();
+</script>
+
+<script src="activity-back.js"></script>
+<script src="/activities/activity-account-tracker.js"></script>
+<script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+<script src="/app-device-tracker.js"></script>
+
+</body>
+</html>

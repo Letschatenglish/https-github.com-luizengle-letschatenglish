@@ -1,12 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { FormEvent, useState } from "react";
 import styles from "./AuthPanel.module.css";
 
-type Mode = "login" | "register" | "recover";
+type Mode = "login" | "register" | "recover" | "reset";
 
 export default function AuthPanel({ mode }: { mode: Mode }) {
+  const searchParams = useSearchParams();
+  const requestedReturnTo = searchParams.get("returnTo") || "";
+  const returnTo =
+    requestedReturnTo.startsWith("/") && !requestedReturnTo.startsWith("//")
+      ? requestedReturnTo
+      : "/my-progress";
+  const returnQuery = `?returnTo=${encodeURIComponent(returnTo)}`;
+  const returningToAcademy = returnTo.startsWith("/academy");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -16,14 +25,17 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [issuedRecoveryCode, setIssuedRecoveryCode] = useState("");
+  const [resetUrl, setResetUrl] = useState("");
+  const resetToken = searchParams.get("token") || "";
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     setError("");
     setSuccess("");
     setIssuedRecoveryCode("");
+    setResetUrl("");
 
-    if (mode === "register" && password !== confirm) {
+    if ((mode === "register" && password !== confirm) || (mode === "reset" && newPassword !== confirm)) {
       setError("The passwords do not match.");
       return;
     }
@@ -35,12 +47,16 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         mode === "register"
           ? "/api/auth/register"
           : mode === "recover"
-            ? "/api/auth/recover"
-            : "/api/auth/login";
+            ? "/api/auth/request-reset"
+            : mode === "reset"
+              ? "/api/auth/reset-password"
+              : "/api/auth/login";
 
       const payload =
         mode === "recover"
-          ? { username, recoveryCode, newPassword }
+          ? { username, recoveryCode, returnTo }
+          : mode === "reset"
+            ? { token: resetToken, newPassword }
           : { username, password };
 
       const response = await fetch(endpoint, {
@@ -63,12 +79,18 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       }
 
       if (mode === "recover") {
-        setIssuedRecoveryCode(data.recoveryCode || "");
-        setSuccess("Password changed. Save the new recovery code below.");
+        setResetUrl(data.resetUrl || "");
+        setSuccess("Recovery code accepted. Use the secure reset link below within 15 minutes.");
         return;
       }
 
-      window.location.href = "/my-progress";
+      if (mode === "reset") {
+        setIssuedRecoveryCode(data.recoveryCode || "");
+        setSuccess("Password changed. Save the new recovery code below, then log in.");
+        return;
+      }
+
+      window.location.href = returnTo;
     } catch {
       setError("Could not connect to the server. Please try again.");
     } finally {
@@ -80,8 +102,10 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     mode === "register"
       ? "Create your student account"
       : mode === "recover"
-        ? "Recover your account"
-        : "Welcome back";
+        ? "Start password reset"
+        : mode === "reset"
+          ? "Choose a new password"
+          : "Welcome back";
 
   return (
     <main className={styles.page}>
@@ -107,13 +131,13 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         <section className={styles.card}>
           <nav className={styles.tabs} aria-label="Account options">
             <Link
-              href="/login"
+              href={`/login${returnQuery}`}
               className={`${styles.tab} ${mode === "login" ? styles.activeTab : ""}`}
             >
               Log in
             </Link>
             <Link
-              href="/create-account"
+              href={`/create-account${returnQuery}`}
               className={`${styles.tab} ${mode === "register" ? styles.activeTab : ""}`}
             >
               Create account
@@ -121,7 +145,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
           </nav>
 
           <form className={styles.form} onSubmit={submit}>
-            <div className={styles.field}>
+            {mode !== "reset" && <div className={styles.field}>
               <label htmlFor="username">Nickname</label>
               <input
                 id="username"
@@ -136,7 +160,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
                 Use any nickname. Do not enter your email address, phone number, or
                 other contact information.
               </div>
-            </div>
+            </div>}
 
             {mode === "recover" ? (
               <>
@@ -151,6 +175,14 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
                   />
                 </div>
 
+              </>
+            ) : mode === "reset" ? (
+              <>
+                {!resetToken && (
+                  <div className={styles.error}>
+                    This reset link is missing its token. Start again from Forgot password.
+                  </div>
+                )}
                 <div className={styles.field}>
                   <label htmlFor="new-password">New password</label>
                   <input
@@ -159,6 +191,18 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
                     autoComplete="new-password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
+                    minLength={8}
+                    required
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label htmlFor="confirm">Confirm new password</label>
+                  <input
+                    id="confirm"
+                    type="password"
+                    autoComplete="new-password"
+                    value={confirm}
+                    onChange={(e) => setConfirm(e.target.value)}
                     minLength={8}
                     required
                   />
@@ -203,16 +247,24 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
             {error && <div className={styles.error}>{error}</div>}
             {success && <div className={styles.success}>{success}</div>}
 
-            <button className={styles.button} type="submit" disabled={busy}>
+            <button className={styles.button} type="submit" disabled={busy || (mode === "reset" && !resetToken)}>
               {busy
                 ? "Please wait…"
                 : mode === "register"
                   ? "Create account"
                   : mode === "recover"
-                    ? "Reset password"
-                    : "Log in"}
+                    ? "Create secure reset link"
+                    : mode === "reset"
+                      ? "Save new password"
+                      : "Log in"}
             </button>
           </form>
+
+          {resetUrl && (
+            <Link className={styles.secondaryLink} href={resetUrl}>
+              Continue to choose a new password →
+            </Link>
+          )}
 
           {issuedRecoveryCode && (
             <div className={styles.recovery}>
@@ -232,19 +284,19 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
           )}
 
           {mode === "login" && (
-            <Link className={styles.secondaryLink} href="/recover-account">
-              Forgot your password? Use your recovery code.
+            <Link className={styles.secondaryLink} href={`/recover-account${returnQuery}`}>
+              Forgot your password? Start a secure reset.
             </Link>
           )}
 
           {mode === "register" && issuedRecoveryCode && (
-            <Link className={styles.secondaryLink} href="/my-progress">
-              Continue to My Progress →
+            <Link className={styles.secondaryLink} href={returnTo}>
+              {returningToAcademy ? "Continue to Academy" : "Continue to My Progress"} →
             </Link>
           )}
 
-          {mode === "recover" && issuedRecoveryCode && (
-            <Link className={styles.secondaryLink} href="/login">
+          {mode === "reset" && issuedRecoveryCode && (
+            <Link className={styles.secondaryLink} href={`/login${returnQuery}`}>
               Return to login →
             </Link>
           )}

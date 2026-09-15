@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sentences,categories,takeNext} from '../public/activities/toefl-listen-repeat/content.js';
+test('TOEFL bank contains sixty unique, complete guided sentences across six categories',()=>{assert.equal(sentences.length,60);assert.equal(new Set(sentences.map(s=>s.text)).size,60);assert.equal(new Set(sentences.map(s=>s.id)).size,60);assert.equal(categories.length,6);for(const category of categories)assert.equal(sentences.filter(s=>s.category===category).length,10);for(const s of sentences){assert.ok(s.text.includes(s.focus));assert.ok(s.guidance.length>25);assert.ok(s.text.split(' ').length>=6);}});
+test('mixed rounds exhaust all sixty sentences and avoid a boundary repeat',()=>{let seen=[],last;for(let i=0;i<60;i++){const r=takeNext(sentences,seen,last);assert.ok(!seen.includes(r.item.id));seen=r.seen;last=r.item.id;}const r=takeNext(sentences,seen,last);assert.equal(r.exhausted,true);assert.notEqual(r.item.id,last);});
+test('category switching honors previously encountered sentences',()=>{const pool=sentences.filter(s=>s.category===categories[0]);const r=takeNext(pool,pool.slice(0,9).map(s=>s.id),pool[8].id);assert.equal(r.item.id,pool[9].id);assert.equal(r.exhausted,false);assert.notEqual(takeNext(pool,r.seen,r.item.id).item.id,r.item.id);});

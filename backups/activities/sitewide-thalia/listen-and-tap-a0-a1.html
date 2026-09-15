@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listen & Tap A0–A1 | Let's Chat English</title>
+<style>
+:root{
+  --navy:#082b67;--red:#e71946;--ink:#172b4d;--muted:#66758d;
+  --line:#d9e2ef;--paper:#fff;--soft:#f4f7fb;--cream:#faf7ef;
+  --good:#147a4a;--bad:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+button,select{font:inherit}
+button{cursor:pointer}
+.shell{width:min(980px,calc(100% - 24px));margin:auto}
+.topbar{padding:18px 0 8px}
+.back{color:var(--navy);font-weight:900;text-decoration:none}
+.hero{padding:22px 0 16px}
+.eyebrow{color:var(--red);font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+h1{color:var(--navy);font-size:clamp(2.1rem,8vw,4.6rem);margin:7px 0 10px;line-height:1}
+.hero p{max-width:780px;line-height:1.6;font-size:1.05rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:22px;margin-bottom:22px}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+label{color:var(--navy);font-weight:900}
+select{width:100%;min-height:48px;margin-top:7px;padding:10px 13px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink)}
+.primary,.secondary{border:0;border-radius:14px;min-height:48px;padding:12px 20px;font-weight:900}
+.primary{background:var(--red);color:white}
+.secondary{background:#eaf0f8;color:var(--navy)}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.pill{background:var(--soft);border-radius:999px;padding:8px 12px;font-size:.9rem;font-weight:800}
+.game{text-align:center}
+.listen-box{
+  margin:20px auto 18px;
+  min-height:180px;
+  border-radius:24px;
+  background:linear-gradient(180deg,#f9fbff,#eef4fb);
+  border:2px solid #dce6f2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.listen-icon{font-size:5rem}
+.listen-box h2{color:var(--navy);margin:8px 0 4px}
+.listen-box p{margin:0;color:var(--muted)}
+.audio-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.answer{
+  min-height:150px;border:2px solid var(--line);border-radius:18px;
+  background:white;color:var(--navy);font-weight:900;padding:15px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+}
+.answer .emoji{font-size:4.7rem;line-height:1}
+.answer .label{font-size:1rem;color:var(--muted);font-weight:800}
+.answer.correct{border-color:var(--good);background:#ecf8f1}
+.answer.wrong{border-color:var(--bad);background:#fff0ef}
+.answer:disabled{cursor:default}
+.feedback{display:none;margin-top:16px;padding:16px;border-radius:14px;line-height:1.55;text-align:left}
+.feedback.show{display:block}
+.feedback.good{background:#ecf8f1;color:#125f3b}
+.feedback.bad{background:#fff0ef;color:#8c2119}
+.reveal{
+  display:none;margin-top:16px;border:1px solid var(--line);border-radius:18px;
+  padding:18px;text-align:left;background:#fbfcfe
+}
+.reveal.show{display:block}
+.reveal h3{color:var(--navy);margin:0 0 10px;font-size:1.65rem}
+.reveal p{line-height:1.55;margin:8px 0}
+.next-row{display:flex;justify-content:flex-end;margin-top:16px}
+.hidden{display:none!important}
+.summary{text-align:center}
+.big{font-size:clamp(3rem,10vw,6rem);font-weight:1000;color:var(--navy)}
+.flash-tip{margin-top:16px;background:#eef5ff;border-left:5px solid var(--navy);padding:13px 15px;border-radius:12px;line-height:1.5;text-align:left}
+footer{text-align:center;color:var(--muted);padding:20px 0 40px}
+@media(max-width:650px){
+  .controls{grid-template-columns:1fr}
+  .answers{grid-template-columns:1fr 1fr}
+  .answer{min-height:125px}
+  .answer .emoji{font-size:3.8rem}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar"><a class="back" href="/exercises">← Return to Practice</a></div>
+
+  <section class="hero">
+    <div class="eyebrow">Let's Chat English · Beginner Zone</div>
+    <h1>👂 Listen & Tap</h1>
+    <p>
+      Listen first. Do not read. Tap the picture that matches what you hear.
+      After you answer, the English sentence appears with phonics and meaning.
+    </p>
+  </section>
+
+  <section class="panel" id="setup">
+    <div class="controls">
+      <label>
+        Level
+        <select id="level">
+          <option value="A0" selected>A0 · First English</option>
+          <option value="A1">A1 · Beginner</option>
+        </select>
+      </label>
+
+      <label>
+        Topic
+        <select id="category">
+          <option value="all">Mixed topics</option>
+          <option value="Everyday">Everyday</option>
+          <option value="Food">Food</option>
+          <option value="Home">Home</option>
+          <option value="People">People</option>
+          <option value="Transport">Transport</option>
+        </select>
+      </label>
+
+      <button class="primary" id="start" type="button">Start</button>
+    </div>
+
+    <div class="stats">
+      <span class="pill">A0–A1</span>
+      <span class="pill">🎧 Transcript hidden first</span>
+      <span class="pill">🔊 Normal + slow audio</span>
+      <span class="pill">10 questions</span>
+      <span class="pill" id="best">🏆 Best: 0%</span>
+    </div>
+  </section>
+
+  <section class="panel game hidden" id="game">
+    <div class="stats">
+      <span class="pill" id="progress"></span>
+      <span class="pill" id="score"></span>
+      <span class="pill" id="levelPill"></span>
+    </div>
+
+    <div class="listen-box">
+      <div class="listen-icon">🎧</div>
+      <h2>Listen first</h2>
+      <p>Tap the picture that matches the sentence.</p>
+    </div>
+
+    <div class="audio-row">
+      <button class="secondary" id="hear" type="button">🔊 Play</button>
+      <button class="secondary" id="slow" type="button">🐢 Slow</button>
+    </div>
+
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+
+    <div class="reveal" id="reveal">
+      <h3 id="sentence"></h3>
+      <p><strong>Phonics:</strong> <span id="phonics"></span></p>
+      <p><strong>Meaning:</strong> <span id="meaning"></span></p>
+
+      <div class="flash-tip">
+        💡 Highlight a useful word or sentence above and tap <strong>+</strong>
+        to save it to My Vocabulary Flashcards.
+      </div>
+    </div>
+
+    <div class="next-row">
+      <button class="primary hidden" id="next" type="button">Next →</button>
+    </div>
+  </section>
+
+  <section class="panel summary hidden" id="summary">
+    <div class="eyebrow">Listening complete</div>
+    <h2>Great listening!</h2>
+    <div class="big" id="finalScore"></div>
+    <p id="summaryText"></p>
+    <button class="primary" id="again" type="button">Play Again</button>
+  </section>
+
+  <footer>Let's Chat English · Listen & Tap A0–A1</footer>
+</div>
+
+<script src="mistake-store.js"></script>
+<script src="activity-account-tracker.js"></script>
+<script>
+const ITEMS = [
+{level:"A0",category:"Everyday",sentence:"Open the book.",phonics:"OH-puhn thuh BOOK",meaning:"Move the book so you can see the pages.",correct:"📘",choices:["📘","🚪","🍎","🚌"]},
+{level:"A0",category:"Everyday",sentence:"Close the door.",phonics:"KLOHZ thuh DOR",meaning:"Move the door so it is not open.",correct:"🚪",choices:["🚪","🪟","📱","☕"]},
+{level:"A0",category:"Everyday",sentence:"Pick up the phone.",phonics:"PIK up thuh FOHN",meaning:"Take the phone in your hand.",correct:"📱",choices:["📱","📘","🔑","🥛"]},
+{level:"A0",category:"Everyday",sentence:"Take the key.",phonics:"TAYK thuh KEE",meaning:"Take the key with you.",correct:"🔑",choices:["🔑","✏️","🪑","🍌"]},
+{level:"A0",category:"Food",sentence:"Eat the apple.",phonics:"EET thee AP-uhl",meaning:"Eat the apple.",correct:"🍎",choices:["🍎","🍞","🥛","☕"]},
+{level:"A0",category:"Food",sentence:"Drink the milk.",phonics:"DRINK thuh MILK",meaning:"Drink the milk.",correct:"🥛",choices:["🥛","☕","🍎","🍌"]},
+{level:"A0",category:"Food",sentence:"I want coffee.",phonics:"EYE want KAW-fee",meaning:"I would like coffee.",correct:"☕",choices:["☕","🥛","🍞","🍎"]},
+{level:"A0",category:"Home",sentence:"Sit on the chair.",phonics:"SIT on thuh CHAIR",meaning:"Sit down on the chair.",correct:"🪑",choices:["🪑","🛏️","🚪","🏠"]},
+{level:"A0",category:"Home",sentence:"Go to bed.",phonics:"GOH tuh BED",meaning:"Go to your bed, usually to sleep.",correct:"🛏️",choices:["🛏️","🪑","🪟","🚗"]},
+{level:"A0",category:"Home",sentence:"Open the window.",phonics:"OH-puhn thuh WIN-doh",meaning:"Move the window so air can come in.",correct:"🪟",choices:["🪟","🚪","🛏️","📘"]},
+{level:"A0",category:"People",sentence:"This is a doctor.",phonics:"THIS iz uh DOK-tur",meaning:"The person is a doctor.",correct:"👩‍⚕️",choices:["👩‍⚕️","👩‍🏫","👶","👨"]},
+{level:"A0",category:"People",sentence:"This is a teacher.",phonics:"THIS iz uh TEE-chur",meaning:"The person is a teacher.",correct:"👩‍🏫",choices:["👩‍🏫","👩‍⚕️","👧","👨"]},
+{level:"A0",category:"Transport",sentence:"Take the bus.",phonics:"TAYK thuh BUS",meaning:"Travel using the bus.",correct:"🚌",choices:["🚌","🚗","🚕","🚲"]},
+{level:"A0",category:"Transport",sentence:"Call a taxi.",phonics:"KAWL uh TAK-see",meaning:"Ask a taxi to come and take you somewhere.",correct:"🚕",choices:["🚕","🚌","🚗","✈️"]},
+{level:"A0",category:"Transport",sentence:"Ride the bicycle.",phonics:"RYD thuh BY-sih-kuhl",meaning:"Travel on a bicycle.",correct:"🚲",choices:["🚲","🚗","🚌","✈️"]},
+
+{level:"A1",category:"Everyday",sentence:"I need my umbrella.",phonics:"EYE NEED my um-BREL-uh",meaning:"I need the umbrella that belongs to me.",correct:"☂️",choices:["☂️","🎒","🧥","📱"]},
+{level:"A1",category:"Everyday",sentence:"My backpack is heavy.",phonics:"my BAK-pak iz HEV-ee",meaning:"My backpack weighs a lot.",correct:"🎒",choices:["🎒","🧥","☂️","📘"]},
+{level:"A1",category:"Everyday",sentence:"Wear your jacket.",phonics:"WAIR yor JAK-it",meaning:"Put your jacket on.",correct:"🧥",choices:["🧥","🎒","☂️","👕"]},
+{level:"A1",category:"Food",sentence:"She is eating a sandwich.",phonics:"SHEE iz EE-ting uh SAND-wich",meaning:"She is eating a sandwich now.",correct:"🥪",choices:["🥪","🥗","🍚","🍎"]},
+{level:"A1",category:"Food",sentence:"He ordered a salad.",phonics:"HEE OR-durd uh SAL-uhd",meaning:"He asked for a salad at a restaurant.",correct:"🥗",choices:["🥗","🥪","🍚","☕"]},
+{level:"A1",category:"Home",sentence:"The sofa is in the living room.",phonics:"thuh SOH-fuh iz in thuh LIV-ing room",meaning:"The sofa is located in the living room.",correct:"🛋️",choices:["🛋️","🛏️","🪑","🚪"]},
+{level:"A1",category:"People",sentence:"The doctor works at the hospital.",phonics:"thuh DOK-tur WURKS at thuh HOS-pih-tuhl",meaning:"The doctor has a job at the hospital.",correct:"👩‍⚕️",choices:["👩‍⚕️","👩‍🏫","👨‍🍳","👮"]},
+{level:"A1",category:"People",sentence:"The teacher is in the classroom.",phonics:"thuh TEE-chur iz in thuh KLASS-room",meaning:"The teacher is inside the classroom.",correct:"👩‍🏫",choices:["👩‍🏫","👩‍⚕️","👩‍🍳","👨‍🔧"]},
+{level:"A1",category:"Transport",sentence:"The train leaves at nine.",phonics:"thuh TRAYN LEEVZ at NYN",meaning:"The train departs at nine o'clock.",correct:"🚆",choices:["🚆","🚌","🚗","✈️"]},
+{level:"A1",category:"Transport",sentence:"Meet me at the station.",phonics:"MEET mee at thuh STAY-shuhn",meaning:"Come to the station and meet me there.",correct:"🚉",choices:["🚉","🏠","🏥","🏫"]},
+{level:"A1",category:"Transport",sentence:"The airplane is taking off.",phonics:"thee AIR-playn iz TAY-king AWF",meaning:"The airplane is leaving the ground.",correct:"✈️",choices:["✈️","🚆","🚌","🚲"]},
+{level:"A1",category:"Everyday",sentence:"Can I pay by card?",phonics:"KAN eye PAY by KARD",meaning:"Can I use a payment card?",correct:"💳",choices:["💳","💵","🔑","📱"]},
+{level:"A1",category:"Home",sentence:"Please sweep the floor.",phonics:"PLEEZ SWEEP thuh FLOR",meaning:"Clean the floor with a broom.",correct:"🧹",choices:["🧹","🪑","🛋️","🪟"]},
+{level:"A1",category:"Food",sentence:"We eat rice for dinner.",phonics:"WEE EET RYS for DIN-ur",meaning:"Rice is part of our dinner.",correct:"🍚",choices:["🍚","🥪","🥗","🍞"]}
+];
+
+const BEST_KEY="lceListenTapBestV1";
+const $=id=>document.getElementById(id);
+
+let session=[],index=0,points=0,answered=false,currentVoice=null;
+
+function best(){return Number(localStorage.getItem(BEST_KEY)||0)}
+function updateBest(){$("best").textContent=`🏆 Best: ${best()}%`}
+
+function chooseVoice(){
+  const voices=speechSynthesis.getVoices();
+  currentVoice=
+    voices.find(v=>/google us english/i.test(v.name))||
+    voices.find(v=>/^en-US$/i.test(v.lang))||
+    voices.find(v=>/^en/i.test(v.lang))||null;
+}
+speechSynthesis.onvoiceschanged=chooseVoice;
+chooseVoice();
+
+function speak(text,slow=false){
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US";
+  u.rate=slow?.62:.84;
+  if(currentVoice)u.voice=currentVoice;
+  speechSynthesis.speak(u);
+}
+
+function chooseSession(){
+  const level=$("level").value;
+  const cat=$("category").value;
+  let pool=ITEMS.filter(x=>x.level===level&&(cat==="all"||x.category===cat));
+
+  if(pool.length<4){
+    $("category").value="all";
+    pool=ITEMS.filter(x=>x.level===level);
+  }
+
+  session=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));
+}
+
+function start(){
+  chooseSession();
+  index=0;
+  points=0;
+  $("setup").classList.add("hidden");
+  $("summary").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  render();
+}
+
+function render(){
+  answered=false;
+  const item=session[index];
+
+  $("progress").textContent=`Question ${index+1} of ${session.length}`;
+  $("score").textContent=`Score: ${points}`;
+  $("levelPill").textContent=`${item.level} · ${item.category}`;
+
+  $("feedback").className="feedback";
+  $("reveal").className="reveal";
+  $("next").classList.add("hidden");
+
+  // LCE_HARD_LISTEN_DISTRACTORS_V1
+  let alt=ITEMS.filter(x=>x!==item&&x.level===item.level&&x.category===item.category).map(x=>x.correct);
+  alt=[...new Set(alt)].filter(x=>x!==item.correct);
+  if(alt.length<3){
+    alt=[...new Set(ITEMS.filter(x=>x!==item&&x.level===item.level).map(x=>x.correct))].filter(x=>x!==item.correct);
+  }
+  const choices=[item.correct,...alt.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  const root=$("answers");
+  root.innerHTML="";
+
+  choices.forEach(emoji=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="answer";
+    b.innerHTML=`<span class="emoji">${emoji}</span><span class="label">Tap</span>`;
+    b.addEventListener("click",()=>answer(emoji,b,choices));
+    root.appendChild(b);
+  });
+
+  // Audio-first design. No transcript is shown before answering.
+  setTimeout(()=>speak(item.sentence,false),450);
+}
+
+function answer(choice,button,choices){
+  if(answered)return;
+  answered=true;
+
+  const item=session[index];
+  const buttons=[...$("answers").querySelectorAll(".answer")];
+  buttons.forEach(b=>b.disabled=true);
+
+  const correctIndex=choices.indexOf(item.correct);
+  if(correctIndex>=0)buttons[correctIndex].classList.add("correct");
+
+  const ok=choice===item.correct;
+  const fb=$("feedback");
+
+  if(ok){
+    points++;
+    button.classList.add("correct");
+    fb.className="feedback show good";
+    fb.innerHTML="<strong>✅ Correct!</strong> Great listening.";
+  }else{
+    button.classList.add("wrong");
+    fb.className="feedback show bad";
+    fb.innerHTML="<strong>❌ Not quite.</strong> Listen again and look at the correct picture.";
+
+    const data={
+      activityId:"listen-and-tap-a0-a1",
+      activityTitle:"Listen & Tap A0–A1",
+      questionId:`${item.level}-${index}-${item.sentence.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`,
+      prompt:"Listen and tap the matching picture.",
+      selectedAnswer:choice,
+      correctAnswer:item.correct,
+      category:`${item.level} · ${item.category}`
+    };
+
+    if(window.LCEActivityTracker?.wrong)window.LCEActivityTracker.wrong(data);
+    else window.LCEMistakes?.record?.({...data,isCorrect:false});
+  }
+
+  $("score").textContent=`Score: ${points}`;
+  $("sentence").textContent=item.sentence;
+  $("phonics").textContent=item.phonics;
+  $("meaning").textContent=item.meaning;
+  $("reveal").className="reveal show";
+
+  $("next").textContent=index===session.length-1?"See Results →":"Next →";
+  $("next").classList.remove("hidden");
+
+  // Repeat after reveal to connect sound and text.
+  setTimeout(()=>speak(item.sentence,false),250);
+}
+
+function next(){
+  if(index<session.length-1){
+    index++;
+    render();
+  }else{
+    finish();
+  }
+}
+
+function finish(){
+  speechSynthesis.cancel();
+  $("game").classList.add("hidden");
+  $("summary").classList.remove("hidden");
+
+  const percent=Math.round(points/session.length*100);
+  $("finalScore").textContent=percent+"%";
+  $("summaryText").textContent=`You got ${points} of ${session.length} listening questions correct.`;
+
+  if(percent>best())localStorage.setItem(BEST_KEY,String(percent));
+  updateBest();
+}
+
+$("start").addEventListener("click",start);
+$("hear").addEventListener("click",()=>speak(session[index].sentence,false));
+$("slow").addEventListener("click",()=>speak(session[index].sentence,true));
+$("next").addEventListener("click",next);
+$("again").addEventListener("click",()=>{
+  $("summary").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+});
+
+updateBest();
+</script>
+
+<script src="vocabulary-highlighter.js?v=20260826-11"></script>
+</body>
+</html>

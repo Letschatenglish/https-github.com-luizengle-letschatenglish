@@ -1,0 +1,38 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "lets chat english",
+      "intents": [
+        { "name": "DailyPracticeIntent", "samples": ["daily practice", "start daily practice", "give me today's practice", "start a quiz", "quiz me", "start daily challenge", "today's daily challenge"] },
+        { "name": "DailyPhrasalVerbsIntent", "samples": ["daily phrasal verbs", "today's phrasal verbs", "start phrasal verbs", "teach me today's phrasal verbs", "give me seven phrasal verbs", "phrasal verbs of the day", "teach me phrasal verbs"] },
+        { "name": "PhrasalVerbChallengeIntent", "samples": ["phrasal verb challenge", "start today's phrasal verb challenge", "quiz me on today's phrasal verbs", "start the phrasal verbs quiz"] },
+        { "name": "NextPhrasalVerbIntent", "samples": ["next phrasal verb", "another phrasal verb", "continue with the phrasal verbs", "go to the next phrasal verb"] },
+        { "name": "PhrasalVerbMeaningIntent", "samples": ["meaning", "what does that mean", "tell me the meaning", "what is the meaning"] },
+        { "name": "PhrasalVerbExampleIntent", "samples": ["example", "give me an example", "tell me an example", "use it in a sentence"] },
+        { "name": "VocabularyIntent", "samples": ["vocabulary", "practice vocabulary", "start vocabulary practice", "quiz me on vocabulary"] },
+        { "name": "PronunciationIntent", "samples": ["pronunciation", "practice pronunciation", "start pronunciation practice", "give me a phrase"] },
+        { "name": "NextPronunciationIntent", "samples": ["next phrase", "another phrase", "give me the next phrase", "next"] },
+        { "name": "AnswerIntent", "slots": [{ "name": "answerChoice", "type": "ANSWER_CHOICE" }], "samples": ["{answerChoice}", "option {answerChoice}", "the answer is {answerChoice}", "my answer is {answerChoice}"] },
+        { "name": "PortugueseHelpIntent", "samples": ["help in Portuguese", "Portuguese help", "explain in Portuguese", "speak Portuguese"] },
+        { "name": "EnglishOnlyIntent", "samples": ["English only", "speak English", "help in English"] },
+        { "name": "AMAZON.YesIntent", "samples": [] },
+        { "name": "AMAZON.NoIntent", "samples": [] },
+        { "name": "AMAZON.RepeatIntent", "samples": [] },
+        { "name": "AMAZON.NextIntent", "samples": [] },
+        { "name": "AMAZON.HelpIntent", "samples": [] },
+        { "name": "AMAZON.CancelIntent", "samples": [] },
+        { "name": "AMAZON.StopIntent", "samples": [] },
+        { "name": "AMAZON.FallbackIntent", "samples": [] }
+      ],
+      "types": [{
+        "name": "ANSWER_CHOICE",
+        "values": [
+          { "name": { "value": "one", "synonyms": ["1", "first", "a"] } },
+          { "name": { "value": "two", "synonyms": ["2", "second", "b"] } },
+          { "name": { "value": "three", "synonyms": ["3", "third", "c"] } },
+          { "name": { "value": "four", "synonyms": ["4", "fourth", "d"] } }
+        ]
+      }]
+    }
+  }
+}

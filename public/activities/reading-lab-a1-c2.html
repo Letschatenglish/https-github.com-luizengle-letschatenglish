@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Interactive Reading Lab A1–C2 | Let's Chat English</title>
+<title>Interactive Reading Lab A0–C2 | Let's Chat English</title>
 <style>
 :root{
   --navy:#082b67;
@@ -263,7 +263,7 @@ footer{
     <div class="eyebrow">Let's Chat English · Reading Practice</div>
     <h1>Interactive Reading Lab</h1>
     <p>
-      Practice reading from <strong>A1 to C2</strong>. Read, answer,
+      Practice reading from <strong>A0 to C2</strong>. Read, answer,
       learn from feedback, and highlight vocabulary to save new words
       to your personal flashcards.
     </p>
@@ -274,6 +274,7 @@ footer{
       <label>
         English level
         <select id="level">
+          <option value="A0">A0 · Starting English</option>
           <option value="A1">A1 · Beginner</option>
           <option value="A2">A2 · Elementary</option>
           <option value="B1" selected>B1 · Intermediate</option>
@@ -296,13 +297,17 @@ footer{
         </select>
       </label>
 
+    <div id="readingProgressDashboard" style="margin:22px 0;width:100%;">
+      <h3 style="margin-bottom:10px;">📊 My Reading Progress</h3>
+      <div id="readingProgressGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;"></div>
+    </div>
       <button class="primary" id="start" type="button">
         Start Reading
       </button>
     </div>
 
     <div class="stats">
-      <span class="pill">📚 A1–C2</span>
+      <span class="pill">📚 A0–C2</span>
       <span class="pill">🧠 5 questions per reading</span>
       <span class="pill">➕ Highlight words for flashcards</span>
       <span class="pill" id="best">🏆 Best: 0%</span>
@@ -354,6 +359,14 @@ footer{
     </div>
 
     <div class="summary-actions">
+    <div id="missedReview" class="hidden" style="margin:22px 0;width:100%;">
+      <h3>📚 Review Missed Questions</h3>
+      <p>Review the answers below, then retry only the questions you missed.</p>
+      <div id="missedList"></div>
+      <button id="retryMissed" class="hidden" type="button">
+        ↻ Retry Missed Questions
+      </button>
+    </div>
       <button class="primary" id="another" type="button">
         New Reading
       </button>
@@ -367,6 +380,7 @@ footer{
 </div>
 
 <script src="mistake-store.js"></script>
+<script src="reading-bank-400.js"></script>
 <script>
 const READINGS = [
 {
@@ -567,6 +581,8 @@ questions:[
 ]}
 ];
 
+READINGS.push(...EXTRA_READINGS);
+
 const USED_KEY="lceReadingLabUsedV1";
 const BEST_KEY="lceReadingLabBestV1";
 
@@ -575,6 +591,8 @@ const $=id=>document.getElementById(id);
 let current=null;
 let questionIndex=0;
 let score=0;
+let missedQuestions=[];
+let retryMode=false;
 let answered=false;
 
 function readUsed(){
@@ -637,6 +655,8 @@ function startReading(){
   chooseReading();
   questionIndex=0;
   score=0;
+  missedQuestions=[];
+  retryMode=false;
   answered=false;
 
   $("setup").classList.add("hidden");
@@ -679,7 +699,7 @@ function renderQuestion(){
 function mistakePayload(q,index){
   return {
     activityId:"reading-lab-a1-c2",
-    activityTitle:"Interactive Reading Lab A1–C2",
+    activityTitle:"Interactive Reading Lab A0–C2",
     questionId:current.id+"-q"+questionIndex,
     prompt:q.q,
     selectedAnswer:q.a[index],
@@ -731,6 +751,15 @@ function answer(index,button){
     button.classList.add("wrong");
     feedback.className="feedback show bad";
     feedback.innerHTML=`<strong>❌ Not quite.</strong> ${q.e}`;
+
+    missedQuestions.push({
+      question:q.q,
+      chosen:q.a[index],
+      correct:q.a[q.c],
+      explanation:q.e,
+      qObj:q
+    });
+
     trackWrong(q,index);
   }
 
@@ -752,29 +781,320 @@ function nextQuestion(){
   }
 }
 
+function renderMissedReview(){
+  const panel=$("missedReview");
+  const list=$("missedList");
+  const retry=$("retryMissed");
+
+  if(!panel || !list || !retry) return;
+
+  if(!missedQuestions.length){
+    panel.classList.add("hidden");
+    list.innerHTML="";
+    retry.classList.add("hidden");
+    return;
+  }
+
+  list.innerHTML=missedQuestions.map((m,i)=>`
+    <div style="
+      margin:12px 0;
+      padding:14px;
+      border:1px solid rgba(120,130,150,.28);
+      border-radius:12px;
+      text-align:left;
+    ">
+      <strong>${i+1}. ${m.question}</strong>
+      <div style="margin-top:8px">
+        ❌ Your answer: ${m.chosen}
+      </div>
+      <div style="margin-top:5px">
+        ✅ Correct answer: <strong>${m.correct}</strong>
+      </div>
+      <div style="margin-top:7px;opacity:.82">
+        ${m.explanation}
+      </div>
+    </div>
+  `).join("");
+
+  panel.classList.remove("hidden");
+  retry.classList.remove("hidden");
+}
+
+function retryMissedQuestions(){
+  if(!missedQuestions.length) return;
+
+  const retryQuestions=missedQuestions.map(item=>item.qObj);
+
+  current={
+    ...current,
+    questions:retryQuestions
+  };
+
+  questionIndex=0;
+  score=0;
+  missedQuestions=[];
+  retryMode=true;
+
+  $("summary").classList.add("hidden");
+  $("activity").classList.remove("hidden");
+
+  renderQuestion();
+
+  window.scrollTo({
+    top:$("activity").offsetTop-15,
+    behavior:"smooth"
+  });
+}
+
+
+const LEVEL_PROGRESS_KEY="lceReadingLabLevelProgressV1";
+
+function getLevelProgress(level){
+  try{
+    const all=JSON.parse(localStorage.getItem(LEVEL_PROGRESS_KEY)||"{}");
+    const stats=all[level]||{
+      completed:0,
+      totalScore:0,
+      best:0,
+      perfect:0,
+      recentScores:[]
+    };
+
+    return {
+      completed:Number(stats.completed)||0,
+      totalScore:Number(stats.totalScore)||0,
+      best:Number(stats.best)||0,
+      perfect:Number(stats.perfect)||0,
+      recentScores:Array.isArray(stats.recentScores)
+        ? stats.recentScores.slice(-5).map(Number).filter(Number.isFinite)
+        : [],
+      completedIds:Array.isArray(stats.completedIds)
+        ? [...new Set(stats.completedIds.map(String))]
+        : []
+    };
+  }catch{
+    return {completed:0,totalScore:0,best:0,perfect:0};
+  }
+}
+
+function recordLevelProgress(level,percent,readingId){
+  if(retryMode) return getLevelProgress(level);
+
+  try{
+    const all=JSON.parse(localStorage.getItem(LEVEL_PROGRESS_KEY)||"{}");
+    const stats=getLevelProgress(level);
+
+    stats.completed++;
+    stats.totalScore+=percent;
+    stats.best=Math.max(stats.best,percent);
+
+    const completedIds=Array.isArray(stats.completedIds)
+      ? stats.completedIds
+      : [];
+
+    const isNewReading=
+      readingId &&
+      !completedIds.includes(readingId);
+
+    if(isNewReading){
+      stats.completedIds=[
+        ...completedIds,
+        readingId
+      ];
+
+      // Readiness is based on the last five DIFFERENT readings.
+      stats.recentScores=[
+        ...(stats.recentScores||[]),
+        percent
+      ].slice(-5);
+    }
+
+    if(percent===100){
+      stats.perfect++;
+    }
+
+    all[level]=stats;
+    localStorage.setItem(LEVEL_PROGRESS_KEY,JSON.stringify(all));
+
+    return stats;
+  }catch{
+    return getLevelProgress(level);
+  }
+}
+
+
+
+const READING_LEVELS=["A0","A1","A2","B1","B2","C1","C2"];
+
+function nextReadingLevel(level){
+  const index=READING_LEVELS.indexOf(level);
+  if(index<0 || index>=READING_LEVELS.length-1) return "";
+  return READING_LEVELS[index+1];
+}
+
+
+function recentReadingAverage(stats){
+  const scores=Array.isArray(stats.recentScores)
+    ? stats.recentScores
+    : [];
+
+  if(!scores.length) return 0;
+
+  return Math.round(
+    scores.reduce((sum,n)=>sum+n,0) / scores.length
+  );
+}
+
+function levelReadiness(level){
+  const stats=getLevelProgress(level);
+  const recentAverage=recentReadingAverage(stats);
+  const recentCount=(stats.recentScores||[]).length;
+  const uniqueCount=(stats.completedIds||[]).length;
+
+  if(!stats.completed){
+    return {
+      ready:false,
+      message:"Complete a few readings to build your progress."
+    };
+  }
+
+  if(level==="C2"){
+    return {
+      ready:false,
+      message:
+        uniqueCount>=5 && recentCount>=5 && recentAverage>=80
+          ? `Strong C2 mastery: ${recentAverage}% across your last 5 readings. Keep developing nuance, speed, and precision.`
+          : `Continue practicing C2. Recent performance: ${recentAverage}% across ${recentCount} reading${recentCount===1?"":"s"}.`
+    };
+  }
+
+  const next=nextReadingLevel(level);
+
+  if(uniqueCount>=5 && recentCount>=5 && recentAverage>=80){
+    return {
+      ready:true,
+      message:`Your last 5 readings average ${recentAverage}%. You are ready to try ${next}.`
+    };
+  }
+
+  if(recentCount>=3 && recentAverage>=70){
+    return {
+      ready:false,
+      message:`Recent average: ${recentAverage}%. Keep building consistency before trying ${next}.`
+    };
+  }
+
+  return {
+    ready:false,
+    message:`Keep practicing ${level}. Complete 5 different readings with an 80%+ recent average before moving to ${next}.`
+  };
+}
+
+function renderProgressDashboard(){
+  const grid=$("readingProgressGrid");
+  if(!grid) return;
+
+  const levels=["A0","A1","A2","B1","B2","C1","C2"];
+
+  grid.innerHTML=levels.map(level=>{
+    const stats=getLevelProgress(level);
+    const average=stats.completed
+      ? Math.round(stats.totalScore/stats.completed)
+      : 0;
+    const readiness=levelReadiness(level);
+    const recentAverage=recentReadingAverage(stats);
+
+    return `
+      <div style="
+        padding:12px;
+        border:1px solid rgba(120,130,150,.25);
+        border-radius:12px;
+        text-align:center;
+      ">
+        <div style="font-size:1.1rem;font-weight:800">${level}</div>
+        <div style="margin-top:6px;font-size:.9rem">
+          📚 ${(stats.completedIds||[]).length} different readings
+        </div>
+        <div style="font-size:.9rem">
+          📖 ${stats.completed} total attempts
+        </div>
+        <div style="font-size:.9rem">
+          📈 ${average}% average
+        </div>
+        <div style="font-size:.9rem">
+          🏆 ${stats.best}% best
+        </div>
+        <div style="font-size:.9rem">
+          ⭐ ${stats.perfect} perfect
+        </div>
+        <div style="font-size:.9rem">
+          🔥 ${stats.recentScores.length ? recentAverage+"%" : "—"} recent
+        </div>
+        ${
+          stats.completed
+            ? `<div style="
+                margin-top:9px;
+                padding-top:8px;
+                border-top:1px solid rgba(120,130,150,.18);
+                font-size:.82rem;
+                line-height:1.35;
+                font-weight:${readiness.ready ? "700" : "500"};
+              ">
+                ${readiness.ready ? "🚀 " : "🎯 "}${readiness.message}
+              </div>`
+            : ""
+        }
+      </div>
+    `;
+  }).join("");
+}
+
+function levelProgressText(level,stats){
+  if(!stats.completed){
+    return "";
+  }
+
+  const average=Math.round(stats.totalScore/stats.completed);
+
+  return `${level} progress: ${stats.completed} reading${stats.completed===1?"":"s"} completed · ${average}% average · ${stats.best}% best · ${stats.perfect} perfect`;
+}
+
 function finish(){
   $("activity").classList.add("hidden");
   $("summary").classList.remove("hidden");
 
   const percent=Math.round((score/current.questions.length)*100);
+  const levelStats=recordLevelProgress(current.level,percent,current.id);
+  renderProgressDashboard();
   const oldBest=bestScore();
 
-  if(percent>oldBest){
+  if(!retryMode && percent>oldBest){
     localStorage.setItem(BEST_KEY,String(percent));
   }
 
   $("finalScore").textContent=percent+"%";
 
   $("summaryTitle").textContent=
-    percent===100 ? "Perfect reading!" :
-    percent>=80 ? "Excellent work!" :
-    percent>=60 ? "Good progress!" :
-    "Keep practicing!";
+    retryMode
+      ? (
+          percent===100 ? "Missed questions mastered!" :
+          percent>=60 ? "Nice recovery!" :
+          "Keep working on these questions!"
+        )
+      : (
+          percent===100 ? "Perfect reading!" :
+          percent>=80 ? "Excellent work!" :
+          percent>=60 ? "Good progress!" :
+          "Keep practicing!"
+        );
 
   $("summaryText").textContent=
-    `You answered ${score} of ${current.questions.length} questions correctly at ${current.level} level.`;
+    retryMode
+      ? `Retry practice: you answered ${score} of ${current.questions.length} missed questions correctly. Your full-reading best score and level statistics are unchanged.`
+      : `You answered ${score} of ${current.questions.length} questions correctly at ${current.level} level. ${levelProgressText(current.level,levelStats)} ${levelReadiness(current.level).message}`;
 
   $("speakingPrompt").textContent=current.speaking;
+  renderMissedReview();
   updateBest();
 
   window.scrollTo({top:$("summary").offsetTop-15,behavior:"smooth"});
@@ -782,6 +1102,7 @@ function finish(){
 
 $("start").addEventListener("click",startReading);
 $("next").addEventListener("click",nextQuestion);
+$("retryMissed").addEventListener("click",retryMissedQuestions);
 $("another").addEventListener("click",startReading);
 $("changeLevel").addEventListener("click",()=>{
   $("summary").classList.add("hidden");
@@ -790,9 +1111,12 @@ $("changeLevel").addEventListener("click",()=>{
 });
 
 updateBest();
+renderProgressDashboard();
 </script>
 
 <script src="activity-account-tracker.js"></script>
-<script src="vocabulary-highlighter.js?v=20260826-6"></script>
+<script src="vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+  <script src="/app-device-tracker.js"></script>
+  <script src="activity-back.js"></script>
 </body>
 </html>

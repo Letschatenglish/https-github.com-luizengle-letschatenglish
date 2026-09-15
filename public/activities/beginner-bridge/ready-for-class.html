@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ready for Class Check | English Starter Path</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#10233f}.wrap{max-width:900px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.back{color:#123a68;text-decoration:none;font-weight:700}.pill{background:#e7f0fb;padding:8px 12px;border-radius:999px;font-weight:700}.hero{background:linear-gradient(135deg,#123a68,#2874ad);color:white;border-radius:24px;padding:28px}.hero h1{font-size:clamp(30px,7vw,48px);margin:0 0 8px}.section{background:white;margin-top:18px;border-radius:20px;padding:22px;box-shadow:0 7px 20px rgba(16,35,63,.07)}.tip{background:#fff7dc;border-radius:14px;padding:16px;line-height:1.6}.q{border-top:1px solid #e5eaf0;padding:21px 0}.q:first-child{border-top:0}.pt{color:#596879}.answers{display:grid;gap:9px}.answer{border:2px solid #dce4ed;background:white;border-radius:13px;padding:13px;text-align:left;font-size:16px;cursor:pointer}.correct{background:#e7f7ed;border-color:#35a25b}.wrong{background:#fff0ef;border-color:#d9534f}.feedback{font-weight:700;margin-top:9px;min-height:22px}.listenrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.listen{border:0;background:#123a68;color:white;border-radius:11px;padding:10px 14px;font-weight:700;cursor:pointer}.slow{background:#e7f0fb;color:#123a68}.transcript{display:none;background:#eef5fc;border-radius:12px;padding:12px;margin-top:10px}.result{display:none;text-align:center;border-radius:20px;padding:28px;margin-top:22px}.ready{background:#e7f7ed}.almost{background:#fff7dc}.build{background:#eef5fc}.result h2{font-size:32px;margin:0 0 10px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;background:#123a68;color:white;text-decoration:none;font-weight:700;cursor:pointer;margin:6px}.secondary{background:#eef2f6;color:#123a68}.progress{height:10px;background:#dfe6ee;border-radius:20px;overflow:hidden;margin-top:14px}.progress span{display:block;height:100%;width:0;background:#2c7a4b}.footer{text-align:center;color:#76818f;margin:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top"><a class="back" href="index.html">← Starter Path</a><span class="pill">Activity 12 of 12</span></div>
+
+<section class="hero">
+<div>🇧🇷 → 🎓 🇺🇸</div>
+<h1>🏆 Ready for Class Check</h1>
+<p>Vamos descobrir se você já consegue entender e responder ao inglês básico necessário para avançar.</p>
+<div class="progress"><span id="progressBar"></span></div>
+</section>
+
+<section class="section">
+<div class="tip">
+<b>🎯 Objetivo:</b> responda sem usar tradutor.<br><br>
+Você pode errar algumas perguntas. O objetivo não é perfeição. O objetivo é mostrar que você já consegue trabalhar com inglês básico.
+</div>
+</section>
+
+<section class="section">
+<h2>Final Check · Avaliação final</h2>
+<div id="quiz"></div>
+
+<div id="result" class="result">
+<h2 id="resultTitle"></h2>
+<p id="resultText"></p>
+<p id="resultAdvice"></p>
+<a class="btn" href="index.html">Starter Path</a>
+<button class="btn secondary" onclick="location.reload()">Try again</button>
+</div>
+</section>
+
+<div class="footer">Let&#39;s Chat English · Beginner Bridge</div>
+</div>
+
+<script>
+const questions=[
+{q:"You meet someone at 9:00 AM. What do you say?",pt:"Você encontra alguém às 9h.",a:["Good morning!","Good night!","Goodbye!"],c:0},
+{q:"What is your name?",pt:"Escolha a resposta natural.",a:["My name is Mariana.","I am Monday.","I have Brazil."],c:0},
+{q:"How old are you?",pt:"Escolha a resposta correta.",a:["I have 28 years.","I am 28 years old.","I need 28 years."],c:1},
+{q:"She ___ Brazilian.",pt:"Complete a frase.",a:["am","are","is"],c:2},
+{q:"How do you say Eu preciso de ajuda?",pt:"Escolha a frase correta.",a:["I need help.","I like help.","I am help."],c:0},
+{q:"___ do you live?",pt:"Onde você mora?",a:["Who","Where","When"],c:1},
+{q:"What does bathroom mean?",pt:"Escolha o significado.",a:["banheiro","escritório","ônibus"],c:0},
+{q:"What does I go to work at eight mean?",pt:"Escolha o significado.",a:["Eu acordo às oito.","Eu vou trabalhar às oito.","Eu almoço às oito."],c:1},
+{q:"Someone says Nice to meet you. What can you say?",pt:"Escolha uma resposta natural.",a:["Nice to meet you too.","I have Monday.","Where coffee?"],c:0},
+{q:"What time is 7:30?",pt:"Escolha a resposta.",a:["seven thirty","seventy three","seven thirteen"],c:0},
+{audio:"I am from Brazil and I live in Santos.",q:"🎧 Listen. What information did you hear?",a:["País e cidade","Idade e telefone","Trabalho e família"],c:0,pt:"Eu sou do Brasil e moro em Santos."},
+{audio:"I need water, please.",q:"🎧 Listen. What does the person need?",a:["A taxi","Water","Coffee"],c:1,pt:"Eu preciso de água, por favor."},
+{audio:"See you tomorrow.",q:"🎧 Listen. When will they see each other?",a:["Tomorrow","Yesterday","Today"],c:0,pt:"Até amanhã."},
+{q:"Which sentence is correct?",pt:"Escolha a frase correta.",a:["I am tired.","I is tired.","I are tired."],c:0},
+{q:"Which mini conversation sounds natural?",pt:"Escolha a conversa natural.",a:["Hello! / Hi!","Bathroom? / Monday.","I have 30 years. / Coffee age."],c:0}
+];
+
+let answered=0,score=0;
+const quiz=document.getElementById("quiz");
+
+function speak(text,rate){
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="en-US";
+ u.rate=rate;
+ speechSynthesis.speak(u);
+}
+
+questions.forEach((x,i)=>{
+ const d=document.createElement("div");
+ d.className="q";
+
+ const audio=x.audio
+ ? "<div class=listenrow><button class=listen data-play="+i+">🔊 Listen</button><button class=\"listen slow\" data-slow="+i+">🐢 Slower</button></div>"
+ : "";
+
+ const transcript=x.audio
+ ? "<div class=transcript id=t"+i+"><b>Transcript:</b> "+x.audio+"<br><span class=pt>"+x.pt+"</span></div>"
+ : "";
+
+ d.innerHTML="<h3>"+(i+1)+". "+x.q+"</h3>"+audio+(x.audio?"":"<p class=pt>"+x.pt+"</p>")+"<div class=answers>"+x.a.map((a,j)=>"<button class=answer data-i="+i+" data-j="+j+">"+a+"</button>").join("")+"</div><div class=feedback id=f"+i+"></div>"+transcript;
+
+ quiz.appendChild(d);
+});
+
+document.querySelectorAll("[data-play]").forEach(b=>{
+ b.onclick=()=>speak(questions[Number(b.dataset.play)].audio,.82);
+});
+
+document.querySelectorAll("[data-slow]").forEach(b=>{
+ b.onclick=()=>speak(questions[Number(b.dataset.slow)].audio,.62);
+});
+
+document.querySelectorAll(".answer").forEach(btn=>{
+ btn.onclick=()=>{
+  const i=Number(btn.dataset.i),j=Number(btn.dataset.j);
+  const parent=btn.parentElement;
+
+  if(parent.dataset.done)return;
+  parent.dataset.done="1";
+  answered++;
+
+  const feedback=document.getElementById("f"+i);
+
+  if(j===questions[i].c){
+   score++;
+   btn.classList.add("correct");
+   feedback.textContent="✅ Correct!";
+  }else{
+   btn.classList.add("wrong");
+   parent.children[questions[i].c].classList.add("correct");
+   feedback.textContent="❌ Veja a resposta correta.";
+  }
+
+  if(questions[i].audio){
+   document.getElementById("t"+i).style.display="block";
+  }
+
+  document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+
+  if(answered===questions.length)finishCheck();
+ };
+});
+
+function finishCheck(){
+ const result=document.getElementById("result");
+ result.style.display="block";
+
+ if(score>=12){
+  result.classList.add("ready");
+  document.getElementById("resultTitle").textContent="🎓 Ready for regular class!";
+  document.getElementById("resultText").textContent="You scored "+score+"/15.";
+  document.getElementById("resultAdvice").innerHTML='<div style="margin:16px 0;padding:16px;border:2px solid #b8dcc7;border-radius:16px;background:#f0faf4"><div style="font-size:32px">🌱</div><strong style="display:block;font-size:20px;color:#173c2b">Badge Unlocked: English Starter</strong><p style="margin:6px 0 0">You completed English From Zero Part 1 and passed Ready for Class.</p></div>Excelente! Você já tem uma base para começar a trabalhar com inglês em aulas regulares.';
+  const current=Number(localStorage.getItem("lceBeginnerCompleted")||0);
+  if(current<12)localStorage.setItem("lceBeginnerCompleted","12");
+  localStorage.setItem("lceBeginnerReady","yes");
+
+  fetch("/api/beginner-starter-progress",{
+    method:"PUT",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({state:{
+      completed:true,
+      score:score,
+      ready:true,
+      updatedAt:Date.now()
+    }})
+  }).catch(()=>{});
+ }else if(score>=9){
+  result.classList.add("almost");
+  document.getElementById("resultTitle").textContent="🌱 Almost ready!";
+  document.getElementById("resultText").textContent="You scored "+score+"/15.";
+  document.getElementById("resultAdvice").textContent="Você está perto. Revise as atividades em que teve dificuldade e tente novamente.";
+ }else{
+  result.classList.add("build");
+  document.getElementById("resultTitle").textContent="📚 Keep building your foundation";
+  document.getElementById("resultText").textContent="You scored "+score+"/15.";
+  document.getElementById("resultAdvice").textContent="Continue no Starter Path. Você está construindo a base necessária para aproveitar melhor as aulas.";
+ }
+
+ result.scrollIntoView({behavior:"smooth"});
+}
+</script>
+<script src="/activities/voice-selector.js"></script>
+<script src="/app-device-tracker.js"></script>
+  <script src="../activity-back.js"></script>
+  <script src="../vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

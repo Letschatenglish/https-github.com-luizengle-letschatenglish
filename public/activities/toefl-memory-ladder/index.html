@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TOEFL Memory Ladder | Let’s Chat English</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">TOEFL Speaking Training</p>
+      <h1>Memory Ladder: Listen, Hold, Repeat</h1>
+      <p>Train your working memory step by step, from short sentences to realistic TOEFL-style campus and academic language.</p>
+    </header>
+
+    <section class="card stats">
+      <div><span>Level</span><strong id="levelLabel">1</strong></div>
+      <div><span>Range</span><strong id="rangeLabel">4–6 words</strong></div>
+      <div><span>Strong scores</span><strong id="strongCount">0 / 2</strong></div>
+      <div><span>Completed</span><strong id="completed">0</strong></div>
+    </section>
+
+    <section class="card">
+      <p id="levelMessage" class="level-message">Start small. Hold the whole sentence in memory before speaking.</p>
+      <h2>1. Listen</h2>
+      <p>Do not read first. Listen, hold the sentence in your memory, then repeat it.</p>
+
+      <div class="row">
+        <button id="listen" class="primary">Listen</button>
+        <button id="slow">Listen slowly</button>
+        <button id="stopAudio">Stop audio</button>
+      </div>
+
+      <p id="audioStatus" role="status">Ready when you are.</p>
+
+      <button id="reveal" aria-expanded="false">Reveal transcript</button>
+
+      <div id="transcript" hidden>
+        <blockquote id="sentence"></blockquote>
+        <p>Compare only after you have attempted the sentence from memory.</p>
+        <button id="hide">Hide transcript</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Repeat and record</h2>
+      <p>Say the sentence from memory. Record it when you are ready to be graded.</p>
+
+      <div class="row">
+        <button id="record">Record response</button>
+        <button id="stop" disabled>Stop recording</button>
+        <button id="remove">Delete recording</button>
+      </div>
+
+      <p id="recordStatus" role="status">Your recording stays on this device unless you choose Grade my response.</p>
+      <audio id="playback" controls hidden aria-label="Your recording"></audio>
+
+      <div class="row">
+        <button id="grade" class="primary">Grade my response</button>
+        <button id="retry">Try this sentence again</button>
+      </div>
+
+      <div id="gradeResult" class="result" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Adaptive next step</h2>
+      <p id="adaptiveMessage">Your next sentence will adjust according to your score.</p>
+      <button id="next" class="primary">Next sentence</button>
+    </section>
+
+    <footer>
+      <p>This activity gives a TOEFL-aligned practice estimate, not an official ETS score.</p>
+      <p>If you choose grading, your recording is sent securely to the speech assessment service for analysis and is not stored by this activity.</p>
+      <button id="reset">Reset Memory Ladder progress</button>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+  <script src="/activities/activity-back.js"></script>
+  <script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

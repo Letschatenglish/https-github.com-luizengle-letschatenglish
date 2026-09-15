@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Footer, Header, PLACEMENT_TEST_URL, PREPLY_URL } from "./site-chrome";
 import { services } from "./site-data";
+import HomeStudentDashboard from "./HomeStudentDashboard";
 
 export const metadata: Metadata = {
   title: "Online English Lessons & Speaking Practice | Let’s Chat English",
@@ -59,50 +60,30 @@ export default function Home() {
       <a className="skip-link" href="#main">Skip to main content</a>
       <Header />
 
-      <main id="main">
-        <section className="hero" id="top">
-          <div className="hero-shape hero-shape-one" aria-hidden="true" />
-          <div className="hero-shape hero-shape-two" aria-hidden="true" />
-          <div className="hero-grid shell">
-            <div className="hero-copy">
-              <p className="eyebrow"><span /> Online English coaching for professionals</p>
-              <h1>Speak English Confidently at Work and <em>Around the World.</em></h1>
-              <p className="hero-lede">
-                Personalized online English lessons for professionals who need English for meetings,
-                presentations, interviews, travel, and international communication.
-              </p>
-              <p className="hero-support">No endless grammar lectures. We focus on English you can actually use.</p>
+      <main id="main" className="home-refresh">
+        <section className="home-intro" id="top">
+          <div className="shell home-intro-grid">
+            <div>
+              <p className="eyebrow eyebrow-dark"><span /> English for your real life</p>
+              <h1>Your ideas deserve<br />a confident <em>voice.</em></h1>
+              <p className="home-lede">Speak English with confidence at work and around the world. Personalized online lessons with Luiz, built around the conversations that matter to you.</p>
               <div className="hero-actions">
                 <a className="button" href={PREPLY_URL} target="_blank" rel="noopener noreferrer">Book a lesson on Preply <span aria-hidden="true">↗</span></a>
-                <a className="text-link" href="#services">Explore English coaching <span aria-hidden="true">↓</span></a>
+                <a className="text-link" href="/exercises">Explore free practice <span aria-hidden="true">→</span></a>
               </div>
-              <ul className="trust-list" aria-label="Lesson highlights">
-                <li><span aria-hidden="true">✓</span> Personalized</li>
-                <li><span aria-hidden="true">✓</span> Practical</li>
-                <li><span aria-hidden="true">✓</span> Conversation-first</li>
-              </ul>
+              <p className="home-caption">Practical English. Personal feedback. Progress you can feel.</p>
             </div>
-
-            <div className="hero-visual" aria-label="Example of a friendly online English coaching conversation">
-              <div className="lesson-card">
-                <div className="lesson-card-head">
-                  <div className="avatar">L</div>
-                  <div><strong>Live with Luiz</strong><span>Professional English coaching</span></div>
-                  <span className="live-dot">Live</span>
-                </div>
-                <div className="chat-space">
-                  <p className="bubble bubble-left">Which professional situation would you like to handle confidently?</p>
-                  <p className="bubble bubble-right">Leading an international meeting without freezing.</p>
-                  <p className="bubble bubble-left bubble-short">Great. Let’s practice the language and strategy together.</p>
-                </div>
-                <div className="lesson-focus">
-                  <div><span>Today’s focus</span><strong>Clear, confident communication</strong></div>
-                  <span className="focus-icon" aria-hidden="true">↗</span>
-                </div>
-              </div>
-              <div className="float-badge float-badge-green"><strong>2,500+</strong><span>lessons taught</span></div>
-              <div className="float-badge float-badge-yellow"><span aria-hidden="true">★</span><strong>Global</strong><small>students</small></div>
-            </div>
+            <aside className="home-credentials" aria-labelledby="trust-title" id="trust">
+              <p className="eyebrow eyebrow-dark"><span /> Learn with Luiz</p>
+              <h2 id="trust-title"><em>Top 5%</em><span>of English Tutors on Preply</span></h2>
+              <dl className="home-stats">
+                <div><dt>2,800+</dt><dd>lessons taught</dd></div>
+                <div><dt>4.9★</dt><dd>rating</dd></div>
+              </dl>
+              <p className="home-professional">✓ Professional Tutor</p>
+              <a className="text-link" href={PREPLY_URL} target="_blank" rel="noopener noreferrer">View Luiz’s Preply profile ↗</a>
+              <small className="ranking-note">Profile highlights · September 2026. Rankings and ratings may change.</small>
+            </aside>
           </div>
         </section>
 
@@ -114,19 +95,22 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section trust-section" id="trust" aria-labelledby="trust-title">
-          <div className="shell trust-panel">
-            <div className="trust-copy">
-              <p className="eyebrow eyebrow-dark"><span /> Experience you can trust</p>
-              <h2 id="trust-title">Currently listed among the <em>Top 10%</em> of English tutors on Preply.</h2>
-              <p className="trust-intro">Learn with Luiz, a Professional Tutor who has taught 2,500+ lessons to students from different countries and professional backgrounds.</p>
-              <a className="button trust-button" href={PREPLY_URL} target="_blank" rel="noopener noreferrer">View Luiz’s Preply profile <span aria-hidden="true">↗</span></a>
-              <small className="ranking-note">Ranking displayed on Luiz’s Preply profile in August 2026. Rankings may change.</small>
+        <section className="section home-alexa" id="alexa" aria-labelledby="alexa-title">
+          <div className="shell home-alexa-grid">
+            <div>
+              <p className="eyebrow"><span /> Live &amp; available on Alexa</p>
+              <h2 id="alexa-title">A little practice.<br /><em>Just ask Alexa.</em></h2>
+              <p>Keep learning between lessons with the Let’s Chat English Alexa skill. Practice daily quizzes, vocabulary, phrasal verbs, and pronunciation.</p>
+              <p>English practice in both the United States and Brazil—with clear instructions and time to listen and try.</p>
             </div>
-            <div className="trust-details" aria-label="Luiz’s teaching experience">
-              <div className="trust-stat trust-stat-featured"><span className="trust-stat-number">2,500+</span><strong>lessons taught</strong><small>Practical experience with international students</small></div>
-              <div className="trust-stat"><span className="trust-symbol" aria-hidden="true">✓</span><strong>Professional Tutor</strong><small>Professional Tutor status shown on Preply</small></div>
-              <div className="trust-stat"><span className="trust-symbol trust-symbol-yellow" aria-hidden="true">◎</span><strong>International students</strong><small>Online coaching for learners around the world</small></div>
+            <div className="home-alexa-guide">
+              <p className="home-alexa-label">In the United States, say:</p>
+              <blockquote>“Alexa, open Let’s English.”</blockquote>
+              <p>Use this phrase to open the Let’s Chat English skill in the United States.</p>
+              <a className="text-link" href="https://www.amazon.com/dp/B0HH8Q7JKC" target="_blank" rel="noopener noreferrer">View the U.S. skill listing ↗</a>
+              <hr />
+              <p>Find <strong>Let’s Chat English</strong> in the Alexa app under Skills &amp; Games and enable it. In Brazil, use the opening phrase shown in your local skill listing.</p>
+              <p className="home-alexa-example">Once it opens, try: <strong>“Pronunciation.”</strong><br />Listen first. Then try the phrase yourself.</p>
             </div>
           </div>
         </section>
@@ -177,10 +161,15 @@ export default function Home() {
           </div>
         </section>
 
+        <HomeStudentDashboard />
+
         <section className="section resources-section" id="resources">
           <div className="shell resources-panel">
             <div><p className="eyebrow eyebrow-dark"><span /> Free learning resources</p><h2>Practice between lessons.</h2><p>Use practical activities and downloadable materials to keep building vocabulary, fluency, and confidence.</p></div>
-            <div className="resource-links"><a href={PLACEMENT_TEST_URL} target="_blank" rel="noopener noreferrer">English Placement Test <span aria-hidden="true">↗</span></a><a href="/daily-challenge">Daily Challenge &amp; leaderboard <span aria-hidden="true">→</span></a><a href="/exercises">Interactive practice library <span aria-hidden="true">→</span></a><a href="/practice-mistakes">Practice My Mistakes <span aria-hidden="true">→</span></a><a href="/my-progress">My Progress &amp; badges <span aria-hidden="true">→</span></a></div>
+            <div className="resource-links"><a className="academy-app-badge" href="/academy/"><span><strong>Let&apos;s Chat English Academy</strong><small>Install on iPhone, iPad &amp; Android</small></span><b>Open Academy →</b></a><a href={PLACEMENT_TEST_URL} target="_blank" rel="noopener noreferrer">English Placement Test <span aria-hidden="true">↗</span></a><a href="/daily-challenge">Daily Challenge &amp; leaderboard <span aria-hidden="true">→</span></a><a href="/exercises">Interactive practice library <span aria-hidden="true">→</span></a>
+<a href="/workbooks/accounting-english/">📚 Accounting English: Real-World Workbook <span aria-hidden="true">→</span></a>
+<a href="/workbooks/corporate-loss-prevention-investigation/">📚 Corporate Loss Prevention & Crime Investigation English <span aria-hidden="true">→</span></a>
+<a href="/workbooks/subordinating-conjunctions-toefl/">📚 Subordinating Conjunctions: TOEFL & Professional English <span aria-hidden="true">→</span></a><a href="/activities/portuguese-spirits-business-english-voice-lab.html">Portuguese Spirits Business English Voice Lab <span aria-hidden="true">→</span></a><a href="/practice-mistakes">Practice My Mistakes <span aria-hidden="true">→</span></a><a href="/my-progress">My Progress &amp; badges <span aria-hidden="true">→</span></a></div>
           </div>
         </section>
 
@@ -188,7 +177,7 @@ export default function Home() {
           <div className="shell"><p className="eyebrow"><span /> Ready when you are</p><h2>Make English work for you.</h2><p>Book a personalized online lesson and start practicing the English you need in real life.</p><a className="button" href={PREPLY_URL} target="_blank" rel="noopener noreferrer">Book on Preply <span aria-hidden="true">↗</span></a></div>
         </section>
       </main>
-      <Footer />
+      <Footer textOnly />
     </>
   );
 }

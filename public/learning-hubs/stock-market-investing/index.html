@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stock Market Investing | Let’s Chat English</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Let’s Chat English · Learning Hub</p>
+      <h1>Stock Market Investing</h1>
+      <p>Practice real-life English for investing, stock purchases, portfolio conversations, and dealing professionally with clients.</p>
+      <p class="notice">Educational language practice only. All companies and prices used in simulations are fictional and are not investment recommendations.</p>
+    </header>
+
+    <nav class="hub-nav" aria-label="Learning hub sections">
+      <button data-view="modules" class="active">Learn</button>
+      <button data-view="vocabulary">Vocabulary</button>
+      <button data-view="trading">Trading Simulator</button>
+      <button data-view="clients">Client Practice</button>
+      <button data-view="reading">Reading</button>
+      <button data-view="email">Email Practice</button>
+    </nav>
+
+    <section id="modules" class="view">
+      <div class="section-head">
+        <p class="eyebrow">B1–C1</p>
+        <h2>Investment English Modules</h2>
+      </div>
+      <div id="moduleGrid" class="grid"></div>
+    </section>
+
+    <section id="vocabulary" class="view" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Core Language</p>
+        <h2>Stock Market Vocabulary</h2>
+        <p>Click a term to reveal its learner-friendly meaning and example.</p>
+      </div>
+      <div id="vocabGrid" class="grid vocab-grid"></div>
+    </section>
+
+    <section id="trading" class="view" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Simulation</p>
+        <h2>Real-Life Stock Purchase Practice</h2>
+        <p>Choose a fictional company, quantity, and order type. Then explain the trade to the client in English.</p>
+      </div>
+
+      <div id="stockTable" class="stock-table"></div>
+
+      <div class="card trade-panel">
+        <label>
+          Company
+          <select id="stockSelect"></select>
+        </label>
+
+        <label>
+          Shares
+          <input id="shareCount" type="number" min="1" value="10">
+        </label>
+
+        <label>
+          Order type
+          <select id="orderType">
+            <option value="market">Market order</option>
+            <option value="limit">Limit order</option>
+          </select>
+        </label>
+
+        <label id="limitWrap" hidden>
+          Limit price
+          <input id="limitPrice" type="number" min="0" step="0.01">
+        </label>
+
+        <button id="previewTrade" class="primary">Preview simulated purchase</button>
+
+        <div id="tradeResult" class="result" hidden></div>
+      </div>
+    </section>
+
+    <section id="clients" class="view" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Role-Play</p>
+        <h2>Dealing With Clients</h2>
+      </div>
+
+      <div class="card">
+        <label>
+          Scenario
+          <select id="scenarioSelect"></select>
+        </label>
+
+        <h3 id="scenarioTitle"></h3>
+        <p id="scenarioPrompt"></p>
+
+        <div id="scenarioGoals" class="checklist"></div>
+
+        <label>
+          Your response
+          <textarea id="scenarioResponse" rows="7" placeholder="Type what you would say to the client..."></textarea>
+        </label>
+
+        <div class="row">
+          <button id="showModel">Show useful client phrases</button>
+          <button id="clearScenario">Clear response</button>
+        </div>
+
+        <div id="phrasePanel" class="result" hidden></div>
+      </div>
+    </section>
+
+    <section id="reading" class="view" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Reading & Comprehension</p>
+        <h2>Real-Life Investing Situations</h2>
+      </div>
+      <div id="readingArea"></div>
+    </section>
+
+    <section id="email" class="view" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Professional Writing</p>
+        <h2>Client Email Practice</h2>
+      </div>
+
+      <div class="card">
+        <label>
+          Task
+          <select id="emailSelect"></select>
+        </label>
+
+        <p id="emailPrompt"></p>
+
+        <label>
+          Write your email
+          <textarea id="emailResponse" rows="10" placeholder="Dear..."></textarea>
+        </label>
+
+        <div class="row">
+          <button id="emailChecklist">Show writing checklist</button>
+          <button id="clearEmail">Clear email</button>
+        </div>
+
+        <div id="emailHelp" class="result" hidden></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>All trading examples are simulated. This hub teaches English for investing and client communication and does not provide personalized financial advice.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+  <script src="/activities/activity-back.js"></script>
+  <script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

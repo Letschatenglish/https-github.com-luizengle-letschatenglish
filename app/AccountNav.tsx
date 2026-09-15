@@ -162,6 +162,20 @@ export function AccountNav({
           📊 {portuguese ? "Meu progresso" : "My Progress"}
         </a>
 
+        <a
+          href="/daily-challenge"
+          style={menuItemStyle}
+        >
+          ⚡ {portuguese ? "Desafio Diário" : "Daily Challenge"}
+        </a>
+
+        <a
+          href="/activities/my-vocabulary-flashcards.html"
+          style={menuItemStyle}
+        >
+          🧠 {portuguese ? "Meu Vocabulário" : "My Vocabulary"}
+        </a>
+
         <button
           type="button"
           onClick={() => logout(true)}

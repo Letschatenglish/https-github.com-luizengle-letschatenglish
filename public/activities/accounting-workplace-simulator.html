@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Accounting Workplace Simulator | Let's Chat English</title>
+<meta name="description" content="Practice Accounting English with 300 realistic workplace scenarios, calculations, professional disagreement, speaking practice and communication grading.">
+
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f7fb;
+  --panel:#ffffff;
+  --text:#142033;
+  --muted:#5d6b7d;
+  --line:#dce4ee;
+  --accent:#155eef;
+  --soft:#edf4ff;
+  --good:#177245;
+  --warn:#9a6700;
+  --danger:#b42318;
+  --shadow:0 14px 35px rgba(20,32,51,.10);
+}
+[data-theme="dark"]{
+  --bg:#0f1724;
+  --panel:#172033;
+  --text:#f3f6fb;
+  --muted:#b8c2d1;
+  --line:#334158;
+  --accent:#79a8ff;
+  --soft:#1d2a43;
+  --good:#70d7a0;
+  --warn:#f1c75b;
+  --danger:#ff8d85;
+  --shadow:0 14px 35px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+}
+button,select,textarea,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1040px,94%);margin:auto}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:color-mix(in srgb,var(--panel) 94%,transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{
+  min-height:62px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{font-weight:800}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{
+  border:0;
+  border-radius:12px;
+  padding:11px 16px;
+  font-weight:750;
+  background:var(--accent);
+  color:white;
+}
+.btn.secondary{
+  background:var(--soft);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+.btn.good{background:var(--good)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+main{padding:32px 0 70px}
+.hero{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+  box-shadow:var(--shadow);
+  margin-bottom:22px;
+}
+.hero h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05}
+.hero p{color:var(--muted);font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 11px;
+  font-size:.9rem;
+  font-weight:700;
+}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px;
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
+}
+.setup-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:14px;
+  align-items:end;
+}
+label{font-weight:800;display:block;margin-bottom:7px}
+select,input,textarea{
+  width:100%;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--text);
+  border-radius:12px;
+  padding:12px;
+}
+textarea{min-height:135px;resize:vertical}
+.progress{
+  height:9px;
+  background:var(--soft);
+  border-radius:999px;
+  overflow:hidden;
+  margin:12px 0 22px;
+}
+.progress > div{height:100%;background:var(--accent);width:0}
+.kicker{
+  color:var(--accent);
+  font-size:.82rem;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.scenario-title{margin:5px 0 12px;font-size:1.6rem}
+.situation{
+  border-left:5px solid var(--accent);
+  background:var(--soft);
+  border-radius:12px;
+  padding:18px;
+  margin:15px 0;
+}
+.question{
+  font-size:1.12rem;
+  font-weight:800;
+  margin:18px 0;
+}
+.vocab{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:13px 0 20px;
+}
+.vocab span{
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:6px 10px;
+  background:var(--panel);
+  font-size:.9rem;
+}
+.row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  margin-top:10px;
+}
+.status{
+  color:var(--muted);
+  min-height:24px;
+  margin:8px 0 0;
+}
+.listening{
+  background:var(--danger)!important;
+  color:white!important;
+}
+.counter{
+  margin-top:22px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--soft);
+}
+.counter h3{margin-top:0}
+.hidden{display:none!important}
+.grade-total{
+  font-size:3rem;
+  line-height:1;
+  font-weight:900;
+  margin:10px 0;
+}
+.score-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:18px 0;
+}
+.score-item{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px;
+}
+.score-item strong{float:right}
+.feedback-box{
+  padding:15px;
+  border-radius:12px;
+  background:var(--soft);
+  margin-top:12px;
+}
+.feedback-box h4{margin:0 0 6px}
+.calc-box{
+  border:1px solid var(--line);
+  background:var(--soft);
+  border-radius:14px;
+  padding:14px;
+  margin:15px 0;
+}
+.small{font-size:.9rem;color:var(--muted)}
+.session-score{
+  font-weight:850;
+  font-size:1.05rem;
+}
+footer{
+  text-align:center;
+  padding:25px 0;
+  color:var(--muted);
+}
+@media(max-width:720px){
+  .setup-grid,.score-grid{grid-template-columns:1fr}
+  .panel,.hero{padding:18px}
+  .topbar .wrap{align-items:flex-start;padding:10px 0}
+  .top-actions{flex-wrap:wrap;justify-content:flex-end}
+  .btn{width:100%}
+  .row .btn{width:auto;flex:1}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Let’s Chat English</div>
+    <div class="top-actions">
+      <button class="btn secondary" type="button" data-activity-back>← Previous page</button>
+      <button class="btn secondary" id="themeBtn" type="button">◐ Theme</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Business English · Accounting</div>
+    <h1>Accounting Workplace Simulator</h1>
+    <p>
+      Practice the English accountants use in real meetings, reviews, reconciliations,
+      audits, budgeting discussions and financial decisions.
+    </p>
+
+    <div class="chips">
+      <span class="chip">300 real-life scenarios</span>
+      <span class="chip">12 accounting areas</span>
+      <span class="chip">60 calculation scenarios</span>
+      <span class="chip">60 disagreement scenarios</span>
+      <span class="chip">Voice or typing</span>
+      <span class="chip">Grade /100</span>
+    </div>
+  </section>
+
+  <section class="panel" id="setupPanel">
+    <h2>Start a practice session</h2>
+    <p class="small">
+      Choose one accounting area or practice a mixed session. Each session contains 10 scenarios.
+    </p>
+
+    <div class="setup-grid">
+      <div>
+        <label for="areaSelect">Accounting area</label>
+        <select id="areaSelect"></select>
+      </div>
+
+      <button class="btn" id="startBtn" type="button">Start 10 Scenarios</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="scenarioPanel">
+    <div class="row" style="justify-content:space-between">
+      <div id="progressText" class="session-score">Scenario 1 of 10</div>
+      <div id="averageText" class="small">Session average: —</div>
+    </div>
+
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <div class="kicker" id="areaLabel"></div>
+    <h2 class="scenario-title" id="scenarioTitle"></h2>
+
+    <div class="situation" id="situation"></div>
+
+    <div class="question" id="question"></div>
+
+    <div>
+      <strong>Useful accounting vocabulary</strong>
+      <div class="vocab" id="vocab"></div>
+    </div>
+
+    <label for="opinionText">Step 1 · Give your professional answer</label>
+    <textarea
+      id="opinionText"
+      placeholder="Explain what you would do, why you would do it, and what information you would check."
+    ></textarea>
+
+    <div class="row">
+      <button class="btn secondary" id="opinionMic" type="button">🎙️ Speak answer</button>
+      <button class="btn" id="submitOpinion" type="button">Submit first answer</button>
+    </div>
+    <div class="status" id="opinionStatus"></div>
+
+    <div class="counter hidden" id="counterPanel">
+      <h3>💬 Counterargument</h3>
+      <p id="counterargument"></p>
+
+      <h3>Your speaking challenge</h3>
+      <p id="challenge"></p>
+
+      <label for="responseText">Step 2 · Respond professionally</label>
+      <textarea
+        id="responseText"
+        placeholder="Respond to the counterargument. Defend, adjust or clarify your recommendation."
+      ></textarea>
+
+      <div class="row">
+        <button class="btn secondary" id="responseMic" type="button">🎙️ Speak response</button>
+        <button class="btn good" id="gradeBtn" type="button">Grade my response /100</button>
+      </div>
+      <div class="status" id="responseStatus"></div>
+    </div>
+
+    <div class="panel hidden" id="gradePanel" style="box-shadow:none;margin-top:22px">
+      <div class="kicker">Communication grade</div>
+      <div class="grade-total"><span id="totalScore">0</span>/100</div>
+
+      <p class="small">
+        Your professional judgment is not automatically treated as right or wrong.
+        The communication grade evaluates how clearly, completely and professionally you explain your reasoning.
+        Calculation scenarios may also check the numerical result.
+      </p>
+
+      <div class="score-grid" id="scoreGrid"></div>
+
+      <div class="calc-box hidden" id="calcResult"></div>
+
+      <div class="feedback-box">
+        <h4>What worked</h4>
+        <div id="strengths"></div>
+      </div>
+
+      <div class="feedback-box">
+        <h4>Next improvement</h4>
+        <div id="improvement"></div>
+      </div>
+
+      <div class="feedback-box">
+        <h4>Professional response framework</h4>
+        <div>
+          <strong>Position → Reason → Evidence → Risk/Impact → Recommendation</strong>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn secondary" id="retryBtn" type="button">Try this scenario again</button>
+        <button class="btn" id="nextBtn" type="button">Next scenario →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="completePanel">
+    <div class="kicker">Session complete</div>
+    <h2>Accounting practice complete 📊</h2>
+    <p id="completeSummary"></p>
+    <button class="btn" id="restartBtn" type="button">Start another session</button>
+  </section>
+</main>
+
+<footer>Accounting Workplace Simulator · Let’s Chat English</footer>
+
+<script src="/activities/accounting-workplace-simulator/scenario-bank.js"></script>
+<script src="/activities/lce-buddy-speech.js"></script>
+<script src="/activities/voice-selector.js"></script>
+
+<script>
+(() => {
+"use strict";
+
+const $=id=>document.getElementById(id);
+const scenarios=window.LCEAccountingScenarios||[];
+const meta=window.LCEAccountingScenarioMeta||{areas:[]};
+
+const SEEN_KEY="lceAccountingSimulatorSeenV1";
+const BEST_KEY="lceAccountingSimulatorBestV1";
+const THEME_KEY="lce-theme-v1";
+
+let session=[];
+let index=0;
+let scores=[];
+let recognition=null;
+let currentMic=null;
+let currentScenario=null;
+let currentScoreRecorded=false;
+
+function shuffle(items){
+  const copy=[...items];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function getSeen(){
+  try{
+    const data=JSON.parse(localStorage.getItem(SEEN_KEY)||"[]");
+    return Array.isArray(data)?data:[];
+  }catch{
+    return [];
+  }
+}
+
+function saveSeen(id){
+  const seen=getSeen().filter(item=>item!==id);
+  seen.push(id);
+  localStorage.setItem(SEEN_KEY,JSON.stringify(seen.slice(-180)));
+}
+
+function buildSession(){
+  const area=$("areaSelect").value;
+  const pool=area==="all"
+    ? scenarios
+    : scenarios.filter(s=>s.area===area);
+
+  const seen=new Set(getSeen());
+  const unseen=shuffle(pool.filter(s=>!seen.has(s.id)));
+  const older=shuffle(pool.filter(s=>seen.has(s.id)));
+
+  session=[...unseen,...older].slice(0,10);
+
+  if(session.length<10){
+    session=shuffle(pool).slice(0,10);
+  }
+}
+
+function populateAreas(){
+  $("areaSelect").innerHTML=
+    '<option value="all">Mixed Accounting Practice · All 12 Areas</option>'+
+    meta.areas.map(area=>
+      `<option value="${area.id}">${area.label}</option>`
+    ).join("");
+}
+
+function getRequestedArea(){
+  const params=new URLSearchParams(window.location.search);
+  const requested=params.get("area");
+
+  return meta.areas.some(area=>area.id===requested)
+    ? requested
+    : null;
+}
+
+function renderScenario(){
+  stopRecognition();
+
+  currentScenario=session[index];
+  currentScoreRecorded=false;
+
+  $("scenarioPanel").classList.remove("hidden");
+  $("completePanel").classList.add("hidden");
+  $("gradePanel").classList.add("hidden");
+  $("counterPanel").classList.add("hidden");
+
+  $("opinionText").value="";
+  $("responseText").value="";
+  $("opinionStatus").textContent="";
+  $("responseStatus").textContent="";
+
+  $("progressText").textContent=`Scenario ${index+1} of ${session.length}`;
+  $("progressBar").style.width=`${((index+1)/session.length)*100}%`;
+
+  $("averageText").textContent=scores.length
+    ? `Session average: ${Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)}/100`
+    : "Session average: —";
+
+  $("areaLabel").textContent=
+    `${currentScenario.areaLabel} · ${currentScenario.role} · ${currentScenario.level}`;
+
+  $("scenarioTitle").textContent=currentScenario.title;
+  $("situation").textContent=currentScenario.situation;
+  $("question").textContent=currentScenario.question;
+
+  $("vocab").innerHTML=currentScenario.accountingVocabulary
+    .map(term=>`<span>${term}</span>`)
+    .join("");
+
+  $("counterargument").textContent=currentScenario.counterargument;
+  $("challenge").textContent=currentScenario.challenge;
+
+  saveSeen(currentScenario.id);
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function words(text){
+  return (text.toLowerCase().match(/[a-z0-9$%'-]+/g)||[]);
+}
+
+function includesAny(text,phrases){
+  const t=text.toLowerCase();
+  return phrases.some(p=>t.includes(p));
+}
+
+function gradeResponse(first,second,scenario){
+  const combined=(first+" "+second).trim();
+  const allWords=words(combined);
+  const unique=new Set(allWords);
+
+  const positionPhrases=[
+    "i recommend","i would","my recommendation","i believe",
+    "i think","we should","we need","the best approach",
+    "my view","i suggest"
+  ];
+
+  const reasonPhrases=[
+    "because","since","therefore","so that","as a result",
+    "the reason","this could","this would","which means",
+    "due to","in order to"
+  ];
+
+  const evidencePhrases=[
+    "check","review","verify","evidence","documentation",
+    "record","report","statement","support","reconcile",
+    "confirm","investigate"
+  ];
+
+  const professionalPhrases=[
+    "i understand","i appreciate","however","from an accounting perspective",
+    "i recommend","could we","would it be possible","my concern",
+    "to reduce the risk","a practical option","i suggest"
+  ];
+
+  const disagreementPhrases=[
+    "i disagree","i don't agree","i do not agree",
+    "i understand your point, but","i see your point, but",
+    "however","i would not recommend","i have a concern",
+    "i would take a different approach"
+  ];
+
+  const poorTone=[
+    "that's stupid","you are wrong","you're wrong",
+    "no way","that's ridiculous","obviously",
+    "just do it","i don't care"
+  ];
+
+  const vocabUsed=scenario.accountingVocabulary.filter(term=>
+    combined.toLowerCase().includes(term.toLowerCase())
+  );
+
+  const counterKeywords=words(scenario.counterargument)
+    .filter(w=>w.length>=6);
+
+  const counterHits=counterKeywords.filter(w=>
+    second.toLowerCase().includes(w)
+  ).length;
+
+  const hasPosition=includesAny(combined,positionPhrases);
+  const hasReasons=includesAny(combined,reasonPhrases);
+  const hasEvidence=includesAny(combined,evidencePhrases);
+  const professional=includesAny(combined,professionalPhrases);
+  const rude=includesAny(combined,poorTone);
+  const disagreement=includesAny(second,disagreementPhrases);
+
+  const clearPosition=Math.min(15,
+    (hasPosition?9:4)+(allWords.length>=30?6:allWords.length>=15?3:0)
+  );
+
+  const reasoning=Math.min(20,
+    (hasReasons?10:4)+(hasEvidence?6:2)+(allWords.length>=45?4:0)
+  );
+
+  const vocabulary=Math.min(15,
+    4+Math.min(vocabUsed.length*3,11)
+  );
+
+  const languageStructure=Math.min(15,
+    (unique.size>=35?8:unique.size>=20?6:3)+
+    (includesAny(combined,["however","therefore","because","although","while","if","so that"])?7:3)
+  );
+
+  const tone=Math.max(0,Math.min(10,
+    (professional?8:5)+(rude?-7:2)
+  ));
+
+  let disagreementScore=6;
+  if(scenario.mustDisagree){
+    disagreementScore=disagreement?10:2;
+  }else if(disagreement){
+    disagreementScore=10;
+  }else if(second.length>=35){
+    disagreementScore=8;
+  }
+
+  const counterResponse=Math.min(10,
+    (second.trim().length>=35?5:2)+
+    (counterHits>=2?5:counterHits===1?3:1)
+  );
+
+  const completeness=Math.min(5,
+    first.trim().length>=45 && second.trim().length>=45 ? 5 :
+    first.trim().length>=25 && second.trim().length>=25 ? 3 : 1
+  );
+
+  const breakdown={
+    "Clear position":clearPosition,
+    "Reasons & support":reasoning,
+    "Accounting vocabulary":vocabulary,
+    "Language structure":languageStructure,
+    "Professional tone":tone,
+    "Professional disagreement":disagreementScore,
+    "Counterargument response":counterResponse,
+    "Completeness":completeness
+  };
+
+  const total=Object.values(breakdown).reduce((a,b)=>a+b,0);
+
+  const strengths=[];
+  if(clearPosition>=12) strengths.push("Your position was easy to identify.");
+  if(reasoning>=16) strengths.push("You supported your answer with useful reasoning.");
+  if(vocabulary>=10) strengths.push("You used accounting vocabulary from the scenario.");
+  if(tone>=9) strengths.push("Your tone was professional and workplace-appropriate.");
+  if(counterResponse>=8) strengths.push("You responded directly to the counterargument.");
+  if(disagreementScore>=9) strengths.push("You handled disagreement professionally.");
+  if(!strengths.length) strengths.push("You completed both parts of the workplace response.");
+
+  const improvements=[];
+  if(clearPosition<12) improvements.push("State your recommendation earlier and more directly.");
+  if(reasoning<16) improvements.push("Add a clear reason, evidence or accounting risk.");
+  if(vocabulary<10) improvements.push("Use more of the accounting vocabulary shown in the scenario.");
+  if(tone<8) improvements.push("Use calmer professional language when responding to pressure.");
+  if(counterResponse<8) improvements.push("Address the other person's specific concern more directly.");
+  if(scenario.mustDisagree && disagreementScore<8){
+    improvements.push("This scenario requires clear professional disagreement. State that disagreement respectfully.");
+  }
+  if(!improvements.length){
+    improvements.push("For an even stronger answer, add a specific next step, owner or deadline.");
+  }
+
+  return {total,breakdown,strengths,improvements,vocabUsed};
+}
+
+function extractNumbers(text){
+  return (text.match(/-?\$?\s*\d[\d,]*(?:\.\d+)?\s*%?/g)||[])
+    .map(raw=>{
+      const isPercent=raw.includes("%");
+      const value=Number(raw.replace(/[$,%\s]/g,""));
+      return {value,isPercent,raw};
+    })
+    .filter(x=>Number.isFinite(x.value));
+}
+
+function evaluateCalculation(text,scenario){
+  if(!scenario.technicalAnswer) return null;
+
+  const target=scenario.technicalAnswer.expected;
+  const tolerance=scenario.technicalAnswer.tolerance||0;
+  const nums=extractNumbers(text);
+
+  const matched=nums.some(n=>Math.abs(n.value-target)<=tolerance);
+
+  return {
+    matched,
+    expected:target,
+    unit:scenario.technicalAnswer.unit,
+    message:matched
+      ?"✅ Your response includes the expected numerical result."
+      :"⚠️ I could not find the expected numerical result in your response. Check the calculation and explain it again."
+  };
+}
+
+function renderGrade(result,calculation){
+  $("totalScore").textContent=result.total;
+
+  $("scoreGrid").innerHTML=Object.entries(result.breakdown)
+    .map(([name,value])=>{
+      const max={
+        "Clear position":15,
+        "Reasons & support":20,
+        "Accounting vocabulary":15,
+        "Language structure":15,
+        "Professional tone":10,
+        "Professional disagreement":10,
+        "Counterargument response":10,
+        "Completeness":5
+      }[name];
+
+      return `<div class="score-item">${name}<strong>${value}/${max}</strong></div>`;
+    })
+    .join("");
+
+  $("strengths").innerHTML=result.strengths
+    .map(x=>`<div>✓ ${x}</div>`)
+    .join("");
+
+  $("improvement").innerHTML=result.improvements
+    .map(x=>`<div>• ${x}</div>`)
+    .join("");
+
+  if(calculation){
+    $("calcResult").classList.remove("hidden");
+
+    const formatted=calculation.unit==="USD"
+      ? `$${Number(calculation.expected).toLocaleString("en-US")}`
+      : `${calculation.expected}%`;
+
+    $("calcResult").innerHTML=
+      `<strong>Calculation check</strong><br>${calculation.message}<br>`+
+      `<span class="small">Expected result: ${formatted}</span>`;
+  }else{
+    $("calcResult").classList.add("hidden");
+  }
+
+  $("gradePanel").classList.remove("hidden");
+  $("gradePanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function stopRecognition(){
+  if(recognition){
+    try{recognition.stop()}catch{}
+  }
+}
+
+function startMic(textareaId,statusId,buttonId){
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const box=$(textareaId);
+  const status=$(statusId);
+  const button=$(buttonId);
+
+  if(recognition){
+    stopRecognition();
+    status.textContent=box.value.trim()
+      ?"Recording stopped. Review your transcript before continuing."
+      :"Recording stopped.";
+    return;
+  }
+
+  if(Recognition==null){
+    status.textContent="Microphone recognition is unavailable in this browser. You can type your response instead.";
+    box.focus();
+    return;
+  }
+
+  const base=box.value.trim();
+
+  recognition=new Recognition();
+  recognition.lang="en-US";
+  recognition.interimResults=true;
+  recognition.continuous=true;
+
+  recognition.onstart=()=>{
+    currentMic=button;
+    button.classList.add("listening");
+    button.textContent="■ Stop listening";
+    status.textContent="Listening... Speak naturally in complete sentences.";
+  };
+
+  recognition.onresult=event=>{
+    let finalTranscript="";
+    let interimTranscript="";
+
+    for(let i=0;i<event.results.length;i++){
+      const transcript=event.results[i][0].transcript.trim();
+
+      if(event.results[i].isFinal){
+        finalTranscript+=(finalTranscript?" ":"")+transcript;
+      }else{
+        interimTranscript+=(interimTranscript?" ":"")+transcript;
+      }
+    }
+
+    box.value=[base,finalTranscript,interimTranscript]
+      .filter(Boolean)
+      .join(" ")
+      .replace(/\s+/g," ")
+      .trim();
+  };
+
+  recognition.onerror=event=>{
+    status.textContent=event.error==="not-allowed"
+      ?"Microphone permission was not granted. You can type your answer instead."
+      :event.error==="no-speech"
+      ?"I did not hear speech. Press Speak Answer and try again."
+      :"The microphone stopped unexpectedly. Press Speak Answer to try again.";
+  };
+
+  recognition.onend=()=>{
+    recognition=null;
+    currentMic=null;
+    button.classList.remove("listening");
+    button.textContent=buttonId==="opinionMic"
+      ?"🎙️ Speak answer"
+      :"🎙️ Speak response";
+
+    if(box.value.trim()){
+      status.textContent="Transcript captured. Review it and edit anything the microphone misunderstood.";
+    }
+  };
+
+  try{
+    recognition.start();
+  }catch{
+    recognition=null;
+    currentMic=null;
+    button.classList.remove("listening");
+    button.textContent=buttonId==="opinionMic"
+      ?"🎙️ Speak answer"
+      :"🎙️ Speak response";
+    status.textContent="The microphone could not start. Press the button and try again.";
+  }
+}
+
+function syncTheme(){
+  const saved=localStorage.getItem(THEME_KEY);
+  if(saved==="dark"||saved==="light"){
+    document.documentElement.dataset.theme=saved;
+  }else if(matchMedia("(prefers-color-scheme: dark)").matches){
+    document.documentElement.dataset.theme="dark";
+  }else{
+    document.documentElement.dataset.theme="light";
+  }
+}
+
+$("themeBtn").addEventListener("click",()=>{
+  const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=next;
+  localStorage.setItem(THEME_KEY,next);
+});
+
+$("startBtn").addEventListener("click",()=>{
+  buildSession();
+  index=0;
+  scores=[];
+  $("setupPanel").classList.add("hidden");
+  renderScenario();
+});
+
+$("submitOpinion").addEventListener("click",()=>{
+  if(!$("opinionText").value.trim()){
+    $("opinionStatus").textContent="Give your professional answer before continuing.";
+    return;
+  }
+
+  stopRecognition();
+  $("counterPanel").classList.remove("hidden");
+  $("counterPanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+$("gradeBtn").addEventListener("click",()=>{
+  const first=$("opinionText").value.trim();
+  const second=$("responseText").value.trim();
+
+  if(!first){
+    $("opinionStatus").textContent="Complete Step 1 first.";
+    return;
+  }
+
+  if(!second){
+    $("responseStatus").textContent="Respond to the counterargument before grading.";
+    return;
+  }
+
+  stopRecognition();
+
+  const result=gradeResponse(first,second,currentScenario);
+  const calculation=evaluateCalculation(first+" "+second,currentScenario);
+
+  if(currentScoreRecorded){
+    scores[scores.length-1]=result.total;
+  }else{
+    scores.push(result.total);
+    currentScoreRecorded=true;
+  }
+
+  const best=Number(localStorage.getItem(BEST_KEY)||0);
+  if(result.total>best){
+    localStorage.setItem(BEST_KEY,String(result.total));
+  }
+
+  renderGrade(result,calculation);
+});
+
+$("retryBtn").addEventListener("click",()=>{
+  $("gradePanel").classList.add("hidden");
+  $("counterPanel").classList.add("hidden");
+  $("opinionText").value="";
+  $("responseText").value="";
+  $("opinionText").focus();
+});
+
+$("nextBtn").addEventListener("click",()=>{
+  index++;
+
+  if(index>=session.length){
+    $("scenarioPanel").classList.add("hidden");
+    $("completePanel").classList.remove("hidden");
+
+    const avg=scores.length
+      ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)
+      : 0;
+
+    $("completeSummary").textContent=
+      `You completed ${session.length} accounting scenarios with an average communication score of ${avg}/100.`;
+
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+
+  renderScenario();
+});
+
+$("restartBtn").addEventListener("click",()=>{
+  $("completePanel").classList.add("hidden");
+  $("setupPanel").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+$("opinionMic").addEventListener("click",()=>{
+  startMic("opinionText","opinionStatus","opinionMic");
+});
+
+$("responseMic").addEventListener("click",()=>{
+  startMic("responseText","responseStatus","responseMic");
+});
+
+syncTheme();
+populateAreas();
+
+const requestedArea=getRequestedArea();
+
+if(requestedArea){
+  $("areaSelect").value=requestedArea;
+  buildSession();
+  index=0;
+  scores=[];
+  $("setupPanel").classList.add("hidden");
+  renderScenario();
+}
+
+})();
+</script>
+
+<script src="activity-back.js"></script>
+<script src="/activities/activity-account-tracker.js"></script>
+<script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+<script src="/app-device-tracker.js"></script>
+
+</body>
+</html>

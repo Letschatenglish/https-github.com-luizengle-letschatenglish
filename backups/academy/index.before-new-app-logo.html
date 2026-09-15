@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061f55">
+  <meta name="description" content="Let’s Chat English Academy — personalised English practice for teens and adults.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="English Academy">
+  <link rel="manifest" href="/academy/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/academy/icons/icon-192.png">
+  <title>Let’s Chat English Academy</title>
+  <style>
+    :root{--navy:#061f55;--navy2:#0c3278;--red:#cf122b;--green:#07883e;--yellow:#ffcb16;--cream:#f7f8fc;--ink:#17233c;--muted:#667085;--line:#e4e8f0;--white:#fff;--shadow:0 18px 55px rgba(6,31,85,.12);--radius:24px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+    :focus-visible{outline:4px solid rgba(255,203,22,.7);outline-offset:3px}.skip{position:fixed;left:12px;top:-60px;z-index:1000;background:var(--yellow);color:var(--navy);padding:10px 16px;border-radius:10px;font-weight:900}.skip:focus{top:12px}
+    .app{min-height:100vh}.side{position:fixed;inset:0 auto 0 0;width:250px;background:linear-gradient(160deg,var(--navy),#041436);color:#fff;padding:25px 18px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:10px;margin:0 2px 34px}.logo{width:82px;height:55px;object-fit:contain;background:#fff;padding:3px;border-radius:12px;border:2px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}.brand strong{font-size:14px;line-height:1.12;display:block}.brand span{font-size:10px;color:#cbd5e1}.mobile-brand{display:none;align-items:center;gap:9px}.mobile-brand .logo{width:58px;height:39px;border-radius:9px;box-shadow:0 4px 14px rgba(6,31,85,.15)}.mobile-brand strong{font-size:13px;line-height:1.05;color:var(--navy)}
+    .nav{display:grid;gap:7px}.nav button,.nav a{border:0;background:transparent;color:#dbe5fb;display:flex;align-items:center;gap:13px;text-align:left;padding:13px 14px;border-radius:14px;font-weight:750;text-decoration:none}.nav button:hover,.nav button.active,.nav a:hover{background:rgba(255,255,255,.13);color:#fff}.nav button.active{box-shadow:inset 4px 0 0 var(--yellow)}.nav .ico{font-size:20px;width:25px;text-align:center}.side-foot{margin-top:auto}.mini-profile{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.13);padding:13px;border-radius:17px;display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--navy);font-weight:950}.mini-profile b,.mini-profile small{display:block}.mini-profile small{color:#cbd5e1}.reset-link{width:100%;margin-top:10px;border:0;background:transparent;color:#b8c5df;font-size:12px;padding:8px}
+    .main{margin-left:250px;min-height:100vh}.top{height:82px;background:rgba(247,248,252,.88);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(228,232,240,.8)}.top h1{margin:0;font-size:23px}.top-actions{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-weight:850;color:var(--navy)}button.pill{cursor:pointer}.install-pill{background:var(--navy);border-color:var(--navy);color:#fff}.xp{background:#fff5bf;border-color:#f4d958}.content{padding:26px 34px 110px;max-width:1380px;margin:auto}
+    .install-banner{margin-top:18px;padding:17px 19px;background:linear-gradient(120deg,#fff7cc,#fff);border:1px solid #efd657;border-radius:20px;display:flex;align-items:center;gap:15px;box-shadow:0 8px 25px rgba(6,31,85,.055)}.install-banner>span{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--yellow);font-size:25px;flex:0 0 auto}.install-banner div{flex:1}.install-banner b{display:block;color:var(--navy);font-size:17px}.install-banner p{margin:3px 0 0;color:var(--muted);font-size:14px}.install-banner .btn{flex:0 0 auto}
+    .hero{background:radial-gradient(circle at 85% 20%,rgba(255,203,22,.34),transparent 28%),linear-gradient(130deg,var(--navy),var(--navy2));color:#fff;border-radius:30px;padding:36px;display:grid;grid-template-columns:1.35fr .65fr;gap:25px;overflow:hidden;box-shadow:var(--shadow)}.eyebrow{display:inline-flex;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}.hero h2{font-size:clamp(30px,4vw,52px);line-height:1.02;margin:16px 0 12px;max-width:720px}.hero p{color:#dae5ff;max-width:640px;font-size:17px;margin:0 0 24px}.hero-art{display:grid;place-items:center;position:relative;min-height:220px}.orbit{width:205px;height:205px;border-radius:50%;border:2px dashed rgba(255,255,255,.3);display:grid;place-items:center;animation:spin 22s linear infinite}.globe{font-size:84px;animation:spin 22s linear infinite reverse}.float{position:absolute;background:#fff;color:var(--navy);padding:9px 13px;border-radius:14px;font-weight:900;box-shadow:0 12px 28px rgba(0,0,0,.22)}.f1{left:3%;top:17%}.f2{right:2%;bottom:18%}.f3{left:12%;bottom:7%}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
+    .btn{border:0;border-radius:14px;padding:13px 18px;font-weight:900;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:.2s transform,.2s box-shadow}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--yellow);color:var(--navy);box-shadow:0 10px 22px rgba(255,203,22,.22)}.btn-navy{background:var(--navy);color:#fff}.btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn-green{background:var(--green);color:#fff}.btn-red{background:var(--red);color:#fff}.btn-sm{padding:9px 12px;font-size:13px;border-radius:11px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 15px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:4px 0 0;color:var(--muted)}.linkbtn{border:0;background:transparent;color:var(--navy);font-weight:900}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 25px rgba(6,31,85,.055)}.stat{padding:17px;display:flex;gap:13px;align-items:center}.stat-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-size:22px}.stat b{font-size:21px;display:block}.stat small{color:var(--muted)}.yellow{background:#fff4b7}.green{background:#dff6e8}.blue{background:#e1edff}.red{background:#ffe2e6}
+    .lesson-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:17px}.daily{padding:24px}.lesson-top{display:flex;justify-content:space-between;gap:12px}.lesson-badge{font-size:12px;font-weight:900;color:var(--green);background:#e5f7eb;padding:6px 10px;border-radius:999px}.daily h3{font-size:26px;margin:12px 0 5px}.muted{color:var(--muted)}.progress{height:10px;background:#edf0f6;border-radius:999px;overflow:hidden}.progress>span{height:100%;display:block;background:linear-gradient(90deg,var(--green),#21b85d);border-radius:inherit}.lesson-steps{display:flex;gap:8px;margin:23px 0;flex-wrap:wrap}.step{border:1px solid var(--line);padding:8px 11px;border-radius:12px;font-size:12px;font-weight:800;color:var(--muted)}.step.done{background:#e5f7eb;color:var(--green);border-color:#bfe5ca}.step.current{background:#fff4b7;color:var(--navy);border-color:#efd657}.coach{padding:24px;background:linear-gradient(160deg,#fff,#eef5ff)}.coach-figure{font-size:58px}.coach blockquote{margin:12px 0;font-size:17px;font-weight:750}.coach cite{color:var(--muted);font-style:normal;font-size:13px}
+    .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:22px;position:relative;overflow:hidden}.feature .bigico{font-size:35px}.feature h3{margin:10px 0 4px}.feature p{color:var(--muted);min-height:48px}.tag{display:inline-flex;font-size:11px;font-weight:900;padding:5px 9px;border-radius:999px;background:#eef2f9;color:var(--navy)}
+    .screen-title{margin:4px 0 3px;font-size:30px}.screen-sub{color:var(--muted);margin:0 0 22px}.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filter{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:999px;font-weight:850;color:var(--muted)}.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .library{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.course{padding:0;overflow:hidden}.course-cover{height:120px;display:flex;align-items:center;justify-content:space-between;padding:22px;color:#fff}.course-cover span{font-size:48px}.course-cover b{font-size:12px;background:rgba(255,255,255,.17);padding:6px 9px;border-radius:999px}.course-body{padding:19px}.course h3{margin:0 0 7px}.course p{font-size:14px;color:var(--muted);min-height:42px}.course-foot{display:flex;justify-content:space-between;align-items:center;margin-top:17px}.course-foot small{color:var(--muted);font-weight:750}
+    .game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.game{padding:24px;min-height:285px;display:flex;flex-direction:column;position:relative;overflow:hidden}.game:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-60px;top:-60px;background:rgba(255,255,255,.12)}.game .game-icon{font-size:45px}.game h3{font-size:23px;margin:12px 0 5px}.game p{color:inherit;opacity:.8}.game .btn{margin-top:auto;align-self:flex-start}.g1{background:linear-gradient(145deg,#092e72,#061f55);color:#fff}.g2{background:linear-gradient(145deg,#0a9d4a,#056b32);color:#fff}.g3{background:linear-gradient(145deg,#f8d449,#ffcb16);color:var(--navy)}
+    .progress-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:17px}.level-card{padding:27px;text-align:center}.level-ring{width:160px;height:160px;border-radius:50%;margin:10px auto 20px;background:conic-gradient(var(--yellow) calc(var(--p)*1%),#e8edf5 0);display:grid;place-items:center;position:relative}.level-ring:after{content:"";position:absolute;inset:13px;border-radius:50%;background:#fff}.level-ring strong{z-index:1;font-size:42px;color:var(--navy)}.badges{padding:24px}.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:15px}.award{padding:14px;border:1px solid var(--line);border-radius:16px;text-align:center;background:#fafbfe}.award.locked{filter:grayscale(1);opacity:.48}.award span{font-size:32px;display:block}.award b{font-size:12px}
+    .activity{position:fixed;inset:0;background:rgba(2,12,32,.72);z-index:100;display:grid;place-items:center;padding:18px;backdrop-filter:blur(5px)}.activity-card{width:min(700px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;box-shadow:0 30px 100px rgba(0,0,0,.35)}.activity-head{padding:21px 23px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.activity-head h2{margin:0;font-size:20px}.close{border:0;background:#eef1f6;border-radius:50%;width:38px;height:38px;font-weight:900}.activity-body{padding:26px}.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:800}.activity-body h3{font-size:25px;line-height:1.25;margin:18px 0}.answers{display:grid;gap:10px}.answer{border:2px solid var(--line);background:#fff;padding:14px 16px;border-radius:14px;text-align:left;font-weight:750;color:var(--ink)}.answer:hover{border-color:#9ab1df;background:#f5f8ff}.answer.correct{border-color:var(--green);background:#e8f8ee}.answer.wrong{border-color:var(--red);background:#fff0f2}.feedback{margin-top:16px;padding:14px;border-radius:14px;font-weight:700}.feedback.good{background:#e5f7eb;color:#056b32}.feedback.bad{background:#fff0f2;color:#a00f24}.activity-foot{padding:19px 23px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.activity-foot .progress{flex:1}.result{text-align:center;padding:15px}.result-emoji{font-size:70px}.result h3{font-size:30px;margin:10px}.result-score{font-size:19px;color:var(--muted)}
+    .welcome{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 15% 10%,rgba(255,203,22,.18),transparent 28%),linear-gradient(140deg,#03122f,var(--navy));display:grid;place-items:center;padding:20px;overflow:auto}.welcome-card{width:min(920px,100%);background:#fff;border-radius:30px;overflow:hidden;display:grid;grid-template-columns:.85fr 1.15fr;box-shadow:0 35px 100px rgba(0,0,0,.34)}.welcome-art{padding:36px;background:linear-gradient(155deg,#082a69,var(--navy));color:#fff;display:flex;flex-direction:column;justify-content:space-between}.welcome-art .logo{width:138px;height:92px}.welcome-art h1{font-size:36px;line-height:1.05;margin:25px 0 12px}.welcome-art p{color:#d6e3ff}.promise{display:grid;gap:10px;margin-top:30px}.promise span{font-size:13px}.welcome-form{padding:40px}.welcome-form h2{margin:0 0 5px;font-size:28px}.field{margin-top:18px}.field label{display:block;font-size:13px;font-weight:900;margin-bottom:7px}.field input{width:100%;border:2px solid var(--line);border-radius:13px;padding:12px 13px}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:2px solid var(--line);background:#fff;border-radius:15px;padding:14px;text-align:left}.choice.selected{border-color:var(--navy);background:#edf3ff}.choice span{font-size:25px}.choice b,.choice small{display:block}.choice small{color:var(--muted);margin-top:3px}.save-note{text-align:center;color:var(--muted);font-size:11px;margin:13px 0 0}
+    .install-help{position:fixed;inset:0;background:rgba(2,12,32,.75);z-index:250;display:grid;place-items:center;padding:18px;backdrop-filter:blur(5px)}.install-help-card{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;box-shadow:0 30px 100px rgba(0,0,0,.35)}.install-help-head{padding:21px 23px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px}.install-help-head h2{margin:0;color:var(--navy)}.install-help-body{padding:24px}.install-help-intro{margin:0 0 18px;color:var(--muted)}.install-options{display:grid;grid-template-columns:1fr 1fr;gap:15px}.phone-option{border:1px solid var(--line);border-radius:19px;padding:20px;background:#fafbfe}.phone-option h3{margin:0 0 12px;font-size:20px;color:var(--navy)}.phone-option ol{margin:0;padding-left:21px}.phone-option li{margin:8px 0}.phone-option .btn{width:100%;margin-top:14px}.install-tip{margin:18px 0 0;padding:12px 14px;border-radius:13px;background:#eef5ff;color:var(--navy);font-size:13px;font-weight:750}.toast{position:fixed;right:24px;bottom:24px;background:var(--navy);color:#fff;padding:13px 17px;border-radius:14px;box-shadow:var(--shadow);z-index:300;font-weight:800;animation:toastin .25s ease}@keyframes toastin{from{transform:translateY(15px);opacity:0}}
+    @media(max-width:1000px){.stats{grid-template-columns:1fr 1fr}.library,.cards3,.game-grid{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.hero-art{display:none}.lesson-grid,.progress-grid{grid-template-columns:1fr}}
+    @media(max-width:720px){.side{inset:auto 0 0;width:auto;height:76px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));flex-direction:row}.brand,.side-foot{display:none}.nav{width:100%;display:flex;justify-content:space-around}.nav button,.nav a{display:grid;gap:2px;justify-items:center;padding:7px 5px;font-size:9px}.nav button.active{box-shadow:inset 0 -3px 0 var(--yellow)}.nav .ico{font-size:19px}.main{margin-left:0}.top{height:68px;padding:0 12px}.top>h1{display:none}.mobile-brand{display:flex}.top-actions{gap:6px}.top-actions .pill{padding:8px 9px;font-size:11px}.top-actions #streakPill{display:none}.install-pill span{display:inline}.content{padding:18px 16px 110px}.hero{padding:25px;border-radius:23px}.hero h2{font-size:32px}.install-banner{align-items:flex-start;flex-wrap:wrap}.install-banner div{min-width:calc(100% - 66px)}.install-banner .btn{width:100%}.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:12px}.stat-icon{display:none}.stat b{font-size:18px}.library,.cards3,.game-grid{grid-template-columns:1fr}.welcome{align-items:start;padding:10px}.welcome-card{grid-template-columns:1fr;border-radius:22px}.welcome-art{padding:20px}.welcome-art .logo{width:112px;height:75px}.welcome-art .promise{display:none}.welcome-art h1{font-size:25px;margin:11px 0 4px}.welcome-art p{margin:0;font-size:14px}.welcome-form{padding:23px 20px}.choice-grid{grid-template-columns:1fr}.badge-grid{grid-template-columns:1fr 1fr}.install-options{grid-template-columns:1fr}.install-help-body{padding:19px}.activity-body{padding:21px}.float{display:none}}
+  
+    .booking-banner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:22px;
+      margin:24px 0 30px;
+      padding:22px 24px;
+      border-radius:20px;
+      background:linear-gradient(135deg,#061f55,#123d82);
+      color:white;
+      box-shadow:0 16px 36px rgba(6,31,85,.16);
+    }
+    .booking-banner-copy{
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    .booking-banner-icon{
+      width:52px;
+      height:52px;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+      border-radius:16px;
+      background:rgba(255,255,255,.12);
+      font-size:26px;
+    }
+    .booking-banner h3{
+      margin:0 0 5px;
+      color:white;
+      font-size:18px;
+    }
+    .booking-banner p{
+      margin:0;
+      color:#dbe7ff;
+      line-height:1.5;
+    }
+    .booking-banner .btn{
+      flex:0 0 auto;
+      text-decoration:none;
+    }
+    @media(max-width:700px){
+      .booking-banner{
+        align-items:stretch;
+        flex-direction:column;
+      }
+      .booking-banner .btn{
+        width:100%;
+      }
+    }
+
+
+
+    /* LCE ACADEMY HEADER CLEANUP */
+    .top{
+      height:72px;
+      padding:0 22px;
+    }
+
+    .top-actions{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .top-actions .pill{
+      min-height:38px;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .top-actions .install-pill{
+      background:#f5f7fb;
+      color:var(--navy);
+      border:1px solid var(--line);
+      box-shadow:none;
+    }
+
+    .top-actions .install-pill:hover{
+      background:#eef3fb;
+    }
+
+    .top-actions .xp{
+      background:var(--navy);
+      color:white;
+    }
+
+    .mobile-brand{
+      gap:8px;
+    }
+
+    .mobile-brand img{
+      width:42px;
+      height:36px;
+      object-fit:contain;
+      border-radius:8px;
+      background:white;
+    }
+
+    .mobile-brand strong{
+      font-size:14px;
+      line-height:1.05;
+    }
+
+    @media(max-width:900px){
+      .top-actions .install-pill span{
+        display:none;
+      }
+
+      .top-actions .install-pill{
+        width:38px;
+        padding:0;
+        justify-content:center;
+      }
+    }
+
+    @media(max-width:720px){
+      .top{
+        height:64px;
+        padding:0 10px;
+      }
+
+      .top-actions{
+        gap:5px;
+      }
+
+      .top-actions .pill{
+        min-height:34px;
+        padding:7px 8px;
+        font-size:10px;
+      }
+
+      .top-actions .install-pill{
+        width:34px;
+      }
+
+      .mobile-brand strong{
+        font-size:12px;
+      }
+    }
+
+
+    /* LCE ACADEMY REAL LOGO */
+    .side .brand{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      text-align:center;
+    }
+
+    .side .brand .logo{
+      display:block;
+      width:190px;
+      max-width:100%;
+      height:auto;
+      object-fit:contain;
+      border-radius:14px;
+      background:white;
+    }
+
+    .side .brand > div{
+      display:none;
+    }
+
+    .mobile-brand img.logo{
+      width:54px;
+      height:42px;
+      object-fit:contain;
+      border-radius:8px;
+      background:white;
+    }
+
+
+    /* Hide desktop Academy brand in mobile bottom navigation */
+    @media(max-width:720px){
+      .side .brand{
+        display:none !important;
+      }
+    }
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#mainContent">Skip to content</a>
+  <div id="welcome" class="welcome hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <section class="welcome-art">
+        <div><img class="logo" src="/lets-chat-english-logo.jpg" alt="Let’s Chat English official logo"><h1 id="welcomeTitle">Your English journey starts here.</h1><p>Short, practical lessons made for real conversations.</p></div>
+        <div class="promise"><span>✓ Personalised Teen or Adult pathway</span><span>✓ Placement check from A1 to C1</span><span>✓ Progress, streaks and rewards</span></div>
+      </section>
+      <form id="profileForm" class="welcome-form">
+        <span class="tag">FREE LEARNING PROFILE</span><h2>Nice to meet you!</h2><p class="muted">Tell us a little about yourself to personalise your practice.</p>
+        <div class="field"><label for="studentName">What should we call you?</label><input id="studentName" maxlength="24" autocomplete="given-name" placeholder="Your first name" required></div>
+        <div class="field"><label>Choose your learning path</label><div class="choice-grid"><button type="button" class="choice selected" data-audience="teen"><span>🎒</span><b>Teen English</b><small>School, friends, travel & future</small></button><button type="button" class="choice" data-audience="adult"><span>💼</span><b>Adult English</b><small>Life, travel, work & confidence</small></button></div></div>
+        <div class="field"><label>What is your main goal?</label><div class="choice-grid"><button type="button" class="choice selected" data-goal="conversation"><b>🗣️ Conversation</b><small>Speak naturally and confidently</small></button><button type="button" class="choice" data-goal="career"><b>🚀 Study & career</b><small>Prepare for future opportunities</small></button></div></div>
+        <button class="btn btn-navy" style="width:100%;margin-top:22px" type="submit">Create my learning path →</button><p class="save-note">Sign in to sync your Academy progress across your devices. Without an account, progress stays on this device.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="app">
+    <aside class="side" aria-label="Main navigation">
+      <div class="brand"><img class="logo" src="/lets-chat-english-logo.jpg" alt=""><div><strong>Let’s Chat English</strong><span>ACADEMY</span></div></div>
+      <nav class="nav"><button class="active" data-screen="home"><span class="ico">⌂</span><span>Home</span></button><button data-screen="learn"><span class="ico">▣</span><span>Learn</span></button><button data-screen="practice"><span class="ico">◎</span><span>Practice</span></button><button data-screen="games"><span class="ico">◆</span><span>Games</span></button><button data-screen="progress"><span class="ico">★</span><span>Progress</span></button><a href="/" aria-label="Return to the Let’s Chat English website"><span class="ico">↩</span><span>Website</span></a></nav>
+      <div class="side-foot"><div class="mini-profile"><span class="avatar" id="avatar">G</span><div><b id="sideName">Guest</b><small id="sideLevel">New learner</small></div></div><button class="reset-link" id="resetProfile">Change learner profile</button></div>
+    </aside>
+    <main class="main" id="mainContent" tabindex="-1">
+      <header class="top"><h1 id="pageTitle">Home</h1><div class="mobile-brand" aria-label="Let’s Chat English Academy"><img class="logo" src="/lets-chat-english-logo.jpg" alt=""><strong>English<br>Academy</strong></div><div class="top-actions"><button class="pill install-pill" id="installApp" type="button" aria-label="Install Academy on this phone">⬇ <span>Install app</span></button><span class="pill" id="streakPill">🔥 0 day streak</span><span class="pill xp" id="xpPill">⚡ 0 XP</span></div></header>
+      <div class="content">
+        <section id="homeScreen" class="screen"></section>
+        <section id="learnScreen" class="screen hidden"></section>
+        <section id="practiceScreen" class="screen hidden"></section>
+        <section id="gamesScreen" class="screen hidden"></section>
+        <section id="progressScreen" class="screen hidden"></section>
+      </div>
+    </main>
+  </div>
+  <div id="activity" class="activity hidden" role="dialog" aria-modal="true" aria-labelledby="activityTitle"></div>
+  <div id="installHelp" class="install-help hidden" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
+    <div class="install-help-card">
+      <div class="install-help-head"><h2 id="installHelpTitle">Install Academy on your phone</h2><button class="close" id="closeInstallHelp" type="button" aria-label="Close installation instructions">✕</button></div>
+      <div class="install-help-body">
+        <p class="install-help-intro">Add Academy to your Home Screen for quick access, a full-screen app experience and offline learning after your first visit.</p>
+        <div class="install-options">
+          <section class="phone-option"><h3>🤖 Android</h3><ol><li>Open Academy in <strong>Google Chrome</strong>.</li><li>Tap <strong>Install Academy</strong> below.</li><li>Confirm by tapping <strong>Install</strong>.</li></ol><button class="btn btn-navy" id="androidInstallNow" type="button">⬇ Install Academy</button></section>
+          <section class="phone-option"><h3> iPhone or iPad</h3><ol><li>Open Academy in <strong>Safari</strong>.</li><li>Tap the <strong>Share</strong> button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong>, then tap <strong>Add</strong>.</li></ol></section>
+        </div>
+        <p class="install-tip">When you are signed in, your Academy progress syncs across your devices. You do not need an app-store download.</p>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script>
+  (()=>{
+    'use strict';
+    const KEY='lceAcademyPrototypeV1';
+    const SYNC_URL='/api/academy-progress';
+    const defaults={profile:null,audience:'teen',goal:'conversation',level:'A1',xp:0,streak:0,completed:[],correct:0,answered:0,lastVisit:null,updatedAt:0};
+
+    let state=load();
+    let activeQuiz=null;
+    let installPrompt=null;
+    let academySyncTimer=null;
+    let academySyncReady=false;
+    let academySyncUsername='';
+
+    const $=(s,root=document)=>root.querySelector(s);
+    const $$=(s,root=document)=>[...root.querySelectorAll(s)];
+
+    function load(){
+      try{
+        return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
+      }catch{
+        return {...defaults};
+      }
+    }
+
+    function levelRank(level){
+      return ['A1','A2','B1','B2','C1'].indexOf(level);
+    }
+
+    function latestDate(a,b){
+      if(!a)return b||null;
+      if(!b)return a||null;
+      return a>=b?a:b;
+    }
+
+    function serverState(source=state){
+      return {
+        audience:source.audience,
+        goal:source.goal,
+        level:source.level,
+        xp:Number(source.xp)||0,
+        streak:Number(source.streak)||0,
+        completed:Array.isArray(source.completed)?source.completed:[],
+        correct:Number(source.correct)||0,
+        answered:Number(source.answered)||0,
+        lastVisit:source.lastVisit||null,
+        updatedAt:Number(source.updatedAt)||Date.now()
+      };
+    }
+
+    function mergeAcademyState(localState,cloudState){
+      if(!cloudState)return {...localState};
+
+      const localAnswered=Number(localState.answered)||0;
+      const cloudAnswered=Number(cloudState.answered)||0;
+
+      let accuracySource=localState;
+      if(cloudAnswered>localAnswered)accuracySource=cloudState;
+      if(cloudAnswered===localAnswered &&
+         (Number(cloudState.correct)||0)>(Number(localState.correct)||0)){
+        accuracySource=cloudState;
+      }
+
+      const localVisit=localState.lastVisit||'';
+      const cloudVisit=cloudState.lastVisit||'';
+
+      let streak=Number(localState.streak)||0;
+
+      if(cloudVisit>localVisit){
+        streak=Number(cloudState.streak)||0;
+      }else if(cloudVisit===localVisit){
+        streak=Math.max(
+          Number(localState.streak)||0,
+          Number(cloudState.streak)||0
+        );
+      }
+
+      const localUpdated=Number(localState.updatedAt)||0;
+      const cloudUpdated=Number(cloudState.updatedAt)||0;
+      const preferences=cloudUpdated>localUpdated?cloudState:localState;
+
+      return {
+        ...localState,
+        audience:preferences.audience||localState.audience,
+        goal:preferences.goal||localState.goal,
+
+        level:
+          levelRank(cloudState.level)>levelRank(localState.level)
+            ? cloudState.level
+            : localState.level,
+
+        xp:Math.max(
+          Number(localState.xp)||0,
+          Number(cloudState.xp)||0
+        ),
+
+        streak,
+
+        completed:[
+          ...new Set([
+            ...(localState.completed||[]),
+            ...(cloudState.completed||[])
+          ])
+        ],
+
+        correct:Number(accuracySource.correct)||0,
+        answered:Number(accuracySource.answered)||0,
+
+        lastVisit:latestDate(
+          localState.lastVisit,
+          cloudState.lastVisit
+        ),
+
+        updatedAt:Math.max(localUpdated,cloudUpdated)
+      };
+    }
+
+    async function putAcademyProgress(){
+      if(!academySyncReady)return;
+
+      try{
+        const response=await fetch(SYNC_URL,{
+          method:'PUT',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({state:serverState()})
+        });
+
+        if(response.status===401){
+          academySyncReady=false;
+          return;
+        }
+
+        if(!response.ok){
+          throw new Error(`Academy sync failed: ${response.status}`);
+        }
+      }catch(error){
+        console.warn('Academy account sync unavailable:',error);
+      }
+    }
+
+    function scheduleAcademySync(){
+      if(!academySyncReady)return;
+
+      clearTimeout(academySyncTimer);
+
+      academySyncTimer=setTimeout(
+        putAcademyProgress,
+        700
+      );
+    }
+
+    function save(){
+      state.updatedAt=Date.now();
+
+      localStorage.setItem(
+        KEY,
+        JSON.stringify(state)
+      );
+
+      updateChrome();
+      scheduleAcademySync();
+    }
+
+    async function startAcademyAccountSync(){
+      try{
+        const response=await fetch(
+          SYNC_URL,
+          {headers:{Accept:'application/json'}}
+        );
+
+        if(response.status===401){
+          academySyncReady=false;
+          return false;
+        }
+
+        if(!response.ok){
+          throw new Error(
+            `Academy sync GET failed: ${response.status}`
+          );
+        }
+
+        const result=await response.json();
+
+        academySyncReady=Boolean(result.loggedIn);
+        academySyncUsername=result.username||'';
+
+        if(!academySyncReady)return false;
+
+        if(result.hasProgress&&result.state){
+          state=mergeAcademyState(
+            state,
+            result.state
+          );
+        }
+
+        // Signed-in nickname becomes the Academy identity
+        // without collecting another name.
+        if(!state.profile&&academySyncUsername){
+          state.profile={
+            name:academySyncUsername
+          };
+        }
+
+        localStorage.setItem(
+          KEY,
+          JSON.stringify(state)
+        );
+
+        render();
+        updateChrome();
+
+        // Save the merged strongest progress back to D1.
+        await putAcademyProgress();
+
+        return true;
+      }catch(error){
+        console.warn(
+          'Academy account sync unavailable:',
+          error
+        );
+
+        return false;
+      }
+    }
+    function esc(v){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+    function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hidden'),2600)}
+    function visit(){const today=new Date().toISOString().slice(0,10);if(!state.lastVisit){state.streak=1}else{const gap=(new Date(today)-new Date(state.lastVisit))/86400000;if(gap===1)state.streak++;else if(gap>1)state.streak=1}state.lastVisit=today;save()}
+    const content={
+      teen:{greeting:'Ready to make your English stronger?',coach:'Small steps every day create big results. Your voice deserves to be heard!',daily:'Speak up: plans for the weekend',courses:[
+        ['🗣️','Real Conversations','Talk about plans, friends and everyday life.','Speaking','linear-gradient(135deg,#0b3985,#061f55)','conversation'],
+        ['🎧','Listen & React','Understand natural questions and respond quickly.','Listening','linear-gradient(135deg,#cf122b,#8f0b1d)','listening'],
+        ['📚','Grammar in Action','Use the right tense in stories and messages.','Grammar','linear-gradient(135deg,#07883e,#045d2a)','grammar'],
+        ['🌎','English for Travel','Feel ready for airports, cafés and new places.','Life','linear-gradient(135deg,#f0b700,#d28e00)','travel'],
+        ['🎓','Future Ready','Build English for study, interviews and careers.','Future','linear-gradient(135deg,#7357c7,#47318d)','career'],
+        ['🎬','Culture Club','Learn through films, music and global culture.','Culture','linear-gradient(135deg,#15839b,#0c5667)','culture']],
+      },
+      adult:{greeting:'Let’s turn English into opportunity.',coach:'Confidence grows when you practise language you can use in real life.',daily:'Confident small talk at work',courses:[
+        ['🗣️','Everyday Confidence','Handle introductions, plans and social conversations.','Speaking','linear-gradient(135deg,#0b3985,#061f55)','conversation'],
+        ['💼','English at Work','Communicate clearly in meetings and messages.','Business','linear-gradient(135deg,#cf122b,#8f0b1d)','career'],
+        ['🎧','Real-World Listening','Follow natural speech in useful situations.','Listening','linear-gradient(135deg,#07883e,#045d2a)','listening'],
+        ['✈️','Travel Without Fear','Manage hotels, airports, restaurants and problems.','Travel','linear-gradient(135deg,#f0b700,#d28e00)','travel'],
+        ['🧠','Grammar Made Useful','Improve accuracy without memorising long rules.','Grammar','linear-gradient(135deg,#7357c7,#47318d)','grammar'],
+        ['🚀','Career Builder','Practise interviews, presentations and networking.','Career','linear-gradient(135deg,#15839b,#0c5667)','career']]
+      }
+    };
+    const quizzes={
+      placement:{title:'English Placement Check',type:'Placement',questions:[
+        {q:'My name ___ Lucas.',a:['am','is','are','be'],c:1,e:'Use “is” with he, she, it, or one person’s name.'},
+        {q:'We ___ coffee every morning.',a:['drinks','drink','are drink','drinking'],c:1,e:'Use the base verb after “we” in the present simple.'},
+        {q:'I can’t talk now. I ___ dinner.',a:['cook','cooked','am cooking','have cook'],c:2,e:'Present continuous describes an action happening now.'},
+        {q:'She has lived here ___ 2022.',a:['for','since','during','from'],c:1,e:'Use “since” with the starting point of a continuing action.'},
+        {q:'If it rains tomorrow, we ___ at home.',a:['stayed','stay','will stay','would stay'],c:2,e:'The first conditional uses “will” for a likely future result.'},
+        {q:'That was ___ film I’ve seen this year.',a:['more exciting','the most exciting','most exciting','the exciting'],c:1,e:'Use “the most” for a superlative with longer adjectives.'},
+        {q:'By the time I arrived, the meeting ___.',a:['started','has started','had started','was start'],c:2,e:'Past perfect shows the earlier of two past events.'},
+        {q:'I wish I ___ more confident when speaking.',a:['am','were','will be','have been'],c:1,e:'After “I wish,” “were” expresses an unreal present situation.'}
+      ]},
+      conversation:{title:'Conversation Builder',type:'Speaking & vocabulary',questions:[
+        {q:'Choose the most natural reply: “How’s your week going?”',a:['It goes Monday.','Pretty well, thanks. How about yours?','Yes, I week.','At seven o’clock.'],c:1,e:'A short answer plus a return question keeps the conversation moving.'},
+        {q:'Complete the plan: “Would you like ___ a coffee later?”',a:['get','to get','getting to','got'],c:1,e:'“Would like” is followed by “to” plus the base verb.'},
+        {q:'Which phrase politely asks someone to repeat?',a:['Say again now.','What?','Could you say that again, please?','Repeat it.'],c:2,e:'“Could you…please?” is a friendly, polite request.'},
+        {q:'Choose a good conversation extender.',a:['Why do you ask?','That’s interesting—what happened next?','Okay, end.','I don’t conversation.'],c:1,e:'Showing interest and asking a follow-up question builds connection.'},
+        {q:'“I’m really into photography” means…',a:['I am inside a photo.','I dislike photography.','I am very interested in photography.','I work only at night.'],c:2,e:'“Be into” something means to be interested in it.'}
+      ]},
+      grammar:{title:'Grammar Sprint',type:'Grammar game',questions:[
+        {q:'Yesterday, they ___ to the new café.',a:['go','went','gone','going'],c:1,e:'“Went” is the past simple form of “go.”'},
+        {q:'There isn’t ___ milk left.',a:['many','much','a few','several'],c:1,e:'Use “much” with uncountable nouns such as milk.'},
+        {q:'This exercise is ___ than the last one.',a:['easy','easiest','easier','more easy'],c:2,e:'The comparative form of “easy” is “easier.”'},
+        {q:'He ___ finished the report yet.',a:['hasn’t','didn’t','isn’t','doesn’t'],c:0,e:'Present perfect with “yet” is “hasn’t finished.”'},
+        {q:'The emails ___ every morning.',a:['check','are checked','are checking','checked'],c:1,e:'The passive form is “are” plus the past participle “checked.”'}
+      ]},
+      listening:{title:'Listen & Choose',type:'Listening',questions:[
+        {q:'What does this sentence mean? “Could we move the meeting to Friday?”',s:'Could we move the meeting to Friday?',a:['Cancel every meeting.','Change the meeting day to Friday.','Meet twice on Friday.','Leave work on Friday.'],c:1,e:'To “move” a meeting means to change its scheduled time or day.'},
+        {q:'What is the speaker doing? “Would you mind opening the window?”',s:'Would you mind opening the window?',a:['Giving directions','Making a polite request','Refusing help','Describing the weather'],c:1,e:'“Would you mind…?” introduces a polite request.'},
+        {q:'What happened? “I missed the bus, so I’m running a little late.”',s:'I missed the bus, so I’m running a little late.',a:['The speaker is early.','The bus arrived late.','The speaker will arrive late.','The speaker is exercising.'],c:2,e:'“Running late” means likely to arrive after the expected time.'},
+        {q:'What does the person want? “Can I get this without onions?”',s:'Can I get this without onions?',a:['Extra onions','A different table','No onions in the food','The bill'],c:2,e:'“Without” means not including something.'}
+      ]},
+      travel:{title:'Travel Ready',type:'Real-life English',questions:[
+        {q:'At a hotel, what is the best way to begin?',a:['Give room.','I have a reservation under Silva.','Where bed?','I stay now.'],c:1,e:'“I have a reservation under…” clearly gives the booking name.'},
+        {q:'Your flight is “delayed.” What does that mean?',a:['It leaves earlier.','It is cancelled forever.','It will leave later than planned.','It has landed.'],c:2,e:'A delayed flight departs later than scheduled.'},
+        {q:'How do you ask for the price politely?',a:['How much is it?','What money?','Give price.','It costs why?'],c:0,e:'“How much is it?” is natural and polite.'},
+        {q:'You need directions. Choose the clearest question.',a:['Station where?','Could you tell me how to get to the station?','I want station.','The station is a train.'],c:1,e:'“Could you tell me how to get to…?” is a polite request for directions.'}
+      ]},
+      career:{title:'Future & Career',type:'Study and work',questions:[
+        {q:'Choose the strongest interview answer opening.',a:['I don’t know.','I’m a reliable person who enjoys solving problems.','Because I need money.','My weakness is working.'],c:1,e:'Lead with a relevant strength and support it with an example.'},
+        {q:'How can you politely disagree in a meeting?',a:['You are wrong.','No.','I see your point, but I have a different perspective.','That idea is bad.'],c:2,e:'Acknowledge the idea before presenting a different view.'},
+        {q:'Complete: “I’m responsible ___ customer support.”',a:['of','for','with','at'],c:1,e:'The fixed phrase is “responsible for.”'},
+        {q:'Which email closing is professional and friendly?',a:['Bye now','Send answer','Best regards','Okay finished'],c:2,e:'“Best regards” is a standard professional closing.'}
+      ]},
+      culture:{title:'Culture Club',type:'Global English',questions:[
+        {q:'“Break a leg!” usually means…',a:['Be careful.','Good luck!','See a doctor.','Stop performing.'],c:1,e:'It is an idiom used to wish a performer good luck.'},
+        {q:'Small talk is…',a:['A quiet microphone','A friendly conversation about everyday topics','A formal speech','A grammar mistake'],c:1,e:'Small talk helps people connect in social and professional situations.'},
+        {q:'Which topic is usually safe for first-time small talk?',a:['A personal salary','The weather or a local event','A private family problem','Someone’s age'],c:1,e:'Neutral shared topics are a comfortable way to begin.'},
+        {q:'In American English, “movie theater” is a place to…',a:['buy books','watch films','play football','catch a train'],c:1,e:'A movie theater is called a cinema in many other varieties of English.'}
+      ]}
+    };
+    function updateChrome(){const name=state.profile?.name||'Guest';$('#sideName').textContent=name;$('#avatar').textContent=name[0].toUpperCase();$('#sideLevel').textContent=`${state.level} · ${state.audience==='teen'?'Teen':'Adult'} path`;$('#xpPill').textContent=`⚡ ${state.xp} XP`;$('#streakPill').textContent=`🔥 ${state.streak} day${state.streak===1?'':'s'} streak`}
+    function stat(icon,value,label,klass){return `<div class="stat"><span class="stat-icon ${klass}">${icon}</span><div><b>${value}</b><small>${label}</small></div></div>`}
+    function home(){const c=content[state.audience];const done=state.completed.length;return `<div class="hero"><div><span class="eyebrow">${state.audience==='teen'?'Teen':'Adult'} pathway · Level ${state.level}</span><h2>Hi, ${esc(state.profile?.name||'learner')}! ${c.greeting}</h2><p>Your next practical English session is ready. Ten focused minutes can move you closer to confident conversation.</p><button class="btn btn-primary" data-start="conversation">▶ Start today’s lesson</button></div><div class="hero-art" aria-hidden="true"><div class="orbit"><span class="globe">🌎</span></div><span class="float f1">Hello!</span><span class="float f2">Let’s talk!</span><span class="float f3">Olá! 👋</span></div></div>
+      <div class="install-banner"><span aria-hidden="true">📱</span><div><b>Put Academy on your phone</b><p>Android: install with Chrome. iPhone: use Safari’s Share → Add to Home Screen.</p></div><button class="btn btn-navy btn-sm" type="button" data-install-help>Show instructions</button></div>
+      <div class="stats">${stat('⚡',state.xp,'Total XP','yellow')}${stat('🔥',state.streak,'Day streak','red')}${stat('✓',done,'Activities finished','green')}${stat('🎯',state.level,'Current level','blue')}</div>
+      <div class="booking-banner">
+        <div class="booking-banner-copy">
+          <div class="booking-banner-icon" aria-hidden="true">👨‍🏫</div>
+          <div>
+            <h3>Want some personal help?</h3>
+            <p>Book a live one-to-one English class with Luiz and practise what you are learning in the Academy.</p>
+          </div>
+        </div>
+        <a class="btn btn-primary"
+           href="https://preply.com/en/tutor/6545992"
+           target="_blank"
+           rel="noopener noreferrer">Book a class ↗</a>
+      </div>
+      <div class="section-head"><div><h2>Today’s learning path</h2><p>A balanced mini-session made for your goal.</p></div></div><div class="lesson-grid"><article class="card daily"><div class="lesson-top"><span class="lesson-badge">PERSONALISED FOR YOU</span><b>+60 XP</b></div><h3>${c.daily}</h3><p class="muted">Vocabulary, grammar, listening and real conversation choices in one short lesson.</p><div class="lesson-steps"><span class="step done">✓ Warm-up</span><span class="step current">2 Vocabulary</span><span class="step">3 Listen</span><span class="step">4 Speak</span></div><div class="progress" aria-label="Lesson preview progress"><span style="width:25%"></span></div><button class="btn btn-navy" style="margin-top:20px" data-start="conversation">Continue lesson →</button></article><aside class="card coach"><div class="coach-figure" aria-hidden="true">💬</div><span class="tag">COACH’S NOTE</span><blockquote>“${c.coach}”</blockquote><cite>Let’s Chat English Academy</cite></aside></div>
+      <div class="section-head"><div><h2>Quick practice</h2><p>Choose an area and collect more XP.</p></div><button class="linkbtn" data-go="practice">See all practice →</button></div><div class="cards3"><article class="card feature"><span class="bigico">🎧</span><h3>Listen & Choose</h3><p>Hear natural English and find the meaning.</p><button class="btn btn-ghost btn-sm" data-start="listening">Practise now</button></article><article class="card feature"><span class="bigico">⚡</span><h3>Grammar Sprint</h3><p>Build accuracy with fast, useful questions.</p><button class="btn btn-ghost btn-sm" data-start="grammar">Play now</button></article><article class="card feature"><span class="bigico">🧭</span><h3>Placement Check</h3><p>Discover the right starting level for you.</p><button class="btn btn-ghost btn-sm" data-start="placement">Check my level</button></article></div>`}
+    function learn(){const c=content[state.audience];return `<h2 class="screen-title">Your learning library</h2><p class="screen-sub">Practical courses for your ${state.audience} pathway. Complete them in any order.</p><div class="filter-row"><button class="filter active">All courses</button><button class="filter">Speaking</button><button class="filter">Listening</button><button class="filter">Grammar</button><button class="filter">Real life</button></div><div class="library">${c.courses.map(x=>`<article class="card course"><div class="course-cover" style="background:${x[4]}"><span>${x[0]}</span><b>${x[3]}</b></div><div class="course-body"><h3>${x[1]}</h3><p>${x[2]}</p><div class="progress"><span style="width:${state.completed.includes(x[5])?'100':'12'}%"></span></div><div class="course-foot"><small>${state.completed.includes(x[5])?'Completed':'4–6 min'}</small><button class="btn btn-navy btn-sm" data-start="${x[5]}">${state.completed.includes(x[5])?'Review':'Start'} →</button></div></div></article>`).join('')}</div>`}
+    function practice(){return `<h2 class="screen-title">Practice your way</h2><p class="screen-sub">Short activities with instant feedback and clear explanations.</p><div class="cards3"><article class="card feature"><span class="bigico">🗣️</span><span class="tag">SPEAKING</span><h3>Conversation Builder</h3><p>Choose natural replies and learn how to keep conversations flowing.</p><button class="btn btn-navy" data-start="conversation">Start · +50 XP</button></article><article class="card feature"><span class="bigico">🎧</span><span class="tag">LISTENING</span><h3>Listen & Choose</h3><p>Use spoken English to understand requests, changes and everyday problems.</p><button class="btn btn-navy" data-start="listening">Start · +40 XP</button></article><article class="card feature"><span class="bigico">🧠</span><span class="tag">GRAMMAR</span><h3>Grammar in Action</h3><p>Improve accuracy through useful sentences rather than long rules.</p><button class="btn btn-navy" data-start="grammar">Start · +50 XP</button></article><article class="card feature"><span class="bigico">✈️</span><span class="tag">REAL LIFE</span><h3>Travel Ready</h3><p>Practise language for hotels, flights, shopping and directions.</p><button class="btn btn-navy" data-start="travel">Start · +40 XP</button></article><article class="card feature"><span class="bigico">💼</span><span class="tag">FUTURE</span><h3>Study & Career</h3><p>Build stronger interview, email and meeting communication.</p><button class="btn btn-navy" data-start="career">Start · +40 XP</button></article><article class="card feature"><span class="bigico">🧭</span><span class="tag">LEVEL</span><h3>Placement Check</h3><p>Answer eight questions to find your recommended CEFR starting level.</p><button class="btn btn-ghost" data-start="placement">Check my level</button></article></div>`}
+    function games(){return `<h2 class="screen-title">English game zone</h2><p class="screen-sub">Play, learn and challenge yourself with Let’s Chat English games.</p><div class="game-grid">
+
+<article class="card game g1">
+<span class="game-icon">⚡</span>
+<span class="tag">QUICK PLAY</span>
+<h3>Grammar Sprint</h3>
+<p>Race through useful sentences and build an accuracy streak.</p>
+<button class="btn btn-primary" data-start="grammar">Play now</button>
+</article>
+
+<article class="card game g2">
+<span class="game-icon">🧳</span>
+<span class="tag">REAL LIFE</span>
+<h3>Travel Quest</h3>
+<p>Choose what to say as you move through a global adventure.</p>
+<button class="btn btn-ghost" data-start="travel">Start quest</button>
+</article>
+
+<article class="card game g3">
+<span class="game-icon">💬</span>
+<span class="tag">SOCIAL</span>
+<h3>Conversation Challenge</h3>
+<p>Find the natural reply and keep the conversation alive.</p>
+<button class="btn btn-navy" data-start="conversation">Accept challenge</button>
+</article>
+
+<article class="card game g1">
+<span class="game-icon">💰</span>
+<span class="tag">GAME SHOW</span>
+<h3>ESL Millionaire</h3>
+<p>Climb the money ladder with challenging English questions and lifelines.</p>
+<a class="btn btn-primary" href="/activities/esl-millionaire.html">Play Millionaire</a>
+</article>
+
+<article class="card game g2">
+<span class="game-icon">🧠</span>
+<span class="tag">500 QUESTIONS</span>
+<h3>ESL Jeopardy</h3>
+<p>Choose your level, pick a category and battle your way across the board.</p>
+<a class="btn btn-ghost"
+   href="https://lets-chat-english-jeopardy.lets-chatenglish.chatgpt.site"
+   target="_blank"
+   rel="noopener noreferrer">Play Jeopardy</a>
+</article>
+
+<article class="card game g3">
+<span class="game-icon">🏈</span>
+<span class="tag">NFL 2026</span>
+<h3>NFL Pick’em</h3>
+<p>Make your weekly NFL picks, follow your score and compete on the leaderboard.</p>
+<a class="btn btn-navy" href="/nfl-pickem">Make my picks</a>
+</article>
+
+</div>`}
+    function progress(){const accuracy=state.answered?Math.round(state.correct/state.answered*100):0;const pct=Math.min(100,Math.round(state.xp/10));const awards=[['🌱','First Step',state.completed.length>0],['🧭','Level Finder',state.completed.includes('placement')],['🔥','On Fire',state.streak>=3],['🗣️','Conversation Star',state.completed.includes('conversation')],['🎧','Active Listener',state.completed.includes('listening')],['🏆','XP Champion',state.xp>=500]];return `<h2 class="screen-title">Your progress</h2><p class="screen-sub">Every practice session is evidence that your English is growing.</p><div class="progress-grid"><article class="card level-card"><span class="tag">CURRENT CEFR LEVEL</span><div class="level-ring" style="--p:${pct}"><strong>${state.level}</strong></div><h3>${state.xp<250?'Building your foundation':state.xp<600?'Growing in confidence':'Communicating with confidence'}</h3><p class="muted">Earn ${Math.max(0,1000-state.xp)} more XP toward your next milestone.</p><button class="btn btn-navy" data-start="placement">Retake placement check</button></article><article class="card badges"><h3 style="margin-top:0">Achievement cabinet</h3><p class="muted">Unlock badges as you learn, practise and return.</p><div class="badge-grid">${awards.map(a=>`<div class="award ${a[2]?'':'locked'}"><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}</div></article></div><div class="stats">${stat('⚡',state.xp,'Experience points','yellow')}${stat('✓',state.completed.length,'Activities completed','green')}${stat('🎯',accuracy+'%','Answer accuracy','blue')}${stat('🔥',state.streak,'Learning streak','red')}</div>`}
+    function render(){const map={home:home,learn,practice,games,progress};Object.entries(map).forEach(([k,fn])=>{$(`#${k}Screen`).innerHTML=fn()});bindDynamic()}
+    function nav(name){$$('.screen').forEach(x=>x.classList.add('hidden'));$(`#${name}Screen`).classList.remove('hidden');$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===name));$('#pageTitle').textContent=name[0].toUpperCase()+name.slice(1);window.scrollTo(0,0);$('#mainContent').focus()}
+    function bindDynamic(){$$('[data-start]').forEach(b=>b.onclick=()=>startQuiz(b.dataset.start));$$('[data-go]').forEach(b=>b.onclick=()=>nav(b.dataset.go));$$('[data-install-help]').forEach(b=>b.onclick=openInstallHelp);$$('.filter').forEach(b=>b.onclick=()=>{$$('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');toast(`${b.textContent} filter selected`)})}
+    function speak(text){if(!('speechSynthesis'in window)){toast('Audio is not available in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;speechSynthesis.speak(u)}
+    function startQuiz(id){const src=quizzes[id]||quizzes.conversation;activeQuiz={id,index:0,score:0,locked:false,questions:src.questions.map(q=>({...q}))};const a=$('#activity');a.classList.remove('hidden');drawQuestion();setTimeout(()=>$('.close')?.focus(),30)}
+    function drawQuestion(){const aq=activeQuiz,q=aq.questions[aq.index],src=quizzes[aq.id]||quizzes.conversation;const pct=aq.index/aq.questions.length*100;$('#activity').innerHTML=`<div class="activity-card"><div class="activity-head"><div><small class="muted">${src.type}</small><h2 id="activityTitle">${src.title}</h2></div><button class="close" aria-label="Close activity">✕</button></div><div class="activity-body"><div class="qmeta"><span>Question ${aq.index+1} of ${aq.questions.length}</span><span>${aq.score} correct</span></div>${q.s?`<button class="btn btn-ghost" id="listenBtn" style="margin-top:18px">🔊 Listen to the sentence</button>`:''}<h3>${q.q}</h3><div class="answers">${q.a.map((x,i)=>`<button class="answer" data-answer="${i}"><span>${String.fromCharCode(65+i)}.</span> ${x}</button>`).join('')}</div><div id="feedback" class="feedback hidden" role="status"></div></div><div class="activity-foot"><div class="progress" aria-label="Activity progress"><span style="width:${pct}%"></span></div><button id="nextQ" class="btn btn-navy hidden">${aq.index===aq.questions.length-1?'See results':'Next question'} →</button></div></div>`;$('.close').onclick=closeActivity;$$('[data-answer]').forEach(b=>b.onclick=()=>answer(+b.dataset.answer));$('#listenBtn')?.addEventListener('click',()=>speak(q.s))}
+    function answer(i){if(activeQuiz.locked)return;activeQuiz.locked=true;const q=activeQuiz.questions[activeQuiz.index],good=i===q.c;if(good)activeQuiz.score++;state.answered++;if(good)state.correct++;$$('[data-answer]').forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add('correct');else if(n===i)b.classList.add('wrong')});const f=$('#feedback');f.className=`feedback ${good?'good':'bad'}`;f.textContent=`${good?'Correct!':'Not quite.'} ${q.e}`;const n=$('#nextQ');n.classList.remove('hidden');n.onclick=nextQuestion;save()}
+    function nextQuestion(){if(activeQuiz.index<activeQuiz.questions.length-1){activeQuiz.index++;activeQuiz.locked=false;drawQuestion()}else finishQuiz()}
+    function finishQuiz(){const aq=activeQuiz,total=aq.questions.length,pct=Math.round(aq.score/total*100);let earned=aq.id==='placement'?25:aq.score*10;if(aq.id==='placement'){state.level=pct>=88?'C1':pct>=70?'B2':pct>=50?'B1':pct>=30?'A2':'A1'}state.xp+=earned;if(!state.completed.includes(aq.id))state.completed.push(aq.id);save();render();$('#activity').innerHTML=`<div class="activity-card"><div class="activity-head"><h2 id="activityTitle">Activity complete</h2><button class="close" aria-label="Close results">✕</button></div><div class="activity-body result"><div class="result-emoji">${pct>=80?'🏆':pct>=50?'🌟':'🌱'}</div><span class="tag">+${earned} XP EARNED</span><h3>${aq.id==='placement'?`Your recommended level is ${state.level}`:pct>=80?'Brilliant work!':pct>=50?'Good progress!':'Keep growing!'}</h3><p class="result-score">You answered <b>${aq.score} of ${total}</b> questions correctly.</p><p class="muted">${aq.id==='placement'?'Your pathway has been updated. This short check is a guide, not a formal certification.':'Review the explanations, then try again whenever you want.'}</p></div><div class="activity-foot"><button id="again" class="btn btn-ghost">Try again</button><button id="done" class="btn btn-navy">Back to the app</button></div></div>`;$('.close').onclick=closeActivity;$('#done').onclick=closeActivity;$('#again').onclick=()=>startQuiz(aq.id);toast(`Great job — you earned ${earned} XP!`)}
+    function closeActivity(){$('#activity').classList.add('hidden');if('speechSynthesis'in window)speechSynthesis.cancel();activeQuiz=null}
+    function openProfile(){$('#welcome').classList.remove('hidden');$('#studentName').value=state.profile?.name||'';$$('[data-audience]').forEach(x=>x.classList.toggle('selected',x.dataset.audience===state.audience));$$('[data-goal]').forEach(x=>x.classList.toggle('selected',x.dataset.goal===state.goal))}
+    function openInstallHelp(){$('#installHelp').classList.remove('hidden');setTimeout(()=>$('#closeInstallHelp').focus(),30)}
+    function closeInstallHelp(){$('#installHelp').classList.add('hidden')}
+    async function installApp(){if(installPrompt){installPrompt.prompt();const result=await installPrompt.userChoice;installPrompt=null;if(result.outcome==='accepted'){closeInstallHelp();toast('Academy installed! Look for it on your home screen.')}return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);toast(ios?'Use Safari: tap Share, then Add to Home Screen.':'In Chrome, tap ⋮ and choose Install app or Add to Home screen.')}
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+    window.addEventListener('appinstalled',()=>{installPrompt=null;toast('Academy installed! Look for it on your home screen.')});
+    $$('.nav button').forEach(b=>b.onclick=()=>nav(b.dataset.screen));
+    $$('.choice').forEach(b=>b.onclick=()=>{const group=b.dataset.audience?'audience':'goal';state[group]=b.dataset[group];$$(`[data-${group}]`).forEach(x=>x.classList.toggle('selected',x===b))});
+    $('#profileForm').onsubmit=e=>{e.preventDefault();const name=$('#studentName').value.trim();if(!name)return;state.profile={name};$('#welcome').classList.add('hidden');visit();render();nav('home');toast(`Welcome, ${name}! Your learning path is ready.`)};
+    $('#resetProfile').onclick=openProfile;
+    $('#installApp').onclick=openInstallHelp;
+    $('#androidInstallNow').onclick=installApp;
+    $('#closeInstallHelp').onclick=closeInstallHelp;
+    $('#installHelp').onclick=e=>{if(e.target===$('#installHelp'))closeInstallHelp()};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#activity').classList.contains('hidden'))closeActivity();if(!$('#installHelp').classList.contains('hidden'))closeInstallHelp()}});
+    if('serviceWorker'in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('/academy/sw.js',{scope:'/academy/'}).catch(()=>{}));
+    async function bootAcademy(){
+      updateChrome();
+      render();
+
+      await startAcademyAccountSync();
+
+      if(!state.profile){
+        openProfile();
+      }else{
+        visit();
+        render();
+      }
+    }
+
+    bootAcademy();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids Zone Pack 1 | Let's Chat English</title>
+<style>
+:root{
+  --bg:#fffaf2;
+  --card:#ffffff;
+  --ink:#213547;
+  --muted:#637083;
+  --accent:#6c5ce7;
+  --accent2:#00b894;
+  --warm:#fdcb6e;
+  --danger:#d63031;
+  --border:#e7e2f2;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:linear-gradient(180deg,#fff8e7,#f5f4ff);
+  color:var(--ink);
+}
+button{font:inherit}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.top{
+  display:flex;justify-content:space-between;gap:14px;align-items:center;
+  flex-wrap:wrap;margin-bottom:18px
+}
+.brand h1{margin:0;font-size:clamp(1.7rem,4vw,2.6rem)}
+.brand p{margin:6px 0 0;color:var(--muted)}
+.progress{
+  background:#fff;border:2px solid var(--border);border-radius:18px;
+  padding:10px 14px;font-weight:800
+}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px
+}
+.card{
+  background:var(--card);border:2px solid var(--border);border-radius:22px;
+  padding:16px;box-shadow:0 8px 24px rgba(30,40,70,.06)
+}
+.activity-card button{
+  width:100%;border:0;border-radius:16px;padding:12px;
+  background:var(--accent);color:white;font-weight:800;cursor:pointer
+}
+.activity-card h3{margin:8px 0}
+.icon{font-size:2.5rem}
+.done{outline:3px solid #55efc4}
+.screen{display:none}
+.screen.active{display:block}
+.lesson{
+  max-width:760px;margin:auto;background:white;border:2px solid var(--border);
+  border-radius:24px;padding:20px;box-shadow:0 12px 32px rgba(30,40,70,.08)
+}
+.lesson h2{margin-top:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.btn{
+  border:0;border-radius:14px;padding:11px 16px;font-weight:800;cursor:pointer;
+  background:var(--accent);color:#fff
+}
+.btn.secondary{background:#edf0f7;color:var(--ink)}
+.btn.green{background:var(--accent2)}
+.option-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;
+  margin:16px 0
+}
+.option{
+  min-height:92px;border:2px solid var(--border);border-radius:18px;background:#fff;
+  cursor:pointer;font-size:1.05rem;font-weight:700;padding:12px
+}
+.option .big{display:block;font-size:2.2rem;margin-bottom:4px}
+.option.correct{border-color:#00b894;background:#eafff8}
+.option.wrong{border-color:#d63031;background:#fff1f1}
+.feedback{
+  min-height:48px;margin-top:12px;padding:12px;border-radius:14px;
+  background:#f6f7fb;font-weight:700
+}
+.word-bank,.sentence-line{
+  display:flex;gap:8px;flex-wrap:wrap;padding:12px;border-radius:16px;
+  background:#f7f7fb;margin:12px 0;min-height:58px
+}
+.word{
+  border:2px solid var(--border);background:white;border-radius:12px;
+  padding:10px 13px;font-weight:800;cursor:pointer
+}
+.challenge{
+  font-size:1.25rem;font-weight:850;margin:18px 0 8px
+}
+.badge{
+  display:inline-block;padding:7px 12px;border-radius:999px;
+  background:#fff3cd;font-weight:850
+}
+.footer-nav{
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px
+}
+.small{color:var(--muted);font-size:.92rem}
+.stars{font-size:1.35rem}
+@media(max-width:520px){
+  .wrap{padding:12px}.lesson{padding:15px}.option{min-height:82px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="home" class="screen active">
+    <div class="top">
+      <div class="brand">
+        <h1>🌈 Kids English Adventure Pack</h1>
+        <p>Learn, listen, play, speak, and collect stars.</p>
+      </div>
+      <div class="progress">⭐ <span id="starCount">0</span>/12 completed</div>
+    </div>
+    <div id="activityGrid" class="grid"></div>
+  </section>
+
+  <section id="lessonScreen" class="screen">
+    <div class="lesson">
+      <div class="badge" id="lessonNumber"></div>
+      <h2 id="lessonTitle"></h2>
+      <p id="lessonGoal" class="small"></p>
+      <div class="toolbar">
+        <button class="btn secondary" id="hearBtn">🔊 Hear this challenge</button>
+        <button class="btn secondary" id="homeBtn">← Kids Zone</button>
+      </div>
+      <div id="lessonBody"></div>
+      <div class="feedback" id="feedback" aria-live="polite">Choose an answer to begin.</div>
+      <div class="footer-nav">
+        <button class="btn green" id="speakBtn">🗣️ I said it!</button>
+        <button class="btn" id="nextBtn">Next challenge →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="/activities/lce-buddy-speech.js"></script>
+<script>
+const activities = [
+  {
+    title:"Picture Word Pop", icon:"🎈",
+    goal:"Learn common words with pictures.",
+    say:"apple, dog, book, car",
+    questions:[
+      {q:"Which one is Apple?",a:"🍎",o:["🍎","🚗","🐶","📘"]},
+      {q:"Which one is Dog?",a:"🐶",o:["🐱","🐶","🍌","⚽"]},
+      {q:"Which one is Book?",a:"📘",o:["📘","🚲","🧃","🐸"]}
+    ]
+  },
+  {
+    title:"Listen & Tap", icon:"🎧",
+    goal:"Listen to a word and choose the right picture.",
+    say:"cat, banana, soccer ball",
+    questions:[
+      {q:"Tap the picture for Cat.",a:"🐱",o:["🐶","🐱","🐵","🐰"]},
+      {q:"Tap the picture for Banana.",a:"🍌",o:["🍎","🍇","🍌","🍓"]},
+      {q:"Tap the picture for Ball.",a:"⚽",o:["🎒","⚽","🚌","🧸"]}
+    ]
+  },
+  {
+    title:"Color Monster", icon:"👾",
+    goal:"Practice colors and body words.",
+    say:"blue eyes, green arms, red mouth",
+    questions:[
+      {q:"The monster has BLUE eyes. Choose blue.",a:"🔵",o:["🔴","🟢","🔵","🟡"]},
+      {q:"Choose GREEN.",a:"🟢",o:["🟣","🟢","🟠","🔵"]},
+      {q:"Choose RED.",a:"🔴",o:["🟡","🔴","🟢","🟣"]}
+    ]
+  },
+  {
+    title:"Feed the Monster", icon:"🍕",
+    goal:"Practice food and numbers.",
+    say:"two bananas, three apples, one pizza",
+    questions:[
+      {q:"Give the monster TWO bananas.",a:"🍌🍌",o:["🍌","🍌🍌","🍌🍌🍌","🍎🍎"]},
+      {q:"Give the monster THREE apples.",a:"🍎🍎🍎",o:["🍎🍎","🍎🍎🍎","🍌🍌🍌","🍎"]},
+      {q:"Give the monster ONE pizza.",a:"🍕",o:["🍕","🍕🍕","🌭","🍔"]}
+    ]
+  },
+  {
+    title:"Build the Sentence", icon:"🧩",
+    goal:"Put English words in the right order.",
+    say:"I like pizza. She has a dog.",
+    build:true,
+    builds:[
+      ["I","like","pizza."],
+      ["She","has","a","dog."],
+      ["We","play","soccer."]
+    ]
+  },
+  {
+    title:"Animal Adventure", icon:"🐯",
+    goal:"Describe animals with simple English.",
+    say:"The elephant is big. The monkey can jump.",
+    questions:[
+      {q:"Which animal is BIG?",a:"🐘",o:["🐭","🐘","🐜","🐞"]},
+      {q:"Which animal can jump?",a:"🐸",o:["🐟","🐸","🐌","🐢"]},
+      {q:"Which animal can fly?",a:"🦜",o:["🦜","🐕","🐈","🐄"]}
+    ]
+  },
+  {
+    title:"What's Missing?", icon:"🔍",
+    goal:"Remember words and notice what disappeared.",
+    say:"pencil, book, backpack",
+    questions:[
+      {q:"You had ✏️ 📘 🎒. The book disappeared. What is missing?",a:"📘",o:["✏️","📘","🎒","⚽"]},
+      {q:"You had 🍎 🍌 🍇. The banana disappeared.",a:"🍌",o:["🍎","🍇","🍌","🍓"]},
+      {q:"You had 🐶 🐱 🐰. The rabbit disappeared.",a:"🐰",o:["🐰","🐱","🐶","🐸"]}
+    ]
+  },
+  {
+    title:"Memory Match", icon:"🃏",
+    goal:"Match English words to pictures.",
+    say:"sun, house, fish",
+    questions:[
+      {q:"Match SUN.",a:"☀️",o:["🌙","☀️","⭐","☁️"]},
+      {q:"Match HOUSE.",a:"🏠",o:["🏫","🏠","🏥","🏪"]},
+      {q:"Match FISH.",a:"🐟",o:["🐟","🐦","🐴","🐹"]}
+    ]
+  },
+  {
+    title:"Treasure Hunt", icon:"🏴‍☠️",
+    goal:"Follow simple English instructions.",
+    say:"Find the red key. Go to the blue door.",
+    questions:[
+      {q:"Find something RED.",a:"🔴",o:["🔵","🟢","🔴","🟡"]},
+      {q:"Choose the KEY.",a:"🔑",o:["🔒","🔑","🚪","🧭"]},
+      {q:"Go to the BLUE door.",a:"🚪 BLUE",o:["🚪 RED","🚪 BLUE","🚪 GREEN","🚪 YELLOW"]}
+    ]
+  },
+  {
+    title:"Mini Conversations", icon:"💬",
+    goal:"Practice greetings and simple questions.",
+    say:"Hello! What's your name? My name is Alex.",
+    questions:[
+      {q:"A friend says: Hello! What do you say?",a:"Hi!",o:["Bye!","Hi!","No.","Red."]},
+      {q:"What's your name?",a:"My name is Alex.",o:["I am ten.","My name is Alex.","I like blue.","Goodbye."]},
+      {q:"How are you?",a:"I'm good, thanks!",o:["I'm good, thanks!","Pizza.","Seven.","Dog."]}
+    ]
+  },
+  {
+    title:"Kids Game Show", icon:"⭐",
+    goal:"Mix vocabulary, listening, and grammar.",
+    say:"I have two books. The cat is under the table.",
+    questions:[
+      {q:"Complete: I ___ a dog.",a:"have",o:["has","have","am","is"]},
+      {q:"Which is a school object?",a:"✏️",o:["🍕","✏️","🐯","🚗"]},
+      {q:"Choose the correct sentence.",a:"I like soccer.",o:["I soccer like.","Like I soccer.","I like soccer.","Soccer I likes."]}
+    ]
+  },
+  {
+    title:"Adventure Boss Challenge", icon:"🏆",
+    goal:"Use everything you learned to finish the adventure.",
+    say:"Hello! My name is Mia. I am nine. I like animals.",
+    questions:[
+      {q:"Choose the best introduction.",a:"Hello! My name is Mia.",o:["Blue dog.","Hello! My name is Mia.","Three apples.","Good night pizza."]},
+      {q:"Complete: I ___ nine years old.",a:"am",o:["is","are","am","have"]},
+      {q:"Choose the correct sentence.",a:"The dog is brown.",o:["Dog brown the.","The dog is brown.","Brown is dog the.","The dog brown are."]},
+      {q:"A friend asks: What do you like?",a:"I like animals.",o:["I like animals.","I am eight.","My name blue.","Goodbye dog."]}
+    ]
+  }
+];
+
+
+const KIDS_EXTRA_QUESTIONS = {
+  0: [
+    {q:"Which one is Car?",a:"🚗",o:["🚗","📘","🐶","🍎"]},
+    {q:"Which one is Ball?",a:"⚽",o:["🎒","⚽","🍌","🐱"]},
+    {q:"Which one is Pencil?",a:"✏️",o:["✏️","🚲","🍕","🐸"]},
+    {q:"Which one is House?",a:"🏠",o:["🏫","🏠","🚗","🌳"]},
+    {q:"Which one is Bike?",a:"🚲",o:["🚲","🚌","🚗","✈️"]}
+  ],
+  1: [
+    {q:"Tap the picture for Dog.",a:"🐶",o:["🐶","🐱","🐸","🐰"]},
+    {q:"Tap the picture for Apple.",a:"🍎",o:["🍌","🍎","🍇","🍓"]},
+    {q:"Tap the picture for Book.",a:"📘",o:["📘","🎒","✏️","⚽"]},
+    {q:"Tap the picture for House.",a:"🏠",o:["🏠","🏫","🏥","🚗"]},
+    {q:"Tap the picture for Fish.",a:"🐟",o:["🐦","🐟","🐕","🐢"]}
+  ],
+  2: [
+    {q:"Choose YELLOW.",a:"🟡",o:["🟡","🟢","🔵","🔴"]},
+    {q:"Choose ORANGE.",a:"🟠",o:["🟣","🟠","🟢","🔵"]},
+    {q:"Choose PURPLE.",a:"🟣",o:["🔴","🟡","🟣","🟢"]},
+    {q:"The monster has GREEN hands. Choose green.",a:"🟢",o:["🔵","🟢","🔴","🟡"]},
+    {q:"The monster has YELLOW feet. Choose yellow.",a:"🟡",o:["🟣","🟠","🟡","🔵"]}
+  ],
+  3: [
+    {q:"Give the monster TWO apples.",a:"🍎🍎",o:["🍎","🍎🍎","🍎🍎🍎","🍌🍌"]},
+    {q:"Give the monster THREE bananas.",a:"🍌🍌🍌",o:["🍌","🍌🍌","🍌🍌🍌","🍎🍎🍎"]},
+    {q:"Give the monster ONE hamburger.",a:"🍔",o:["🍔","🍔🍔","🍕","🌭"]},
+    {q:"Give the monster TWO pizzas.",a:"🍕🍕",o:["🍕","🍕🍕","🍕🍕🍕","🍔🍔"]},
+    {q:"Give the monster THREE strawberries.",a:"🍓🍓🍓",o:["🍓","🍓🍓","🍓🍓🍓","🍇🍇🍇"]}
+  ],
+  5: [
+    {q:"Which animal is very TALL?",a:"🦒",o:["🦒","🐭","🐸","🐜"]},
+    {q:"Which animal lives in water?",a:"🐟",o:["🐟","🐕","🐈","🐴"]},
+    {q:"Which animal says meow?",a:"🐱",o:["🐶","🐱","🐄","🐸"]},
+    {q:"Which animal says woof?",a:"🐶",o:["🐶","🐱","🐦","🐟"]},
+    {q:"Which animal has a long trunk?",a:"🐘",o:["🐘","🦁","🐵","🐰"]}
+  ],
+  6: [
+    {q:"You had 🚗 🚲 🚌. The bike disappeared. What is missing?",a:"🚲",o:["🚗","🚲","🚌","✈️"]},
+    {q:"You had ☀️ 🌙 ⭐. The star disappeared. What is missing?",a:"⭐",o:["☀️","🌙","⭐","☁️"]},
+    {q:"You had 🍕 🍔 🌭. The hamburger disappeared.",a:"🍔",o:["🍕","🍔","🌭","🍟"]},
+    {q:"You had ✏️ 🖍️ 📘. The pencil disappeared.",a:"✏️",o:["✏️","🖍️","📘","🎒"]},
+    {q:"You had 🐟 🐢 🐸. The turtle disappeared.",a:"🐢",o:["🐟","🐢","🐸","🐰"]}
+  ],
+  7: [
+    {q:"Match MOON.",a:"🌙",o:["☀️","🌙","⭐","☁️"]},
+    {q:"Match CAR.",a:"🚗",o:["🚗","🚲","🚌","✈️"]},
+    {q:"Match APPLE.",a:"🍎",o:["🍎","🍌","🍇","🍓"]},
+    {q:"Match DOG.",a:"🐶",o:["🐶","🐱","🐰","🐸"]},
+    {q:"Match SCHOOL.",a:"🏫",o:["🏠","🏫","🏥","🏪"]}
+  ],
+  8: [
+    {q:"Find something YELLOW.",a:"🟡",o:["🔴","🟢","🟡","🔵"]},
+    {q:"Choose the MAP.",a:"🗺️",o:["🗺️","🔑","🚪","🧭"]},
+    {q:"Choose the COMPASS.",a:"🧭",o:["🔒","🗺️","🔑","🧭"]},
+    {q:"Find something GREEN.",a:"🟢",o:["🔴","🟢","🟡","🔵"]},
+    {q:"Choose the DOOR.",a:"🚪",o:["🚪","🔑","🗺️","🎒"]}
+  ],
+  9: [
+    {q:"Someone says: Good morning! What do you say?",a:"Good morning!",o:["Good morning!","Good night!","Bye!","Maybe."]},
+    {q:"How old are you?",a:"I'm nine years old.",o:["I'm nine years old.","My name is nine.","I like nine.","Nine is me."]},
+    {q:"What do you like?",a:"I like soccer.",o:["I like soccer.","I am soccer.","My soccer is nine.","Hello soccer."]},
+    {q:"Where are you from?",a:"I'm from Brazil.",o:["I'm from Brazil.","I Brazil am.","Brazil likes me.","From is Brazil."]},
+    {q:"See you tomorrow!",a:"See you tomorrow!",o:["See you tomorrow!","I'm ten.","Blue please.","My name is Alex."]}
+  ],
+  10: [
+    {q:"Complete: She ___ a cat.",a:"has",o:["have","has","am","are"]},
+    {q:"Complete: We ___ soccer.",a:"play",o:["plays","play","playing is","has"]},
+    {q:"Which is a food?",a:"🍎",o:["📘","🚗","🍎","✏️"]},
+    {q:"Choose the correct sentence.",a:"She has a dog.",o:["She have a dog.","She has a dog.","Has she dog.","She dog has."]},
+    {q:"Choose the correct sentence.",a:"We like pizza.",o:["We pizza likes.","Like we pizza.","We like pizza.","We likes pizza."]}
+  ],
+  11: [
+    {q:"Complete: She ___ a dog.",a:"has",o:["have","has","am","are"]},
+    {q:"Choose a natural greeting.",a:"Hi! How are you?",o:["Hi! How are you?","How you are hi?","You hello are.","Good dog morning."]},
+    {q:"What do you say when you need help?",a:"Can you help me, please?",o:["Help me now.","Can you help me, please?","You help.","Please helping person."]},
+    {q:"Choose the correct sentence.",a:"I have two books.",o:["I has two books.","I have two books.","Two books I has.","I having two book."]},
+    {q:"Choose the correct answer to 'How are you?'",a:"I'm great, thanks!",o:["I'm great, thanks!","I'm ten dog.","Blue.","Pizza tomorrow."]}
+  ]
+};
+
+Object.entries(KIDS_EXTRA_QUESTIONS).forEach(([index, questions]) => {
+  activities[Number(index)].questions.push(...questions);
+});
+
+activities[4].builds.push(
+  ["I","have","a","book."],
+  ["He","likes","soccer."],
+  ["They","are","my","friends."],
+  ["I","want","some","water."]
+);
+
+const saved = JSON.parse(localStorage.getItem("lceKidsPack1") || "{}");
+let current = 0;
+let qIndex = 0;
+let correct = 0;
+let buildStep = 0;
+
+const home = document.getElementById("home");
+const lessonScreen = document.getElementById("lessonScreen");
+const grid = document.getElementById("activityGrid");
+const body = document.getElementById("lessonBody");
+const feedback = document.getElementById("feedback");
+
+function save(){
+  localStorage.setItem("lceKidsPack1", JSON.stringify(saved));
+}
+function renderHome(){
+  grid.innerHTML="";
+  let count=0;
+  activities.forEach((a,i)=>{
+    if(saved[i]) count++;
+    const c=document.createElement("div");
+    c.className="card activity-card"+(saved[i]?" done":"");
+    c.innerHTML=`<div class="icon">${a.icon}</div>
+      <div class="stars">${saved[i]?"⭐ Completed":"☆ Not completed"}</div>
+      <h3>${i+1}. ${a.title}</h3>
+      <p class="small">${a.goal}</p>
+      <button type="button">${saved[i]?"Play again":"Start activity"}</button>`;
+    c.querySelector("button").addEventListener("click",()=>openActivity(i));
+    grid.appendChild(c);
+  });
+  document.getElementById("starCount").textContent=count;
+}
+function rotateActivityPool(i){
+  const activity = activities[i];
+  const key = "lceKidsRotation-" + i;
+
+  if(activity.questions && activity.questions.length > 1){
+    if(!activity._questionBank) activity._questionBank = [...activity.questions];
+
+    const bank = activity._questionBank;
+    const start = Number(localStorage.getItem(key) || 0) % bank.length;
+
+    activity.questions = bank.slice(start).concat(bank.slice(0, start));
+    localStorage.setItem(key, String((start + 1) % bank.length));
+  }
+
+  if(activity.build && activity.build.length > 1){
+    if(!activity._buildBank) activity._buildBank = activity.build.map(x => [...x]);
+
+    const bank = activity._buildBank;
+    const start = Number(localStorage.getItem(key + "-build") || 0) % bank.length;
+
+    activity.build = bank.slice(start).concat(bank.slice(0, start));
+    localStorage.setItem(key + "-build", String((start + 1) % bank.length));
+  }
+
+  if(activity.builds && activity.builds.length > 1){
+    if(!activity._buildsBank) activity._buildsBank = activity.builds.map(x => [...x]);
+
+    const bank = activity._buildsBank;
+    const start = Number(localStorage.getItem(key + "-builds") || 0) % bank.length;
+
+    activity.builds = bank.slice(start).concat(bank.slice(0, start));
+    localStorage.setItem(key + "-builds", String((start + 1) % bank.length));
+  }
+}
+
+let answeredCurrent=false;
+
+function openActivity(i){
+  rotateActivityPool(i);
+  current=i;qIndex=0;correct=0;buildStep=0;answeredCurrent=false;
+  home.classList.remove("active");
+  lessonScreen.classList.add("active");
+  document.getElementById("lessonNumber").textContent=`Activity ${i+1} of 12`;
+  document.getElementById("lessonTitle").textContent=activities[i].icon+" "+activities[i].title;
+  document.getElementById("lessonGoal").textContent=activities[i].goal;
+  feedback.textContent="Ready? Try the first challenge.";
+  renderQuestion();
+}
+async function speak(text){
+  const clean=String(text||"").trim();
+  if(!clean)return;
+  if(window.LCEBuddySpeech){
+    try{
+      feedback.textContent="🎙️ LCE Buddy is speaking...";
+      await window.LCEBuddySpeech.speak(clean);
+      return;
+    }catch(error){
+      console.error("LCE Buddy speech error:",error);
+    }
+  }
+  feedback.textContent="LCE Buddy voice is temporarily unavailable.";
+}
+function currentSpeechText(){
+  const activity = activities[current];
+
+  if(activity.build){
+    const target = activity.builds[qIndex];
+    return target ? target.join(" ") : activity.title;
+  }
+
+  const item = activity.questions[qIndex];
+  if(!item) return activity.title;
+
+  // Picture Word Pop and Listen & Tap:
+  // speak only the vocabulary word in natural lowercase.
+  if(current === 0 || current === 1){
+    const needle = current === 0 ? " is " : " for ";
+    const lower = item.q.toLowerCase();
+    const pos = lower.lastIndexOf(needle);
+
+    if(pos !== -1){
+      return item.q
+        .slice(pos + needle.length)
+        .replaceAll("?", "")
+        .replaceAll(".", "")
+        .replaceAll("!", "")
+        .trim()
+        .toLowerCase();
+    }
+  }
+
+  return item.q;
+}
+function renderQuestion(){
+  const a=activities[current];
+  body.innerHTML="";
+  if(a.build){
+    renderBuild();
+    return;
+  }
+  const item=a.questions[qIndex];
+  if(!item){
+    finishActivity();
+    return;
+  }
+  const q=document.createElement("div");
+  q.className="challenge";
+  q.textContent=item.q;
+  body.appendChild(q);
+  const options=document.createElement("div");
+  options.className="option-grid";
+  item.o.forEach(value=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="option";
+    b.innerHTML=`<span class="big">${value}</span>`;
+    b.addEventListener("click",()=>{
+      answeredCurrent=true;
+      [...options.children].forEach(x=>x.disabled=true);
+      if(value===item.a){
+        b.classList.add("correct");
+        correct++;
+        feedback.textContent="✅ Great job! That's correct.";
+      }else{
+        b.classList.add("wrong");
+        feedback.textContent=`Try to remember: the correct answer is ${item.a}.`;
+      }
+    });
+    options.appendChild(b);
+  });
+  body.appendChild(options);
+}
+function renderBuild(){
+  const a=activities[current];
+  const target=a.builds[qIndex];
+  if(!target){
+    finishActivity();
+    return;
+  }
+  buildStep=0;
+  const prompt=document.createElement("div");
+  prompt.className="challenge";
+  prompt.textContent="Build the sentence in the correct order:";
+  body.appendChild(prompt);
+
+  const line=document.createElement("div");
+  line.className="sentence-line";
+  body.appendChild(line);
+
+  const bank=document.createElement("div");
+  bank.className="word-bank";
+  const shuffled=[...target].sort(()=>Math.random()-.5);
+  shuffled.forEach(word=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="word";
+    b.textContent=word;
+    b.addEventListener("click",()=>{
+      if(word===target[buildStep]){
+        line.appendChild(b);
+        b.disabled=true;
+        buildStep++;
+        feedback.textContent="✅ Good! Keep building.";
+        if(buildStep===target.length){
+          answeredCurrent=true;
+          correct++;
+          feedback.textContent="🎉 Perfect sentence: "+target.join(" ");
+        }
+      }else{
+        feedback.textContent="Not that word yet. Try another one.";
+      }
+    });
+    bank.appendChild(b);
+  });
+  body.appendChild(bank);
+}
+function finishActivity(){
+  const a=activities[current];
+  saved[current]=true;
+  save();
+  if(typeof renderHome==="function") renderHome();
+  body.innerHTML=`<div class="card">
+    <div class="icon">🎉</div>
+    <h3>Activity complete!</h3>
+    <p>You finished <strong>${a.title}</strong>.</p>
+    <p class="stars">⭐ You earned a star!</p>
+    <p class="small">Say one English sentence from this activity before you leave.</p>
+  </div>`;
+  feedback.textContent="Excellent work. English adventure complete!";
+  document.getElementById("nextBtn").textContent=current===11?"See my stars":"Next activity →";
+}
+function next(){
+  const a=activities[current];
+  const total=a.build?a.builds.length:a.questions.length;
+
+  if(qIndex<total){
+    if(!answeredCurrent){
+      feedback.textContent="Complete this challenge before going to the next one.";
+      return;
+    }
+
+    qIndex++;
+    answeredCurrent=false;
+    buildStep=0;
+    renderQuestion();
+
+    if(qIndex<total){
+      feedback.textContent="Next challenge!";
+    }
+
+    return;
+  }
+  if(current===11){
+    lessonScreen.classList.remove("active");
+    home.classList.add("active");
+    renderHome();
+    return;
+  }
+  openActivity(current+1);
+}
+document.getElementById("hearBtn").addEventListener("click",()=>speak(currentSpeechText()));
+document.getElementById("speakBtn").addEventListener("click",()=>{
+  feedback.textContent="🗣️ Nice! Speaking out loud helps your English grow.";
+});
+document.getElementById("nextBtn").addEventListener("click",next);
+document.getElementById("homeBtn").addEventListener("click",()=>{
+  lessonScreen.classList.remove("active");
+  home.classList.add("active");
+  renderHome();
+});
+renderHome();
+</script>
+<script src="/activities/activity-back.js"></script>
+<script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

@@ -16,6 +16,7 @@ export default function DailyChallenge() {
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [answers, setAnswers] = useState<number[]>(Array(5).fill(-1));
   const [nickname, setNickname] = useState("");
+  const [accountUsername, setAccountUsername] = useState("");
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -26,6 +27,20 @@ export default function DailyChallenge() {
   useEffect(() => {
     startedAt.current = Date.now();
     queueMicrotask(() => setNickname(localStorage.getItem("lce-challenge-nickname") ?? ""));
+
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then(async (response) => response.ok ? response.json() : null)
+      .then((data) => {
+        const username = data?.loggedIn && data?.user?.username
+          ? String(data.user.username).trim()
+          : "";
+        if (username) {
+          setAccountUsername(username);
+          setNickname(username);
+        }
+      })
+      .catch(() => {});
+
     fetch("/api/daily-challenge", { cache: "no-store" })
       .then(async (response) => {
         const data = await response.json();
@@ -71,7 +86,7 @@ export default function DailyChallenge() {
       {loading && <div className="challenge-status" role="status">Preparing today’s challenge…</div>}
       {!loading && error && !challenge && <div className="challenge-error" role="alert"><strong>Challenge temporarily unavailable</strong><p>{error}</p></div>}
       {challenge && <form onSubmit={submit}>
-        <label className="nickname-field"><span>Your ranking nickname</span><input value={nickname} onChange={(event) => setNickname(event.target.value)} minLength={2} maxLength={24} pattern="[A-Za-zÀ-ÖØ-öø-ÿ0-9 _.-]+" placeholder="Example: LuizLearns" autoComplete="nickname" required disabled={!!result} /><small>Use 2–24 letters or numbers. Your nickname appears publicly.</small></label>
+        <label className="nickname-field"><span>{accountUsername ? "Signed-in nickname" : "Your ranking nickname"}</span><input value={nickname} onChange={(event) => setNickname(event.target.value)} minLength={2} maxLength={24} pattern="[A-Za-zÀ-ÖØ-öø-ÿ0-9 _.-]+" placeholder="Example: LuizLearns" autoComplete="nickname" required readOnly={Boolean(accountUsername)} aria-readonly={Boolean(accountUsername)} disabled={!!result} /><small>{accountUsername ? "Your logged-in account nickname is used automatically." : "Use 2–24 letters or numbers. Your nickname appears publicly."}</small></label>
         <div className="challenge-questions">{challenge.questions.map((question, questionIndex) => <fieldset className="challenge-question" key={question.id} disabled={!!result}>
           <legend><span>{questionIndex + 1}</span><span className="question-title"><small>{question.topic} · {question.level}</small>{question.prompt}</span></legend>
           <div>{question.options.map((option, optionIndex) => {

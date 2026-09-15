@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS + TOEFL Writing Builder | Let's Chat English</title>
+<style>
+:root{
+  --navy:#071f4d;--blue:#174b8d;--red:#d52b1e;--green:#14804a;
+  --gold:#f4c542;--bg:#eef3f9;--card:#fff;--ink:#182a43;--muted:#65758b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,#061b43,#174b8d);color:#fff;padding:34px 20px}
+.wrap{max-width:1180px;margin:auto}
+.eyebrow{color:#ffdc63;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3.4rem);margin:.2rem 0}
+h2,h3{color:var(--navy)}
+.card{background:#fff;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #13294714}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.builder-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:18px}
+select,textarea,input{width:100%;font:inherit;padding:12px;border:2px solid #ccd7e5;border-radius:11px;background:#fff}
+textarea{min-height:115px;resize:vertical}
+button{border:0;border-radius:11px;padding:11px 16px;font-weight:800;font-size:.96rem;cursor:pointer}
+.btn-blue{background:var(--blue);color:#fff}.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}.btn-light{background:#e7edf6;color:var(--navy)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.notice{background:#fff7d8;border-left:5px solid var(--gold);padding:13px 15px;border-radius:10px}
+.taskbox{background:#e8eef9;border-radius:15px;padding:19px}
+.stepbar{display:flex;gap:8px;overflow:auto;padding-bottom:5px;margin-top:15px}
+.step{white-space:nowrap;background:#e5ebf4;color:var(--navy)}
+.step.active{background:var(--navy);color:#fff}
+.step.done{background:#dff3e5;color:#145a31}
+.badge{display:inline-block;background:#e7eef9;color:#123d78;border-radius:999px;padding:4px 9px;font-size:.8rem;font-weight:800}
+.good{background:#e2f5e8;color:#145a31}.warn{background:#fff3cd;color:#6b5000}
+.status{padding:11px 13px;border-radius:10px;margin-top:12px;background:#edf2f8}
+.notes{position:sticky;top:10px}
+.note{border-left:4px solid #8ca8cc;background:#f6f8fc;padding:10px 12px;margin:8px 0;border-radius:8px;font-size:.92rem}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ladder>div{padding:14px;border-radius:11px;background:#f5f7fa}
+.weak{border-top:5px solid #c23b31}.better{border-top:5px solid #e2a600}.strong{border-top:5px solid #17824b}
+.table{width:100%;border-collapse:collapse;margin-top:12px}
+.table th,.table td{border:1px solid #cdd8e7;padding:10px;text-align:left}.table th{background:#e5ecf8}
+.checks label{display:block;padding:7px 0}.checks input{width:auto;margin-right:7px}
+.feedback{display:none}.feedback.show{display:block}
+.score{font-size:2.6rem;font-weight:900;color:var(--navy)}
+.wordcount{font-weight:800}
+.lock{background:#f2f4f7;border:2px dashed #b9c4d3;padding:18px;border-radius:14px}
+.small{font-size:.88rem;color:var(--muted)}
+.model{display:none;background:#eef8f1;border-left:5px solid var(--green);padding:13px;border-radius:9px;margin-top:12px}
+.model.show{display:block}
+@media(max-width:850px){.builder-grid{grid-template-columns:1fr}.notes{position:static}.ladder{grid-template-columns:1fr}}
+</style>
+<script src="/app-device-tracker.js" defer></script></head>
+
+<body>
+<header>
+<div class="wrap">
+  <div class="eyebrow">Let's Chat English · Exam Preparation</div>
+  <h1>✍️ IELTS + TOEFL Writing Builder</h1>
+  <p>Learn how to build a strong answer before you are asked to write the whole thing.</p>
+</div>
+</header>
+
+<main class="wrap">
+
+<div class="card notice">
+<strong>Learn the process, not a memorized template.</strong>
+Good exam writing starts with understanding the task, selecting useful information, organizing ideas, writing clearly, and checking accuracy.
+</div>
+
+<section class="card">
+<span class="badge">Choose your training</span>
+<h2>What are you preparing for?</h2>
+
+<div class="grid">
+<label><strong>Exam</strong>
+<select id="exam">
+<option value="ielts">IELTS Academic</option>
+<option value="toefl">TOEFL iBT 2026</option>
+<option value="mixed">Mixed Academic Skills</option>
+</select>
+</label>
+
+<label><strong>Writing task</strong>
+<select id="task"></select>
+</label>
+</div>
+
+<div id="taskBox" class="taskbox"></div>
+</section>
+
+<section class="card">
+<h2>🧱 Build My Answer</h2>
+<p>You will unlock the final writing box after completing the important planning stages.</p>
+
+<div id="stepbar" class="stepbar"></div>
+
+<div class="builder-grid">
+<div>
+  <div class="card" style="box-shadow:none;border:1px solid #d8e0eb">
+    <span id="stepNumber" class="badge"></span>
+    <h2 id="stepTitle"></h2>
+    <p id="stepInstruction"></p>
+
+    <div id="stepQuestion" class="taskbox"></div>
+
+    <label style="display:block;margin-top:14px">
+      <strong>Your idea / sentence</strong>
+      <textarea id="stepAnswer" placeholder="Write your answer here..."></textarea>
+    </label>
+
+    <div class="actions">
+      <button class="btn-green" id="saveStep">✓ Save this step</button>
+      <button class="btn-light" id="showModel">Show example</button>
+      <button class="btn-blue" id="nextStep">Next step →</button>
+    </div>
+
+    <div id="stepStatus" class="status">Complete this stage in your own words.</div>
+    <div id="model" class="model"></div>
+  </div>
+
+  <div class="card" style="box-shadow:none;border:1px solid #d8e0eb">
+    <h2>Sentence upgrade laboratory</h2>
+    <p>Notice that stronger writing is usually more <strong>precise</strong>, not simply more complicated.</p>
+
+    <div class="ladder">
+      <div class="weak">
+        <strong>Weak</strong>
+        <p id="weakExample"></p>
+      </div>
+      <div class="better">
+        <strong>Better</strong>
+        <p id="betterExample"></p>
+      </div>
+      <div class="strong">
+        <strong>Strong</strong>
+        <p id="strongExample"></p>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:14px">
+      <strong>Precision rule:</strong> Do not use dramatic vocabulary just to sound advanced. A word such as <em>plummeted</em> should only be used when the data really shows a very sharp fall. With only two time points, do not claim that something <em>fluctuated</em>.
+    </div>
+  </div>
+</div>
+
+<aside class="card notes" style="box-shadow:none;border:1px solid #d8e0eb">
+<h3>🗒️ My plan</h3>
+<div id="savedNotes"><p class="small">Your saved planning notes will appear here.</p></div>
+</aside>
+</div>
+</section>
+
+<section class="card">
+<span class="badge">Final stage</span>
+<h2>📝 Write the complete answer</h2>
+
+<div id="draftLock" class="lock">
+<strong>🔒 Final draft locked</strong>
+<p>Complete at least four planning stages first. This prevents the blank-page problem and gives you something useful to write from.</p>
+</div>
+
+<div id="draftArea" style="display:none">
+<div class="grid">
+<div>
+<label><strong>Your final response</strong>
+<textarea id="finalDraft" style="min-height:330px" placeholder="Now use your plan to write the complete response..."></textarea>
+</label>
+
+<div class="actions">
+<button class="btn-blue" id="checkDraft">Check my structure</button>
+<button class="btn-light" id="copyDraft">Copy answer</button>
+<button class="btn-light" id="clearDraft">Clear</button>
+</div>
+</div>
+
+<div>
+<h3>Final checklist</h3>
+<div class="checks">
+<label><input type="checkbox"> I answered the exact task.</label>
+<label><input type="checkbox"> My main idea / overview is clear.</label>
+<label><input type="checkbox"> My paragraphs have a clear purpose.</label>
+<label><input type="checkbox"> I used evidence, examples, or comparisons.</label>
+<label><input type="checkbox"> My linking language is natural.</label>
+<label><input type="checkbox"> I checked verbs, articles, agreement and punctuation.</label>
+<label><input type="checkbox"> I avoided invented information.</label>
+</div>
+<p>Word count: <span id="wordCount" class="wordcount">0</span></p>
+</div>
+</div>
+
+<div id="draftFeedback" class="card feedback"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>🎯 What a strong writer does</h2>
+<div class="grid">
+<div><h3>1. Understand</h3><p>Know exactly what the task asks you to do.</p></div>
+<div><h3>2. Select</h3><p>Choose the most useful information or strongest ideas.</p></div>
+<div><h3>3. Organize</h3><p>Group information logically before writing.</p></div>
+<div><h3>4. Support</h3><p>Use accurate data, explanations, reasons or examples.</p></div>
+<div><h3>5. Connect</h3><p>Make relationships between ideas clear without overusing linking words.</p></div>
+<div><h3>6. Check</h3><p>Leave time to correct grammar, vocabulary and task completion.</p></div>
+</div>
+</section>
+
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+
+const data={
+ielts:{
+  tasks:{
+    task1:{
+      label:'Academic Task 1 · Table',
+      title:'Commuting choices',
+      prompt:`The table shows the percentage of commuters using each main travel method in Bellford in 2010 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.`,
+      extra:`<table class="table"><tr><th>Method</th><th>2010</th><th>2025</th></tr><tr><td>Car</td><td>60%</td><td>42%</td></tr><tr><td>Bus</td><td>22%</td><td>28%</td></tr><tr><td>Bicycle</td><td>8%</td><td>18%</td></tr><tr><td>Walking</td><td>10%</td><td>12%</td></tr></table>`,
+      minimum:150,
+      steps:[
+        ['Understand the task','What must you do? Do not explain reasons that are not shown in the table.','Write one sentence explaining the task in your own words.','I need to summarize the main changes in commuting methods between 2010 and 2025 and make useful comparisons.'],
+        ['Find the big picture','Before writing numbers, identify the two most important overall trends.','What are the two biggest trends?','Car use fell substantially, while every other method increased. Cars nevertheless remained the largest category.'],
+        ['Choose comparisons','Do not describe every number as an isolated fact. Group related information.','Which changes are most useful to compare?','Car use fell by 18 percentage points, while cycling rose by 10 points and more than doubled.'],
+        ['Plan the paragraphs','Decide where each idea will go before writing.','Write a simple 4-paragraph plan.','1 Introduction. 2 Overview. 3 Car and bus details. 4 Bicycle and walking details.'],
+        ['Write the introduction','Paraphrase the task. Do not copy the prompt word-for-word.','Write one introduction sentence.','The table compares the proportions of Bellford commuters who used four forms of transport in 2010 and 2025.'],
+        ['Write the overview','State the main trends without drowning the reader in numbers.','Write a one- or two-sentence overview.','Overall, cars remained the most common means of transport despite a considerable decline, whereas all three alternative methods became more popular, particularly cycling.'],
+        ['Build detail paragraphs','Support your overview with selective, accurate data and comparisons.','Write two or three strong comparison sentences.','Car use fell from 60% to 42%. By contrast, bus use rose from 22% to 28%, while cycling more than doubled from 8% to 18%.'],
+        ['Language and final check','Use precise trend language and check percentage points carefully.','Write one sentence you improved for accuracy or style.','Walking increased only slightly, from 10% to 12%, making it the smallest change shown.']
+      ],
+      ladder:[
+        'Car was 60 and then 42.',
+        'Car use fell from 60% in 2010 to 42% in 2025.',
+        'Although cars remained the most common commuting method, their share fell considerably from 60% in 2010 to 42% in 2025.'
+      ]
+    },
+    task2:{
+      label:'Academic Task 2 · Opinion Essay',
+      title:'Working from home',
+      prompt:'Some people believe employees should be allowed to work from home whenever possible. To what extent do you agree or disagree?',
+      extra:'',
+      minimum:250,
+      steps:[
+        ['Understand the question','Identify the topic and exactly what position you must give.','What is the question asking you to decide?','I must state how strongly I agree or disagree that employees should be able to work remotely whenever possible.'],
+        ['Choose your position','Decide before writing. A clear position is easier to develop.','Write your position in one sentence.','I largely agree, although some jobs and collaborative tasks still require employees to be physically present.'],
+        ['Choose two main reasons','Two well-developed reasons are better than five shallow ideas.','Write your two strongest reasons.','Remote work can improve flexibility and reduce commuting time; however, workplaces still need face-to-face collaboration in some situations.'],
+        ['Plan the essay','Give each paragraph one clear job.','Write your paragraph plan.','Introduction; benefits of remote work; limits and exceptions; conclusion.'],
+        ['Write the introduction','Paraphrase the topic and state your position clearly.','Draft your introduction.','Remote working has become increasingly common, leading to debate over how much freedom employees should have to work away from the office. I largely support this flexibility, provided that the nature of the job allows it.'],
+        ['Develop body paragraph 1','Use point → explanation → example.','Write a developed reason supporting your position.','Allowing remote work can save substantial commuting time, giving employees more control over their daily schedules and potentially improving productivity.'],
+        ['Develop body paragraph 2','Show balance without losing your position.','Write the limitation or second side.','Nevertheless, some tasks depend on equipment, direct customer contact or intensive teamwork, so complete freedom to work remotely would not suit every occupation.'],
+        ['Final check','Check relevance, paragraph logic, examples, grammar and conclusion.','Write your conclusion in one or two sentences.','Overall, employees should have considerable flexibility to work from home when their responsibilities can be performed effectively outside the workplace.']
+      ],
+      ladder:[
+        'Working home is good for workers.',
+        'Working from home can give employees greater flexibility.',
+        'Remote work can provide employees with greater flexibility while also reducing the time and expense associated with daily commuting.'
+      ]
+    }
+  }
+},
+
+toefl:{
+  tasks:{
+    email:{
+      label:'Write an Email',
+      title:'Requesting help with a group project',
+      prompt:'Your university group is preparing a presentation. One member has missed two planning meetings. Write an email to the student explaining the situation and suggesting a practical way to catch up.',
+      extra:'',
+      minimum:80,
+      steps:[
+        ['Understand purpose','Identify who you are writing to and why.','What are the two things your email must accomplish?','Explain what the student missed and propose a practical way for them to catch up.'],
+        ['Choose the tone','Use clear, polite language appropriate for a classmate.','How should the email sound?','Friendly, respectful and direct rather than angry or overly formal.'],
+        ['Plan the message','Organize the email before drafting.','Write a 3-part plan.','Opening and context; information about missed work; practical next step and friendly close.'],
+        ['Write the opening','State the reason for writing quickly and naturally.','Write your opening.','Hi Alex, I wanted to update you on the presentation because we covered several important points during the last two meetings.'],
+        ['Explain the situation','Give enough information without blaming the reader.','Explain what has happened.','We divided the research topics and agreed on the structure of the slides, so there are a few decisions you will need to review.'],
+        ['Propose a solution','Make the next step easy to understand.','Write a practical suggestion.','I can send you our notes tonight, and we could have a short video call tomorrow to answer any questions and choose your section.'],
+        ['Close appropriately','End with a useful, positive final line.','Write the closing sentence.','Let me know whether tomorrow afternoon works for you.'],
+        ['Final check','Check purpose, tone, clarity and grammar.','What will you check before submitting?','I will make sure I answered the situation directly, used a polite tone and included a clear next step.']
+      ],
+      ladder:[
+        'You missed meetings. What happened?',
+        'You missed our last two meetings, so I wanted to update you.',
+        'I wanted to update you on the project because we made several important decisions during the two meetings you were unable to attend.'
+      ]
+    },
+
+    discussion:{
+      label:'Write for an Academic Discussion',
+      title:'Should universities record lectures?',
+      prompt:'Professor: Should universities routinely record lectures and make the recordings available to students?',
+      extra:`<p><strong>Student A:</strong> Recordings help students review difficult material and are useful when someone is sick.</p><p><strong>Student B:</strong> Students may stop attending class if every lecture is available online.</p>`,
+      minimum:100,
+      steps:[
+        ['Understand the discussion','Identify the professor’s question and the viewpoints already present.','What decision are you responding to?','Whether universities should routinely provide recordings of lectures.'],
+        ['Choose your position','Give a direct opinion.','Write your position in one sentence.','I support recording lectures because the academic benefits outweigh the risk that some students may attend less frequently.'],
+        ['Add one strong reason','Develop one useful reason instead of listing many.','What is your strongest reason?','Students can replay complex explanations, which is especially useful in courses with technical or unfamiliar material.'],
+        ['Respond to another view','Show that you have read the discussion.','How could you respond to Student B?','Although attendance could decline, universities can still require participation in activities that cannot be replaced by recordings.'],
+        ['Add an example','Use a relevant example to make the idea concrete.','Give one short example.','For example, a student reviewing a difficult statistics lecture could replay the explanation of a formula before completing an assignment.'],
+        ['Connect the ideas','Make the logic between sentences clear.','Write a transition into your response to the opposing view.','That benefit does not mean attendance is unimportant, however.'],
+        ['Draft the response','Combine position, reason, example and engagement with another view.','Write your main response.','I agree that universities should make lecture recordings available because they allow students to review difficult material. For example, replaying a technical explanation can help a student understand a concept before completing an assignment. Although recordings might reduce attendance, instructors can still require participation in activities that depend on being present.'],
+        ['Final check','Check relevance, development, grammar and clarity.','What final improvement would you make?','I would remove repeated ideas and make sure every sentence supports my position.']
+      ],
+      ladder:[
+        'I agree because recordings are good.',
+        'I support lecture recordings because students can review difficult material.',
+        'I support making lecture recordings available because they allow students to revisit complex explanations that may be difficult to understand after hearing them only once.'
+      ]
+    },
+
+    sentence:{
+      label:'Build a Sentence',
+      title:'Sentence structure',
+      prompt:'Build clear, grammatical academic sentences from a set of ideas.',
+      extra:'',
+      minimum:1,
+      steps:[
+        ['Find the subject','Every complete sentence needs a clear grammatical core.','Identify the subject: “The results of the survey ___ surprising.”','The results of the survey'],
+        ['Match the verb','The verb must agree with the main subject, not the nearest noun.','Choose: “The results of the survey was / were surprising.”','were'],
+        ['Place modifiers carefully','Put descriptive phrases next to what they describe.','Improve: “Students completed the survey in the library who were first-year students.”','First-year students completed the survey in the library.'],
+        ['Join ideas logically','Choose a connector that expresses the correct relationship.','Join: Attendance fell. Online participation increased.','Attendance fell, whereas online participation increased.'],
+        ['Avoid fragments','Check that dependent clauses are attached to a complete idea.','Fix: “Although the deadline was extended.”','Although the deadline was extended, several students submitted their work late.'],
+        ['Control verb tense','Choose tense according to time and meaning.','Fix: “The study begins in 2024 and ended in 2025.”','The study began in 2024 and ended in 2025.'],
+        ['Check articles','Use articles naturally with singular countable nouns.','Fix: “University introduced new policy.”','The university introduced a new policy.'],
+        ['Final sentence','Combine accuracy with clarity.','Write one accurate academic sentence about university study.','University students often perform better when they organize their study time consistently.']
+      ],
+      ladder:[
+        'Students which study more gets better result.',
+        'Students who study more often get better results.',
+        'Students who maintain consistent study routines are more likely to achieve stronger academic results.'
+      ]
+    }
+  }
+},
+
+mixed:{
+  tasks:{
+    core:{
+      label:'Core Writing Skills',
+      title:'Academic Writing Foundations',
+      prompt:'Practise the writing skills shared across IELTS and TOEFL: understanding tasks, planning, paraphrasing, organization, support, vocabulary and grammar.',
+      extra:'',
+      minimum:120,
+      steps:[
+        ['Understand','Rewrite the task in simple English before answering it.','What is the writer required to do?','Identify the exact purpose, audience and information required.'],
+        ['Select','Choose the strongest information or ideas.','Which two points matter most?','Select only the information that directly helps answer the task.'],
+        ['Plan','Give each paragraph or section one purpose.','Write a quick structure.','Opening; main point one; main point two; effective closing.'],
+        ['Paraphrase','Change both vocabulary and sentence structure without changing meaning.','Paraphrase: “Online courses have become more popular.”','The popularity of courses delivered online has increased.'],
+        ['Develop','Move beyond a claim by explaining why it matters.','Develop: “Public transport is useful.”','Public transport can reduce the number of private vehicles on busy roads, helping cities use road space more efficiently.'],
+        ['Connect','Show relationships between ideas naturally.','Connect a contrast without using “but”.','While the system is convenient, it can also create difficulties for users with limited internet access.'],
+        ['Improve precision','Replace vague language with accurate vocabulary.','Improve: “The number went up a lot.”','The figure increased considerably.'],
+        ['Check','Edit for meaning first, then grammar and vocabulary.','Write your personal final-check routine.','Task → organization → support → verbs → articles → agreement → punctuation → word choice.']
+      ],
+      ladder:[
+        'It changed a lot.',
+        'The figure increased considerably.',
+        'The proportion rose considerably over the period, representing the largest increase among the categories shown.'
+      ]
+    }
+  }
+}
+};
+
+let exam='ielts', task='task1', step=0;
+let saved={};
+
+function current(){return data[exam].tasks[task]}
+
+function renderTaskOptions(){
+ const select=$('#task');
+ select.innerHTML=Object.entries(data[exam].tasks).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
+ task=select.value;
+ saved={};
+ step=0;
+ renderAll();
+}
+
+function renderTask(){
+ const c=current();
+ $('#taskBox').innerHTML=`<h2>${c.title}</h2><p>${c.prompt}</p>${c.extra||''}`;
+}
+
+function renderSteps(){
+ const c=current();
+ $('#stepbar').innerHTML=c.steps.map((x,i)=>`<button class="step ${i===step?'active':''} ${saved[i]?'done':''}" data-step="${i}">${i+1}. ${x[0]}</button>`).join('');
+ document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{step=+b.dataset.step;renderStep()});
+}
+
+function renderStep(){
+ const c=current(), st=c.steps[step];
+ $('#stepNumber').textContent=`Step ${step+1} of ${c.steps.length}`;
+ $('#stepTitle').textContent=st[0];
+ $('#stepInstruction').textContent=st[1];
+ $('#stepQuestion').innerHTML=`<strong>Your task:</strong> ${st[2]}`;
+ $('#stepAnswer').value=saved[step]||'';
+ $('#model').textContent=st[3];
+ $('#model').classList.remove('show');
+ $('#showModel').textContent='Show example';
+ $('#stepStatus').className='status';
+ $('#stepStatus').textContent=saved[step]?'✓ This stage is saved.':'Complete this stage in your own words.';
+ $('#nextStep').disabled=step===c.steps.length-1;
+
+ const l=c.ladder;
+ $('#weakExample').textContent=l[0];
+ $('#betterExample').textContent=l[1];
+ $('#strongExample').textContent=l[2];
+
+ renderSteps();
+ renderNotes();
+ unlockDraft();
+}
+
+function renderNotes(){
+ const box=$('#savedNotes');
+ const c=current();
+ const keys=Object.keys(saved);
+ if(!keys.length){
+   box.innerHTML='<p class="small">Your saved planning notes will appear here.</p>';
+   return;
+ }
+ box.innerHTML=keys.sort((a,b)=>a-b).map(k=>`<div class="note"><strong>${+k+1}. ${c.steps[k][0]}</strong><br>${escapeHtml(saved[k])}</div>`).join('');
+}
+
+function unlockDraft(){
+ const n=Object.keys(saved).length;
+ const unlocked=n>=4;
+ $('#draftLock').style.display=unlocked?'none':'block';
+ $('#draftArea').style.display=unlocked?'block':'none';
+}
+
+function escapeHtml(x){
+ return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+$('#exam').addEventListener('change',()=>{
+ exam=$('#exam').value;
+ renderTaskOptions();
+});
+
+$('#task').addEventListener('change',()=>{
+ task=$('#task').value;
+ saved={};
+ step=0;
+ $('#finalDraft').value='';
+ renderAll();
+});
+
+$('#saveStep').addEventListener('click',()=>{
+ const val=$('#stepAnswer').value.trim();
+ if(val.length<3){
+   $('#stepStatus').className='status warn';
+   $('#stepStatus').textContent='Write something first. Even a short planning note is useful.';
+   return;
+ }
+ saved[step]=val;
+ $('#stepStatus').className='status good';
+ $('#stepStatus').textContent='✓ Saved to your writing plan.';
+ renderSteps();
+ renderNotes();
+ unlockDraft();
+});
+
+$('#showModel').addEventListener('click',()=>{
+ const box=$('#model');
+ box.classList.toggle('show');
+ $('#showModel').textContent=box.classList.contains('show')?'Hide example':'Show example';
+});
+
+$('#nextStep').addEventListener('click',()=>{
+ if(step<current().steps.length-1){step++;renderStep()}
+});
+
+$('#finalDraft').addEventListener('input',()=>{
+ const words=$('#finalDraft').value.trim().match(/\b[\w'-]+\b/g)||[];
+ $('#wordCount').textContent=words.length;
+});
+
+$('#clearDraft').addEventListener('click',()=>{
+ $('#finalDraft').value='';
+ $('#wordCount').textContent='0';
+ $('#draftFeedback').classList.remove('show');
+});
+
+$('#copyDraft').addEventListener('click',async()=>{
+ const text=$('#finalDraft').value;
+ if(!text.trim())return;
+ try{
+   await navigator.clipboard.writeText(text);
+   $('#copyDraft').textContent='✓ Copied';
+   setTimeout(()=>$('#copyDraft').textContent='Copy answer',1200);
+ }catch(e){}
+});
+
+$('#checkDraft').addEventListener('click',()=>{
+ const c=current();
+ const text=$('#finalDraft').value.trim();
+ const words=text.match(/\b[\w'-]+\b/g)||[];
+ const paras=text.split(/\n\s*\n/).filter(x=>x.trim());
+ const feedback=[];
+ let score=0;
+
+ if(words.length>=Math.min(c.minimum,80)){score+=25}
+ else feedback.push(`Develop the response further. Current word count: ${words.length}.`);
+
+ if(paras.length>=2){score+=20}
+ else feedback.push('Use clear paragraphing so each section has a purpose.');
+
+ if(/[,.!?;]/.test(text) && text.length>100){score+=15}
+ else feedback.push('Check sentence boundaries and punctuation.');
+
+ if(/\b(although|while|whereas|however|because|therefore|overall|by contrast|for example|for instance)\b/i.test(text)){score+=15}
+ else feedback.push('Show relationships between ideas with natural connecting language.');
+
+ if(/\b(is|are|was|were|has|have|had|increased|decreased|fell|rose|support|agree|believe|suggest)\b/i.test(text)){score+=10}
+
+ if(text.length>180){score+=15}
+ else feedback.push('Add explanation, comparison, evidence or examples rather than short unsupported statements.');
+
+ if(exam==='ielts' && task==='task1'){
+   if(/\boverall\b/i.test(text)) score=Math.min(100,score+10);
+   else feedback.push('IELTS Task 1: include a clear overview of the main features.');
+ }
+
+ const repeated=(text.match(/\b(increased|decreased)\b/gi)||[]).length;
+ if(repeated>5) feedback.push('You repeat “increased/decreased” frequently. Vary language only where the alternative is accurate.');
+
+ const finalScore=Math.min(100,score);
+ $('#draftFeedback').innerHTML=`
+   <div class="score">${finalScore}%</div>
+   <h2>Writing-builder check</h2>
+   <p>This is a structure and preparation check, not an official exam score.</p>
+   <p><strong>Word count:</strong> ${words.length}</p>
+   <p><strong>Paragraphs detected:</strong> ${paras.length}</p>
+   <h3>Next improvements</h3>
+   <ul>${feedback.length?feedback.map(x=>`<li>${x}</li>`).join(''):'<li>Your response has the main structural features. Now use the full exam grader for detailed scoring and language feedback.</li>'}</ul>
+ `;
+ $('#draftFeedback').classList.add('show');
+ $('#draftFeedback').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+function renderAll(){
+ renderTask();
+ renderStep();
+}
+
+renderTaskOptions();
+})();
+</script>
+
+<script src="activity-back.js"></script>
+<script src="vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

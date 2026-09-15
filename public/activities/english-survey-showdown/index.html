@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Survey Showdown | Let’s Chat English</title>
+<meta name="description" content="A free, teacher-hosted English team game with 156 original ESL rounds, hidden answers, steals and a final bonus. No account required.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lce-theme-v1')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to game</a>
+<header><a href="/" aria-label="Let’s Chat English home"><img src="/lets-chat-english-logo.jpg" alt="Let’s Chat English logo with Brazilian and United States flags" width="140" height="92"></a><nav aria-label="Activity navigation"><a href="/games/">Games</a><a href="/academy/">Academy</a><a href="/activities/my-vocabulary-flashcards.html">My vocabulary</a><button id="theme" type="button">Dark mode</button></nav></header>
+<main id="main">
+<div class="intro"><p class="eyebrow">LET’S CHAT ENGLISH · THE CLASSROOM SHOW</p><h1>English Survey <span>Showdown.</span></h1><p>Think together. Speak up. Find the board’s answers.</p><div class="tags"><span>2 teams</span><span>156 original rounds</span><span>No account needed</span></div></div>
+<p id="notice" role="status" class="notice" hidden></p>
+<section id="setup" class="panel" aria-labelledby="setup-title">
+<div><p class="eyebrow">TAKE YOUR PLACES</p><h2 id="setup-title">Your classroom. Your teams.</h2><p>One teacher hosts. Teams say their guesses aloud.</p></div>
+<form id="start-form"><div class="form-grid"><label>Team 1<div class="solo-matchup"><strong>Student</strong><span>vs</span><strong>Computer</strong></div><label>Topic<select id="category"><option>All topics</option></select></label><label>Main rounds<select id="rounds"><option value="3">3 rounds · quick game</option><option value="6" selected>6 rounds · classroom game</option><option value="10">10 rounds · extended game</option></select></label></div><p class="hint">Each game also includes one three-guess bonus board per team. Unseen rounds are selected first; previously played rounds return when needed. No board repeats within a new game.</p><div class="actions"><button class="primary" type="submit" id="start">Start the showdown →</button><button id="resume" type="button" hidden>Resume saved game</button></div></form>
+</section>
+<section id="game" hidden aria-label="Showdown game">
+<div id="scores" class="scores"></div>
+<div class="stage panel"><div class="stage-top"><span id="round-label" class="eyebrow"></span><span id="topic" class="tag"></span></div><h2 id="prompt" tabindex="-1"></h2><div class="round-meta"><span>Round bank <strong id="pot">0</strong></span><span id="strikes"></span></div><p id="status" role="status" aria-live="polite" aria-atomic="true"></p><div id="board" class="board"></div></div>
+<section class="panel host" aria-labelledby="play-title"><div class="stage-top"><h2 id="play-title">Your turn</h2><span class="tag">Student vs Computer</span></div><p id="host-hint">Type one answer in English. The game will match it to the board automatically.</p><form id="guess-form" class="guess-form"><label for="guess-input">Your answer</label><div class="guess-row"><input id="guess-input" autocomplete="off" placeholder="Type your guess..." maxlength="80"><button id="guess-submit" class="primary" type="submit">Submit answer</button></div></form><p id="guess-feedback" class="hint" role="status" aria-live="polite"></p><div class="actions"><button id="next" class="primary" type="button" hidden>Next round →</button></div></section>
+<section id="results" class="panel" hidden aria-labelledby="result-title"><p class="eyebrow">THAT’S A WRAP</p><h2 id="result-title"></h2><p id="result-detail"></p><button id="return-bonus" type="button">Return to last bonus board</button></section>
+<div class="actions game-actions"><button id="restart" type="button">Restart these rounds</button><button id="new-game" type="button">New game</button></div>
+</section>
+<details class="panel rules"><summary>How to play & scoring</summary><ol><li>You are the Student and the computer is your opponent. Choose a topic and game length, then start the showdown.</li><li>On your turn, type one English answer. The game checks whether it matches an unrevealed answer on the board.</li><li>A correct answer is revealed automatically and its points are added to the round bank. A repeated or unmatched answer counts as a strike.</li><li>The six ranked answers are worth 30, 25, 18, 12, 9 and 6 points. Clearing the board awards the full round bank.</li><li>After three strikes, the opponent receives one steal attempt. A correct steal wins the current bank plus the newly revealed answer. A failed steal gives the existing bank to the original player.</li><li>The computer takes its turns automatically. It can find answers, miss, earn points and attempt steals just like the student.</li><li>Final bonus rounds give each player three guesses on a fresh board. There are no steals during bonus rounds.</li><li>The highest final score wins. Restart reuses the same rounds from zero; New game chooses another set while preferring rounds you have not played recently.</li></ol><p><strong>Practice rankings, not real survey results.</strong> Prompts, ranks and points were written for English practice. Other sensible English answers may exist even when they are not on the board.</p><p>Game progress is saved in this browser when storage is available. No account is required. Select revealed words or phrases to use the site vocabulary tools.</p></details>
+<footer>Vamos bater papo em inglês! · <a href="/games/">Explore more English games →</a></footer>
+<noscript>This game needs JavaScript enabled. You can return to the <a href="/games/">Games library</a>.</noscript>
+</main>
+<script type="module" src="./app.js"></script>
+<script defer src="/activities/activity-back.js"></script>
+<script defer src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+<script defer src="/app-device-tracker.js"></script>
+</body></html>

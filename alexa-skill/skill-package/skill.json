@@ -1,0 +1,41 @@
+{
+  "manifest": {
+    "manifestVersion": "1.0",
+    "publishingInformation": {
+      "locales": {
+        "en-US": {
+          "name": "Let’s Chat English",
+          "summary": "Daily English, phrasal verbs, vocabulary, and pronunciation practice.",
+          "description": "Practice practical English with short daily quizzes, seven daily phrasal verbs from the Let’s Chat English learning library, vocabulary, and repeat-after-me pronunciation prompts.",
+          "examplePhrases": ["Alexa, open Let’s Chat English", "Alexa, ask Let’s Chat English for daily practice", "Alexa, ask Let’s Chat English for today's phrasal verbs"],
+          "keywords": ["English", "ESL", "phrasal verbs", "vocabulary", "pronunciation", "learning"]
+        },
+        "pt-BR": {
+          "name": "Let’s Chat English",
+          "summary": "Prática diária de inglês, verbos frasais, vocabulário e pronúncia.",
+          "description": "Pratique inglês com questionários diários, sete verbos frasais por dia sem repetição, vocabulário e frases de pronúncia do Let’s Chat English. Para abrir, diga: Alexa, abrir Let’s Chat English. O conteúdo falado das aulas é em inglês.",
+          "examplePhrases": ["Alexa, abrir Let’s Chat English", "Alexa, pedir prática diária ao Let’s Chat English", "Alexa, pedir verbos frasais do dia ao Let’s Chat English"],
+          "keywords": ["inglês", "verbos frasais", "vocabulário", "pronúncia", "aprendizado"]
+        }
+      },
+      "isAvailableWorldwide": false,
+      "distributionCountries": ["BR", "US"],
+      "category": "EDUCATION_AND_REFERENCE"
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "uri": "https://letschatenglish.net/api/alexa",
+          "sslCertificateType": "Trusted"
+        }
+      }
+    },
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "usesPersonalInfo": false,
+      "isChildDirected": false,
+      "isExportCompliant": true,
+      "containsAds": false
+    }
+  }
+}

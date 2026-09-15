@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build the Sentence A0–A2 | Let's Chat English</title>
+<style>
+:root{
+  --navy:#082b67;--red:#e71946;--ink:#172b4d;--muted:#66758d;
+  --line:#d9e2ef;--paper:#fff;--soft:#f4f7fb;--cream:#faf7ef;
+  --good:#147a4a;--bad:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+button,select{font:inherit}
+button{cursor:pointer}
+.shell{width:min(980px,calc(100% - 24px));margin:auto}
+.topbar{padding:18px 0 8px}
+.back{color:var(--navy);font-weight:900;text-decoration:none}
+.hero{padding:22px 0 16px}
+.eyebrow{color:var(--red);font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+h1{color:var(--navy);font-size:clamp(2.1rem,8vw,4.6rem);margin:7px 0 10px;line-height:1}
+.hero p{max-width:800px;line-height:1.6;font-size:1.05rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:22px;margin-bottom:22px}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+label{color:var(--navy);font-weight:900}
+select{width:100%;min-height:48px;margin-top:7px;padding:10px 13px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink)}
+.primary,.secondary{border:0;border-radius:14px;min-height:48px;padding:12px 20px;font-weight:900}
+.primary{background:var(--red);color:white}
+.secondary{background:#eaf0f8;color:var(--navy)}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.pill{background:var(--soft);border-radius:999px;padding:8px 12px;font-size:.9rem;font-weight:800}
+.game{text-align:center}
+.prompt{color:var(--navy);font-size:1.5rem;font-weight:900;margin:16px 0 8px}
+.clue{color:var(--muted);font-size:1rem;margin-bottom:18px}
+.sentence-zone{
+  min-height:96px;border:2px dashed #b8c6d8;border-radius:18px;
+  padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  justify-content:center;background:#fbfcfe;margin-bottom:16px
+}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.word{
+  border:2px solid #d3ddeb;border-radius:14px;background:white;color:var(--navy);
+  padding:11px 14px;font-weight:900;min-height:46px;
+}
+.word.used{opacity:.35;pointer-events:none}
+.built-word{
+  border:0;border-radius:14px;background:#eaf0f8;color:var(--navy);
+  padding:11px 14px;font-weight:900;min-height:46px
+}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.feedback{display:none;margin-top:16px;padding:16px;border-radius:14px;line-height:1.55;text-align:left}
+.feedback.show{display:block}
+.feedback.good{background:#ecf8f1;color:#125f3b}
+.feedback.bad{background:#fff0ef;color:#8c2119}
+.reveal{display:none;margin-top:16px;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;background:#fbfcfe}
+.reveal.show{display:block}
+.reveal h3{color:var(--navy);margin:0 0 10px;font-size:1.55rem}
+.reveal p{line-height:1.55;margin:8px 0}
+.next-row{display:flex;justify-content:flex-end;margin-top:16px}
+.hidden{display:none!important}
+.summary{text-align:center}
+.big{font-size:clamp(3rem,10vw,6rem);font-weight:1000;color:var(--navy)}
+.flash-tip{margin-top:16px;background:#eef5ff;border-left:5px solid var(--navy);padding:13px 15px;border-radius:12px;line-height:1.5;text-align:left}
+footer{text-align:center;color:var(--muted);padding:20px 0 40px}
+@media(max-width:650px){
+  .controls{grid-template-columns:1fr}
+  .panel{padding:16px}
+  .word,.built-word{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar"><a class="back" href="/exercises">← Return to Practice</a></div>
+
+  <section class="hero">
+    <div class="eyebrow">Let's Chat English · Beginner Zone</div>
+    <h1>🧩 Build the Sentence</h1>
+    <p>
+      Tap the words in the correct order to build an English sentence.
+      Start with very short A0 sentences and move up to practical A2 English.
+    </p>
+  </section>
+
+  <section class="panel" id="setup">
+    <div class="controls">
+      <label>
+        Level
+        <select id="level">
+          <option value="A0" selected>A0 · First English</option>
+          <option value="A1">A1 · Beginner</option>
+          <option value="A2">A2 · Elementary</option>
+        </select>
+      </label>
+      <label>
+        Topic
+        <select id="category">
+          <option value="all">Mixed topics</option>
+          <option value="Everyday">Everyday</option>
+          <option value="Home">Home</option>
+          <option value="Food">Food</option>
+          <option value="Work">Work</option>
+          <option value="Travel">Travel</option>
+        </select>
+      </label>
+      <button class="primary" id="start" type="button">Start</button>
+    </div>
+
+    <div class="stats">
+      <span class="pill">A0–A2</span>
+      <span class="pill">10 questions</span>
+      <span class="pill">🔊 American pronunciation</span>
+      <span class="pill">🧠 Word order practice</span>
+      <span class="pill" id="best">🏆 Best: 0%</span>
+    </div>
+  </section>
+
+  <section class="panel game hidden" id="game">
+    <div class="stats">
+      <span class="pill" id="progress"></span>
+      <span class="pill" id="score"></span>
+      <span class="pill" id="levelPill"></span>
+    </div>
+
+    <div class="prompt" id="prompt"></div>
+    <div class="clue" id="clue"></div>
+
+    <div class="sentence-zone" id="sentenceZone" aria-label="Built sentence"></div>
+
+    <div class="word-bank" id="wordBank"></div>
+
+    <div class="actions">
+      <button class="secondary" id="undo" type="button">↩ Undo</button>
+      <button class="secondary" id="clear" type="button">Clear</button>
+      <button class="secondary" id="hear" type="button">🔊 Hear</button>
+      <button class="primary" id="check" type="button">Check</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="reveal" id="reveal">
+      <h3 id="correctSentence"></h3>
+      <p><strong>Phonics:</strong> <span id="phonics"></span></p>
+      <p><strong>Meaning:</strong> <span id="meaning"></span></p>
+
+      <div class="flash-tip">
+        💡 Highlight a useful word or sentence above and tap <strong>+</strong>
+        to save it to My Vocabulary Flashcards.
+      </div>
+    </div>
+
+    <div class="next-row">
+      <button class="primary hidden" id="next" type="button">Next →</button>
+    </div>
+  </section>
+
+  <section class="panel summary hidden" id="summary">
+    <div class="eyebrow">Activity complete</div>
+    <h2>Nice work!</h2>
+    <div class="big" id="finalScore"></div>
+    <p id="summaryText"></p>
+    <button class="primary" id="again" type="button">Play Again</button>
+  </section>
+
+  <footer>Let's Chat English · Build the Sentence A0–A2</footer>
+</div>
+
+<script src="mistake-store.js"></script>
+<script src="activity-account-tracker.js"></script>
+<script>
+const ITEMS = [
+{level:"A0",category:"Everyday",prompt:"Build the sentence.",clue:"👋 Greeting",sentence:"Hello my name is Ana",phonics:"heh-LOH my NAYM iz AH-nuh",meaning:"A simple way to introduce yourself."},
+{level:"A0",category:"Everyday",prompt:"Build the sentence.",clue:"🙂 Feeling",sentence:"I am happy",phonics:"EYE am HAP-ee",meaning:"I feel happy."},
+{level:"A0",category:"Everyday",prompt:"Build the sentence.",clue:"📘 Object",sentence:"This is a book",phonics:"THIS iz uh BOOK",meaning:"This object is a book."},
+{level:"A0",category:"Home",prompt:"Build the sentence.",clue:"🏠 Home",sentence:"This is my house",phonics:"THIS iz my HOWS",meaning:"This house belongs to me."},
+{level:"A0",category:"Home",prompt:"Build the sentence.",clue:"🚪 Action",sentence:"Open the door",phonics:"OH-puhn thuh DOR",meaning:"Move the door so it is open."},
+{level:"A0",category:"Food",prompt:"Build the sentence.",clue:"☕ Drink",sentence:"I like coffee",phonics:"EYE like KAW-fee",meaning:"Coffee is something I enjoy."},
+{level:"A0",category:"Food",prompt:"Build the sentence.",clue:"🍎 Food",sentence:"I eat an apple",phonics:"EYE EET an AP-uhl",meaning:"I eat one apple."},
+{level:"A0",category:"Travel",prompt:"Build the sentence.",clue:"🚌 Transport",sentence:"I take the bus",phonics:"EYE TAYK thuh BUS",meaning:"I travel by bus."},
+{level:"A0",category:"Everyday",prompt:"Build the sentence.",clue:"❓ Question",sentence:"What is your name",phonics:"WUT iz yor NAYM",meaning:"A question asking for someone's name."},
+{level:"A0",category:"Everyday",prompt:"Build the sentence.",clue:"👋 Farewell",sentence:"See you tomorrow",phonics:"SEE yoo tuh-MOR-oh",meaning:"A friendly way to say goodbye until tomorrow."},
+
+{level:"A1",category:"Everyday",prompt:"Build the sentence.",clue:"⏰ Routine",sentence:"I wake up at seven",phonics:"EYE WAYK up at SEV-uhn",meaning:"I stop sleeping at seven o'clock."},
+{level:"A1",category:"Everyday",prompt:"Build the sentence.",clue:"❓ Question",sentence:"Where do you live",phonics:"WAIR doo yoo LIV",meaning:"A question asking where someone lives."},
+{level:"A1",category:"Home",prompt:"Build the sentence.",clue:"🏠 Location",sentence:"The keys are on the table",phonics:"thuh KEEZ ar on thuh TAY-buhl",meaning:"The keys are located on the table."},
+{level:"A1",category:"Home",prompt:"Build the sentence.",clue:"🛋️ Location",sentence:"The sofa is in the living room",phonics:"thuh SOH-fuh iz in thuh LIV-ing room",meaning:"The sofa is located in the living room."},
+{level:"A1",category:"Food",prompt:"Build the sentence.",clue:"🍽️ Restaurant",sentence:"Can I have some water",phonics:"KAN eye HAV sum WAW-tur",meaning:"A polite way to ask for water."},
+{level:"A1",category:"Food",prompt:"Build the sentence.",clue:"💳 Payment",sentence:"Can I pay by card",phonics:"KAN eye PAY by KARD",meaning:"A question asking if card payment is possible."},
+{level:"A1",category:"Work",prompt:"Build the sentence.",clue:"💼 Job",sentence:"I work in an office",phonics:"EYE WURK in an AW-fis",meaning:"My workplace is an office."},
+{level:"A1",category:"Work",prompt:"Build the sentence.",clue:"🗓️ Schedule",sentence:"The meeting starts at nine",phonics:"thuh MEE-ting STARTS at NYN",meaning:"The meeting begins at nine o'clock."},
+{level:"A1",category:"Travel",prompt:"Build the sentence.",clue:"🚉 Station",sentence:"The train leaves at ten",phonics:"thuh TRAYN LEEVZ at TEN",meaning:"The train departs at ten o'clock."},
+{level:"A1",category:"Travel",prompt:"Build the sentence.",clue:"🧭 Directions",sentence:"Turn left at the corner",phonics:"TURN LEFT at thuh KOR-nur",meaning:"Go left when you reach the corner."},
+
+{level:"A2",category:"Everyday",prompt:"Build the sentence.",clue:"📅 Plan",sentence:"I am meeting my friend after work",phonics:"EYE am MEE-ting my FREND AF-tur WURK",meaning:"I have a plan to meet my friend after work."},
+{level:"A2",category:"Everyday",prompt:"Build the sentence.",clue:"🌦️ Weather",sentence:"It is going to rain later",phonics:"IT iz GOH-ing tuh RAYN LAY-tur",meaning:"Rain is expected later."},
+{level:"A2",category:"Home",prompt:"Build the sentence.",clue:"🧹 Chore",sentence:"I need to clean the kitchen",phonics:"EYE NEED tuh KLEEN thuh KITCH-uhn",meaning:"Cleaning the kitchen is necessary for me."},
+{level:"A2",category:"Food",prompt:"Build the sentence.",clue:"🍽️ Restaurant",sentence:"I would like the chicken please",phonics:"EYE wood LIKE thuh CHIK-in PLEEZ",meaning:"A polite way to order chicken."},
+{level:"A2",category:"Food",prompt:"Build the sentence.",clue:"🍽️ Restaurant",sentence:"Could we have the check please",phonics:"KOOD wee HAV thuh CHEK PLEEZ",meaning:"A polite way to ask for the restaurant bill."},
+{level:"A2",category:"Work",prompt:"Build the sentence.",clue:"💼 Work update",sentence:"I finished the report this morning",phonics:"EYE FIN-isht thuh ree-PORT this MOR-ning",meaning:"I completed the report earlier today."},
+{level:"A2",category:"Work",prompt:"Build the sentence.",clue:"📧 Request",sentence:"Can you send me the file today",phonics:"KAN yoo SEND mee thuh FILE tuh-DAY",meaning:"A request for someone to send a file today."},
+{level:"A2",category:"Work",prompt:"Build the sentence.",clue:"📞 Work call",sentence:"I will call you after the meeting",phonics:"EYE wil KAWL yoo AF-tur thuh MEE-ting",meaning:"I plan to call after the meeting finishes."},
+{level:"A2",category:"Travel",prompt:"Build the sentence.",clue:"🏨 Hotel",sentence:"I have a reservation for two nights",phonics:"EYE hav uh rez-ur-VAY-shuhn for TOO NYTS",meaning:"I booked a room for two nights."},
+{level:"A2",category:"Travel",prompt:"Build the sentence.",clue:"🧭 Directions",sentence:"How do I get to the station",phonics:"HOW doo EYE GET tuh thuh STAY-shuhn",meaning:"A question asking for directions to the station."}
+];
+
+const BEST_KEY="lceBuildSentenceBestV1";
+const $=id=>document.getElementById(id);
+
+let session=[],index=0,points=0,selected=[],answered=false,currentVoice=null;
+
+function best(){return Number(localStorage.getItem(BEST_KEY)||0)}
+function updateBest(){$("best").textContent=`🏆 Best: ${best()}%`}
+
+function chooseVoice(){
+  const voices=speechSynthesis.getVoices();
+  currentVoice=
+    voices.find(v=>/google us english/i.test(v.name))||
+    voices.find(v=>/^en-US$/i.test(v.lang))||
+    voices.find(v=>/^en/i.test(v.lang))||null;
+}
+speechSynthesis.onvoiceschanged=chooseVoice;
+chooseVoice();
+
+function speak(text){
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US";u.rate=.82;
+  if(currentVoice)u.voice=currentVoice;
+  speechSynthesis.speak(u);
+}
+
+function chooseSession(){
+  const level=$("level").value;
+  const cat=$("category").value;
+  let pool=ITEMS.filter(x=>x.level===level&&(cat==="all"||x.category===cat));
+  if(pool.length<4){
+    $("category").value="all";
+    pool=ITEMS.filter(x=>x.level===level);
+  }
+  session=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));
+}
+
+function start(){
+  chooseSession();
+  index=0;points=0;
+  $("setup").classList.add("hidden");
+  $("summary").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  render();
+}
+
+function render(){
+  answered=false;
+  selected=[];
+  const item=session[index];
+  $("progress").textContent=`Question ${index+1} of ${session.length}`;
+  $("score").textContent=`Score: ${points}`;
+  $("levelPill").textContent=`${item.level} · ${item.category}`;
+  $("prompt").textContent=item.prompt;
+  $("clue").textContent=item.clue;
+  $("feedback").className="feedback";
+  $("reveal").className="reveal";
+  $("next").classList.add("hidden");
+  renderBuilt();
+
+  // LCE_HARD_SENTENCE_DECOYS_V1
+  const words=item.sentence.split(" ");
+  const decoyCount=item.level==="A0"?1:2;
+  let decoyPool=ITEMS
+    .filter(x=>x!==item&&x.level===item.level&&x.category===item.category)
+    .flatMap(x=>x.sentence.split(" "))
+    .filter(w=>!words.includes(w));
+  if(decoyPool.length<decoyCount){
+    decoyPool=ITEMS.filter(x=>x!==item&&x.level===item.level)
+      .flatMap(x=>x.sentence.split(" "))
+      .filter(w=>!words.includes(w));
+  }
+  const decoys=[...new Set(decoyPool)].sort(()=>Math.random()-.5).slice(0,decoyCount);
+  const shuffled=[...words,...decoys].sort(()=>Math.random()-.5);
+  const root=$("wordBank");root.innerHTML="";
+  shuffled.forEach((word,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="word";b.textContent=word;b.dataset.i=i;
+    b.addEventListener("click",()=>addWord(word,b));
+    root.appendChild(b);
+  });
+}
+
+function addWord(word,button){
+  if(answered)return;
+  selected.push({word,button});
+  button.classList.add("used");
+  renderBuilt();
+}
+
+function renderBuilt(){
+  const root=$("sentenceZone");root.innerHTML="";
+  selected.forEach((entry,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="built-word";b.textContent=entry.word;
+    b.title="Tap to remove this word";
+    b.addEventListener("click",()=>removeAt(i));
+    root.appendChild(b);
+  });
+}
+
+function removeAt(i){
+  if(answered)return;
+  const [entry]=selected.splice(i,1);
+  entry.button.classList.remove("used");
+  renderBuilt();
+}
+
+function undo(){
+  if(answered||!selected.length)return;
+  const entry=selected.pop();
+  entry.button.classList.remove("used");
+  renderBuilt();
+}
+
+function clearAll(){
+  if(answered)return;
+  selected.forEach(x=>x.button.classList.remove("used"));
+  selected=[];
+  renderBuilt();
+}
+
+function normalize(s){
+  return s.toLowerCase().replace(/[?.!,]/g,"").replace(/\s+/g," ").trim();
+}
+
+function check(){
+  if(answered)return;
+  const item=session[index];
+  const built=selected.map(x=>x.word).join(" ").trim();
+  if(!built)return;
+
+  answered=true;
+  const ok=normalize(built)===normalize(item.sentence);
+  const fb=$("feedback");
+
+  document.querySelectorAll(".word").forEach(b=>b.disabled=true);
+  document.querySelectorAll(".built-word").forEach(b=>b.disabled=true);
+
+  if(ok){
+    points++;
+    fb.className="feedback show good";
+    fb.innerHTML="<strong>✅ Correct!</strong> Perfect word order.";
+  }else{
+    fb.className="feedback show bad";
+    fb.innerHTML=`<strong>❌ Not quite.</strong> The correct sentence is <strong>${item.sentence}</strong>.`;
+
+    const data={
+      activityId:"build-the-sentence-a0-a2",
+      activityTitle:"Build the Sentence A0–A2",
+      questionId:`${item.level}-${index}-${item.sentence.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`,
+      prompt:item.clue,
+      selectedAnswer:built,
+      correctAnswer:item.sentence,
+      category:`${item.level} · ${item.category}`
+    };
+    if(window.LCEActivityTracker?.wrong)window.LCEActivityTracker.wrong(data);
+    else window.LCEMistakes?.record?.({...data,isCorrect:false});
+  }
+
+  $("score").textContent=`Score: ${points}`;
+  $("correctSentence").textContent=item.sentence;
+  $("phonics").textContent=item.phonics;
+  $("meaning").textContent=item.meaning;
+  $("reveal").className="reveal show";
+  $("next").textContent=index===session.length-1?"See Results →":"Next →";
+  $("next").classList.remove("hidden");
+  setTimeout(()=>speak(item.sentence),250);
+}
+
+function next(){
+  if(index<session.length-1){index++;render()}
+  else finish();
+}
+
+function finish(){
+  speechSynthesis.cancel();
+  $("game").classList.add("hidden");
+  $("summary").classList.remove("hidden");
+  const percent=Math.round(points/session.length*100);
+  $("finalScore").textContent=percent+"%";
+  $("summaryText").textContent=`You built ${points} of ${session.length} sentences correctly.`;
+  if(percent>best())localStorage.setItem(BEST_KEY,String(percent));
+  updateBest();
+}
+
+$("start").addEventListener("click",start);
+$("undo").addEventListener("click",undo);
+$("clear").addEventListener("click",clearAll);
+$("hear").addEventListener("click",()=>speak(session[index].sentence));
+$("check").addEventListener("click",check);
+$("next").addEventListener("click",next);
+$("again").addEventListener("click",()=>{
+  $("summary").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+});
+updateBest();
+</script>
+
+<script src="vocabulary-highlighter.js?v=20260826-12"></script>
+</body>
+</html>

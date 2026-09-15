@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Starter Path | Let’s Chat English</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#10233f}.wrap{max-width:1050px;margin:auto;padding:24px}.hero{background:linear-gradient(135deg,#102b52,#1f5f99);color:white;border-radius:24px;padding:32px;margin-bottom:24px}.hero h1{margin:0 0 10px;font-size:clamp(30px,6vw,52px)}.hero p{font-size:18px;line-height:1.55;max-width:760px}.flag{font-size:34px}.progress-box{background:white;border-radius:18px;padding:18px;margin-top:22px;color:#10233f}.progress{height:12px;background:#dde5ef;border-radius:20px;overflow:hidden}.progress span{display:block;width:0%;height:100%;background:#2c7a4b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:white;border-radius:20px;padding:20px;box-shadow:0 7px 22px rgba(16,35,63,.08);border:1px solid #e3e8ef}.card h2{font-size:20px;margin:10px 0 8px}.card p{line-height:1.45;color:#526175}.num{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;background:#e7f0fb;font-weight:700}.tag{font-size:12px;font-weight:700;background:#e9f7ee;color:#22623d;padding:6px 9px;border-radius:999px}.btn{display:inline-block;margin-top:12px;padding:11px 15px;border-radius:12px;text-decoration:none;font-weight:700;background:#123a68;color:white}.locked{opacity:.62}.locked .btn{background:#9ca7b3;pointer-events:none}.note{margin-top:24px;background:#fff7dc;border-radius:16px;padding:18px;line-height:1.5}.footer{text-align:center;margin-top:28px;color:#6a7583;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<div class="flag">🇧🇷 → 🇺🇸</div>
+<h1>English Starter Path</h1>
+<p><b>Inglês do zero.</b> Um caminho simples para aprender o inglês básico que você precisa antes de entrar nas aulas regulares.</p>
+<div class="progress-box">
+<strong>Your progress · Seu progresso</strong>
+<div class="progress"><span id="bar"></span></div>
+<p id="progressText">0 of 12 activities completed</p>
+</div>
+</section>
+
+<div class="grid">
+<article class="card"><span class="num">1</span> <span class="tag">START HERE</span><h2>👋 Hello & Goodbye</h2><p>Aprenda cumprimentos e despedidas básicas.</p><a class="btn" href="hello-goodbye.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">2</span><h2>🔤 Alphabet & Spelling</h2><p>Alfabeto, seu nome e como soletrar palavras simples.</p><a class="btn" href="alphabet-spelling.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">3</span><h2>🔢 Numbers, Age & Phone</h2><p>Números, idade e telefone em inglês.</p><a class="btn" href="numbers-age-phone.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">4</span><h2>🙋 Introduce Yourself</h2><p>Nome, cidade, país e informações pessoais simples.</p><a class="btn" href="introduce-yourself.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">5</span><h2>🧍 I am / You are</h2><p>Use o verbo “to be” em frases fáceis do dia a dia.</p><a class="btn" href="i-am-you-are.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">6</span><h2>❤️ I like / I want / I need / I have</h2><p>Construa frases úteis com padrões simples.</p><a class="btn" href="like-want-need-have.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">7</span><h2>❓ Basic Questions</h2><p>What, Where, Who, When e How.</p><a class="btn" href="basic-questions.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">8</span><h2>🏠 Everyday Words</h2><p>Casa, trabalho, comida, família e transporte.</p><a class="btn" href="everyday-words.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">9</span><h2>🕐 Days, Time & Routine</h2><p>Dias, horários e rotina diária.</p><a class="btn" href="time-routine.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">10</span><h2>💬 Mini Conversations</h2><p>Conversas simples para situações reais.</p><a class="btn" href="mini-conversations.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">11</span><h2>🎧 Listen & Choose</h2><p>Escute inglês básico e escolha o significado correto.</p><a class="btn" href="listen-choose.html">Start · Começar</a></article>
+
+<article class="card"><span class="num">12</span><h2>🏆 Ready for Class Check</h2><p>Veja se você já está pronto para avançar para as aulas regulares.</p><a class="btn" href="ready-for-class.html">Start · Começar</a></article>
+</div>
+
+<div class="note"><b>💡 Português é apoio.</b> No início você verá mais português. Conforme avançar, o inglês aparece cada vez mais. O objetivo é você conseguir entender e responder sozinho.</div>
+<div class="footer">Let’s Chat English · Beginner Bridge</div>
+</div>
+<script>
+const completed=Number(localStorage.getItem("lceBeginnerCompleted")||0);
+document.getElementById("bar").style.width=Math.min(100,completed/12*100)+"%";
+document.getElementById("progressText").textContent=completed+" of 12 activities completed";
+</script>
+<script src="/app-device-tracker.js"></script>
+  <script src="../activity-back.js"></script>
+  <script src="../vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

@@ -351,6 +351,7 @@ footer{
 
     <div class="stats">
       <span class="pill">🎧 Transcript-free listening</span>
+      <span class="pill">📞 300-call no-repeat pool</span>
       <span class="pill">📚 A1–C2</span>
       <span class="pill">🐢 Slow replay</span>
       <span class="pill">➕ Vocabulary flashcards</span>
@@ -453,6 +454,8 @@ footer{
 
 <script src="mistake-store.js"></script>
 <script src="activity-account-tracker.js"></script>
+<script src="non-repeating-pool.js"></script>
+<script src="real-life-phone-calls-bank.js"></script>
 
 <script>
 const CALLS = [
@@ -460,32 +463,32 @@ const CALLS = [
 {
 level:"A1",category:"Hotel",
 caller:"Hotel Reception",
-situation:"You are calling your hotel.",
-audio:"Good afternoon. Riverside Hotel. How can I help you?",
+situation:"You are confirming an existing reservation for Friday.",
+audio:"Good afternoon. Riverside Hotel. Are you calling to confirm an existing reservation? Please tell me the day.",
 answers:[
 "Hi. I have a reservation for Friday.",
-"I hotel Friday yes.",
-"Give room now.",
-"I am restaurant."
+"Hi. I would like to book a room for Friday.",
+"Hi. I need to change my reservation to Saturday.",
+"Hi. What time is check-in on Friday?"
 ],
 correct:0,
-feedback:"A polite greeting plus the reason for your call is the clearest response.",
+feedback:"The caller asks about an existing reservation and its day, so only the Friday reservation response supplies both details.",
 useful:"I have a reservation for Friday. · I'd like to confirm my reservation."
 },
 
 {
 level:"A1",category:"Restaurant",
 caller:"Restaurant",
-situation:"You want to reserve a table.",
-audio:"Good evening. Bella Restaurant. How may I help you?",
+situation:"You want to reserve a table for two.",
+audio:"Good evening. Bella Restaurant. To make the reservation, how many people need a table?",
 answers:[
 "I'd like a table for two, please.",
-"Two food.",
-"I want restaurant.",
-"Yes yesterday."
+"I have a reservation under Daniel.",
+"I would like to order food for pickup.",
+"What time do you close tonight?"
 ],
 correct:0,
-feedback:"I'd like... is a polite and natural way to make a request.",
+feedback:"The caller asks for the party size, and a table for two answers that question directly.",
 useful:"I'd like a table for two, please. · Do you have a table available?"
 },
 
@@ -493,31 +496,31 @@ useful:"I'd like a table for two, please. · Do you have a table available?"
 level:"A1",category:"Appointments",
 caller:"Doctor's Office",
 situation:"You need an appointment.",
-audio:"Good morning. Green Medical Clinic. How can I help?",
+audio:"Good morning. Green Medical Clinic. You said you need a new appointment. How can I help?",
 answers:[
 "I'd like to make an appointment.",
-"Doctor now.",
-"I make hospital.",
-"Yesterday appointment."
+"I am calling to confirm my appointment.",
+"I need to cancel an appointment.",
+"Could I speak with a nurse, please?"
 ],
 correct:0,
-feedback:"Make an appointment is the natural expression.",
+feedback:"The caller refers to a new appointment, so making one—not confirming or canceling one—is the supported response.",
 useful:"I'd like to make an appointment. · Is there anything available today?"
 },
 
 {
 level:"A1",category:"Work",
 caller:"Coworker",
-situation:"A coworker calls you.",
-audio:"Hi. Are you free to talk for a minute?",
+situation:"A coworker calls while you are free for a short conversation.",
+audio:"Hi. Do you have a few minutes to talk right now?",
 answers:[
 "Yes, I have a few minutes.",
-"I free yesterday.",
-"Minute is good.",
-"No office."
+"I can call you back in ten minutes.",
+"I am free after my meeting this afternoon.",
+"Could you send me the details by email instead?"
 ],
 correct:0,
-feedback:"Yes, I have a few minutes is a clear, natural response.",
+feedback:"You are free now, and the caller asks about talking now, so accepting the short call is the one supported response.",
 useful:"Are you free to talk? · I have a few minutes."
 },
 
@@ -528,9 +531,9 @@ situation:"You are confirming your flight.",
 audio:"Hello. What is your flight number, please?",
 answers:[
 "It's flight two four seven.",
-"I fly tomorrow yes.",
-"Airport number.",
-"My hotel is two."
+"My flight leaves at two forty-seven.",
+"My booking number ends in two four seven.",
+"I am on the afternoon flight to Chicago."
 ],
 correct:0,
 feedback:"The caller specifically asked for the flight number.",
@@ -540,16 +543,16 @@ useful:"My flight number is... · It's flight..."
 {
 level:"A1",category:"Customer Service",
 caller:"Customer Service",
-situation:"Your internet is not working.",
-audio:"Customer service. What seems to be the problem?",
+situation:"Your home internet has stopped working completely on every device.",
+audio:"Customer service. Your report says the internet has stopped completely on every device. What seems to be the problem?",
 answers:[
 "My internet isn't working.",
-"I internet yesterday.",
-"Problem yes.",
-"Computer house."
+"My internet is very slow today.",
+"I cannot connect one of my devices.",
+"I have a question about my internet bill."
 ],
 correct:0,
-feedback:"State the problem clearly and simply.",
+feedback:"The report says the entire connection has stopped, so 'My internet isn't working' matches the established problem.",
 useful:"My internet isn't working. · I have a problem with my internet."
 },
 
@@ -558,15 +561,15 @@ useful:"My internet isn't working. · I have a problem with my internet."
 level:"A2",category:"Hotel",
 caller:"Hotel Reception",
 situation:"You are changing your reservation.",
-audio:"I found your reservation. What would you like to change?",
+audio:"I found your reservation. Your message says you need to move check-in from Friday to Saturday. What would you like to change?",
 answers:[
 "I'd like to change the arrival date.",
-"I changed yesterday maybe.",
-"Where hotel?",
-"I don't reservation."
+"I would like to change the number of guests.",
+"I would like to change the room type.",
+"I would like to change the departure date."
 ],
 correct:0,
-feedback:"The caller asks what part of the reservation you want to change.",
+feedback:"Moving check-in changes the arrival date; the call does not mention changing the guests, room type, or departure date.",
 useful:"I'd like to change the arrival date. · Could I change my reservation?"
 },
 
@@ -577,9 +580,9 @@ situation:"The restaurant is confirming details.",
 audio:"What time would you like the table for?",
 answers:[
 "Seven thirty would be great.",
-"There are two people.",
-"My name is Daniel.",
-"I like Italian food."
+"We need a table for seven people.",
+"We will probably stay for about an hour.",
+"Could you make the reservation for two people?"
 ],
 correct:0,
 feedback:"The question asks specifically about time.",
@@ -590,15 +593,15 @@ useful:"Seven thirty would be great. · Do you have anything around eight?"
 level:"A2",category:"Travel",
 caller:"Airline Agent",
 situation:"Your flight was delayed.",
-audio:"Your flight has been delayed by approximately two hours.",
+audio:"Your flight has been delayed by approximately two hours. I can check the updated departure time for you first.",
 answers:[
 "Do you know the new departure time?",
-"Where is my hotel?",
-"I don't like airports.",
-"I have two bags."
+"Is the departure gate still the same?",
+"Will my checked bag stay on this flight?",
+"Can you tell me what caused the delay?"
 ],
 correct:0,
-feedback:"Asking for the updated departure time directly addresses the delay.",
+feedback:"The agent specifically offers to check the updated departure time, so that is the detail to request next.",
 useful:"Do you know the new departure time? · How long is the delay?"
 },
 
@@ -609,9 +612,9 @@ situation:"Your manager wants an update.",
 audio:"Hi. Have you finished the report yet?",
 answers:[
 "Not yet, but I'll finish it this afternoon.",
-"I report tomorrow yesterday.",
-"Meeting is nice.",
-"I don't telephone."
+"I worked on the report this morning.",
+"I should have some time to work on it later.",
+"I have the latest data for the report."
 ],
 correct:0,
 feedback:"The best answer clearly gives your current status and expected completion time.",
@@ -621,16 +624,16 @@ useful:"Not yet, but I'll finish it... · I'm almost finished."
 {
 level:"A2",category:"Appointments",
 caller:"Dental Office",
-situation:"The office needs to reschedule.",
+situation:"The office needs to reschedule, and you are available on Wednesday.",
 audio:"We need to move your appointment from Tuesday to Wednesday. Would that be okay?",
 answers:[
 "Wednesday works for me.",
-"I like Tuesday.",
-"Dentist is Wednesday.",
-"My teeth are good."
+"Tuesday is still better for me.",
+"Wednesday morning is difficult. Could we do Thursday instead?",
+"Could you remind me what time the Tuesday appointment was?"
 ],
 correct:0,
-feedback:"Wednesday works for me naturally confirms the new date.",
+feedback:"Because you are available Wednesday, confirming that date directly answers whether the proposed change is okay.",
 useful:"That works for me. · Wednesday is fine."
 },
 
@@ -638,15 +641,15 @@ useful:"That works for me. · Wednesday is fine."
 level:"A2",category:"Customer Service",
 caller:"Delivery Company",
 situation:"A delivery is late.",
-audio:"Your package is scheduled to arrive tomorrow afternoon.",
+audio:"Your package is scheduled to arrive tomorrow afternoon. I can narrow that down to an approximate delivery time.",
 answers:[
 "Can you give me an approximate delivery time?",
-"I bought shoes.",
-"Tomorrow is Wednesday.",
-"I live at home."
+"Can you deliver it this morning instead?",
+"Was the package delivered yesterday?",
+"Can you tell me which store shipped the package?"
 ],
 correct:0,
-feedback:"The useful next question is when the delivery should arrive.",
+feedback:"The agent offers a narrower delivery window, so asking for the approximate time follows that offer directly.",
 useful:"Can you give me an approximate delivery time? · What time should I expect it?"
 },
 
@@ -655,15 +658,15 @@ useful:"Can you give me an approximate delivery time? · What time should I expe
 level:"B1",category:"Work",
 caller:"Manager",
 situation:"Your manager needs help.",
-audio:"We're running behind schedule on the project. Could you help with the final report?",
+audio:"We're running behind schedule on the project. Could you help with the final report? I haven't said which section yet.",
 answers:[
 "Sure. Which part would you like me to work on?",
-"The project is a report.",
-"I worked yesterday already.",
-"Why is schedule running?"
+"Sure. When is the final report due?",
+"I can review it after you finish it.",
+"Do you want me to join the project meeting instead?"
 ],
 correct:0,
-feedback:"The strongest response accepts the request and clarifies what help is needed.",
+feedback:"The manager has not assigned a section, so accepting the request and asking which part to handle resolves the missing detail.",
 useful:"Which part would you like me to work on? · What would you like me to prioritize?"
 },
 
@@ -671,15 +674,15 @@ useful:"Which part would you like me to work on? · What would you like me to pr
 level:"B1",category:"Customer Service",
 caller:"Internet Provider",
 situation:"You reported an internet problem.",
-audio:"We've checked your connection remotely, but we'll need to send a technician.",
+audio:"We've checked your connection remotely, and the next required step is a technician visit. Shall we find the earliest appointment?",
 answers:[
 "When is the earliest appointment available?",
-"My connection likes remote.",
-"I already have internet.",
-"Technicians are expensive."
+"Can you reset the connection one more time first?",
+"Will the technician need access to the router?",
+"Could you email me the troubleshooting steps?"
 ],
 correct:0,
-feedback:"The logical next step is arranging the technician's visit.",
+feedback:"The agent says a visit is required and proposes finding the earliest appointment, so asking for that availability is the supported next step.",
 useful:"When is the earliest appointment available? · What time slots do you have?"
 },
 
@@ -687,15 +690,15 @@ useful:"When is the earliest appointment available? · What time slots do you ha
 level:"B1",category:"Hotel",
 caller:"Hotel Reception",
 situation:"There is a problem with your room.",
-audio:"I'm sorry about the noise. We may be able to move you to another room.",
+audio:"I'm sorry about the noise. We may be able to move you to another room tonight, if one is available.",
 answers:[
 "That would be helpful. Is another room available tonight?",
-"I don't like rooms.",
-"The noise moved.",
-"I will sleep yesterday."
+"Could you reduce the noise in this room instead?",
+"Is the other room the same room type?",
+"Could I move to another room tomorrow morning?"
 ],
 correct:0,
-feedback:"This response acknowledges the solution and asks about availability.",
+feedback:"The receptionist offers a move tonight if a room is available, and the correct response accepts that exact solution and checks availability.",
 useful:"That would be helpful. · Is another room available?"
 },
 
@@ -703,15 +706,15 @@ useful:"That would be helpful. · Is another room available?"
 level:"B1",category:"Travel",
 caller:"Airline Agent",
 situation:"Your connecting flight has changed.",
-audio:"Because of the delay, you won't have enough time to make your connection.",
+audio:"Because of the delay, you won't have enough time to make your connection. I can rebook you on a later connecting flight.",
 answers:[
 "Could you put me on a later connecting flight?",
-"My connection is fast.",
-"I don't have enough airport.",
-"The delay is a plane."
+"Can you ask the connecting flight to wait for me?",
+"Will my checked baggage still make the connection?",
+"Can I get a meal voucher while I wait?"
 ],
 correct:0,
-feedback:"The best response requests a practical alternative.",
+feedback:"The agent offers rebooking on a later connection, so requesting that exact alternative is the supported response.",
 useful:"Could you put me on a later flight? · What alternatives are available?"
 },
 
@@ -722,9 +725,9 @@ situation:"The receptionist asks why you need an appointment.",
 audio:"Could you briefly tell me what the appointment is regarding?",
 answers:[
 "I've had a sore throat for several days.",
-"I want appointment because doctor.",
-"My throat has a calendar.",
-"I'll tell the doctor yesterday."
+"I would like an appointment sometime this week.",
+"I have been to this clinic before.",
+"I need to ask about my insurance before the appointment."
 ],
 correct:0,
 feedback:"Briefly describe the reason without unnecessary detail.",
@@ -738,9 +741,9 @@ situation:"You made a reservation for a group.",
 audio:"I'm calling to confirm whether your party will still be eight people.",
 answers:[
 "Yes, we're still expecting eight people.",
-"I like parties.",
-"The restaurant has eight.",
-"We ate yesterday."
+"We may arrive about fifteen minutes late.",
+"We are still coming at seven thirty.",
+"Could we have a table near the window?"
 ],
 correct:0,
 feedback:"The caller wants confirmation of the group size.",
@@ -752,15 +755,15 @@ useful:"We're still expecting eight people. · The number hasn't changed."
 level:"B2",category:"Work",
 caller:"Client",
 situation:"A client is concerned about a deadline.",
-audio:"I'm concerned that the current delay could affect our launch date. What options do we have?",
+audio:"I'm concerned that the current delay could affect our launch date. What options do we have to protect the date rather than accept another delay?",
 answers:[
 "We could adjust the scope or add resources to protect the launch date.",
-"The launch date is on the calendar.",
-"I don't think delays are interesting.",
-"Resources have options."
+"We could keep the current plan and hope to recover the lost time later.",
+"We could wait until the delay is over before making any changes.",
+"We could continue as planned and discuss the launch date after testing."
 ],
 correct:0,
-feedback:"A professional answer acknowledges the concern and presents practical alternatives.",
+feedback:"The client asks for options that protect the date, and adjusting scope or resources is the only response that does so.",
 useful:"We could adjust the scope. · One option would be to... · To protect the deadline..."
 },
 
@@ -768,15 +771,15 @@ useful:"We could adjust the scope. · One option would be to... · To protect th
 level:"B2",category:"Customer Service",
 caller:"Bank Representative",
 situation:"A transaction was flagged.",
-audio:"We've temporarily blocked the transaction because it didn't match your usual spending pattern.",
+audio:"We've temporarily blocked the transaction because it didn't match your usual spending pattern. To remove the block, the next step is verifying your identity.",
 answers:[
 "I understand. What information do you need from me to verify it?",
-"I always spend money.",
-"The transaction is unusual.",
-"Please don't have patterns."
+"Can you tell me which transaction was blocked?",
+"Please unblock it immediately because I recognize the purchase.",
+"Will my other transactions still go through normally?"
 ],
 correct:0,
-feedback:"The strongest response asks what is required to resolve the issue.",
+feedback:"The agent identifies verification as the required next step, so asking what information is needed directly advances the resolution.",
 useful:"What information do you need from me? · How can I verify the transaction?"
 },
 
@@ -784,15 +787,15 @@ useful:"What information do you need from me? · How can I verify the transactio
 level:"B2",category:"Travel",
 caller:"Hotel Manager",
 situation:"The hotel cannot provide your original room.",
-audio:"Unfortunately, the room type you booked is no longer available, but we can offer an upgraded room at no additional charge.",
+audio:"Unfortunately, the room type you booked is no longer available, but we can offer an upgraded room at no additional charge. Before you accept, I can confirm that your rate will stay the same.",
 answers:[
 "That sounds reasonable. Could you confirm that the rate will remain the same?",
-"I like upgrades sometimes.",
-"My room disappeared.",
-"No additional is good."
+"That could work. Is the upgraded room on a higher floor?",
+"I would still prefer the original room type if one becomes available.",
+"Could you confirm whether breakfast is included with the upgraded room?"
 ],
 correct:0,
-feedback:"Confirming the price protects against misunderstanding.",
+feedback:"The manager specifically offers to confirm the unchanged rate, so accepting the upgrade and requesting that confirmation matches the call.",
 useful:"Could you confirm...? · At no additional charge · The rate will remain the same."
 },
 
@@ -800,15 +803,15 @@ useful:"Could you confirm...? · At no additional charge · The rate will remain
 level:"B2",category:"Work",
 caller:"Recruiter",
 situation:"A recruiter wants to schedule an interview.",
-audio:"We'd like to arrange a second interview with the department manager. Are you available Thursday afternoon?",
+audio:"We'd like to arrange a second interview with the department manager. Are you available Thursday afternoon? If so, we need to choose the exact time next.",
 answers:[
 "Yes. Thursday afternoon works well. What time would you prefer?",
-"I already interviewed.",
-"Managers work Thursday.",
-"Afternoon has time."
+"Thursday may be difficult. Would Friday morning be possible instead?",
+"Yes, Thursday should work. Will the interview be online or in person?",
+"Before I confirm, could you tell me approximately how long the interview will take?"
 ],
 correct:0,
-feedback:"The best answer confirms availability and asks for the exact time.",
+feedback:"The recruiter asks about Thursday availability and says the exact time is the next detail, so the correct response addresses both points.",
 useful:"Thursday works well. · What time would you prefer?"
 },
 
@@ -820,9 +823,9 @@ situation:"A project decision needs clarification.",
 audio:"Before we proceed, I'd like to understand the assumptions behind your recommendation.",
 answers:[
 "Certainly. The recommendation is based primarily on cost, implementation time, and projected demand.",
-"The recommendation exists because we recommended it.",
-"Assumptions are difficult to explain.",
-"We should proceed first and discuss later."
+"The main advantage is that the recommendation should reduce operating costs fairly quickly.",
+"I can send you the full financial model so you can review the figures yourself.",
+"We could begin with a small pilot and revisit the recommendation after we have more data."
 ],
 correct:0,
 feedback:"An advanced professional response identifies the basis of the recommendation clearly.",
@@ -833,15 +836,15 @@ useful:"The recommendation is based primarily on... · The main assumptions are.
 level:"C1",category:"Customer Service",
 caller:"Account Manager",
 situation:"You are negotiating a service agreement.",
-audio:"We can extend the contract at the current rate, provided the service volume remains unchanged.",
+audio:"We can extend the contract at the current rate, provided the service volume remains unchanged. The key point to clarify before you agree is how we would price any additional volume.",
 answers:[
 "That could work, although I'd like to clarify how additional volume would be priced.",
-"The current rate is current.",
-"Volume is unchanged today.",
-"I don't want a contract."
+"That sounds acceptable. Could we also discuss extending the contract term?",
+"We could probably keep the volume unchanged for the first few months.",
+"I would prefer to reduce the service volume if that helps us secure a lower rate."
 ],
 correct:0,
-feedback:"The response accepts the possibility while clarifying an important condition.",
+feedback:"The caller identifies additional-volume pricing as the condition to clarify, and the correct response addresses exactly that point.",
 useful:"That could work, although... · I'd like to clarify... · provided that..."
 },
 
@@ -849,15 +852,15 @@ useful:"That could work, although... · I'd like to clarify... · provided that.
 level:"C1",category:"Work",
 caller:"Colleague",
 situation:"A colleague disagrees with your proposal.",
-audio:"I'm not convinced the proposed timeline accounts for the technical dependencies.",
+audio:"I'm not convinced the proposed timeline accounts for the technical dependencies. Before we change the schedule, could we identify the specific dependencies that may affect it?",
 answers:[
 "That's a fair concern. Let's identify which dependencies you believe could affect the schedule.",
-"The timeline is definitely correct.",
-"I disagree with your concern.",
-"Dependencies are technical."
+"I understand the concern, but the team has already reviewed the schedule several times.",
+"We could extend the deadline now to give the technical teams more flexibility.",
+"The dependencies are documented, so I believe the current timeline is still achievable."
 ],
 correct:0,
-feedback:"The strongest response acknowledges the concern and invites specific evidence.",
+feedback:"The colleague asks to identify the specific dependencies before changing the schedule, which the correct response acknowledges and advances.",
 useful:"That's a fair concern. · Let's identify... · could affect the schedule."
 },
 
@@ -865,15 +868,15 @@ useful:"That's a fair concern. · Let's identify... · could affect the schedule
 level:"C1",category:"Travel",
 caller:"Airline Supervisor",
 situation:"Your flight disruption requires negotiation.",
-audio:"The earliest confirmed seat we can offer is tomorrow evening, although standby may be possible earlier.",
+audio:"The earliest confirmed seat we can offer is tomorrow evening, although standby may be possible earlier. Before you decide, would you like to know how likely an earlier standby seat is?",
 answers:[
 "I'd like to understand the likelihood of getting an earlier seat on standby before I decide.",
-"Tomorrow evening is an evening.",
-"Standby sounds like standing.",
-"I will wait somewhere."
+"In that case, please confirm the seat for tomorrow evening.",
+"Could you add me to standby and let me know if anything becomes available?",
+"Would the airline provide accommodation if I have to wait until tomorrow evening?"
 ],
 correct:0,
-feedback:"The response asks for information necessary to compare the available options.",
+feedback:"The supervisor offers the standby likelihood before a decision, so requesting that information is the one response aligned with the question.",
 useful:"I'd like to understand the likelihood of... · before I decide."
 },
 
@@ -882,15 +885,15 @@ useful:"I'd like to understand the likelihood of... · before I decide."
 level:"C2",category:"Work",
 caller:"Executive",
 situation:"You are discussing organizational strategy.",
-audio:"The efficiency gains are attractive, but I'm concerned we're removing too much operational slack from the system.",
+audio:"The efficiency gains are attractive, but I'm concerned we're removing too much operational slack from the system. Do you agree that we should weigh the short-term savings against resilience under unexpected demand?",
 answers:[
 "I share that concern. The short-term savings need to be weighed against the loss of resilience under unexpected demand.",
-"Efficiency is always efficient.",
-"Operational slack should disappear.",
-"We can save money because systems work."
+"We could preserve some additional capacity and review utilization again after the next quarter.",
+"The savings are significant enough that I think we should prioritize efficiency for now.",
+"We can probably manage unexpected demand through tighter scheduling and better forecasting."
 ],
 correct:0,
-feedback:"The strongest response engages directly with the strategic trade-off between efficiency and resilience.",
+feedback:"The executive asks specifically about weighing savings against resilience, and the correct response directly agrees with and explains that trade-off.",
 useful:"need to be weighed against · operational resilience · unexpected demand"
 },
 
@@ -901,9 +904,9 @@ situation:"You are discussing evidence supporting a proposal.",
 audio:"The projections are encouraging, but how sensitive is the recommendation to the assumptions in the model?",
 answers:[
 "Quite sensitive in two areas. If demand growth or implementation costs differ materially, the preferred option could change.",
-"The assumptions are assumptions.",
-"The projections are encouraging so we should continue.",
-"The model has many numbers."
+"The base-case projection is still positive, although every model depends on assumptions.",
+"We could run several additional scenarios before presenting the recommendation to the board.",
+"The recommendation remains attractive because the projected return is higher than our current benchmark."
 ],
 correct:0,
 feedback:"A sophisticated response identifies conditionality instead of pretending the forecast is certain.",
@@ -914,15 +917,15 @@ useful:"sensitive to assumptions · differ materially · the preferred option co
 level:"C2",category:"Customer Service",
 caller:"Enterprise Client",
 situation:"A client questions responsibility for a failure.",
-audio:"I'm less interested in assigning blame than in understanding why the safeguards failed to prevent the incident.",
+audio:"I'm less interested in assigning blame than in understanding why the safeguards failed to prevent the incident. Can we separate the immediate failure from the systemic weaknesses that let it escalate?",
 answers:[
 "That's reasonable. We should distinguish the immediate failure from the systemic weaknesses that allowed it to escalate.",
-"The incident happened because something failed.",
-"We aren't responsible.",
-"Safeguards sometimes don't safeguard."
+"We have already corrected the immediate problem and added another approval step.",
+"Our initial review suggests that an external supplier failed to follow the agreed procedure.",
+"We can prepare a detailed incident report and assign responsibility once the investigation is complete."
 ],
 correct:0,
-feedback:"The response reframes the discussion toward root causes and systemic analysis.",
+feedback:"The client explicitly requests a distinction between the immediate failure and systemic weaknesses, and only the correct response follows that request.",
 useful:"distinguish A from B · systemic weaknesses · allowed it to escalate"
 },
 
@@ -933,18 +936,22 @@ situation:"Evidence is incomplete.",
 audio:"The data points in the same direction, but I don't think it's strong enough to justify a definitive conclusion.",
 answers:[
 "I agree. We can state the emerging pattern while being explicit about the limits of the evidence.",
-"We should make the conclusion definitive anyway.",
-"Data always gives conclusions.",
-"There is no reason to discuss it."
+"We should present the pattern as a definitive conclusion so the message sounds decisive.",
+"I would prefer to collect more data before communicating any conclusion at all.",
+"The pattern is consistent enough that the conclusion is probably correct, even if we cannot prove it yet."
 ],
 correct:0,
-feedback:"This response demonstrates calibrated confidence rather than false certainty.",
+feedback:"The correct response communicates the emerging pattern while preserving the speaker's stated limit on what the evidence can support.",
 useful:"emerging pattern · be explicit about · limits of the evidence"
 }
 
 ];
 
-const USED_KEY="lcePhoneCallsUsedV1";
+CALLS.forEach((call,index)=>{
+  if(!call.id) call.id=`core-${index+1}`;
+});
+CALLS.push(...(window.LCE_PHONE_CALL_EXPANSION||[]));
+
 const BEST_KEY="lcePhoneCallsBestV1";
 
 const $=id=>document.getElementById(id);
@@ -986,52 +993,78 @@ function chooseVoice(){
 speechSynthesis.onvoiceschanged=chooseVoice;
 chooseVoice();
 
-function speak(text,slow=false){
-
-  speechSynthesis.cancel();
-
-  const utterance=new SpeechSynthesisUtterance(text);
-
-  utterance.lang="en-US";
-  utterance.rate=slow ? .70 : .90;
-  utterance.pitch=1;
-
-  if(currentVoice){
-    utterance.voice=currentVoice;
-  }
+async function speak(text,slow=false){
+  const speed=slow ? .70 : .90;
 
   $("audioStatus").textContent=
     slow
       ? "🐢 Playing slowly..."
       : "🔊 Playing call...";
 
-  utterance.onend=()=>{
-    $("audioStatus").textContent="Call finished. Choose your response.";
-  };
-
-  utterance.onerror=()=>{
-    $("audioStatus").textContent="Tap Play Call to try again.";
-  };
-
-  speechSynthesis.speak(utterance);
-}
-
-function readUsed(){
   try{
-    const x=JSON.parse(localStorage.getItem(USED_KEY)||"[]");
-    return Array.isArray(x)?x:[];
-  }catch{
-    return[];
+    if(window.lcePhoneAudio){
+      window.lcePhoneAudio.pause();
+      window.lcePhoneAudio=null;
+    }
+
+    if("speechSynthesis" in window){
+      speechSynthesis.cancel();
+    }
+
+    const response=await fetch("/api/pronunciation",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text,speed})
+    });
+
+    if(!response.ok) throw new Error("Thalia unavailable");
+
+    const blob=await response.blob();
+    const url=URL.createObjectURL(blob);
+    const audio=new Audio(url);
+    window.lcePhoneAudio=audio;
+
+    const cleanup=()=>{
+      URL.revokeObjectURL(url);
+      if(window.lcePhoneAudio===audio) window.lcePhoneAudio=null;
+    };
+
+    audio.addEventListener("ended",()=>{
+      cleanup();
+      $("audioStatus").textContent="Call finished. Choose your response.";
+    },{once:true});
+
+    audio.addEventListener("error",()=>{
+      cleanup();
+      $("audioStatus").textContent="Tap Play Call to try again.";
+    },{once:true});
+
+    await audio.play();
+  }catch(error){
+    if(!("speechSynthesis" in window)){
+      $("audioStatus").textContent="Tap Play Call to try again.";
+      return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="en-US";
+    utterance.rate=speed;
+    utterance.pitch=1;
+
+    if(currentVoice) utterance.voice=currentVoice;
+
+    utterance.onend=()=>{
+      $("audioStatus").textContent="Call finished. Choose your response.";
+    };
+
+    utterance.onerror=()=>{
+      $("audioStatus").textContent="Tap Play Call to try again.";
+    };
+
+    speechSynthesis.speak(utterance);
   }
-}
-
-function saveUsed(x){
-  try{
-    localStorage.setItem(
-      USED_KEY,
-      JSON.stringify(x.slice(-200))
-    );
-  }catch{}
 }
 
 function selectCalls(){
@@ -1049,25 +1082,33 @@ function selectCalls(){
     pool=CALLS.filter(call=>call.level===level);
   }
 
-  let used=readUsed();
+  const cycle=window.LCEQuestionCycle.create({
+    storageKey:`lcePhoneCallsCycleV2:${level}:${category}`,
+    poolSize:pool.length,
+    shuffle:items=>[...items].sort(()=>Math.random()-.5)
+  });
 
-  let available=pool.filter(call=>
-    !used.includes(call.audio)
-  );
+  session=cycle
+    .select(Math.min(5,pool.length))
+    .map(poolIndex=>randomizeAnswers(pool[poolIndex]));
+}
 
-  if(available.length<Math.min(5,pool.length)){
-    available=[...pool];
+function randomizeAnswers(call){
+  const choices=call.answers.map((text,originalIndex)=>({
+    text,
+    correct:originalIndex===call.correct
+  }));
+
+  for(let i=choices.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [choices[i],choices[j]]=[choices[j],choices[i]];
   }
 
-  available.sort(()=>Math.random()-.5);
-
-  session=available.slice(
-    0,
-    Math.min(5,available.length)
-  );
-
-  session.forEach(call=>used.push(call.audio));
-  saveUsed(used);
+  return{
+    ...call,
+    answers:choices.map(choice=>choice.text),
+    correct:choices.findIndex(choice=>choice.correct)
+  };
 }
 
 function start(){
@@ -1127,10 +1168,7 @@ function track(call,selected,correct){
   const data={
     activityId:"real-life-phone-calls",
     activityTitle:"Real-Life Phone Calls",
-    questionId:
-      call.level+"-"+
-      call.category+"-"+
-      index,
+    questionId:call.id,
     prompt:
       "Listen to the phone call and choose the best response.",
     selectedAnswer:call.answers[selected],
@@ -1274,7 +1312,9 @@ $("again").addEventListener("click",()=>{
 updateBest();
 </script>
 
-<script src="vocabulary-highlighter.js?v=20260826-7"></script>
+<script src="vocabulary-highlighter.js?v=20260910-hubs-1"></script>
 
+  <script src="/app-device-tracker.js"></script>
+  <script src="activity-back.js"></script>
 </body>
 </html>

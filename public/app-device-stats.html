@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Users | Let's Chat English</title>
+
+<style>
+:root{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body{
+  margin:0;
+  background:#f5f7fb;
+  color:#102544;
+}
+
+main{
+  max-width:980px;
+  margin:auto;
+  padding:28px 18px 50px;
+}
+
+h1{
+  margin-bottom:6px;
+}
+
+.subtitle{
+  opacity:.7;
+  margin-top:0;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;
+  margin:20px 0 30px;
+}
+
+.card{
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 8px 26px rgba(30,50,90,.08);
+}
+
+.number{
+  font-size:2.3rem;
+  font-weight:800;
+}
+
+.label{
+  margin-top:5px;
+}
+
+.small{
+  margin-top:8px;
+  font-size:.9rem;
+  opacity:.7;
+}
+
+.refresh{
+  border:0;
+  border-radius:12px;
+  padding:11px 16px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.status{
+  margin-top:10px;
+  font-size:.9rem;
+  opacity:.7;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>📱 Let's Chat English App Users</h1>
+<p class="subtitle">
+Anonymous application device statistics
+</p>
+
+<button class="refresh" id="refresh">
+↻ Refresh Statistics
+</button>
+
+<div class="status" id="status"></div>
+
+<h2>Overview</h2>
+<div class="grid" id="overview"></div>
+
+<h2>Apple vs Android</h2>
+<div class="grid" id="platforms"></div>
+
+</main>
+
+<script>
+function icon(platform){
+  if(platform==="Apple") return "🍎";
+  if(platform==="Android") return "🤖";
+  return "💻";
+}
+
+function platformLabel(platform){
+  if(platform==="Apple") return "Apple";
+  if(platform==="Android") return "Android";
+  return "Desktop / Other";
+}
+
+async function loadStats(){
+  const status=document.getElementById("status");
+  status.textContent="Loading...";
+
+  try{
+    const response=await fetch(
+      "/api/app-device-stats",
+      {cache:"no-store"}
+    );
+
+    const data=await response.json();
+
+    if(!data.ok){
+      throw new Error("Stats unavailable");
+    }
+
+    const totals=data.totals||{};
+
+    document.getElementById("overview").innerHTML=`
+      <div class="card">
+        <div class="number">${totals.totalUsers||0}</div>
+        <div class="label">👥 Unique devices</div>
+      </div>
+
+      <div class="card">
+        <div class="number">${totals.installedUsers||0}</div>
+        <div class="label">📲 Installed app devices</div>
+      </div>
+
+      <div class="card">
+        <div class="number">${totals.totalSessions||0}</div>
+        <div class="label">🔄 App sessions</div>
+      </div>
+    `;
+
+    const rows=data.platforms||[];
+
+    const known=["Apple","Android","Desktop/Other"];
+
+    const cards=known.map(name=>{
+      const item=rows.find(x=>x.platform===name)||{
+        users:0,
+        installed:0,
+        sessions:0
+      };
+
+      const total=Number(totals.totalUsers||0);
+      const users=Number(item.users||0);
+
+      const percent=
+        total>0
+          ? Math.round((users/total)*100)
+          : 0;
+
+      return `
+        <div class="card">
+          <h3>${icon(name)} ${platformLabel(name)}</h3>
+
+          <div class="number">${users}</div>
+          <div class="label">Unique devices</div>
+
+          <div class="small">
+            ${percent}% of tracked devices
+          </div>
+
+          <div class="small">
+            📲 ${item.installed||0} installed
+          </div>
+
+          <div class="small">
+            🔄 ${item.sessions||0} sessions
+          </div>
+        </div>
+      `;
+    });
+
+    document.getElementById("platforms").innerHTML=
+      cards.join("");
+
+    status.textContent=
+      "Updated " +
+      new Date().toLocaleTimeString();
+
+  }catch(error){
+    status.textContent="Could not load statistics.";
+  }
+}
+
+document
+  .getElementById("refresh")
+  .addEventListener("click",loadStats);
+
+loadStats();
+</script>
+
+</body>
+</html>

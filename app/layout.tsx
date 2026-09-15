@@ -17,9 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: `try{const saved=localStorage.getItem("lce-theme-v1");const dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=dark?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}` }} /></head><body>
         <StructuredData />
       {children}
-      <script src="/activities/vocabulary-highlighter.js?v=20260826-4" defer />
+      <script src="/app-device-tracker.js" defer />
+      <script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1" defer />
       <GlobalVoiceAssistant /></body></html>;
 }

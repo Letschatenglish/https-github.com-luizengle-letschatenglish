@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everyday Words | English Starter Path</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#10233f}.wrap{max-width:900px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.back{color:#123a68;text-decoration:none;font-weight:700}.pill{background:#e7f0fb;padding:8px 12px;border-radius:999px;font-weight:700}.hero{background:linear-gradient(135deg,#123a68,#2874ad);color:white;border-radius:24px;padding:28px}.hero h1{font-size:clamp(30px,7vw,48px);margin:0 0 8px}.section{background:white;margin-top:18px;border-radius:20px;padding:22px;box-shadow:0 7px 20px rgba(16,35,63,.07)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.word{border:1px solid #dde5ef;border-radius:16px;padding:15px}.word strong{font-size:20px;display:block;margin-bottom:4px}.pt{color:#596879}.speak{margin-top:9px;border:0;background:#e7f0fb;color:#123a68;padding:8px 11px;border-radius:9px;font-weight:700;cursor:pointer}.tip{background:#fff7dc;border-radius:14px;padding:16px;line-height:1.6}.q{border-top:1px solid #e5eaf0;padding:20px 0}.answers{display:grid;gap:9px}.answer{border:2px solid #dce4ed;background:white;border-radius:13px;padding:13px;text-align:left;font-size:16px;cursor:pointer}.correct{background:#e7f7ed;border-color:#35a25b}.wrong{background:#fff0ef;border-color:#d9534f}.feedback{font-weight:700;margin-top:9px;min-height:22px}.finish{display:none;text-align:center;background:#eaf7ef;border-radius:18px;padding:24px;margin-top:20px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;background:#123a68;color:white;text-decoration:none;font-weight:700;cursor:pointer}.restart{background:#eef2f6;color:#123a68;margin-left:7px}.progress{height:10px;background:#dfe6ee;border-radius:20px;overflow:hidden;margin-top:14px}.progress span{display:block;height:100%;width:0;background:#2c7a4b}.footer{text-align:center;color:#76818f;margin:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top"><a class="back" href="index.html">← Starter Path</a><span class="pill">Activity 8 of 12</span></div>
+
+<section class="hero">
+<div>🇧🇷 → 🇺🇸</div>
+<h1>🏠 Everyday Words</h1>
+<p>Palavras básicas para falar sobre casa, trabalho, comida, família e transporte.</p>
+<div class="progress"><span id="progressBar"></span></div>
+</section>
+
+<section class="section">
+<h2>🏠 Home · Casa</h2>
+<div class="grid">
+<div class="word"><strong>house</strong><span class="pt">casa</span><br><button class="speak" data-say="house">🔊 Hear</button></div>
+<div class="word"><strong>room</strong><span class="pt">quarto / cômodo</span><br><button class="speak" data-say="room">🔊 Hear</button></div>
+<div class="word"><strong>door</strong><span class="pt">porta</span><br><button class="speak" data-say="door">🔊 Hear</button></div>
+<div class="word"><strong>bathroom</strong><span class="pt">banheiro</span><br><button class="speak" data-say="bathroom">🔊 Hear</button></div>
+</div>
+</section>
+
+<section class="section">
+<h2>💼 Work · Trabalho</h2>
+<div class="grid">
+<div class="word"><strong>work</strong><span class="pt">trabalho / trabalhar</span><br><button class="speak" data-say="work">🔊 Hear</button></div>
+<div class="word"><strong>office</strong><span class="pt">escritório</span><br><button class="speak" data-say="office">🔊 Hear</button></div>
+<div class="word"><strong>boss</strong><span class="pt">chefe</span><br><button class="speak" data-say="boss">🔊 Hear</button></div>
+<div class="word"><strong>meeting</strong><span class="pt">reunião</span><br><button class="speak" data-say="meeting">🔊 Hear</button></div>
+</div>
+</section>
+
+<section class="section">
+<h2>🍎 Food · Comida</h2>
+<div class="grid">
+<div class="word"><strong>water</strong><span class="pt">água</span><br><button class="speak" data-say="water">🔊 Hear</button></div>
+<div class="word"><strong>coffee</strong><span class="pt">café</span><br><button class="speak" data-say="coffee">🔊 Hear</button></div>
+<div class="word"><strong>bread</strong><span class="pt">pão</span><br><button class="speak" data-say="bread">🔊 Hear</button></div>
+<div class="word"><strong>food</strong><span class="pt">comida</span><br><button class="speak" data-say="food">🔊 Hear</button></div>
+</div>
+</section>
+
+<section class="section">
+<h2>👨‍👩‍👧 Family · Família</h2>
+<div class="grid">
+<div class="word"><strong>mother</strong><span class="pt">mãe</span><br><button class="speak" data-say="mother">🔊 Hear</button></div>
+<div class="word"><strong>father</strong><span class="pt">pai</span><br><button class="speak" data-say="father">🔊 Hear</button></div>
+<div class="word"><strong>son</strong><span class="pt">filho</span><br><button class="speak" data-say="son">🔊 Hear</button></div>
+<div class="word"><strong>daughter</strong><span class="pt">filha</span><br><button class="speak" data-say="daughter">🔊 Hear</button></div>
+</div>
+</section>
+
+<section class="section">
+<h2>🚌 Transportation · Transporte</h2>
+<div class="grid">
+<div class="word"><strong>car</strong><span class="pt">carro</span><br><button class="speak" data-say="car">🔊 Hear</button></div>
+<div class="word"><strong>bus</strong><span class="pt">ônibus</span><br><button class="speak" data-say="bus">🔊 Hear</button></div>
+<div class="word"><strong>taxi</strong><span class="pt">táxi</span><br><button class="speak" data-say="taxi">🔊 Hear</button></div>
+<div class="word"><strong>train</strong><span class="pt">trem</span><br><button class="speak" data-say="train">🔊 Hear</button></div>
+</div>
+</section>
+
+<section class="section">
+<div class="tip">
+<b>💡 Agora faça frases pequenas:</b><br><br>
+<b>I have a car.</b> · Eu tenho um carro.<br>
+<b>I need water.</b> · Eu preciso de água.<br>
+<b>I am at work.</b> · Eu estou no trabalho.<br>
+<b>My mother is at home.</b> · Minha mãe está em casa.
+</div>
+</section>
+
+<section class="section">
+<h2>Practice · Pratique</h2>
+<p>Escolha a resposta correta. Você precisa de <b>8 de 10</b>.</p>
+<div id="quiz"></div>
+
+<div class="finish" id="finish">
+<h2 id="resultTitle">🎉 Great job!</h2>
+<p id="resultText"></p>
+<a class="btn" href="index.html">Continue Starter Path →</a>
+<button class="btn restart" onclick="location.reload()">Try again</button>
+</div>
+</section>
+
+<div class="footer">Let&#39;s Chat English · Beginner Bridge</div>
+</div>
+
+<script>
+const questions=[
+{q:"What does bathroom mean?",pt:"O que significa bathroom?",a:["banheiro","quarto","porta"],c:0},
+{q:"What does boss mean?",pt:"O que significa boss?",a:["ônibus","chefe","pai"],c:1},
+{q:"Which word means reunião?",pt:"Escolha a palavra correta.",a:["meeting","mother","water"],c:0},
+{q:"Which word means pão?",pt:"Escolha a palavra correta.",a:["food","bread","coffee"],c:1},
+{q:"What does daughter mean?",pt:"O que significa daughter?",a:["mãe","filho","filha"],c:2},
+{q:"Which word means ônibus?",pt:"Escolha a palavra correta.",a:["bus","boss","bread"],c:0},
+{q:"How do you say Eu preciso de água?",pt:"Escolha a frase correta.",a:["I need water.","I am water.","I have bathroom."],c:0},
+{q:"How do you say Eu tenho um carro?",pt:"Escolha a frase correta.",a:["I need a meeting.","I have a car.","I am a bus."],c:1},
+{q:"What does My mother is at home mean?",pt:"Escolha o significado.",a:["Minha mãe está em casa.","Meu pai está no trabalho.","Minha filha está no ônibus."],c:0},
+{q:"Which group is transportation?",pt:"Qual grupo é transporte?",a:["coffee, bread, water","mother, father, son","car, bus, taxi"],c:2}
+];
+
+let answered=0,score=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach((x,i)=>{
+ const d=document.createElement("div");
+ d.className="q";
+ d.innerHTML="<h3>"+(i+1)+". "+x.q+"</h3><p class=pt>"+x.pt+"</p><div class=answers>"+x.a.map((a,j)=>"<button class=answer data-i="+i+" data-j="+j+">"+a+"</button>").join("")+"</div><div class=feedback id=f"+i+"></div>";
+ quiz.appendChild(d);
+});
+
+document.querySelectorAll("[data-say]").forEach(b=>{
+ b.onclick=()=>{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(b.dataset.say);
+  u.lang="en-US";
+  u.rate=.8;
+  speechSynthesis.speak(u);
+ };
+});
+
+document.querySelectorAll(".answer").forEach(btn=>{
+ btn.onclick=()=>{
+  const i=Number(btn.dataset.i),j=Number(btn.dataset.j);
+  const parent=btn.parentElement;
+  if(parent.dataset.done)return;
+  parent.dataset.done="1";
+  answered++;
+
+  const feedback=document.getElementById("f"+i);
+
+  if(j===questions[i].c){
+   score++;
+   btn.classList.add("correct");
+   feedback.textContent="✅ Correct! Muito bem!";
+  }else{
+   btn.classList.add("wrong");
+   parent.children[questions[i].c].classList.add("correct");
+   feedback.textContent="❌ Not quite. Veja a resposta correta.";
+  }
+
+  document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+
+  if(answered===questions.length)finishQuiz();
+ };
+});
+
+function finishQuiz(){
+ const box=document.getElementById("finish");
+ box.style.display="block";
+
+ if(score>=8){
+  document.getElementById("resultTitle").textContent="🎉 Activity completed!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Excelente! Você concluiu Everyday Words.";
+  const current=Number(localStorage.getItem("lceBeginnerCompleted")||0);
+  if(current<8)localStorage.setItem("lceBeginnerCompleted","8");
+ }else{
+  document.getElementById("resultTitle").textContent="🌱 Keep practicing!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Tente novamente e chegue a 8 respostas corretas.";
+ }
+
+ box.scrollIntoView({behavior:"smooth"});
+}
+</script>
+<script src="/activities/voice-selector.js"></script>
+</body>
+</html>

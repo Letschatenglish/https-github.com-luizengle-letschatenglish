@@ -10,6 +10,7 @@ export default function robots(): MetadataRoute.Robots {
         "/login",
         "/create-account",
         "/recover-account",
+        "/reset-password",
         "/my-progress",
       ],
     },

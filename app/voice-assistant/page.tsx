@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import VoiceAssistant from "./VoiceAssistant";
 
 export const metadata: Metadata = {
-  title: "AI English Speaking & Conversation Practice | Let’s Chat English",
+  title: "LCE Buddy — AI English Speaking Practice | Let’s Chat English",
   description:
-    "Practice spoken English with an interactive voice assistant. Improve conversation, pronunciation, listening, vocabulary, confidence, and real-life communication in American English.",
+    "Practice spoken English with LCE Buddy, the interactive Let’s Chat English voice coach. Improve conversation, pronunciation, listening, vocabulary, and confidence.",
   keywords: [
     "English speaking practice",
     "AI English speaking practice",
@@ -26,16 +26,16 @@ export const metadata: Metadata = {
     canonical: "https://letschatenglish.net/voice-assistant/"
   },
   openGraph: {
-    title: "AI English Speaking Practice | Let’s Chat English",
+    title: "LCE Buddy — AI English Speaking Practice | Let’s Chat English",
     description:
-      "Practice English conversation, pronunciation, listening, and spoken communication with an interactive voice assistant.",
+      "Practice English conversation, pronunciation, listening, and spoken communication with LCE Buddy.",
     url: "https://letschatenglish.net/voice-assistant/",
     siteName: "Let’s Chat English",
     type: "website"
   },
   twitter: {
     card: "summary",
-    title: "AI English Speaking Practice | Let’s Chat English",
+    title: "LCE Buddy — AI English Speaking Practice | Let’s Chat English",
     description:
       "Interactive English conversation, pronunciation, listening, and speaking practice."
   }

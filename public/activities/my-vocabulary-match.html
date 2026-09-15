@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Match My Vocabulary | Let’s Chat English</title>
+<meta name="description" content="Match your own saved English vocabulary words with their meanings.">
+<style>
+:root{--navy:#08265f;--navy2:#123d82;--red:#e71946;--green:#087f4f;--yellow:#ffca28;--cream:#f7f4ec;--ink:#172b4d;--muted:#65748c;--line:#d8e2ef;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#f8f4ea,#eef4fb);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,select,a{font:inherit}
+.top{background:var(--navy);color:#fff;padding:14px 20px}
+.top-inner{width:min(1100px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:900}
+.brand img{width:58px;height:58px;border-radius:50%;object-fit:contain;background:#fff}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:9px 13px;font-weight:800}
+main{width:min(1100px,calc(100% - 24px));margin:28px auto 54px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:0 20px 55px #08265f24}
+.eyebrow{color:var(--yellow);font-weight:950;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;margin:.35rem 0 1rem}
+.hero p{max-width:760px;font-size:1.1rem;line-height:1.65;color:#e7efff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,34px);margin-top:20px;box-shadow:0 12px 35px #08265f12}
+.hidden{display:none!important}
+.status{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sync{color:var(--muted);font-weight:750}
+.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+label{font-weight:850;color:var(--navy)}
+select{display:block;margin-top:7px;min-height:46px;border:1px solid #b8c7da;border-radius:11px;padding:8px 36px 8px 12px;background:#fff;color:var(--ink);font-weight:750}
+.btn{border:0;border-radius:12px;min-height:46px;padding:11px 17px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.primary{background:var(--red);color:#fff}.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}.yellow{background:var(--yellow);color:#332500}
+.btn:focus-visible,.tile:focus-visible{outline:4px solid #68a7ff;outline-offset:3px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.how div{background:#f4f7fb;border-radius:15px;padding:15px}.how strong{display:block;color:var(--navy);margin-bottom:4px}
+.notice{border-left:5px solid var(--yellow);background:#fff8d9;border-radius:12px;padding:14px 16px;line-height:1.55}
+.gamebar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:#f2f6fb;border-radius:14px;padding:13px;text-align:center}.stat strong{display:block;color:var(--navy);font-size:1.35rem}.stat span{color:var(--muted);font-size:.85rem;font-weight:800}
+.feedback{min-height:52px;border-radius:13px;padding:13px 16px;margin:0 0 17px;background:#eef4fb;font-weight:850;display:flex;align-items:center}
+.feedback.good{background:#e6f7ee;color:#06663e}.feedback.try{background:#fff0f2;color:#a71031}
+.board{display:grid;grid-template-columns:1fr 1.55fr;gap:18px}
+.column h2{font-size:1rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px}
+.tiles{display:grid;gap:10px}
+.tile{width:100%;border:2px solid var(--line);background:#fff;border-radius:15px;min-height:70px;padding:13px 15px;text-align:left;color:var(--ink);font-weight:800;cursor:pointer;transition:.18s ease}
+.tile:hover{border-color:#8ba8cf;transform:translateY(-1px)}
+.tile.word{font-size:1.15rem;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tile.meaning{line-height:1.45}
+.tile.selected{border-color:#2978d4;background:#eaf3ff;box-shadow:0 0 0 3px #2978d426}
+.tile.matched{border-color:#49a87d;background:#e8f8ef;color:#467461;cursor:default;opacity:.72}
+.tile.wrong{border-color:var(--red);background:#fff0f3;animation:shake .3s}
+.speaker{font-size:1rem;color:#56708f}
+.result{text-align:center}.result .big{font-size:clamp(3rem,10vw,6rem);font-weight:950;color:var(--navy);line-height:1}.result h2{font-size:2rem}.result p{font-size:1.08rem;color:var(--muted)}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:720px){.how{grid-template-columns:1fr}.board{grid-template-columns:1fr}.gamebar{grid-template-columns:repeat(3,1fr)}.tile{min-height:62px}.top-inner{justify-content:center}.top nav{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.tile{transition:none}.tile.wrong{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><a class="brand" href="/academy/"><img src="/lets-chat-english-logo.jpg" alt="Let’s Chat English logo"><span>Let’s Chat English</span></a><nav><a href="/activities/my-vocabulary-flashcards.html">My Flashcards</a><a href="/games/">Return to Games</a></nav></div></header>
+<main>
+  <section class="hero"><div class="eyebrow">Your words · Your game</div><h1>Match My Vocabulary</h1><p>Match the English words you saved while studying with their correct meanings. Every student receives a personal game made from their own vocabulary collection.</p></section>
+
+  <section id="setup" class="panel" aria-live="polite">
+    <div class="status"><div><h2>Build your round</h2><div id="syncStatus" class="sync">Loading your saved vocabulary…</div></div><div class="controls"><label>Pairs per round<select id="roundSize" disabled></select></label><button id="startGame" class="btn primary" type="button" disabled>Start matching</button></div></div>
+    <div class="how"><div><strong>1. Choose a word</strong><span>Tap a word in the left column.</span></div><div><strong>2. Find its meaning</strong><span>Tap the matching definition on the right.</span></div><div><strong>3. Complete the board</strong><span>Match every pair with as few mistakes as possible.</span></div></div>
+    <div id="setupNotice" class="notice">You need at least four saved words with meanings. Highlight words in an activity and choose <strong>Add to Vocabulary</strong>.</div>
+  </section>
+
+  <section id="game" class="panel hidden">
+    <div class="gamebar"><div class="stat"><strong id="matches">0</strong><span>Matches</span></div><div class="stat"><strong id="mistakes">0</strong><span>Mistakes</span></div><div class="stat"><strong id="remaining">0</strong><span>Remaining</span></div></div>
+    <div id="feedback" class="feedback" aria-live="polite">Choose a word to begin.</div>
+    <div class="board"><div class="column"><h2>Words</h2><div id="wordTiles" class="tiles"></div></div><div class="column"><h2>Meanings</h2><div id="meaningTiles" class="tiles"></div></div></div>
+    <div class="actions"><button id="restart" class="btn secondary" type="button">Restart this round</button><button id="differentRound" class="btn secondary" type="button">Choose another round</button></div>
+  </section>
+
+  <section id="result" class="panel result hidden" aria-live="polite"><div class="eyebrow">Round complete</div><div id="resultScore" class="big"></div><h2>Excellent matching!</h2><p id="resultMessage"></p><div class="actions"><button id="playAgain" class="btn primary" type="button">Play a new round</button><a class="btn secondary" href="/activities/my-vocabulary-flashcards.html">Review flashcards</a><a class="btn secondary" href="/games/">Return to Games</a></div></section>
+</main>
+<script>
+(function(){
+"use strict";
+const LOCAL_KEY="lceVocabularyFlashcardsV1";
+const $=id=>document.getElementById(id);
+let allCards=[],session=[],selectedWord="",selectedMeaning="",matched=new Set(),mistakeCount=0,locked=false;
+let pronunciationAudio=null,pronunciationUrl="";
+
+function shuffle(items){const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
+function normalize(card){return{id:String(card?.id||crypto.randomUUID()),term:String(card?.term||"").replace(/\s+/g," ").trim(),meaning:String(card?.meaning||"").trim(),sentence:String(card?.sentence||"").trim(),phonics:String(card?.phonics||card?.phonetic||"").trim(),partOfSpeech:String(card?.partOfSpeech||card?.part_of_speech||"").trim(),source:String(card?.source||"").trim()}}
+function usable(card){return card.term.length>0&&card.meaning.length>3&&!/meaning unavailable|definition unavailable|review this word in context/i.test(card.meaning)}
+function localCards(){try{const data=JSON.parse(localStorage.getItem(LOCAL_KEY)||"[]");return Array.isArray(data)?data.map(normalize).filter(usable):[]}catch{return[]}}
+function mergeCards(local,account){const merged=new Map();local.forEach(card=>merged.set(card.term.toLocaleLowerCase("en"),card));account.forEach(card=>merged.set(card.term.toLocaleLowerCase("en"),card));return [...merged.values()].filter(usable)}
+async function accountCards(){try{const response=await fetch("/api/vocabulary-flashcards",{cache:"no-store"});if(response.status===401)return{signedIn:false,cards:[]};const data=await response.json();if(!response.ok||!data.ok)throw new Error();return{signedIn:true,nickname:String(data.nickname||""),cards:(Array.isArray(data.cards)?data.cards:[]).map(normalize).filter(usable)}}catch{return{signedIn:null,cards:[]}}}
+async function load(){const local=localCards(),account=await accountCards();allCards=mergeCards(local,account.cards);const source=account.signedIn===true?`Synced with ${account.nickname?account.nickname+"’s":"your"} Academy vocabulary.`:account.signedIn===false?"Using vocabulary saved on this device. Log in to use account words on every device.":"Account sync is unavailable, so this round uses vocabulary saved on this device.";$("syncStatus").textContent=`${source} ${allCards.length} usable ${allCards.length===1?"word":"words"} found.`;configure()}
+function configure(){const sizes=[4,6,8,10].filter(size=>size<=allCards.length);const canPlay=sizes.length>0;$("roundSize").innerHTML=sizes.map(size=>`<option value="${size}"${size===Math.min(6,allCards.length)?" selected":""}>${size} pairs</option>`).join("")||'<option>Save 4 words first</option>';$("roundSize").disabled=!canPlay;$("startGame").disabled=!canPlay;$("setupNotice").innerHTML=canPlay?`Ready! This game uses only the student’s own saved vocabulary. A new round shuffles both the words and meanings.`:`You need at least four saved words with clear meanings. Highlight words in an activity and choose <strong>Add to Vocabulary</strong>. <a href="/activities/my-vocabulary-flashcards.html">Open My Flashcards</a>.`}
+function stopPronunciation(){if(pronunciationAudio){pronunciationAudio.pause();pronunciationAudio=null}if(pronunciationUrl){URL.revokeObjectURL(pronunciationUrl);pronunciationUrl=""}}
+async function speak(word){stopPronunciation();try{const response=await fetch("/api/pronunciation",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:word,speed:.85})});if(!response.ok)throw new Error("Deepgram pronunciation unavailable");pronunciationUrl=URL.createObjectURL(await response.blob());const audio=new Audio(pronunciationUrl);pronunciationAudio=audio;audio.addEventListener("ended",stopPronunciation,{once:true});audio.addEventListener("error",stopPronunciation,{once:true});await audio.play()}catch{$("feedback").className="feedback try";$('feedback').textContent="Deepgram pronunciation is temporarily unavailable. Please try again."}}
+function makeTile(card,type){const button=document.createElement("button");button.type="button";button.className=`tile ${type}`;button.dataset.id=card.id;button.textContent=type==="word"?card.term:card.meaning;if(type==="word"){const sound=document.createElement("span");sound.className="speaker";sound.textContent="🔊";sound.setAttribute("aria-hidden","true");button.append(sound);button.setAttribute("aria-label",card.term+". Select word. Double tap to hear it.");button.addEventListener("dblclick",event=>{event.preventDefault();speak(card.term)})}button.addEventListener("click",()=>choose(type,card.id));return button}
+function draw(){matched=new Set();mistakeCount=0;selectedWord="";selectedMeaning="";locked=false;$("matches").textContent="0";$("mistakes").textContent="0";$("remaining").textContent=String(session.length);$("feedback").className="feedback";$("feedback").textContent="Choose a word to begin.";$("wordTiles").replaceChildren(...shuffle(session).map(card=>makeTile(card,"word")));$("meaningTiles").replaceChildren(...shuffle(session).map(card=>makeTile(card,"meaning")))}
+function start(){const size=Number($("roundSize").value)||4;session=shuffle(allCards).slice(0,size);$("setup").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");draw();scrollTo({top:$("game").offsetTop-12,behavior:"smooth"})}
+function tile(type,id){return document.querySelector(`.tile.${type}[data-id="${CSS.escape(id)}"]`)}
+function clearSelected(){document.querySelectorAll(".tile.selected").forEach(node=>node.classList.remove("selected"));selectedWord="";selectedMeaning=""}
+function choose(type,id){if(locked||matched.has(id))return;if(type==="word"){selectedWord=id;document.querySelectorAll(".tile.word.selected").forEach(node=>node.classList.remove("selected"));tile("word",id)?.classList.add("selected");const card=session.find(item=>item.id===id);if(card)speak(card.term)}else{selectedMeaning=id;document.querySelectorAll(".tile.meaning.selected").forEach(node=>node.classList.remove("selected"));tile("meaning",id)?.classList.add("selected")}if(selectedWord&&selectedMeaning)check()}
+function check(){locked=true;if(selectedWord===selectedMeaning){const id=selectedWord,card=session.find(item=>item.id===id);matched.add(id);tile("word",id)?.classList.add("matched");tile("meaning",id)?.classList.add("matched");clearSelected();locked=false;$("matches").textContent=String(matched.size);$("remaining").textContent=String(session.length-matched.size);$("feedback").className="feedback good";$("feedback").textContent=`Correct — ${card?.term||"the word"} matches that meaning. ✓`;if(matched.size===session.length)setTimeout(finish,500)}else{mistakeCount++;$("mistakes").textContent=String(mistakeCount);const wordTile=tile("word",selectedWord),meaningTile=tile("meaning",selectedMeaning);wordTile?.classList.add("wrong");meaningTile?.classList.add("wrong");$("feedback").className="feedback try";$("feedback").textContent="Not that pair. Read the meaning again and try another match.";setTimeout(()=>{wordTile?.classList.remove("wrong");meaningTile?.classList.remove("wrong");clearSelected();locked=false},650)}}
+function finish(){$("game").classList.add("hidden");$("result").classList.remove("hidden");const accuracy=Math.round(session.length/(session.length+mistakeCount)*100);$("resultScore").textContent=`${accuracy}%`;$("resultMessage").textContent=`You matched ${session.length} vocabulary pairs with ${mistakeCount} ${mistakeCount===1?"mistake":"mistakes"}.`;$("result").scrollIntoView({behavior:"smooth",block:"start"})}
+$("startGame").addEventListener("click",start);$("restart").addEventListener("click",draw);$("differentRound").addEventListener("click",()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden")});$("playAgain").addEventListener("click",()=>{$("result").classList.add("hidden");$("setup").classList.remove("hidden");start()});
+load();
+window.addEventListener("beforeunload",stopPronunciation);
+})();
+</script>
+<script src="activity-back.js"></script>
+<script src="/app-device-tracker.js"></script>
+<script src="vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

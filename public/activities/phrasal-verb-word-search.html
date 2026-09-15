@@ -135,6 +135,7 @@ button{
   border:1px solid var(--border);
   border-radius:20px;
   padding:20px;
+  min-width:0;
 }
 .instructions{
   margin:0 0 14px;
@@ -707,10 +708,22 @@ function checkSelection(indices){
     if(cell) cell.classList.add("found");
   });
 
-  $("meaningCard").innerHTML=
+  const meaningCard=$("meaningCard");
+
+  meaningCard.innerHTML=
     `<strong>${match.phrase}</strong>`+
     `<p><b>Meaning:</b> ${match.meaning}</p>`+
     `<p class="example"><b>Example:</b> ${match.example}</p>`;
+
+  const vocabularyPhrase=meaningCard.querySelector("strong");
+
+  if(vocabularyPhrase){
+    vocabularyPhrase.dataset.lceVocabularyTerm=match.phrase;
+    vocabularyPhrase.dataset.lceVocabularyMeaning=match.meaning;
+    vocabularyPhrase.dataset.lceVocabularyContext=match.example;
+    vocabularyPhrase.dataset.lceVocabularyPartOfSpeech="Phrasal verb";
+    vocabularyPhrase.setAttribute("tabindex","0");
+  }
 
   $("hintBox").classList.add("hidden");
 
@@ -763,6 +776,8 @@ newPuzzle();
 })();
 </script>
 
-<script src="vocabulary-highlighter.js?v=20260826-4"></script>
+<script src="vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+  <script src="/app-device-tracker.js"></script>
+  <script src="activity-back.js"></script>
 </body>
 </html>

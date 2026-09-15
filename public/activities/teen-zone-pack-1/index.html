@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teen Zone Pack 1 | Let's Chat English</title>
+<style>
+:root{
+  --bg:#10131d;
+  --panel:#191e2b;
+  --card:#222838;
+  --text:#f7f8fc;
+  --muted:#adb5c7;
+  --accent:#7c6cff;
+  --good:#2ed6a1;
+  --bad:#ff647c;
+  --border:#343c52;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:linear-gradient(180deg,#0e1119,#171c29);
+  color:var(--text);
+}
+button,input{font:inherit}
+.wrap{max-width:1120px;margin:auto;padding:18px}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:14px;margin-bottom:20px
+}
+h1{margin:0;font-size:clamp(1.8rem,4vw,2.8rem)}
+.subtitle{color:var(--muted);margin-top:6px}
+.progress{
+  background:var(--panel);border:1px solid var(--border);
+  padding:10px 15px;border-radius:999px;font-weight:800
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:14px
+}
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:17px
+}
+.card.done{border-color:var(--good)}
+.icon{font-size:2rem}
+.card h3{margin:8px 0}
+.small{font-size:.92rem;color:var(--muted)}
+.btn{
+  border:0;border-radius:13px;padding:11px 15px;
+  font-weight:800;cursor:pointer;background:var(--accent);color:white
+}
+.card .btn{width:100%;margin-top:8px}
+.btn.secondary{background:#30374a}
+.btn.good{background:var(--good);color:#071912}
+.screen{display:none}
+.screen.active{display:block}
+.lesson{
+  max-width:800px;margin:auto;background:var(--panel);
+  border:1px solid var(--border);border-radius:22px;padding:20px
+}
+.lesson-top{
+  display:flex;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;align-items:center
+}
+.badge{
+  background:#2b3143;padding:7px 11px;border-radius:999px;
+  font-size:.88rem;font-weight:800
+}
+.challenge{
+  margin:18px 0;font-size:1.25rem;font-weight:800
+}
+.options{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
+.option{
+  background:var(--card);color:var(--text);border:1px solid var(--border);
+  border-radius:15px;padding:14px;min-height:72px;
+  text-align:left;cursor:pointer
+}
+.option.correct{border-color:var(--good);background:#143d35}
+.option.wrong{border-color:var(--bad);background:#462631}
+.feedback{
+  margin-top:14px;padding:13px;border-radius:14px;
+  background:#232a3b;min-height:48px;font-weight:700
+}
+.chat{
+  padding:14px;background:#111621;border-radius:18px;margin:14px 0
+}
+.bubble{
+  max-width:80%;padding:10px 13px;border-radius:15px;
+  margin:8px 0;background:#30374a
+}
+.bubble.me{margin-left:auto;background:#5145b7}
+.words{
+  display:flex;flex-wrap:wrap;gap:8px;margin:14px 0
+}
+.word{
+  border:1px solid var(--border);border-radius:12px;
+  background:var(--card);color:var(--text);padding:9px 12px;cursor:pointer
+}
+.answer-line{
+  background:#111621;border:1px dashed var(--border);
+  min-height:56px;padding:10px;border-radius:14px;margin:12px 0
+}
+.toolbar{
+  display:flex;gap:9px;flex-wrap:wrap;margin-top:17px
+}
+input[type=text]{
+  width:100%;padding:13px;border-radius:13px;
+  border:1px solid var(--border);background:#111621;
+  color:white;font-size:16px
+}
+@media(max-width:600px){
+  .options{grid-template-columns:1fr}
+  .wrap{padding:12px}
+  .lesson{padding:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home" class="screen active">
+<header>
+<div>
+<h1>⚡ Teen English Zone</h1>
+<div class="subtitle">Real English for school, friends, gaming, travel and everyday life.</div>
+</div>
+<div class="progress">⚡ <span id="count">0</span>/12 completed</div>
+</header>
+<div id="grid" class="grid"></div>
+</section>
+
+<section id="lesson" class="screen">
+<div class="lesson">
+<div class="lesson-top">
+<span id="number" class="badge"></span>
+<button id="back" class="btn secondary" type="button">← Teen Zone</button>
+</div>
+
+<h2 id="title"></h2>
+<p id="goal" class="small"></p>
+
+<div class="toolbar">
+<button id="listen" class="btn secondary" type="button">🔊 Hear this challenge</button>
+<button id="speak" class="btn secondary" type="button">🗣️ Say it aloud</button>
+</div>
+
+<div id="body"></div>
+
+<div id="feedback" class="feedback" aria-live="polite">
+Choose a challenge to begin.
+</div>
+
+<div class="toolbar">
+<button id="next" class="btn" type="button">Next →</button>
+</div>
+</div>
+</section>
+
+</div>
+
+<script src="/activities/lce-buddy-speech.js"></script>
+<script>
+const activities = [
+{
+ title:"Text Message Challenge",
+ icon:"💬",
+ goal:"Choose natural English for real messages.",
+ say:"Hey, are you free later? Yeah, what are you doing?",
+ questions:[
+  {q:"Your friend texts: Are you free later?",a:"Yeah, what’s up?",o:["Yeah, what’s up?","I am freedom.","Later is free.","Yes later person."]},
+  {q:"You need to cancel plans politely.",a:"Sorry, I can't make it tonight.",o:["No go.","Sorry, I can't make it tonight.","I delete tonight.","Tonight impossible me."]},
+  {q:"Your friend sends good news.",a:"That's awesome!",o:["That's awesome!","You are news.","It is ordinary.","I don't awesome."]}
+ ]
+},
+{
+ title:"School Survival",
+ icon:"🎒",
+ goal:"Handle common school situations confidently.",
+ say:"Could you explain that again? I didn't understand the last part.",
+ questions:[
+  {q:"You didn't understand the teacher.",a:"Could you explain that again?",o:["Explain repeat teacher.","Could you explain that again?","You wrong.","I no understand nothing."]},
+  {q:"You forgot your homework.",a:"I forgot to bring my homework.",o:["I forgot to bring my homework.","My homework forgets me.","Homework stayed forgot.","I no homework today."]},
+  {q:"Ask a classmate for help.",a:"Can you help me with this question?",o:["Help question me.","Can you help me with this question?","Do it for me now.","You understand mine?"]}
+ ]
+},
+{
+ title:"Gaming English",
+ icon:"🎮",
+ goal:"Use clear teamwork English while gaming.",
+ say:"Watch out! They're behind you. Let's stay together.",
+ questions:[
+  {q:"Warn a teammate about danger.",a:"Watch out! They're behind you.",o:["Look danger backside.","Watch out! They're behind you.","Behind enemy yourself.","You receive danger."]},
+  {q:"Suggest teamwork.",a:"Let's stay together.",o:["Together us.","Let's stay together.","We are same place maybe.","Stay teamings."]},
+  {q:"A teammate played well.",a:"Nice job!",o:["Nice job!","You job nice.","Good gaming person.","Nice doing game."]}
+ ]
+},
+{
+ title:"Movie Dialogue Builder",
+ icon:"🎬",
+ goal:"Build natural conversational sentences.",
+ say:"I don't think this is a good idea.",
+ build:[
+  ["I","don't","think","this","is","a","good","idea."],
+  ["What","are","you","talking","about?"],
+  ["We","need","to","get","out","of","here."]
+ ]
+},
+{
+ title:"Social Media English",
+ icon:"📱",
+ goal:"Understand informal English without sounding rude.",
+ say:"That looks amazing. Where was this taken?",
+ questions:[
+  {q:"Comment positively on a travel photo.",a:"That looks amazing!",o:["That looks amazing!","Your image exists good.","Photo impressive object.","It looks much beauty."]},
+  {q:"Ask where a photo was taken.",a:"Where was this taken?",o:["Where was this taken?","Where did this photo existed?","Where taking this?","This photo where place?"]},
+  {q:"Someone shares an achievement.",a:"Congrats! You earned it.",o:["Congrats! You earned it.","You have congratulations.","Achievement received.","You win thing."]}
+ ]
+},
+{
+ title:"Music Talk",
+ icon:"🎧",
+ goal:"Talk about music, artists and preferences.",
+ say:"I like the beat, but the song isn't really my style.",
+ questions:[
+  {q:"You like part of a song but not all of it.",a:"I like the beat, but it's not really my style.",o:["I like the beat, but it's not really my style.","Music no style mine.","Beat good, song bad object.","I am not this music."]},
+  {q:"Ask someone about music preferences.",a:"What kind of music are you into?",o:["What kind of music are you into?","What music enters you?","Which sound you have?","How music do you?"]},
+  {q:"Recommend an artist.",a:"You should check this artist out.",o:["You should check this artist out.","You must inspect artist.","See this music human.","Check outside the artist."]}
+ ]
+},
+{
+ title:"Would You Rather?",
+ icon:"🤔",
+ goal:"Give opinions and explain your reasons.",
+ say:"I'd rather travel because I love discovering new places.",
+ questions:[
+  {q:"Would you rather travel or stay home?",a:"I'd rather travel because I love discovering new places.",o:["I'd rather travel because I love discovering new places.","Travel because yes.","I rather travelling because discover.","I choose travel of places."]},
+  {q:"Which phrase introduces a reason?",a:"because",o:["because","although","unless","during"]},
+  {q:"Politely disagree.",a:"I see your point, but I disagree.",o:["You're wrong.","I see your point, but I disagree.","No chance.","Your opinion is bad."]}
+ ]
+},
+{
+ title:"Debate Arena",
+ icon:"🎤",
+ goal:"Express and defend opinions respectfully.",
+ say:"In my opinion, school uniforms can reduce social pressure.",
+ questions:[
+  {q:"Start an opinion.",a:"In my opinion...",o:["In my opinion...","My opinion says...","According me...","For me opinion..."]},
+  {q:"Challenge an idea respectfully.",a:"I understand your point, but have you considered...?",o:["That's stupid.","I understand your point, but have you considered...?","You're completely wrong.","No."]},
+  {q:"Add evidence.",a:"One reason is that...",o:["One reason is that...","Reason one being...","It because proof.","My evidence maybe."]}
+ ]
+},
+{
+ title:"Travel Challenge",
+ icon:"✈️",
+ goal:"Use English at airports, hotels and restaurants.",
+ say:"Excuse me, where is the departure gate?",
+ questions:[
+  {q:"Ask for your airport gate.",a:"Excuse me, where is the departure gate?",o:["Excuse me, where is the departure gate?","Where airplane door?","My gate where exists?","Departure go place?"]},
+  {q:"Hotel room has a problem.",a:"There's a problem with my room.",o:["Room problem has.","There's a problem with my room.","My room is problem person.","Problem stays inside room."]},
+  {q:"Ask for the bill.",a:"Could we have the bill, please?",o:["Could we have the bill, please?","Give payment paper.","We want account.","Bring money total."]}
+ ]
+},
+{
+ title:"Story Choice Adventure",
+ icon:"🧭",
+ goal:"Read situations and choose the best response.",
+ say:"We missed the last bus. We need to find another way home.",
+ questions:[
+  {q:"You missed the last bus.",a:"Let's check if there's another way home.",o:["Let's check if there's another way home.","Bus missed us forever.","We no home now.","Let's wait until yesterday."]},
+  {q:"Your phone battery is almost dead.",a:"I need to save my battery.",o:["I need to save my battery.","My phone will death.","Battery finishes existence.","Phone little energy dying."]},
+  {q:"Your friend is lost.",a:"Send me your location.",o:["Send me your location.","Give geography.","Tell map place body.","Where you lost yourself?"]}
+ ]
+},
+{
+ title:"Real-Life Conversation",
+ icon:"🗣️",
+ goal:"Respond naturally in everyday conversations.",
+ say:"How was your weekend? Pretty good. I went out with some friends.",
+ questions:[
+  {q:"How was your weekend?",a:"Pretty good. I went out with some friends.",o:["Pretty good. I went out with some friends.","Weekend was yes.","I did weekend normally.","Friends happened."]},
+  {q:"Someone asks what you're doing later.",a:"I'm not sure yet. Why?",o:["I'm not sure yet. Why?","Later exists unknown.","I don't know future.","Why are asking me?"]},
+  {q:"Someone apologizes.",a:"No worries.",o:["No worries.","Apology received.","You shouldn't.","It was your fault."]}
+ ]
+},
+{
+ title:"Teen Boss Challenge",
+ icon:"🏆",
+ goal:"Combine everything from the Teen Zone.",
+ say:"I see your point, but I think there might be another way to look at it.",
+ questions:[
+  {q:"Best respectful disagreement:",a:"I see your point, but I think differently.",o:["You're wrong.","I see your point, but I think differently.","That's ridiculous.","No way."]},
+  {q:"Best natural text reply to 'Want to hang out later?'",a:"Sure! What time?",o:["Sure! What time?","I hanging later yes.","At what hour hanging?","Want yes."]},
+  {q:"At an airport you need help.",a:"Excuse me, could you help me?",o:["Help now.","Excuse me, could you help me?","Airport person assist.","I require you."]},
+  {q:"Best sentence:",a:"I've never been there before.",o:["I never have been there before.","I've never been there before.","I haven't never went there.","Never I was there before."]}
+ ]
+}
+];
+
+
+const TEEN_EXTRA_QUESTIONS = {
+  0: [
+    {q:"Your friend texts: I'm running late.",a:"No worries. See you soon.",o:["No worries. See you soon.","You are late person.","Run faster.","Late accepted."]},
+    {q:"Ask if your friend wants to study together.",a:"Want to study together later?",o:["Want to study together later?","Study with me happening?","You study my side?","Later study yes?"]},
+    {q:"You can't reply right now.",a:"I'm busy right now. I'll text you later.",o:["I'm busy right now. I'll text you later.","No text now.","Busy me. Later.","I can't message existence."]},
+    {q:"A friend asks where you are.",a:"I'm on my way.",o:["I'm on my way.","I am way.","Going location.","I move now."]},
+    {q:"You enjoyed hanging out.",a:"I had a great time today.",o:["I had a great time today.","Today was time good.","I enjoyed time object.","Great today happened."]}
+  ],
+  1: [
+    {q:"Ask when an assignment is due.",a:"When is the assignment due?",o:["When is the assignment due?","When assignment finishes?","Due is what day?","Assignment when end?"]},
+    {q:"You need to borrow a pen.",a:"Can I borrow a pen?",o:["Can I borrow a pen?","Give pen temporary.","Can I lend your pen?","Pen me please."]},
+    {q:"You missed part of the lesson.",a:"What did I miss?",o:["What did I miss?","What I lost class?","Class missed what?","What happened without me lesson?"]},
+    {q:"Ask your teacher for more time.",a:"Could I have a little more time?",o:["Could I have a little more time?","Give more time.","I demand extra minutes.","Can time increase me?"]},
+    {q:"Ask a classmate what page you're on.",a:"What page are we on?",o:["What page are we on?","Which page we exist?","Page number now what?","Where book page?"]}
+  ],
+  2: [
+    {q:"Tell your team to wait.",a:"Wait for me!",o:["Wait for me!","Stop game me.","Hold my person.","Don't moving."]},
+    {q:"Tell a teammate an opponent is nearby.",a:"There's someone nearby.",o:["There's someone nearby.","Person close exists.","Enemy is around thing.","Nearby somebody yes."]},
+    {q:"Suggest going left.",a:"Let's go left.",o:["Let's go left.","We left go.","Left direction us.","Go us lefting."]},
+    {q:"You need help.",a:"I need backup!",o:["I need backup!","Back me up object.","Need helpings.","Backup is required by I."]},
+    {q:"Celebrate winning.",a:"We did it!",o:["We did it!","We make victory.","Game completed success.","Win happened us."]}
+  ],
+  4: [
+    {q:"React naturally to a funny post.",a:"That's hilarious.",o:["That's hilarious.","It has humor object.","Very laugh content.","This is comedy thing."]},
+    {q:"Ask who took a photo.",a:"Who took this photo?",o:["Who took this photo?","Who made photo taking?","Photo by which human?","Who click this?"]},
+    {q:"Someone posts about a new hobby.",a:"That looks fun. How did you get into it?",o:["That looks fun. How did you get into it?","Why hobby you?","This activity seems doing.","How enter hobby?"]},
+    {q:"Compliment a friend's drawing.",a:"This looks really good!",o:["This looks really good!","Drawing is much good.","You made art correct.","Picture strongly nice."]},
+    {q:"Ask for a recommendation.",a:"Any recommendations?",o:["Any recommendations?","Recommend me things now.","What suggestion objects?","Give recommendation."]}
+  ],
+  5: [
+    {q:"Say a song is catchy.",a:"This song is really catchy.",o:["This song is really catchy.","This music catches me.","Song is sticky.","I catch this song."]},
+    {q:"Ask about someone's favorite artist.",a:"Who's your favorite artist?",o:["Who's your favorite artist?","Which artist is best yours?","Favorite music human who?","What singer belongs preference?"]},
+    {q:"Say you prefer another genre.",a:"I usually listen to something different.",o:["I usually listen to something different.","My music is other.","I hear another genre generally.","Different music belongs me."]},
+    {q:"Describe a relaxing song.",a:"It's really relaxing.",o:["It's really relaxing.","It relax object.","Song has calm.","Music makes relaxation thing."]},
+    {q:"Recommend a song.",a:"You should give this song a listen.",o:["You should give this song a listen.","You must hear it obligatory.","Listen this now.","Give ears to song."]}
+  ],
+  6: [
+    {q:"Would you rather live in a city or the countryside?",a:"I'd rather live in a city because there's more to do.",o:["I'd rather live in a city because there's more to do.","City because activities.","I rather city living because many.","City has doing."]},
+    {q:"Would you rather study alone or with friends?",a:"I'd rather study with friends because we can help each other.",o:["I'd rather study with friends because we can help each other.","Friends because study.","I prefer friends studying because help.","With people is better yes."]},
+    {q:"Which phrase softens an opinion?",a:"I think...",o:["I think...","Obviously...","You're wrong because...","Everyone knows..."]},
+    {q:"Choose a polite preference.",a:"I'd probably choose the second option.",o:["I'd probably choose the second option.","Second one. End.","Obviously number two.","I reject first."]},
+    {q:"Ask someone for their opinion.",a:"What do you think?",o:["What do you think?","What opinion you have?","Tell thinking.","Your idea what?"]}
+  ],
+  7: [
+    {q:"Agree with part of an argument.",a:"I agree with that part, but not the conclusion.",o:["I agree with that part, but not the conclusion.","Half yes, ending no.","Some correct but finish bad.","Conclusion impossible."]},
+    {q:"Ask someone to explain their reasoning.",a:"What makes you think that?",o:["What makes you think that?","Why your brain says that?","Explain yourself now.","How opinion happened?"]},
+    {q:"Introduce an example.",a:"For example...",o:["For example...","Example speaking...","Like proof object...","See this case now..."]},
+    {q:"Acknowledge another viewpoint.",a:"That's a fair point.",o:["That's a fair point.","Your point is acceptable object.","Fine, maybe.","You win."]},
+    {q:"Disagree without attacking the person.",a:"I'm not sure I agree with that idea.",o:["I'm not sure I agree with that idea.","That's a terrible idea.","You're wrong.","That makes no sense."]}
+  ],
+  8: [
+    {q:"Ask where baggage claim is.",a:"Excuse me, where is baggage claim?",o:["Excuse me, where is baggage claim?","Bags place where?","Where I collect bag object?","Baggage exists where?"]},
+    {q:"Your hotel key doesn't work.",a:"My room key isn't working.",o:["My room key isn't working.","Key no function.","Door card broken thing.","Room refuses key."]},
+    {q:"Ask whether breakfast is included.",a:"Is breakfast included?",o:["Is breakfast included?","Breakfast comes together?","Food morning included yes?","Do I receive breakfast object?"]},
+    {q:"Ask for water at a restaurant.",a:"Could I have some water, please?",o:["Could I have some water, please?","Water now.","Give me water.","I need liquid."]},
+    {q:"Ask how long a train ride takes.",a:"How long does the train ride take?",o:["How long does the train ride take?","Train time how much?","How many time train?","Ride duration what?"]}
+  ],
+  9: [
+    {q:"Your group can't decide where to eat.",a:"Why don't we vote?",o:["Why don't we vote?","We need democracy food.","Vote restaurant now.","Let's count opinions maybe."]},
+    {q:"Your friend forgot their wallet.",a:"Don't worry. I can cover you this time.",o:["Don't worry. I can cover you this time.","I pay your existence.","Wallet problem yours.","You owe immediately."]},
+    {q:"It's starting to rain and nobody has an umbrella.",a:"Let's find somewhere to wait.",o:["Let's find somewhere to wait.","Rain attacks us.","We stand wet.","Wait rain location."]},
+    {q:"You don't recognize the neighborhood.",a:"I think we might be going the wrong way.",o:["I think we might be going the wrong way.","This direction is incorrect maybe place.","We lost road object.","Wrong travel happens."]},
+    {q:"Your plans suddenly change.",a:"Okay, let's come up with a new plan.",o:["Okay, let's come up with a new plan.","Plan dead.","Make another planning.","We change everything object."]}
+  ],
+  10: [
+    {q:"Someone asks if you've seen a new movie.",a:"Not yet, but I want to.",o:["Not yet, but I want to.","No see movie.","I want but never.","Movie future yes."]},
+    {q:"A friend asks what you're doing this weekend.",a:"I haven't decided yet.",o:["I haven't decided yet.","Weekend unknown.","I don't choose future.","Nothing decided me."]},
+    {q:"Someone says they're nervous about a test.",a:"You'll be fine. You've prepared for it.",o:["You'll be fine. You've prepared for it.","Don't nervous.","Test easy maybe.","You prepare so stop."]},
+    {q:"Someone invites you somewhere you can't go.",a:"Thanks for inviting me, but I can't make it.",o:["Thanks for inviting me, but I can't make it.","No.","I refuse place.","Invitation impossible."]},
+    {q:"A friend tells you about a difficult day.",a:"That sounds rough. Are you okay?",o:["That sounds rough. Are you okay?","Bad day yes.","Why complain?","That's life."]}
+  ],
+  11: [
+    {q:"Best natural reply to 'How did your test go?'",a:"Pretty well, I think.",o:["Pretty well, I think.","Test went writing.","I think good result maybe object.","It did go."]},
+    {q:"Best way to ask for clarification:",a:"What do you mean by that?",o:["What do you mean by that?","Explain words.","Meaning what?","Your sentence confusing."]},
+    {q:"Best polite disagreement:",a:"I get what you're saying, but I see it differently.",o:["I get what you're saying, but I see it differently.","No, you're wrong.","That's nonsense.","Absolutely not."]},
+    {q:"Best natural travel question:",a:"How long does it take to get there?",o:["How long does it take to get there?","How much time to there?","There takes how long?","Travel duration place?"]},
+    {q:"Best response when a friend helps you:",a:"Thanks, I really appreciate it.",o:["Thanks, I really appreciate it.","Help received.","Good assistance.","You did useful."]}
+  ]
+};
+
+Object.entries(TEEN_EXTRA_QUESTIONS).forEach(([index, questions]) => {
+  activities[Number(index)].questions.push(...questions);
+});
+
+activities[3].build.push(
+  ["I","was","just","about","to","text","you."],
+  ["Do","you","want","to","come","with","us?"],
+  ["I","have","no","idea","what","happened."],
+  ["That","sounds","like","a","good","plan."]
+);
+
+const KEY="lceTeenPack1";
+const saved=JSON.parse(localStorage.getItem(KEY)||"{}");
+
+let current=0;
+let qIndex=0;
+let buildStep=0;
+
+const home=document.getElementById("home");
+const lesson=document.getElementById("lesson");
+const grid=document.getElementById("grid");
+const body=document.getElementById("body");
+const feedback=document.getElementById("feedback");
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(saved));
+}
+
+function renderHome(){
+ grid.innerHTML="";
+ let completed=0;
+
+ activities.forEach((a,i)=>{
+   if(saved[i]) completed++;
+
+   const card=document.createElement("div");
+   card.className="card"+(saved[i]?" done":"");
+
+   card.innerHTML=`
+     <div class="icon">${a.icon}</div>
+     <div class="small">${saved[i]?"⚡ Completed":"Not completed"}</div>
+     <h3>${i+1}. ${a.title}</h3>
+     <p class="small">${a.goal}</p>
+     <button type="button" class="btn">${saved[i]?"Practice again":"Start"}</button>
+   `;
+
+   card.querySelector("button").addEventListener("click",()=>openActivity(i));
+   grid.appendChild(card);
+ });
+
+ document.getElementById("count").textContent=completed;
+}
+
+function rotateActivityPool(i){
+  const activity = activities[i];
+  const key = "lceTeenRotation-" + i;
+
+  if(activity.questions && activity.questions.length > 1){
+    if(!activity._questionBank) activity._questionBank = [...activity.questions];
+
+    const bank = activity._questionBank;
+    const start = Number(localStorage.getItem(key) || 0) % bank.length;
+
+    activity.questions = bank.slice(start).concat(bank.slice(0, start));
+    localStorage.setItem(key, String((start + 1) % bank.length));
+  }
+
+  if(activity.build && activity.build.length > 1){
+    if(!activity._buildBank) activity._buildBank = activity.build.map(x => [...x]);
+
+    const bank = activity._buildBank;
+    const start = Number(localStorage.getItem(key + "-build") || 0) % bank.length;
+
+    activity.build = bank.slice(start).concat(bank.slice(0, start));
+    localStorage.setItem(key + "-build", String((start + 1) % bank.length));
+  }
+
+  if(activity.builds && activity.builds.length > 1){
+    if(!activity._buildsBank) activity._buildsBank = activity.builds.map(x => [...x]);
+
+    const bank = activity._buildsBank;
+    const start = Number(localStorage.getItem(key + "-builds") || 0) % bank.length;
+
+    activity.builds = bank.slice(start).concat(bank.slice(0, start));
+    localStorage.setItem(key + "-builds", String((start + 1) % bank.length));
+  }
+}
+
+function openActivity(i){
+  rotateActivityPool(i);
+ current=i;
+ qIndex=0;
+ buildStep=0;
+
+ home.classList.remove("active");
+ lesson.classList.add("active");
+
+ document.getElementById("number").textContent=`Activity ${i+1} of 12`;
+ document.getElementById("title").textContent=activities[i].icon+" "+activities[i].title;
+ document.getElementById("goal").textContent=activities[i].goal;
+
+ feedback.textContent="Ready. Start the challenge.";
+ renderQuestion();
+}
+
+async function speak(text){
+  const clean = String(text || "").trim();
+  if(!clean) return;
+
+  if(window.LCEBuddySpeech){
+    try{
+      feedback.textContent = "🎙️ LCE Buddy is speaking...";
+      await window.LCEBuddySpeech.speak(clean);
+      return;
+    }catch(error){
+      console.error("LCE Buddy speech error:", error);
+    }
+  }
+
+  feedback.textContent = "LCE Buddy voice is temporarily unavailable.";
+}
+function currentSpeechText(){
+  const activity = activities[current];
+
+  if(Array.isArray(activity.build)){
+    const target = activity.build[qIndex];
+    return target ? target.join(" ") : activity.title;
+  }
+
+  const item = activity.questions[qIndex];
+  return item ? item.q : activity.title;
+}
+
+function renderQuestion(){
+ const activity=activities[current];
+ body.innerHTML="";
+
+ if(activity.build){
+   renderBuild();
+   return;
+ }
+
+ const item=activity.questions[qIndex];
+
+ if(!item){
+   finish();
+   return;
+ }
+
+ const q=document.createElement("div");
+ q.className="challenge";
+ q.textContent=item.q;
+ body.appendChild(q);
+
+ const options=document.createElement("div");
+ options.className="options";
+
+ item.o.forEach(choice=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="option";
+   button.textContent=choice;
+
+   button.addEventListener("click",()=>{
+     [...options.children].forEach(x=>x.disabled=true);
+
+     if(choice===item.a){
+       button.classList.add("correct");
+       feedback.textContent="✅ Exactly. That sounds natural.";
+     }else{
+       button.classList.add("wrong");
+       feedback.textContent="Not the best choice. A more natural answer is: "+item.a;
+     }
+   });
+
+   options.appendChild(button);
+ });
+
+ body.appendChild(options);
+}
+
+function renderBuild(){
+ const activity=activities[current];
+ const target=activity.build[qIndex];
+
+ if(!target){
+   finish();
+   return;
+ }
+
+ const prompt=document.createElement("div");
+ prompt.className="challenge";
+ prompt.textContent="Build the natural English sentence:";
+ body.appendChild(prompt);
+
+ const answer=document.createElement("div");
+ answer.className="answer-line";
+ body.appendChild(answer);
+
+ const words=document.createElement("div");
+ words.className="words";
+
+ [...target].sort(()=>Math.random()-.5).forEach(word=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="word";
+   button.textContent=word;
+
+   button.addEventListener("click",()=>{
+     if(word===target[buildStep]){
+       answer.appendChild(button);
+       button.disabled=true;
+       buildStep++;
+       feedback.textContent="Good. Keep going.";
+
+       if(buildStep===target.length){
+         feedback.textContent="✅ Perfect: "+target.join(" ");
+       }
+     }else{
+       feedback.textContent="That word doesn't go there yet.";
+     }
+   });
+
+   words.appendChild(button);
+ });
+
+ body.appendChild(words);
+}
+
+function finish(){
+ saved[current]=true;
+ save();
+
+ body.innerHTML=`
+   <div class="card">
+     <div class="icon">⚡</div>
+     <h3>Challenge complete</h3>
+     <p>You finished <strong>${activities[current].title}</strong>.</p>
+     <p>Say one sentence from this activity aloud before moving on.</p>
+   </div>
+ `;
+
+ feedback.textContent="Nice work. Your Teen Zone progress has been saved.";
+ document.getElementById("next").textContent=current===11?"See my progress":"Next activity →";
+}
+
+function next(){
+ const activity=activities[current];
+ const total=activity.build?activity.build.length:activity.questions.length;
+
+ if(qIndex<total){
+   qIndex++;
+   buildStep=0;
+   renderQuestion();
+   feedback.textContent="Next challenge.";
+   return;
+ }
+
+ if(current===11){
+   lesson.classList.remove("active");
+   home.classList.add("active");
+   renderHome();
+   return;
+ }
+
+ openActivity(current+1);
+}
+
+document.getElementById("listen").addEventListener("click",()=>{
+ speak(currentSpeechText());
+});
+
+document.getElementById("speak").addEventListener("click",()=>{
+ feedback.textContent="🗣️ Great. Saying it aloud is part of the challenge.";
+});
+
+document.getElementById("next").addEventListener("click",next);
+
+document.getElementById("back").addEventListener("click",()=>{
+ lesson.classList.remove("active");
+ home.classList.add("active");
+ renderHome();
+});
+
+renderHome();
+</script>
+<script src="/activities/activity-back.js"></script>
+<script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

@@ -168,7 +168,18 @@ export default function ProgressDashboard() {
     <div className="progress-stats"><article><span>🔥</span><strong>{progress.summary.streak}</strong><small>day streak</small></article><article><span>⭐</span><strong>{progress.summary.totalPoints}</strong><small>total points</small></article><article><span>🎯</span><strong>{progress.summary.accuracy}%</strong><small>accuracy</small></article><article><span>🏆</span><strong>{progress.summary.bestScore}</strong><small>best score</small></article><article><span>📚</span><strong>{practiceCount}</strong><small>practice sets</small></article><article><span>💰</span><strong>{millionaireWins}</strong><small>Millionaire wins</small></article><article><span>🏅</span><strong>{jeopardyWins}</strong><small>Jeopardy wins</small></article><article><span>🥇</span><strong>{nflAwards.weeklyWins.length}</strong><small>NFL weekly wins</small></article></div>
     <div className="progress-grid">
       <article className="progress-card"><div className="card-heading"><h3>Topic progress</h3><a href="/exercises">Practice more</a></div>{progress.topics?.length ? <div className="topic-progress">{progress.topics.map((topic) => <div key={topic.topic}><p><strong>{topic.topic}</strong><span>{topic.accuracy}%</span></p><div><span style={{ width: `${topic.accuracy}%` }} /></div></div>)}</div> : <p className="muted-copy">Topic details will appear after your next challenge.</p>}</article>
-      <article className="progress-card"><div className="card-heading"><h3>Recent scores</h3><span>{progress.summary.daysPlayed} days played</span></div>{progress.recent?.length ? <ol className="recent-scores">{progress.recent.map((entry) => <li key={entry.date}><time>{new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${entry.date}T12:00:00Z`))}</time><strong>{entry.score} pts</strong></li>)}</ol> : null}</article>
+      <article className="progress-card"><div className="card-heading"><h3>Recent scores</h3><span>{progress.summary.daysPlayed} days played</span></div>{progress.recent?.length ? <ol className="recent-scores">{progress.recent.map((entry) => <li key={entry.date}><time>{(() => {
+  const raw = String(entry.date ?? "").trim();
+  const candidate = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T12:00:00Z` : raw;
+  const date = new Date(candidate);
+  return Number.isNaN(date.getTime())
+    ? "Recent"
+    : new Intl.DateTimeFormat("en", {
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC"
+      }).format(date);
+})()}</time><strong>{entry.score} pts</strong></li>)}</ol> : null}</article>
     </div>
     <article className="progress-card mistake-summary"><div><span aria-hidden="true">🧠</span><div><h3>Practice My Mistakes</h3><p>{progress.summary.openMistakes ? `${progress.summary.openMistakes} question${progress.summary.openMistakes === 1 ? " is" : "s are"} ready to review.` : "You have no open mistakes. Great work!"}</p></div></div><a className="button button-secondary" href="/practice-mistakes">Review mistakes →</a></article>
     <article className="progress-card"><div className="card-heading"><h3>My badges</h3><span>{badges.filter((badge) => badge.earned).length}/{badges.length} earned</span></div><div className="badge-grid">{badges.map((badge) => <div className={badge.earned ? "earned" : "locked"} key={badge.id}>{badge.id === "esl-millionaire" ? <MillionaireBill locked={!badge.earned} /> : <span aria-hidden="true">{badge.earned ? badge.icon : "🔒"}</span>}<strong>{badge.name}</strong><small>{badge.description}</small></div>)}</div></article>

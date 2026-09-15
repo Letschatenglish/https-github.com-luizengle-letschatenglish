@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agricultural Commodities English Workbook & Simulator | Let's Chat English</title>
+<style>
+:root{
+  --bg:#f5f7f2;--card:#fff;--ink:#17231b;--muted:#617067;
+  --line:#dce5dd;--green:#176b43;--green2:#e8f5ed;
+  --gold:#b8860b;--orange:#c85c18;--shadow:0 12px 35px rgba(20,45,30,.08)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+.hero{background:linear-gradient(135deg,#123d2b,#1e7048 65%,#b88925);color:#fff;border-radius:28px;padding:36px;box-shadow:var(--shadow);margin:16px 0 24px}
+.hero h1{font-size:clamp(2rem,5vw,4rem);line-height:1.02;margin:.2em 0}
+.hero p{max-width:820px;font-size:1.08rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:800;opacity:.85}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:999px;font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.card h2,.card h3{margin-top:.2em}
+.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;background:var(--green);color:#fff}
+.btn.secondary{background:#edf3ef;color:#173d2b;border:1px solid #cadacf}
+.btn.gold{background:#a86f08}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.muted{color:var(--muted)}
+.unit{cursor:pointer;transition:.18s transform}
+.unit:hover{transform:translateY(-2px)}
+.unit .num{font-size:2rem}
+.lesson{display:none;margin-top:22px}
+.lesson.active{display:block}
+.reading{background:#f8fbf8;border-left:4px solid var(--green);padding:16px;border-radius:12px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.vocab div{background:var(--green2);padding:12px;border-radius:12px}
+.task{background:#fff9e9;border:1px solid #ead7a2;padding:15px;border-radius:14px;margin:12px 0}
+.sim{margin-top:26px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:15px 0}
+label{font-weight:800;font-size:.88rem}
+select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:5px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.metric{background:#f5f8f5;border:1px solid var(--line);padding:12px;border-radius:14px;text-align:center;font-size:.82rem}
+.metric b{display:block;font-size:1.6rem;color:var(--green)}
+.scenario{background:#132b20;color:#fff;padding:22px;border-radius:18px;margin-top:16px}
+.scenario h3{font-size:1.4rem}
+.choices{display:grid;gap:10px;margin-top:15px}
+.choice{width:100%;text-align:left;padding:14px;border-radius:12px;border:1px solid #d6e0d9;background:#fff;color:#17231b;cursor:pointer;font-weight:650}
+.choice:hover{border-color:#70a083;background:#f4faf6}
+.feedback{display:none;margin-top:14px;padding:16px;border-radius:14px;background:#eef7f1;border:1px solid #c6ddce}
+.feedback.active{display:block}
+.term{font-weight:800;color:#175d3c}
+.history{margin-top:16px;max-height:240px;overflow:auto}
+.history-item{padding:10px 0;border-bottom:1px solid var(--line)}
+.deal-brief{
+  margin:18px 0;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(135deg,#f9fcf9,#eef5ef)
+}
+.deal-brief-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px;
+  margin-top:12px
+}
+.deal-fact{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px
+}
+.deal-fact span{
+  display:block;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+  font-weight:800
+}
+.deal-fact b{font-size:1.05rem}
+.commercial-impact{
+  margin-top:12px;
+  padding:12px;
+  border-radius:12px;
+  background:#fff6df;
+  border:1px solid #ead39a
+}
+
+.disclaimer{font-size:.84rem;color:var(--muted);margin:25px 0}
+.flash-save{margin-top:8px;padding:8px 10px;border:1px solid #bdd2c4;border-radius:9px;background:#fff;color:#175d3c;font-weight:800;cursor:pointer}
+.flash-save:hover{background:#edf7f0}
+.flash-builder{margin-top:26px}
+.flash-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.flash-form input,.flash-form textarea,.flash-form select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.flash-form textarea{min-height:90px;resize:vertical}
+.flash-status{margin-top:10px;font-weight:700}
+
+@media(max-width:650px){.metrics{grid-template-columns:repeat(2,1fr)}.hero{padding:24px}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap"><p><a href="/learning-hubs/agricultural-commodities/">← Agricultural Commodities Learning Hub</a> · <a href="/learning-hubs/agricultural-commodities/#review">My hub progress</a></p>
+
+<section class="hero">
+  <div class="eyebrow">Let's Chat English • Professional English</div>
+  <h1>🌾 Agricultural Commodities English</h1>
+  <p>A real-world workbook and business simulator for professionals who buy, sell, transport, finance or negotiate agricultural commodities.</p>
+  <div class="pills">
+    <span class="pill">☕ Coffee</span><span class="pill">🌱 Soybeans</span>
+    <span class="pill">🌽 Corn</span><span class="pill">🌾 Wheat</span>
+    <span class="pill">🍬 Sugar</span><span class="pill">🧵 Cotton</span>
+    <span class="pill">🍫 Cocoa</span><span class="pill">🍚 Rice</span>
+    <span class="pill">B1–C1</span>
+  </div>
+</section>
+
+
+<section class="card flash-builder" id="studyFlashcardsTop" style="margin-bottom:26px">
+  <div class="eyebrow">My Study Vocabulary</div>
+  <h2>📇 My Commodity Study Flashcards</h2>
+  <p class="muted">
+    Add any commodity word or phrase you want to study, or save vocabulary directly from the workbook.
+  </p>
+
+  <div class="flash-form">
+    <div>
+      <label>Word or phrase</label>
+      <input id="topFlashTerm" placeholder="e.g. basis risk">
+    </div>
+
+    <div>
+      <label>Level / category</label>
+      <select id="topFlashCategory">
+        <option>B2 Commodity English</option>
+        <option>C1 Commodity English</option>
+        <option>C2 Commodity English</option>
+        <option>Contracts</option>
+        <option>Logistics</option>
+        <option>Quality</option>
+        <option>Pricing & Hedging</option>
+        <option>Negotiation</option>
+        <option>Student choice</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="flash-form" style="margin-top:12px">
+    <div>
+      <label>Meaning</label>
+      <textarea id="topFlashMeaning" placeholder="Write a clear meaning"></textarea>
+    </div>
+
+    <div>
+      <label>Example sentence</label>
+      <textarea id="topFlashSentence" placeholder="Use it in a commodity business sentence"></textarea>
+    </div>
+  </div>
+
+  <button class="btn" style="margin-top:12px" onclick="addTopStudyFlashcard()">
+    ➕ Add to My Study Flashcards
+  </button>
+
+  <a class="btn secondary"
+     style="display:inline-block;margin-top:12px;text-decoration:none"
+     href="/activities/my-vocabulary-flashcards.html">
+     📚 Study My Saved Flashcards
+  </a>
+
+  <div class="flash-status" id="topFlashStatus"></div>
+</section>
+
+<section>
+  <div class="eyebrow">Workbook</div>
+  <h2>8 professional learning units</h2>
+  <p class="muted">Open a unit, learn the language, then use it in the simulator.</p>
+  <div class="grid" id="unitGrid"></div>
+  <div class="lesson card" id="lesson"></div>
+</section>
+
+
+<section class="card" style="margin-top:26px">
+  <div class="eyebrow">Advanced Commodity English</div>
+  <h2>📚 B2–C2 Commodity Vocabulary Bank</h2>
+  <p class="muted">Study higher-level language used in commodity contracts, markets, logistics and risk management.</p>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+    <button class="btn secondary" onclick="renderAdvancedVocab('ALL')">All</button>
+    <button class="btn secondary" onclick="renderAdvancedVocab('B2')">B2</button>
+    <button class="btn secondary" onclick="renderAdvancedVocab('C1')">C1</button>
+    <button class="btn secondary" onclick="renderAdvancedVocab('C2')">C2</button>
+  </div>
+
+  <div class="vocab" id="advancedVocab"></div>
+</section>
+
+<section class="card sim" id="simulator">
+  <div class="eyebrow">Interactive Simulator</div>
+  <h2>📈 Commodity Contract Simulator</h2>
+  <p class="muted">Play as a buyer or seller. Market events, quality issues, logistics problems and negotiations change every session.</p>
+
+  <div class="controls">
+    <div><label>Commodity<select id="commodity"></select></label></div>
+    <div><label>Your role<select id="role"><option>Buyer</option><option>Seller</option></select></label></div>
+    <div><label>English level<select id="level"><option>B1</option><option selected>B2</option><option>C1</option></select></label></div>
+    <div><label>Contract type<select id="contractType"><option>Fixed price</option><option>Index-linked</option><option>Spot purchase</option><option>Forward contract</option></select></label></div>
+  </div>
+
+  <button class="btn" onclick="startSimulation()">Start new contract</button>
+
+  <div class="deal-brief" id="dealBrief">
+    <div class="eyebrow">Live contract file</div>
+    <h3 style="margin:.3em 0">No active contract</h3>
+    <p class="muted">Start a new contract to generate realistic commercial terms.</p>
+  </div>
+
+
+  <div class="metrics">
+    <div class="metric">Commercial value<b id="mValue">50</b></div>
+    <div class="metric">Relationship<b id="mRelationship">50</b></div>
+    <div class="metric">Risk control<b id="mRisk">50</b></div>
+    <div class="metric">Professional English<b id="mEnglish">50</b></div>
+  </div>
+
+  <div class="scenario" id="scenario">
+    <div class="eyebrow">Ready</div>
+    <h3>Start a contract to enter the market.</h3>
+    <p>Your choices will affect both the deal and the business relationship.</p>
+  </div>
+
+  <div class="choices" id="choices"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="history" id="history"></div>
+</section>
+
+
+<section class="card flash-builder">
+  <div class="eyebrow">Personal Vocabulary</div>
+  <h2>📇 Create My Own Flashcard</h2>
+  <p class="muted">Save your own agricultural commodities vocabulary to My Vocabulary Flashcards.</p>
+
+  <div class="flash-form">
+    <div>
+      <label>Word or phrase</label>
+      <input id="flashTerm" placeholder="e.g. quantity tolerance">
+    </div>
+
+    <div>
+      <label>Part of speech</label>
+      <select id="flashPOS">
+        <option value="">Not specified</option>
+        <option>noun</option>
+        <option>verb</option>
+        <option>adjective</option>
+        <option>adverb</option>
+        <option>phrase</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Phonics / pronunciation note</label>
+      <input id="flashPhonics" placeholder="optional">
+    </div>
+  </div>
+
+  <div class="flash-form" style="margin-top:12px">
+    <div>
+      <label>Meaning</label>
+      <textarea id="flashMeaning" placeholder="Write a clear, simple meaning"></textarea>
+    </div>
+
+    <div>
+      <label>Example sentence</label>
+      <textarea id="flashSentence" placeholder="Use the word in a business sentence"></textarea>
+    </div>
+  </div>
+
+  <button class="btn" style="margin-top:12px" onclick="createCustomFlashcard()">➕ Save My Flashcard</button>
+  <a class="btn secondary" style="display:inline-block;margin-top:12px;text-decoration:none" href="/activities/my-vocabulary-flashcards.html">📚 Open My Vocabulary Flashcards</a>
+
+  <div class="flash-status" id="flashStatus"></div>
+</section>
+
+<p class="disclaimer">Educational simulation only. Contract, Incoterm, market and hedging examples are simplified for English-language training and are not legal, trading or financial advice.</p>
+</div>
+
+<script>
+const UNITS=[
+{
+icon:"🌍",title:"1. How Commodity Markets Work",level:"B1",
+reading:"Agricultural commodities move through a chain. A producer grows the crop. A trader, cooperative or exporter may buy it. Processors and manufacturers need reliable supply. Prices can change because of weather, harvest size, currency movements, transport costs and global demand.",
+vocab:[["commodity","a basic product that can be bought and sold"],["crop","a plant grown commercially for food or materials"],["supply","the quantity available for sale"],["demand","the quantity buyers want"],["spot market","a market for relatively immediate purchase and delivery"],["benchmark","a reference price used for comparison"]],
+tasks:["Explain the difference between supply and demand in your own words.","A drought reduces the coffee crop. Predict two possible business effects.","Speaking: Give a 30-second market update to a manager."]
+},
+{
+icon:"📄",title:"2. Anatomy of a Commodity Contract",level:"B1–B2",
+reading:"A good commodity contract removes ambiguity. It normally identifies the product, quantity, permitted tolerance, quality specification, price mechanism, delivery period, location, payment terms and procedures for inspection or claims.",
+vocab:[["quantity tolerance","the permitted variation in the contracted amount"],["specification","a measurable product requirement"],["delivery window","the period during which delivery must occur"],["payment terms","rules describing when and how payment is made"],["clause","a specific provision in a contract"],["counterparty","the other party to a transaction"]],
+tasks:["Rewrite 'about 500 tons' using a clearer contractual quantity.","List five points you would confirm before signing.","Speaking: Explain a contract clause to a new colleague."]
+},
+{
+icon:"🔬",title:"3. Quality, Grades & Inspection",level:"B2",
+reading:"Quality requirements must be measurable. Depending on the commodity, contracts may refer to moisture, protein, defects, bean size, contamination, color, origin, crop year or other grades. Independent inspection can reduce disagreements, but the contract should say which certificate or method controls.",
+vocab:[["grade","a category based on quality"],["moisture content","the percentage of water in a product"],["defect","a quality problem"],["certificate of analysis","a document reporting test results"],["inspection","formal examination of goods"],["out of specification","not meeting an agreed requirement"]],
+tasks:["A shipment is above the agreed moisture limit. What evidence should the buyer request?","Create one measurable quality clause.","Speaking: Notify a supplier diplomatically that goods may be out of specification."]
+},
+{
+icon:"🚢",title:"4. Incoterms, Ports & Logistics",level:"B2",
+reading:"Delivery language affects cost, responsibility and risk. In an FOB transaction, the named port matters. CIF adds cost, insurance and freight obligations to the named destination port under the applicable Incoterm. Professionals must avoid using trade terms as vague shorthand and should state the named place clearly.",
+vocab:[["FOB","Free On Board, an Incoterm used for certain sea shipments"],["CIF","Cost, Insurance and Freight"],["freight","the cost or service of transporting cargo"],["port of loading","the port where cargo is loaded"],["demurrage","a charge related to exceeding allowed time for cargo or vessel operations"],["bill of lading","a key transport document for shipped goods"]],
+tasks:["Explain why 'FOB Brazil' is less precise than 'FOB Santos'.","A vessel is delayed. List the parties you would update.","Speaking: Give a logistics status update."]
+},
+{
+icon:"💵",title:"5. Prices, Futures & Hedging Language",level:"B2–C1",
+reading:"Commodity professionals distinguish physical purchasing from price-risk management. Spot prices reflect current market conditions. Futures contracts provide standardized exchange-traded prices for future periods. A company may consider hedging to reduce unwanted exposure, but a hedge does not guarantee a profit and basis risk may remain.",
+vocab:[["futures contract","a standardized exchange-traded contract for a future period"],["hedge","a strategy used to reduce financial risk"],["price exposure","risk created by changing prices"],["basis","the difference between a cash price and a related futures price"],["volatility","the degree to which prices move"],["fixed price","a price that does not automatically change with the market"]],
+tasks:["Explain hedging without using the word 'bet'.","Why can a food manufacturer care about rising wheat prices?","Speaking: Explain price exposure to a non-finance manager."]
+},
+{
+icon:"⚠️",title:"6. Claims, Delays & Force Majeure",level:"B2–C1",
+reading:"When performance goes wrong, professional communication matters. A party should review the contract, preserve evidence, follow notice requirements and document mitigation. Force majeure claims depend on the agreed wording and the connection between the event and the inability to perform.",
+vocab:[["claim","a formal request based on a contractual problem"],["notice","formal communication required by a contract"],["force majeure","a clause dealing with certain extraordinary events"],["mitigation","reasonable action to reduce loss"],["remedy","a contractual response to a breach or problem"],["breach","failure to perform a contractual obligation"]],
+tasks:["Create a checklist for a late-delivery claim.","Why is 'force majeure' not simply another phrase for any difficulty?","Speaking: Ask a counterparty for evidence supporting a delay claim."]
+},
+{
+icon:"💬",title:"7. Commodity Business Communication",level:"B1–C1",
+reading:"Strong communication is specific, calm and action-oriented. Instead of saying 'there is a problem', explain what happened, what is known, the commercial impact, what you are doing and when the next update will come.",
+vocab:[["commercial impact","the effect on cost, revenue or operations"],["escalate","to raise an issue to a higher level of authority"],["clarify","to make something clearer"],["confirm","to formally verify information"],["provisional","temporary and subject to confirmation"],["counterproposal","a proposal made in response to another proposal"]],
+tasks:["Turn 'Shipment delayed. Sorry.' into a professional customer update.","Write a short Teams message about a possible four-day delay.","Speaking: Give a 45-second executive update."]
+},
+{
+icon:"🤝",title:"8. Negotiation & Renegotiation",level:"C1",
+reading:"Commodity negotiations often involve more than price. Parties can discuss volume, tolerance, delivery windows, payment timing, quality, service levels and future business. When markets move sharply, renegotiation requires both contractual analysis and commercial judgment.",
+vocab:[["concession","something one party gives up during negotiation"],["BATNA","the best alternative if an agreement is not reached"],["leverage","an advantage that increases negotiating power"],["renegotiate","to negotiate existing terms again"],["price adjustment","a mechanism that changes price under agreed conditions"],["trade-off","accepting less of one thing to gain more of another"]],
+tasks:["A seller requests a 10% increase. Name four variables besides price that could be discussed.","Write a diplomatic counterproposal.","Speaking: Respond to a renegotiation request without immediately accepting or rejecting it."]
+}
+];
+
+
+const ADVANCED_VOCAB=[
+  {level:"B2",term:"shipment window",meaning:"the period during which goods are expected to be shipped",example:"The shipment window is from 10 to 15 October."},
+  {level:"B2",term:"delivery schedule",meaning:"the planned timing for deliveries",example:"The buyer asked for a revised delivery schedule after the port delay."},
+  {level:"B2",term:"quality specification",meaning:"a measurable requirement describing the required quality of a product",example:"The coffee failed to meet the agreed quality specification."},
+  {level:"B2",term:"moisture content",meaning:"the percentage of water contained in a commodity",example:"The contract limits moisture content to a maximum of 12.5%."},
+  {level:"B2",term:"contract quantity",meaning:"the amount of product that the parties agree to buy or sell",example:"The contract quantity is 2,000 metric tons."},
+  {level:"B2",term:"inspection certificate",meaning:"a document confirming the results of a formal inspection",example:"The buyer requested the inspection certificate before releasing payment."},
+  {level:"B2",term:"price adjustment",meaning:"a change to the agreed price under defined conditions",example:"The contract includes a price adjustment if freight costs rise sharply."},
+  {level:"B2",term:"supplier agreement",meaning:"a contract that defines the terms between a supplier and buyer",example:"The supplier agreement covers price, volume, quality and delivery terms."},
+  {level:"B2",term:"spot price",meaning:"the current market price for relatively immediate purchase or delivery",example:"The spot price for soybeans increased this week."},
+  {level:"B2",term:"freight cost",meaning:"the cost of transporting goods",example:"Higher fuel prices increased the freight cost."},
+
+  {level:"C1",term:"contractual remedy",meaning:"a solution or right available under a contract when something goes wrong",example:"The buyer reviewed the contractual remedies for late delivery."},
+  {level:"C1",term:"force majeure",meaning:"a contract clause dealing with certain extraordinary events that may prevent performance",example:"The exporter invoked force majeure after severe flooding blocked transport."},
+  {level:"C1",term:"counterparty risk",meaning:"the risk that the other party to a transaction may fail to perform",example:"Credit checks help reduce counterparty risk."},
+  {level:"C1",term:"price exposure",meaning:"financial risk caused by changes in market prices",example:"The manufacturer hedged part of its wheat price exposure."},
+  {level:"C1",term:"basis risk",meaning:"the risk that a hedge and the physical market price do not move in exactly the same way",example:"The hedge reduced price risk but some basis risk remained."},
+  {level:"C1",term:"hedging strategy",meaning:"a planned method of reducing financial risk from price changes",example:"The company reviewed its hedging strategy before the new crop season."},
+  {level:"C1",term:"renegotiation",meaning:"the process of negotiating existing contract terms again",example:"The seller requested a renegotiation after the market moved sharply."},
+  {level:"C1",term:"compliance requirement",meaning:"a rule or standard that a business is required to follow",example:"The shipment documentation must meet all compliance requirements."},
+  {level:"C1",term:"provisional pricing",meaning:"a temporary price that will be finalized later under an agreed method",example:"The parties agreed to provisional pricing until the final benchmark was published."},
+  {level:"C1",term:"market volatility",meaning:"the degree to which prices move up and down",example:"High market volatility made budgeting more difficult."},
+
+  {level:"C2",term:"material adverse change",meaning:"a significant negative change that may affect a party, transaction or contract",example:"The lender reviewed whether the export ban constituted a material adverse change."},
+  {level:"C2",term:"contractual ambiguity",meaning:"unclear wording in a contract that can reasonably be interpreted in more than one way",example:"The dispute arose because of contractual ambiguity in the delivery clause."},
+  {level:"C2",term:"liquidated damages",meaning:"a pre-agreed amount payable if a specific contractual obligation is not met",example:"The contract provides liquidated damages for certain delivery delays."},
+  {level:"C2",term:"performance obligation",meaning:"a duty that a party is required to carry out under a contract",example:"The seller argued that the disruption temporarily affected its performance obligation."},
+  {level:"C2",term:"market dislocation",meaning:"a severe disruption in normal market pricing or trading conditions",example:"The sudden export restriction caused a market dislocation."},
+  {level:"C2",term:"index-linked pricing",meaning:"pricing that changes according to an agreed market index or benchmark",example:"The parties adopted index-linked pricing for the next supply period."},
+  {level:"C2",term:"counterparty default",meaning:"a failure by the other party to meet an important contractual obligation",example:"The trader reviewed its rights following counterparty default."},
+  {level:"C2",term:"dispute resolution mechanism",meaning:"the agreed process for resolving contractual disagreements",example:"The contract contains an arbitration clause as its dispute resolution mechanism."},
+  {level:"C2",term:"risk mitigation framework",meaning:"a structured system for identifying and reducing business risks",example:"The company introduced a risk mitigation framework for commodity purchases."},
+  {level:"C2",term:"price discovery mechanism",meaning:"the process through which market participants determine a market price",example:"Futures markets can contribute to the price discovery mechanism."}
+];
+
+const COMMODITIES=[
+{name:"Coffee",origin:"Brazil",unit:"metric tons",quality:"screen size, defects and cup quality",port:"Santos",icon:"☕"},
+{name:"Soybeans",origin:"Brazil",unit:"metric tons",quality:"moisture, foreign matter and protein",port:"Paranaguá",icon:"🌱"},
+{name:"Corn",origin:"Brazil",unit:"metric tons",quality:"moisture, damaged kernels and foreign material",port:"Santos",icon:"🌽"},
+{name:"Wheat",origin:"Argentina",unit:"metric tons",quality:"protein, moisture and test weight",port:"Bahía Blanca",icon:"🌾"},
+{name:"Sugar",origin:"Brazil",unit:"metric tons",quality:"polarization, color and moisture",port:"Santos",icon:"🍬"},
+{name:"Cotton",origin:"Brazil",unit:"bales",quality:"staple length, strength and micronaire",port:"Santos",icon:"🧵"},
+{name:"Cocoa",origin:"Ecuador",unit:"metric tons",quality:"bean count, fermentation and moisture",port:"Guayaquil",icon:"🍫"},
+{name:"Rice",origin:"Uruguay",unit:"metric tons",quality:"broken percentage, moisture and milling quality",port:"Montevideo",icon:"🍚"}
+];
+
+const EVENTS=[
+{
+title:"Price moves sharply",
+text:c=>`The market price for ${c.name.toLowerCase()} has risen 11% since the contract was signed. The seller asks to reopen the fixed price.`,
+vocab:[["renegotiation","negotiating existing terms again"],["fixed price","a contract price that does not automatically move with the market"]],
+choices:[
+["Review the contract, replacement cost and supply risk before making a counterproposal",{value:8,relationship:6,risk:9,english:6},"You separate the contractual position from the commercial decision and keep room to negotiate."],
+["Reject the request immediately without reviewing anything",{value:1,relationship:-8,risk:-3,english:-2},"A firm answer may sometimes be appropriate, but refusing before reviewing the facts can damage leverage and the relationship."],
+["Accept the full increase immediately",{value:-10,relationship:8,risk:-6,english:0},"You preserve goodwill but give away value before testing alternatives or contract rights."],
+["Tell the seller that market prices are irrelevant",{value:-2,relationship:-7,risk:-3,english:-5},"The statement is too absolute and weakens professional credibility."]
+]
+},
+{
+title:"Quality is outside specification",
+text:c=>`Inspection indicates that the ${c.name.toLowerCase()} shipment may not meet the agreed ${c.quality} requirements.`,
+vocab:[["out of specification","not meeting an agreed requirement"],["remedy","a contractual solution for a problem"]],
+choices:[
+["Review the specification, inspection certificate and contractual remedies before issuing a formal claim",{value:6,relationship:4,risk:10,english:7},"Evidence first. This creates a professional and defensible response."],
+["Reject the entire cargo immediately",{value:-2,relationship:-8,risk:-5,english:-1},"Immediate rejection may exceed the rights available under the contract."],
+["Ignore the problem to protect the relationship",{value:-8,relationship:3,risk:-10,english:0},"Avoiding the issue increases commercial and quality risk."],
+["Post the inspection result publicly",{value:-5,relationship:-10,risk:-6,english:-8},"Public escalation is inappropriate before the contractual process is followed."]
+]
+},
+{
+title:"Vessel delay",
+text:c=>`The vessel scheduled at ${c.port} is delayed by five days. Your customer expects delivery according to the original window.`,
+vocab:[["delivery window","the agreed period for delivery"],["ETA","estimated time of arrival"]],
+choices:[
+["Confirm the revised ETA, identify contract impact and send the customer a factual update with the next update time",{value:4,relationship:9,risk:8,english:10},"Clear information, action and timing create trust even when the news is bad."],
+["Wait until the vessel sails before saying anything",{value:0,relationship:-8,risk:-7,english:-4},"Silence creates uncertainty and gives the customer no chance to plan."],
+["Promise the original date anyway",{value:-3,relationship:-10,risk:-8,english:-7},"An unsupported promise creates a second problem."],
+["Blame the port authority in an angry email",{value:-2,relationship:-9,risk:-4,english:-10},"Blame does not solve the operational issue and sounds unprofessional."]
+]
+},
+{
+title:"Payment terms request",
+text:c=>`The buyer asks to move payment from 15 days after documents to 60 days after delivery.`,
+vocab:[["payment terms","rules for when and how payment occurs"],["working capital","money available for day-to-day business operations"]],
+choices:[
+["Calculate financing impact, credit risk and relationship value, then trade payment flexibility for another term",{value:8,relationship:7,risk:6,english:6},"You treat payment timing as a negotiable economic variable rather than a yes/no issue."],
+["Agree immediately because the buyer is important",{value:-9,relationship:8,risk:-8,english:0},"Relationship value matters, but the financing and credit effect should be quantified."],
+["Say 'No. Company policy.'",{value:1,relationship:-7,risk:3,english:-5},"A rigid answer closes negotiation without exploring trade-offs."],
+["Ignore the request",{value:-2,relationship:-8,risk:-4,english:-4},"Silence is not a negotiation strategy."]
+]
+},
+{
+title:"Weather disruption",
+text:c=>`Severe weather in ${c.origin} is affecting production and transport. Your counterparty says delivery may become impossible.`,
+vocab:[["force majeure","a contract clause dealing with certain extraordinary events"],["mitigation","action taken to reduce the impact of a problem"]],
+choices:[
+["Request evidence, formal notice, expected impact and mitigation steps while reviewing the force-majeure clause",{value:5,relationship:4,risk:10,english:8},"You gather the information needed to evaluate both contractual rights and operational alternatives."],
+["Accept force majeure automatically",{value:-5,relationship:7,risk:-9,english:0},"A difficult event does not automatically satisfy every force-majeure clause."],
+["Accuse the counterparty of lying",{value:-3,relationship:-10,risk:-4,english:-10},"An accusation without evidence destroys trust."],
+["Demand damages immediately",{value:0,relationship:-8,risk:-5,english:-4},"Liability should be evaluated after reviewing the contract and facts."]
+]
+},
+{
+title:"Quantity tolerance dispute",
+text:c=>`The contract says 2,000 ${c.unit} but does not state whether any quantity tolerance is permitted. The seller expects to deliver 1,940.`,
+vocab:[["tolerance","an allowed variation from a stated quantity"],["shortfall","an amount below what was expected"]],
+choices:[
+["Review the wording, commercial practice and operational impact, then document any agreed tolerance in writing",{value:7,relationship:7,risk:9,english:8},"You resolve the immediate issue while preventing the same ambiguity in the future."],
+["Assume 5% tolerance is always permitted",{value:-4,relationship:1,risk:-9,english:-2},"Tolerance should not be invented when the contract does not establish it."],
+["Accept any quantity without discussion",{value:-9,relationship:5,risk:-8,english:0},"Unlimited flexibility destroys contractual certainty."],
+["Cancel the relationship immediately",{value:-6,relationship:-10,risk:-2,english:-4},"Escalation is disproportionate before the ambiguity is analyzed."]
+]
+}
+];
+
+let activeLesson=null;
+function renderUnits(){
+ document.getElementById("unitGrid").innerHTML=UNITS.map((u,i)=>`
+ <article class="card unit" onclick="openUnit(${i})">
+   <div class="num">${u.icon}</div>
+   <div class="eyebrow">${u.level}</div>
+   <h3>${u.title}</h3>
+   <p class="muted">${u.reading.slice(0,125)}…</p>
+   <button class="btn secondary">Open unit</button>
+ </article>`).join("");
+}
+function openUnit(i){
+ const u=UNITS[i]; activeLesson=i;
+ const lesson=document.getElementById("lesson");
+ lesson.innerHTML=`
+ <div class="eyebrow">${u.level} • Workbook unit</div>
+ <h2>${u.icon} ${u.title}</h2>
+ <div class="reading">${u.reading}</div>
+ <h3>Key vocabulary</h3>
+ <div class="vocab">${u.vocab.map(v=>`<div><span class="term">${v[0]}</span><br>${v[1]}<br><button class="flash-save" onclick='saveWorkbookFlashcard(${JSON.stringify(v[0])},${JSON.stringify(v[1])},${JSON.stringify(u.title)})'>➕ Save flashcard</button></div>`).join("")}</div>
+ <h3>Practice</h3>
+ ${u.tasks.map((t,n)=>`<div class="task"><b>${n+1}.</b> ${t}</div>`).join("")}
+ <button class="btn" onclick="window.lceMarkCommodityUnit(${i},this)">Mark unit practised</button>
+ `;
+ lesson.classList.add("active");
+ lesson.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("commodity").innerHTML=COMMODITIES.map((c,i)=>`<option value="${i}">${c.icon} ${c.name}</option>`).join("");
+
+let sim={round:0,value:50,relationship:50,risk:50,english:50,used:[],commodity:null};
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function startSimulation(){
+ const c=COMMODITIES[+document.getElementById("commodity").value];
+ sim={round:0,value:50,relationship:50,risk:50,english:50,used:[],commodity:c};
+ document.getElementById("history").innerHTML="";
+ document.getElementById("feedback").classList.remove("active");
+ nextEvent();
+}
+function nextEvent(){
+ if(sim.round>=8){finishSim();return}
+ let available=EVENTS.map((_,i)=>i).filter(i=>!sim.used.includes(i));
+ if(!available.length){sim.used=[];available=EVENTS.map((_,i)=>i)}
+ const idx=available[Math.floor(Math.random()*available.length)];
+ sim.used.push(idx); sim.current=idx; sim.round++;
+ const e=EVENTS[idx], c=sim.commodity;
+ const role=document.getElementById("role").value;
+ const level=document.getElementById("level").value;
+ const type=document.getElementById("contractType").value;
+ document.getElementById("scenario").innerHTML=`
+   <div class="eyebrow">Round ${sim.round} of 8 • ${role} • ${level}</div>
+   <h3>${c.icon} ${e.title}</h3>
+   <p><b>Contract:</b> ${type} ${c.name} from ${c.origin}, logistics through ${c.port}.</p>
+   <p>${e.text(c)}</p>`;
+ document.getElementById("choices").innerHTML=e.choices
+   .map((x,i)=>`<button class="choice" onclick="choose(${i})">${x[0]}</button>`).join("");
+ document.getElementById("feedback").classList.remove("active");
+ updateMetrics();
+}
+function choose(i){
+ const e=EVENTS[sim.current], x=e.choices[i], fx=x[1];
+ sim.value=clamp(sim.value+fx.value);
+ sim.relationship=clamp(sim.relationship+fx.relationship);
+ sim.risk=clamp(sim.risk+fx.risk);
+ sim.english=clamp(sim.english+fx.english);
+ updateMetrics();
+ const f=document.getElementById("feedback");
+ f.innerHTML=`<b>Business feedback:</b> ${x[2]}
+ <br><br><b>Language from this situation:</b>
+ ${e.vocab.map(v=>`<span class="term">${v[0]}</span> = ${v[1]}`).join(" • ")}
+ <br><br><button class="btn gold" onclick="nextEvent()">${sim.round>=8?"Finish contract":"Next market event →"}</button>`;
+ f.classList.add("active");
+ document.getElementById("choices").innerHTML="";
+ document.getElementById("history").innerHTML=
+   `<div class="history-item"><b>Round ${sim.round}:</b> ${e.title}<br>${x[0]}</div>`+
+   document.getElementById("history").innerHTML;
+}
+function updateMetrics(){
+ document.getElementById("mValue").textContent=sim.value;
+ document.getElementById("mRelationship").textContent=sim.relationship;
+ document.getElementById("mRisk").textContent=sim.risk;
+ document.getElementById("mEnglish").textContent=sim.english;
+}
+function finishSim(){
+ const avg=Math.round((sim.value+sim.relationship+sim.risk+sim.english)/4);
+ let grade=avg>=85?"Excellent contract management":avg>=70?"Strong professional performance":avg>=55?"Solid, but review the trade-offs":"High-risk contract outcome";
+ document.getElementById("scenario").innerHTML=`
+ <div class="eyebrow">Contract complete</div>
+ <h3>🏁 ${grade}</h3>
+ <p>Your overall result is <b>${avg}/100</b>. Review your decisions and replay with another commodity, role or contract type.</p>`;
+ document.getElementById("choices").innerHTML=`<button class="btn" onclick="startSimulation()">Play another contract</button>`;
+ document.getElementById("feedback").classList.remove("active");
+}
+
+async function postFlashcard(card){
+  try{
+    const response=await fetch("/api/vocabulary-flashcards",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(card)
+    });
+
+    if(!response.ok){
+      let message="Flashcard could not be saved.";
+      try{
+        const data=await response.json();
+        if(data?.error) message=data.error;
+      }catch{}
+      throw new Error(message);
+    }
+
+    return true;
+  }catch(err){
+    console.error("Flashcard save failed",err);
+    throw err;
+  }
+}
+
+function flashId(term){
+  return "ag-"+term.toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"")
+    .slice(0,60)+"-"+Date.now();
+}
+
+async function saveWorkbookFlashcard(term,meaning,unitTitle){
+  const status=document.getElementById("flashStatus");
+  if(status) status.textContent="Saving "+term+"…";
+
+  try{
+    await postFlashcard({
+      id:flashId(term),
+      term,
+      phonics:"",
+      meaning:meaning || "Review this word in context.",
+      sentence:"",
+      source:"Agricultural Commodities English • "+unitTitle,
+      partOfSpeech:""
+    });
+
+    if(status) status.textContent="✅ Saved “"+term+"” to My Vocabulary Flashcards.";
+  }catch(err){
+    if(status) status.textContent="❌ "+(err.message || "Flashcard could not be saved.");
+  }
+}
+
+async function createCustomFlashcard(){
+  const term=document.getElementById("flashTerm").value.trim();
+  const meaning=document.getElementById("flashMeaning").value.trim();
+  const sentence=document.getElementById("flashSentence").value.trim();
+  const phonics=document.getElementById("flashPhonics").value.trim();
+  const partOfSpeech=document.getElementById("flashPOS").value;
+  const status=document.getElementById("flashStatus");
+
+  if(!term){
+    status.textContent="❌ Add a word or phrase first.";
+    return;
+  }
+
+  if(!meaning){
+    status.textContent="❌ Add a clear meaning first.";
+    return;
+  }
+
+  status.textContent="Saving flashcard…";
+
+  try{
+    await postFlashcard({
+      id:flashId(term),
+      term,
+      phonics,
+      meaning,
+      sentence,
+      source:"Agricultural Commodities English • Student-created",
+      partOfSpeech
+    });
+
+    status.textContent="✅ Flashcard saved to My Vocabulary Flashcards.";
+
+    document.getElementById("flashTerm").value="";
+    document.getElementById("flashMeaning").value="";
+    document.getElementById("flashSentence").value="";
+    document.getElementById("flashPhonics").value="";
+    document.getElementById("flashPOS").value="";
+  }catch(err){
+    status.textContent="❌ "+(err.message || "Flashcard could not be saved.");
+  }
+}
+
+
+
+async function addTopStudyFlashcard(){
+  const term=document.getElementById("topFlashTerm").value.trim();
+  const meaning=document.getElementById("topFlashMeaning").value.trim();
+  const sentence=document.getElementById("topFlashSentence").value.trim();
+  const category=document.getElementById("topFlashCategory").value;
+  const status=document.getElementById("topFlashStatus");
+
+  if(!term){
+    status.textContent="❌ Add a word or phrase first.";
+    return;
+  }
+
+  if(!meaning){
+    status.textContent="❌ Add a meaning first.";
+    return;
+  }
+
+  status.textContent="Saving to your study flashcards…";
+
+  try{
+    await postFlashcard({
+      id:flashId(term),
+      term,
+      phonics:"",
+      meaning,
+      sentence,
+      source:"Agricultural Commodities English • "+category,
+      partOfSpeech:""
+    });
+
+    status.textContent="✅ Added “"+term+"” to My Vocabulary Flashcards.";
+
+    document.getElementById("topFlashTerm").value="";
+    document.getElementById("topFlashMeaning").value="";
+    document.getElementById("topFlashSentence").value="";
+  }catch(err){
+    status.textContent="❌ "+(err.message || "Flashcard could not be saved.");
+  }
+}
+
+function renderAdvancedVocab(level="ALL"){
+  const list=ADVANCED_VOCAB.filter(v=>level==="ALL" || v.level===level);
+
+  document.getElementById("advancedVocab").innerHTML=list.map(v=>`
+    <div>
+      <div class="eyebrow">${v.level}</div>
+      <span class="term">${v.term}</span><br>
+      ${v.meaning}
+      <p class="muted" style="margin:.5em 0"><i>${v.example}</i></p>
+      <button class="flash-save"
+        onclick='saveWorkbookFlashcard(${JSON.stringify(v.term)},${JSON.stringify(v.meaning)},${JSON.stringify("Advanced Commodity Vocabulary • "+v.level)})'>
+        ➕ Save flashcard
+      </button>
+    </div>
+  `).join("");
+}
+
+
+const MARKET_PROFILES={
+  Coffee:{price:4100,qty:[80,350],currency:"USD",priceUnit:"/mt"},
+  Soybeans:{price:465,qty:[1000,12000],currency:"USD",priceUnit:"/mt"},
+  Corn:{price:215,qty:[1000,12000],currency:"USD",priceUnit:"/mt"},
+  Wheat:{price:255,qty:[1000,10000],currency:"USD",priceUnit:"/mt"},
+  Sugar:{price:520,qty:[500,8000],currency:"USD",priceUnit:"/mt"},
+  Cotton:{price:1750,qty:[300,3500],currency:"USD",priceUnit:"/mt"},
+  Cocoa:{price:7200,qty:[50,800],currency:"USD",priceUnit:"/mt"},
+  Rice:{price:610,qty:[500,6000],currency:"USD",priceUnit:"/mt"}
+};
+
+const REALISTIC_EVENTS=[
+{
+  title:"Market moves against the contract",
+  text:(c,x)=>`${c.name} is now trading about ${Math.abs(x.marketMove)}% ${x.marketMove>0?"above":"below"} your contract price. Your counterparty wants to reopen commercial terms.`,
+  vocab:[
+    ["market exposure","the financial effect a market-price change can have on a company"],
+    ["mark-to-market","comparing an existing position with the current market price"]
+  ],
+  choices:[
+    ["Review the contract, replacement economics and relationship value before responding",{value:7,relationship:5,risk:8,english:7,money:2},"You protect your contractual position while still evaluating whether a commercial compromise makes sense."],
+    ["Agree to the requested price change immediately",{value:-9,relationship:7,risk:-5,english:0,money:-8},"You preserve goodwill but concede value without understanding the economics."],
+    ["Reject the request with one sentence and no explanation",{value:2,relationship:-8,risk:1,english:-6,money:2},"The position may be defensible, but the communication damages the relationship."],
+    ["Threaten legal action immediately",{value:-2,relationship:-10,risk:-3,english:-8,money:-3},"Premature escalation usually reduces room for a commercial solution."]
+  ]
+},
+{
+  title:"Independent inspection problem",
+  text:(c,x)=>`Independent inspection reports ${c.quality}. One result is outside the agreed tolerance. The cargo is already near the loading date.`,
+  vocab:[
+    ["certificate of analysis","a document reporting measured product-quality results"],
+    ["conditional acceptance","accepting goods subject to agreed conditions or adjustments"]
+  ],
+  choices:[
+    ["Check the contract specification, sampling method and remedies before deciding",{value:6,relationship:5,risk:10,english:8,money:2},"You base the decision on evidence and the agreed quality mechanism."],
+    ["Reject the cargo immediately without checking the tolerance clause",{value:-5,relationship:-8,risk:-5,english:-2,money:-4},"You may be exercising a right that the contract does not actually provide."],
+    ["Accept the cargo without documenting the deviation",{value:-8,relationship:5,risk:-10,english:0,money:-6},"The immediate shipment continues, but you lose control of the quality issue."],
+    ["Ask for a documented price adjustment or replacement proposal",{value:8,relationship:6,risk:7,english:8,money:4},"You turn the quality issue into a structured commercial negotiation."]
+  ]
+},
+{
+  title:"Port congestion",
+  text:(c,x)=>`${c.port} is experiencing congestion. The vessel's expected berth is now ${x.delayDays} days later than planned, creating possible storage and demurrage exposure.`,
+  vocab:[
+    ["berth","the place at a port where a vessel loads or unloads"],
+    ["demurrage","a charge that can arise when agreed cargo or vessel time is exceeded"]
+  ],
+  choices:[
+    ["Confirm the revised schedule, contractual responsibility and mitigation options",{value:5,relationship:7,risk:9,english:8,money:2},"You separate operational facts from contractual responsibility and give stakeholders usable information."],
+    ["Tell the customer only after the vessel arrives",{value:-2,relationship:-9,risk:-7,english:-5,money:-3},"The customer loses valuable planning time."],
+    ["Promise there will be no additional costs",{value:-5,relationship:-5,risk:-8,english:-5,money:-7},"The promise is unsupported while port costs are still uncertain."],
+    ["Ask logistics for alternatives and give the customer a timed update",{value:6,relationship:9,risk:8,english:9,money:3},"This combines mitigation with strong professional communication."]
+  ]
+},
+{
+  title:"Document discrepancy",
+  text:(c,x)=>`The bank identifies a discrepancy between the commercial invoice and shipping documents. Payment may be delayed unless the issue is corrected.`,
+  vocab:[
+    ["document discrepancy","a difference or inconsistency between required trade documents"],
+    ["documentary compliance","meeting the document requirements of a trade-payment arrangement"]
+  ],
+  choices:[
+    ["Identify the discrepancy, responsible party and correction deadline immediately",{value:5,relationship:5,risk:9,english:8,money:2},"Fast, precise document control reduces payment and shipment risk."],
+    ["Ask the bank to ignore the discrepancy",{value:-4,relationship:-2,risk:-9,english:-5,money:-5},"Banks and counterparties cannot simply disregard documentary requirements."],
+    ["Wait to see whether payment arrives anyway",{value:-5,relationship:-3,risk:-8,english:-3,money:-6},"Waiting increases the risk of delayed payment."],
+    ["Send corrected documents without confirming exactly what is wrong",{value:0,relationship:1,risk:-5,english:-2,money:-2},"You may create a second discrepancy."]
+  ]
+},
+{
+  title:"Counterparty credit concern",
+  text:(c,x)=>`Your finance team reports that the counterparty's credit position has weakened. ${x.creditExposure}% of the transaction would remain unsecured under the current payment terms.`,
+  vocab:[
+    ["credit exposure","the amount potentially at risk if another party does not pay"],
+    ["credit support","protection such as guarantees, deposits or other payment security"]
+  ],
+  choices:[
+    ["Review payment security, limits and alternative structures before continuing",{value:6,relationship:3,risk:10,english:7,money:4},"You respond proportionately to the increased credit risk."],
+    ["Cancel the contract immediately",{value:-5,relationship:-10,risk:4,english:-4,money:-4},"Cancellation may be unnecessary and could create its own contractual risk."],
+    ["Ignore the concern because the counterparty has always paid",{value:2,relationship:4,risk:-10,english:0,money:-7},"Past performance does not eliminate current credit risk."],
+    ["Ask for stronger payment security and explain the reason professionally",{value:7,relationship:6,risk:9,english:9,money:4},"This protects the transaction while preserving the commercial relationship."]
+  ]
+},
+{
+  title:"Weather threatens supply",
+  text:(c,x)=>`Severe weather in ${c.origin} is affecting harvest and inland transport. The seller warns that the contracted quantity may be short by ${x.shortfall}% unless conditions improve.`,
+  vocab:[
+    ["supply shortfall","an amount by which available supply is below what was expected"],
+    ["mitigation plan","steps intended to reduce the effect of a problem"]
+  ],
+  choices:[
+    ["Request evidence, revised forecast, mitigation steps and formal notice if required",{value:6,relationship:5,risk:10,english:9,money:3},"You gather the information needed for both operational and contractual decisions."],
+    ["Assume force majeure automatically applies",{value:-3,relationship:6,risk:-9,english:-2,money:-4},"Difficult conditions do not automatically satisfy the contract's force-majeure requirements."],
+    ["Demand the full quantity immediately without discussing alternatives",{value:1,relationship:-9,risk:-4,english:-6,money:-2},"The contractual right may matter, but the approach ignores supply continuity."],
+    ["Explore partial delivery, replacement origin and revised timing",{value:8,relationship:8,risk:8,english:8,money:4},"You protect continuity while preserving contractual options."]
+  ]
+},
+{
+  title:"Freight cost spike",
+  text:(c,x)=>`Ocean freight for the route has increased about ${x.freightMove}% since the commercial offer was prepared. One party claims the other should absorb the increase.`,
+  vocab:[
+    ["freight exposure","financial risk caused by changes in transport cost"],
+    ["cost allocation","how parties agree to divide or assign a cost"]
+  ],
+  choices:[
+    ["Check the agreed Incoterm, named place and pricing clause before discussing cost allocation",{value:7,relationship:5,risk:9,english:8,money:4},"Responsibility depends on the contract, not simply on which side dislikes the new cost."],
+    ["Split the extra cost 50/50 immediately",{value:-2,relationship:7,risk:-4,english:1,money:-3},"A compromise may eventually work, but first understand contractual responsibility."],
+    ["Say freight is always the seller's responsibility",{value:-3,relationship:-5,risk:-7,english:-5,money:-4},"Freight responsibility depends on the agreed delivery terms."],
+    ["Use the increase to renegotiate several contract variables together",{value:8,relationship:7,risk:6,english:8,money:5},"Packaging freight, price, volume and timing can create more negotiation room."]
+  ]
+},
+{
+  title:"Delivery quantity shortfall",
+  text:(c,x)=>`Final loading figures show a ${x.shortfall}% shortfall against the nominal contract quantity.`,
+  vocab:[
+    ["loaded quantity","the quantity actually placed on the vessel or transport"],
+    ["contract tolerance","the permitted variation from the stated contractual quantity"]
+  ],
+  choices:[
+    ["Check the agreed tolerance before deciding whether a breach or adjustment exists",{value:7,relationship:6,risk:9,english:8,money:3},"The tolerance determines whether the shortfall is contractually acceptable."],
+    ["Treat any difference as a breach",{value:-3,relationship:-6,risk:-6,english:-3,money:-2},"Commodity contracts often allow defined quantity tolerances."],
+    ["Accept the difference without documenting it",{value:-5,relationship:4,risk:-8,english:0,money:-5},"Unrecorded flexibility can create future disputes."],
+    ["Document the final quantity and agree the commercial adjustment",{value:8,relationship:8,risk:8,english:8,money:4},"You resolve the issue transparently and preserve an audit trail."]
+  ]
+}
+];
+
+function moneyFmt(n){
+  return new Intl.NumberFormat("en-US",{
+    style:"currency",
+    currency:"USD",
+    maximumFractionDigits:0
+  }).format(n);
+}
+
+function randomBetween(min,max){
+  return Math.round(min+Math.random()*(max-min));
+}
+
+function buildContract(c){
+  const profile=MARKET_PROFILES[c.name];
+  const qty=randomBetween(profile.qty[0],profile.qty[1]);
+  const contractPrice=Math.round(profile.price*(0.94+Math.random()*.12));
+  const marketMove=randomBetween(-13,16);
+  const marketPrice=Math.round(contractPrice*(1+marketMove/100));
+
+  return {
+    quantity:qty,
+    contractPrice,
+    marketPrice,
+    marketMove,
+    notional:qty*contractPrice,
+    delayDays:randomBetween(2,9),
+    shortfall:randomBetween(2,11),
+    freightMove:randomBetween(8,32),
+    creditExposure:randomBetween(25,75),
+    deliveryStart:randomBetween(5,12),
+    deliveryEnd:randomBetween(18,29),
+    commercialImpact:0
+  };
+}
+
+function renderDealBrief(){
+  const c=sim.commodity;
+  if(!c || !sim.contract) return;
+
+  const x=sim.contract;
+  const role=document.getElementById("role").value;
+  const type=document.getElementById("contractType").value;
+
+  document.getElementById("dealBrief").innerHTML=`
+    <div class="eyebrow">Live contract file • ${role}</div>
+    <h3 style="margin:.3em 0">${c.icon} ${c.name} • ${c.origin} → ${c.port}</h3>
+
+    <div class="deal-brief-grid">
+      <div class="deal-fact"><span>Contract</span><b>${type}</b></div>
+      <div class="deal-fact"><span>Quantity</span><b>${x.quantity.toLocaleString()} ${c.unit}</b></div>
+      <div class="deal-fact"><span>Contract price</span><b>${moneyFmt(x.contractPrice)}/mt</b></div>
+      <div class="deal-fact"><span>Market price</span><b>${moneyFmt(x.marketPrice)}/mt</b></div>
+      <div class="deal-fact"><span>Approx. contract value</span><b>${moneyFmt(x.notional)}</b></div>
+      <div class="deal-fact"><span>Delivery window</span><b>${x.deliveryStart}–${x.deliveryEnd} days</b></div>
+      <div class="deal-fact"><span>Quality</span><b>${c.quality}</b></div>
+      <div class="deal-fact"><span>Market move</span><b>${x.marketMove>0?"+":""}${x.marketMove}%</b></div>
+    </div>
+
+    <div class="commercial-impact">
+      <b>Estimated commercial decision impact:</b>
+      ${x.commercialImpact>=0?"+":""}${moneyFmt(x.commercialImpact)}
+      <br><small>Educational estimate used only to make the simulation more realistic.</small>
+    </div>`;
+}
+
+function startSimulation(){
+  const c=COMMODITIES[+document.getElementById("commodity").value];
+
+  sim={
+    round:0,
+    value:50,
+    relationship:50,
+    risk:50,
+    english:50,
+    used:[],
+    commodity:c,
+    contract:buildContract(c)
+  };
+
+  document.getElementById("history").innerHTML="";
+  document.getElementById("feedback").classList.remove("active");
+
+  renderDealBrief();
+  nextEvent();
+}
+
+function nextEvent(){
+  if(sim.round>=8){
+    finishSim();
+    return;
+  }
+
+  let available=REALISTIC_EVENTS
+    .map((_,i)=>i)
+    .filter(i=>!sim.used.includes(i));
+
+  if(!available.length){
+    sim.used=[];
+    available=REALISTIC_EVENTS.map((_,i)=>i);
+  }
+
+  const idx=available[Math.floor(Math.random()*available.length)];
+  sim.used.push(idx);
+  sim.current=idx;
+  sim.round++;
+
+  const e=REALISTIC_EVENTS[idx];
+  const c=sim.commodity;
+  const x=sim.contract;
+  const role=document.getElementById("role").value;
+  const level=document.getElementById("level").value;
+  const type=document.getElementById("contractType").value;
+
+  document.getElementById("scenario").innerHTML=`
+    <div class="eyebrow">Round ${sim.round} of 8 • ${role} • ${level}</div>
+    <h3>${c.icon} ${e.title}</h3>
+    <p><b>Deal:</b> ${x.quantity.toLocaleString()} ${c.unit} of ${c.name}, ${type}, ${c.origin} via ${c.port}.</p>
+    <p>${e.text(c,x)}</p>`;
+
+  document.getElementById("choices").innerHTML=e.choices
+    .map((choice,i)=>`<button class="choice" onclick="choose(${i})">${choice[0]}</button>`)
+    .join("");
+
+  document.getElementById("feedback").classList.remove("active");
+  renderDealBrief();
+  updateMetrics();
+}
+
+function choose(i){
+  const e=REALISTIC_EVENTS[sim.current];
+  const x=e.choices[i];
+  const fx=x[1];
+
+  sim.value=clamp(sim.value+fx.value);
+  sim.relationship=clamp(sim.relationship+fx.relationship);
+  sim.risk=clamp(sim.risk+fx.risk);
+  sim.english=clamp(sim.english+fx.english);
+
+  const scale=Math.max(500,sim.contract.notional*.002);
+  sim.contract.commercialImpact+=Math.round((fx.money||0)*scale);
+
+  updateMetrics();
+  renderDealBrief();
+
+  const f=document.getElementById("feedback");
+
+  f.innerHTML=`
+    <b>Commercial feedback:</b> ${x[2]}
+
+    <br><br><b>Language from this situation:</b><br>
+    ${e.vocab.map(v=>`
+      <span class="term">${v[0]}</span> = ${v[1]}
+      <button class="flash-save"
+        onclick='saveWorkbookFlashcard(${JSON.stringify(v[0])},${JSON.stringify(v[1])},${JSON.stringify("Commodity Simulator")})'>
+        ➕
+      </button>
+    `).join("<br>")}
+
+    <br><br>
+    <b>Estimated effect of this decision:</b>
+    ${fx.money>=0?"+":""}${moneyFmt(Math.round((fx.money||0)*scale))}
+
+    <br><br>
+    <button class="btn gold" onclick="nextEvent()">
+      ${sim.round>=8?"Finish contract":"Next market event →"}
+    </button>`;
+
+  f.classList.add("active");
+  document.getElementById("choices").innerHTML="";
+
+  document.getElementById("history").innerHTML=`
+    <div class="history-item">
+      <b>Round ${sim.round}: ${e.title}</b><br>
+      ${x[0]}
+    </div>`+
+    document.getElementById("history").innerHTML;
+}
+
+function finishSim(){
+  const avg=Math.round(
+    (sim.value+sim.relationship+sim.risk+sim.english)/4
+  );
+
+  window.lceRecordCommoditySimulation?.(avg);
+
+  let grade=
+    avg>=85 ? "Excellent commercial management" :
+    avg>=70 ? "Strong professional performance" :
+    avg>=55 ? "Commercially workable, but review your trade-offs" :
+              "High-risk contract outcome";
+
+  const impact=sim.contract.commercialImpact;
+
+  document.getElementById("scenario").innerHTML=`
+    <div class="eyebrow">Contract complete</div>
+    <h3>🏁 ${grade}</h3>
+
+    <p>
+      Overall performance: <b>${avg}/100</b>.
+    </p>
+
+    <p>
+      Estimated cumulative commercial effect from your decisions:
+      <b>${impact>=0?"+":""}${moneyFmt(impact)}</b>.
+    </p>
+
+    <p>
+      Replay the same commodity from the opposite side of the table,
+      or generate a completely new contract.
+    </p>`;
+
+  document.getElementById("choices").innerHTML=`
+    <button class="btn" onclick="startSimulation()">Generate another contract</button>`;
+
+  document.getElementById("feedback").classList.remove("active");
+  renderDealBrief();
+}
+
+renderUnits();
+renderAdvancedVocab();
+</script>
+<script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1" defer></script>
+<script src="/app-device-tracker.js" defer></script>
+<script type="module">
+import {recordWorkbook} from '/learning-hubs/progress.js?v=20260910-1';
+window.lceMarkCommodityUnit=(i,button)=>{if(recordWorkbook('unit',i)){button.textContent='✓ Unit practice saved';button.disabled=true;}else button.textContent='Could not save — try again';};
+window.lceRecordCommoditySimulation=score=>recordWorkbook('simulator',score);
+</script>
+</body>
+</html>

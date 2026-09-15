@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real-Life Phone Calls | Let's Chat English</title>
+
+<style>
+:root{
+  --navy:#082b67;
+  --red:#e71946;
+  --ink:#172b4d;
+  --muted:#66758d;
+  --line:#d9e2ef;
+  --paper:#fff;
+  --soft:#f4f7fb;
+  --cream:#faf7ef;
+  --good:#147a4a;
+  --bad:#b42318;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+}
+
+button,select{font:inherit}
+button{cursor:pointer}
+
+.shell{
+  width:min(1050px,calc(100% - 24px));
+  margin:auto;
+}
+
+.topbar{
+  padding:18px 0 8px;
+}
+
+.back{
+  color:var(--navy);
+  font-weight:900;
+  text-decoration:none;
+}
+
+.hero{
+  padding:25px 0;
+}
+
+.eyebrow{
+  color:var(--red);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:.82rem;
+}
+
+h1{
+  color:var(--navy);
+  font-size:clamp(2.2rem,7vw,4.4rem);
+  margin:7px 0 12px;
+  line-height:1;
+}
+
+.hero p{
+  max-width:760px;
+  line-height:1.65;
+  font-size:1.08rem;
+}
+
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:24px;
+  margin-bottom:22px;
+}
+
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:14px;
+  align-items:end;
+}
+
+label{
+  display:block;
+  color:var(--navy);
+  font-weight:900;
+}
+
+select{
+  width:100%;
+  min-height:48px;
+  margin-top:7px;
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:white;
+}
+
+.primary,.secondary{
+  border:0;
+  border-radius:14px;
+  min-height:48px;
+  padding:12px 20px;
+  font-weight:900;
+}
+
+.primary{
+  background:var(--red);
+  color:white;
+}
+
+.secondary{
+  background:#eaf0f8;
+  color:var(--navy);
+}
+
+.stats{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.pill{
+  background:var(--soft);
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:.9rem;
+  font-weight:800;
+}
+
+.call-card{
+  text-align:center;
+}
+
+.phone{
+  font-size:4rem;
+  margin:4px 0 10px;
+}
+
+.caller{
+  color:var(--navy);
+  font-size:1.6rem;
+  font-weight:900;
+}
+
+.situation{
+  color:var(--muted);
+  margin:8px 0 20px;
+}
+
+.audio-zone{
+  background:#eef5ff;
+  border-radius:20px;
+  padding:22px;
+  margin:18px 0;
+}
+
+.audio-status{
+  min-height:28px;
+  color:var(--navy);
+  font-weight:900;
+  margin-bottom:14px;
+}
+
+.audio-buttons{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.listen-warning{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:.92rem;
+}
+
+.answers{
+  display:grid;
+  gap:10px;
+  margin-top:22px;
+  text-align:left;
+}
+
+.answer{
+  width:100%;
+  border:2px solid var(--line);
+  border-radius:14px;
+  background:white;
+  padding:15px 16px;
+  color:var(--ink);
+  font-weight:700;
+  text-align:left;
+}
+
+.answer.correct{
+  border-color:var(--good);
+  background:#ecf8f1;
+}
+
+.answer.wrong{
+  border-color:var(--bad);
+  background:#fff0ef;
+}
+
+.answer:disabled{
+  cursor:default;
+}
+
+.feedback{
+  display:none;
+  text-align:left;
+  margin-top:18px;
+  border-radius:16px;
+  padding:18px;
+  line-height:1.65;
+}
+
+.feedback.show{display:block}
+
+.feedback.good{
+  background:#ecf8f1;
+}
+
+.feedback.bad{
+  background:#fff0ef;
+}
+
+.transcript{
+  display:none;
+  text-align:left;
+  margin-top:20px;
+  padding:18px;
+  background:#f5f7fb;
+  border-radius:16px;
+  line-height:1.7;
+}
+
+.transcript.show{display:block}
+
+.transcript h3{
+  color:var(--navy);
+  margin-top:0;
+}
+
+.useful{
+  display:none;
+  text-align:left;
+  margin-top:16px;
+  padding:18px;
+  background:#f5f1ff;
+  border-radius:16px;
+  line-height:1.65;
+}
+
+.useful.show{display:block}
+
+.next-row{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:18px;
+}
+
+.hidden{display:none!important}
+
+.summary{
+  text-align:center;
+}
+
+.big-score{
+  font-size:clamp(3rem,10vw,6rem);
+  color:var(--navy);
+  font-weight:1000;
+}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:20px 0 40px;
+}
+
+@media(max-width:700px){
+  .controls{grid-template-columns:1fr}
+  .panel{padding:17px}
+  .primary,.secondary{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+  <div class="topbar">
+    <a class="back" href="/exercises">← Return to Practice</a>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Let's Chat English · Listening Practice</div>
+
+    <h1>📞 Real-Life Phone Calls</h1>
+
+    <p>
+      Listen first. No transcript. Understand the caller,
+      choose the best response, then study the transcript,
+      useful expressions and vocabulary afterward.
+    </p>
+  </section>
+
+  <section class="panel" id="setup">
+
+    <div class="controls">
+
+      <label>
+        English level
+        <select id="level">
+          <option>A1</option>
+          <option>A2</option>
+          <option selected>B1</option>
+          <option>B2</option>
+          <option>C1</option>
+          <option>C2</option>
+        </select>
+      </label>
+
+      <label>
+        Situation
+        <select id="category">
+          <option value="all">Mixed calls</option>
+          <option>Hotel</option>
+          <option>Restaurant</option>
+          <option>Work</option>
+          <option>Customer Service</option>
+          <option>Travel</option>
+          <option>Appointments</option>
+        </select>
+      </label>
+
+      <button class="primary" id="start" type="button">
+        Start Listening
+      </button>
+
+    </div>
+
+    <div class="stats">
+      <span class="pill">🎧 Transcript-free listening</span>
+      <span class="pill">📚 A1–C2</span>
+      <span class="pill">🐢 Slow replay</span>
+      <span class="pill">➕ Vocabulary flashcards</span>
+      <span class="pill" id="best">🏆 Best: 0%</span>
+    </div>
+
+  </section>
+
+
+  <section class="panel call-card hidden" id="activity">
+
+    <div class="stats">
+      <span class="pill" id="levelPill"></span>
+      <span class="pill" id="progress"></span>
+    </div>
+
+    <div class="phone">📞</div>
+
+    <div class="caller" id="caller"></div>
+    <div class="situation" id="situation"></div>
+
+    <div class="audio-zone">
+
+      <div class="audio-status" id="audioStatus">
+        Tap Play Call
+      </div>
+
+      <div class="audio-buttons">
+        <button class="primary" id="play" type="button">
+          🔊 Play Call
+        </button>
+
+        <button class="secondary" id="replay" type="button">
+          ↻ Replay
+        </button>
+
+        <button class="secondary" id="slow" type="button">
+          🐢 Slow
+        </button>
+      </div>
+
+      <div class="listen-warning">
+        🎧 No transcript until after you answer.
+      </div>
+
+    </div>
+
+    <h2>What is the best response?</h2>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="transcript" id="transcript">
+      <h3>📄 Transcript</h3>
+      <p id="transcriptText"></p>
+    </div>
+
+    <div class="useful" id="useful">
+      <h3>💬 Useful English</h3>
+      <p id="usefulText"></p>
+
+      <p>
+        Highlight any useful word or phrase above to see
+        phonics, pronunciation and meaning.
+        Tap <strong>+</strong> to save it to your flashcards.
+      </p>
+    </div>
+
+    <div class="next-row">
+      <button class="primary hidden" id="next" type="button">
+        Next Call →
+      </button>
+    </div>
+
+  </section>
+
+
+  <section class="panel summary hidden" id="summary">
+    <div class="eyebrow">Listening session complete</div>
+
+    <h2>Great work!</h2>
+
+    <div class="big-score" id="finalScore"></div>
+
+    <p id="summaryText"></p>
+
+    <button class="primary" id="again" type="button">
+      Practice More Calls
+    </button>
+  </section>
+
+
+  <footer>
+    Let's Chat English · Real-Life Phone Calls
+  </footer>
+
+</div>
+
+
+<script src="mistake-store.js"></script>
+<script src="activity-account-tracker.js"></script>
+
+<script>
+const CALLS = [
+
+{
+level:"A1",category:"Hotel",
+caller:"Hotel Reception",
+situation:"You are calling your hotel.",
+audio:"Good afternoon. Riverside Hotel. How can I help you?",
+answers:[
+"Hi. I have a reservation for Friday.",
+"Hi. I would like to book a room for Friday.",
+"Hi. I need to change my reservation to Saturday.",
+"Hi. What time is check-in on Friday?"
+],
+correct:0,
+feedback:"A polite greeting plus the reason for your call is the clearest response.",
+useful:"I have a reservation for Friday. · I'd like to confirm my reservation."
+},
+
+{
+level:"A1",category:"Restaurant",
+caller:"Restaurant",
+situation:"You want to reserve a table.",
+audio:"Good evening. Bella Restaurant. How may I help you?",
+answers:[
+"I'd like a table for two, please.",
+"I have a reservation under Daniel.",
+"I would like to order food for pickup.",
+"What time do you close tonight?"
+],
+correct:0,
+feedback:"I'd like... is a polite and natural way to make a request.",
+useful:"I'd like a table for two, please. · Do you have a table available?"
+},
+
+{
+level:"A1",category:"Appointments",
+caller:"Doctor's Office",
+situation:"You need an appointment.",
+audio:"Good morning. Green Medical Clinic. How can I help?",
+answers:[
+"I'd like to make an appointment.",
+"I am calling to confirm my appointment.",
+"I need to cancel an appointment.",
+"Could I speak with a nurse, please?"
+],
+correct:0,
+feedback:"Make an appointment is the natural expression.",
+useful:"I'd like to make an appointment. · Is there anything available today?"
+},
+
+{
+level:"A1",category:"Work",
+caller:"Coworker",
+situation:"A coworker calls you.",
+audio:"Hi. Are you free to talk for a minute?",
+answers:[
+"Yes, I have a few minutes.",
+"I can call you back in ten minutes.",
+"I am free after my meeting this afternoon.",
+"Could you send me the details by email instead?"
+],
+correct:0,
+feedback:"Yes, I have a few minutes is a clear, natural response.",
+useful:"Are you free to talk? · I have a few minutes."
+},
+
+{
+level:"A1",category:"Travel",
+caller:"Airline",
+situation:"You are confirming your flight.",
+audio:"Hello. What is your flight number, please?",
+answers:[
+"It's flight two four seven.",
+"My flight leaves at two forty-seven.",
+"My booking number ends in two four seven.",
+"I am on the afternoon flight to Chicago."
+],
+correct:0,
+feedback:"The caller specifically asked for the flight number.",
+useful:"My flight number is... · It's flight..."
+},
+
+{
+level:"A1",category:"Customer Service",
+caller:"Customer Service",
+situation:"Your internet is not working.",
+audio:"Customer service. What seems to be the problem?",
+answers:[
+"My internet isn't working.",
+"My internet is very slow today.",
+"I cannot connect one of my devices.",
+"I have a question about my internet bill."
+],
+correct:0,
+feedback:"State the problem clearly and simply.",
+useful:"My internet isn't working. · I have a problem with my internet."
+},
+
+
+{
+level:"A2",category:"Hotel",
+caller:"Hotel Reception",
+situation:"You are changing your reservation.",
+audio:"I found your reservation. What would you like to change?",
+answers:[
+"I'd like to change the arrival date.",
+"I would like to change the number of guests.",
+"I would like to change the room type.",
+"I would like to change the departure date."
+],
+correct:0,
+feedback:"The caller asks what part of the reservation you want to change.",
+useful:"I'd like to change the arrival date. · Could I change my reservation?"
+},
+
+{
+level:"A2",category:"Restaurant",
+caller:"Restaurant",
+situation:"The restaurant is confirming details.",
+audio:"What time would you like the table for?",
+answers:[
+"Seven thirty would be great.",
+"We need a table for seven people.",
+"We will probably stay for about an hour.",
+"Could you make the reservation for two people?"
+],
+correct:0,
+feedback:"The question asks specifically about time.",
+useful:"Seven thirty would be great. · Do you have anything around eight?"
+},
+
+{
+level:"A2",category:"Travel",
+caller:"Airline Agent",
+situation:"Your flight was delayed.",
+audio:"Your flight has been delayed by approximately two hours.",
+answers:[
+"Do you know the new departure time?",
+"Is the departure gate still the same?",
+"Will my checked bag stay on this flight?",
+"Can you tell me what caused the delay?"
+],
+correct:0,
+feedback:"Asking for the updated departure time directly addresses the delay.",
+useful:"Do you know the new departure time? · How long is the delay?"
+},
+
+{
+level:"A2",category:"Work",
+caller:"Manager",
+situation:"Your manager wants an update.",
+audio:"Hi. Have you finished the report yet?",
+answers:[
+"Not yet, but I'll finish it this afternoon.",
+"I worked on the report this morning.",
+"I should have some time to work on it later.",
+"I have the latest data for the report."
+],
+correct:0,
+feedback:"The best answer clearly gives your current status and expected completion time.",
+useful:"Not yet, but I'll finish it... · I'm almost finished."
+},
+
+{
+level:"A2",category:"Appointments",
+caller:"Dental Office",
+situation:"The office needs to reschedule.",
+audio:"We need to move your appointment from Tuesday to Wednesday. Would that be okay?",
+answers:[
+"Wednesday works for me.",
+"Tuesday is still better for me.",
+"Wednesday morning is difficult. Could we do Thursday instead?",
+"Could you remind me what time the Tuesday appointment was?"
+],
+correct:0,
+feedback:"Wednesday works for me naturally confirms the new date.",
+useful:"That works for me. · Wednesday is fine."
+},
+
+{
+level:"A2",category:"Customer Service",
+caller:"Delivery Company",
+situation:"A delivery is late.",
+audio:"Your package is scheduled to arrive tomorrow afternoon.",
+answers:[
+"Can you give me an approximate delivery time?",
+"Can you deliver it this morning instead?",
+"Was the package delivered yesterday?",
+"Can you tell me which store shipped the package?"
+],
+correct:0,
+feedback:"The useful next question is when the delivery should arrive.",
+useful:"Can you give me an approximate delivery time? · What time should I expect it?"
+},
+
+
+{
+level:"B1",category:"Work",
+caller:"Manager",
+situation:"Your manager needs help.",
+audio:"We're running behind schedule on the project. Could you help with the final report?",
+answers:[
+"Sure. Which part would you like me to work on?",
+"Sure. When is the final report due?",
+"I can review it after you finish it.",
+"Do you want me to join the project meeting instead?"
+],
+correct:0,
+feedback:"The strongest response accepts the request and clarifies what help is needed.",
+useful:"Which part would you like me to work on? · What would you like me to prioritize?"
+},
+
+{
+level:"B1",category:"Customer Service",
+caller:"Internet Provider",
+situation:"You reported an internet problem.",
+audio:"We've checked your connection remotely, but we'll need to send a technician.",
+answers:[
+"When is the earliest appointment available?",
+"Can you reset the connection one more time first?",
+"Will the technician need access to the router?",
+"Could you email me the troubleshooting steps?"
+],
+correct:0,
+feedback:"The logical next step is arranging the technician's visit.",
+useful:"When is the earliest appointment available? · What time slots do you have?"
+},
+
+{
+level:"B1",category:"Hotel",
+caller:"Hotel Reception",
+situation:"There is a problem with your room.",
+audio:"I'm sorry about the noise. We may be able to move you to another room.",
+answers:[
+"That would be helpful. Is another room available tonight?",
+"Could you reduce the noise in this room instead?",
+"Is the other room the same room type?",
+"Could I move to another room tomorrow morning?"
+],
+correct:0,
+feedback:"This response acknowledges the solution and asks about availability.",
+useful:"That would be helpful. · Is another room available?"
+},
+
+{
+level:"B1",category:"Travel",
+caller:"Airline Agent",
+situation:"Your connecting flight has changed.",
+audio:"Because of the delay, you won't have enough time to make your connection.",
+answers:[
+"Could you put me on a later connecting flight?",
+"Can you ask the connecting flight to wait for me?",
+"Will my checked baggage still make the connection?",
+"Can I get a meal voucher while I wait?"
+],
+correct:0,
+feedback:"The best response requests a practical alternative.",
+useful:"Could you put me on a later flight? · What alternatives are available?"
+},
+
+{
+level:"B1",category:"Appointments",
+caller:"Medical Clinic",
+situation:"The receptionist asks why you need an appointment.",
+audio:"Could you briefly tell me what the appointment is regarding?",
+answers:[
+"I've had a sore throat for several days.",
+"I would like an appointment sometime this week.",
+"I have been to this clinic before.",
+"I need to ask about my insurance before the appointment."
+],
+correct:0,
+feedback:"Briefly describe the reason without unnecessary detail.",
+useful:"The appointment is regarding... · I've had... for several days."
+},
+
+{
+level:"B1",category:"Restaurant",
+caller:"Restaurant Manager",
+situation:"You made a reservation for a group.",
+audio:"I'm calling to confirm whether your party will still be eight people.",
+answers:[
+"Yes, we're still expecting eight people.",
+"We may arrive about fifteen minutes late.",
+"We are still coming at seven thirty.",
+"Could we have a table near the window?"
+],
+correct:0,
+feedback:"The caller wants confirmation of the group size.",
+useful:"We're still expecting eight people. · The number hasn't changed."
+},
+
+
+{
+level:"B2",category:"Work",
+caller:"Client",
+situation:"A client is concerned about a deadline.",
+audio:"I'm concerned that the current delay could affect our launch date. What options do we have?",
+answers:[
+"We could adjust the scope or add resources to protect the launch date.",
+"We could keep the current plan and hope to recover the lost time later.",
+"We could wait until the delay is over before making any changes.",
+"We could continue as planned and discuss the launch date after testing."
+],
+correct:0,
+feedback:"A professional answer acknowledges the concern and presents practical alternatives.",
+useful:"We could adjust the scope. · One option would be to... · To protect the deadline..."
+},
+
+{
+level:"B2",category:"Customer Service",
+caller:"Bank Representative",
+situation:"A transaction was flagged.",
+audio:"We've temporarily blocked the transaction because it didn't match your usual spending pattern.",
+answers:[
+"I understand. What information do you need from me to verify it?",
+"Can you tell me which transaction was blocked?",
+"Please unblock it immediately because I recognize the purchase.",
+"Will my other transactions still go through normally?"
+],
+correct:0,
+feedback:"The strongest response asks what is required to resolve the issue.",
+useful:"What information do you need from me? · How can I verify the transaction?"
+},
+
+{
+level:"B2",category:"Travel",
+caller:"Hotel Manager",
+situation:"The hotel cannot provide your original room.",
+audio:"Unfortunately, the room type you booked is no longer available, but we can offer an upgraded room at no additional charge.",
+answers:[
+"That sounds reasonable. Could you confirm that the rate will remain the same?",
+"That could work. Is the upgraded room on a higher floor?",
+"I would still prefer the original room type if one becomes available.",
+"Could you confirm whether breakfast is included with the upgraded room?"
+],
+correct:0,
+feedback:"Confirming the price protects against misunderstanding.",
+useful:"Could you confirm...? · At no additional charge · The rate will remain the same."
+},
+
+{
+level:"B2",category:"Work",
+caller:"Recruiter",
+situation:"A recruiter wants to schedule an interview.",
+audio:"We'd like to arrange a second interview with the department manager. Are you available Thursday afternoon?",
+answers:[
+"Yes. Thursday afternoon works well. What time would you prefer?",
+"Thursday may be difficult. Would Friday morning be possible instead?",
+"Yes, Thursday should work. Will the interview be online or in person?",
+"Before I confirm, could you tell me approximately how long the interview will take?"
+],
+correct:0,
+feedback:"The best answer confirms availability and asks for the exact time.",
+useful:"Thursday works well. · What time would you prefer?"
+},
+
+
+{
+level:"C1",category:"Work",
+caller:"Senior Manager",
+situation:"A project decision needs clarification.",
+audio:"Before we proceed, I'd like to understand the assumptions behind your recommendation.",
+answers:[
+"Certainly. The recommendation is based primarily on cost, implementation time, and projected demand.",
+"The main advantage is that the recommendation should reduce operating costs fairly quickly.",
+"I can send you the full financial model so you can review the figures yourself.",
+"We could begin with a small pilot and revisit the recommendation after we have more data."
+],
+correct:0,
+feedback:"An advanced professional response identifies the basis of the recommendation clearly.",
+useful:"The recommendation is based primarily on... · The main assumptions are..."
+},
+
+{
+level:"C1",category:"Customer Service",
+caller:"Account Manager",
+situation:"You are negotiating a service agreement.",
+audio:"We can extend the contract at the current rate, provided the service volume remains unchanged.",
+answers:[
+"That could work, although I'd like to clarify how additional volume would be priced.",
+"That sounds acceptable. Could we also discuss extending the contract term?",
+"We could probably keep the volume unchanged for the first few months.",
+"I would prefer to reduce the service volume if that helps us secure a lower rate."
+],
+correct:0,
+feedback:"The response accepts the possibility while clarifying an important condition.",
+useful:"That could work, although... · I'd like to clarify... · provided that..."
+},
+
+{
+level:"C1",category:"Work",
+caller:"Colleague",
+situation:"A colleague disagrees with your proposal.",
+audio:"I'm not convinced the proposed timeline accounts for the technical dependencies.",
+answers:[
+"That's a fair concern. Let's identify which dependencies you believe could affect the schedule.",
+"I understand the concern, but the team has already reviewed the schedule several times.",
+"We could extend the deadline now to give the technical teams more flexibility.",
+"The dependencies are documented, so I believe the current timeline is still achievable."
+],
+correct:0,
+feedback:"The strongest response acknowledges the concern and invites specific evidence.",
+useful:"That's a fair concern. · Let's identify... · could affect the schedule."
+},
+
+{
+level:"C1",category:"Travel",
+caller:"Airline Supervisor",
+situation:"Your flight disruption requires negotiation.",
+audio:"The earliest confirmed seat we can offer is tomorrow evening, although standby may be possible earlier.",
+answers:[
+"I'd like to understand the likelihood of getting an earlier seat on standby before I decide.",
+"In that case, please confirm the seat for tomorrow evening.",
+"Could you add me to standby and let me know if anything becomes available?",
+"Would the airline provide accommodation if I have to wait until tomorrow evening?"
+],
+correct:0,
+feedback:"The response asks for information necessary to compare the available options.",
+useful:"I'd like to understand the likelihood of... · before I decide."
+},
+
+
+{
+level:"C2",category:"Work",
+caller:"Executive",
+situation:"You are discussing organizational strategy.",
+audio:"The efficiency gains are attractive, but I'm concerned we're removing too much operational slack from the system.",
+answers:[
+"I share that concern. The short-term savings need to be weighed against the loss of resilience under unexpected demand.",
+"We could preserve some additional capacity and review utilization again after the next quarter.",
+"The savings are significant enough that I think we should prioritize efficiency for now.",
+"We can probably manage unexpected demand through tighter scheduling and better forecasting."
+],
+correct:0,
+feedback:"The strongest response engages directly with the strategic trade-off between efficiency and resilience.",
+useful:"need to be weighed against · operational resilience · unexpected demand"
+},
+
+{
+level:"C2",category:"Work",
+caller:"Board Member",
+situation:"You are discussing evidence supporting a proposal.",
+audio:"The projections are encouraging, but how sensitive is the recommendation to the assumptions in the model?",
+answers:[
+"Quite sensitive in two areas. If demand growth or implementation costs differ materially, the preferred option could change.",
+"The base-case projection is still positive, although every model depends on assumptions.",
+"We could run several additional scenarios before presenting the recommendation to the board.",
+"The recommendation remains attractive because the projected return is higher than our current benchmark."
+],
+correct:0,
+feedback:"A sophisticated response identifies conditionality instead of pretending the forecast is certain.",
+useful:"sensitive to assumptions · differ materially · the preferred option could change"
+},
+
+{
+level:"C2",category:"Customer Service",
+caller:"Enterprise Client",
+situation:"A client questions responsibility for a failure.",
+audio:"I'm less interested in assigning blame than in understanding why the safeguards failed to prevent the incident.",
+answers:[
+"That's reasonable. We should distinguish the immediate failure from the systemic weaknesses that allowed it to escalate.",
+"We have already corrected the immediate problem and added another approval step.",
+"Our initial review suggests that an external supplier failed to follow the agreed procedure.",
+"We can prepare a detailed incident report and assign responsibility once the investigation is complete."
+],
+correct:0,
+feedback:"The response reframes the discussion toward root causes and systemic analysis.",
+useful:"distinguish A from B · systemic weaknesses · allowed it to escalate"
+},
+
+{
+level:"C2",category:"Work",
+caller:"Research Director",
+situation:"Evidence is incomplete.",
+audio:"The data points in the same direction, but I don't think it's strong enough to justify a definitive conclusion.",
+answers:[
+"I agree. We can state the emerging pattern while being explicit about the limits of the evidence.",
+"We could describe the conclusion as provisional and update it when additional evidence becomes available.",
+"I would prefer to collect more data before communicating any conclusion at all.",
+"The pattern is consistent enough that the conclusion is probably correct, even if we cannot prove it yet."
+],
+correct:0,
+feedback:"This response demonstrates calibrated confidence rather than false certainty.",
+useful:"emerging pattern · be explicit about · limits of the evidence"
+}
+
+];
+
+const USED_KEY="lcePhoneCallsUsedV1";
+const BEST_KEY="lcePhoneCallsBestV1";
+
+const $=id=>document.getElementById(id);
+
+let session=[];
+let index=0;
+let score=0;
+let answered=false;
+let currentVoice=null;
+
+function best(){
+  return Number(localStorage.getItem(BEST_KEY)||0);
+}
+
+function updateBest(){
+  $("best").textContent=`🏆 Best: ${best()}%`;
+}
+
+function getVoices(){
+  return speechSynthesis.getVoices();
+}
+
+function chooseVoice(){
+  const voices=getVoices();
+
+  currentVoice=
+    voices.find(v=>
+      /google us english/i.test(v.name)
+    ) ||
+    voices.find(v=>
+      /^en-US$/i.test(v.lang)
+    ) ||
+    voices.find(v=>
+      /^en/i.test(v.lang)
+    ) ||
+    null;
+}
+
+speechSynthesis.onvoiceschanged=chooseVoice;
+chooseVoice();
+
+function speak(text,slow=false){
+
+  speechSynthesis.cancel();
+
+  const utterance=new SpeechSynthesisUtterance(text);
+
+  utterance.lang="en-US";
+  utterance.rate=slow ? .70 : .90;
+  utterance.pitch=1;
+
+  if(currentVoice){
+    utterance.voice=currentVoice;
+  }
+
+  $("audioStatus").textContent=
+    slow
+      ? "🐢 Playing slowly..."
+      : "🔊 Playing call...";
+
+  utterance.onend=()=>{
+    $("audioStatus").textContent="Call finished. Choose your response.";
+  };
+
+  utterance.onerror=()=>{
+    $("audioStatus").textContent="Tap Play Call to try again.";
+  };
+
+  speechSynthesis.speak(utterance);
+}
+
+function readUsed(){
+  try{
+    const x=JSON.parse(localStorage.getItem(USED_KEY)||"[]");
+    return Array.isArray(x)?x:[];
+  }catch{
+    return[];
+  }
+}
+
+function saveUsed(x){
+  try{
+    localStorage.setItem(
+      USED_KEY,
+      JSON.stringify(x.slice(-200))
+    );
+  }catch{}
+}
+
+function selectCalls(){
+
+  const level=$("level").value;
+  const category=$("category").value;
+
+  let pool=CALLS.filter(call=>
+    call.level===level &&
+    (category==="all" || call.category===category)
+  );
+
+  if(!pool.length){
+    $("category").value="all";
+    pool=CALLS.filter(call=>call.level===level);
+  }
+
+  let used=readUsed();
+
+  let available=pool.filter(call=>
+    !used.includes(call.audio)
+  );
+
+  if(available.length<Math.min(5,pool.length)){
+    available=[...pool];
+  }
+
+  available.sort(()=>Math.random()-.5);
+
+  session=available.slice(
+    0,
+    Math.min(5,available.length)
+  );
+
+  session.forEach(call=>used.push(call.audio));
+  saveUsed(used);
+}
+
+function start(){
+
+  selectCalls();
+
+  index=0;
+  score=0;
+
+  $("setup").classList.add("hidden");
+  $("summary").classList.add("hidden");
+  $("activity").classList.remove("hidden");
+
+  render();
+}
+
+function render(){
+
+  answered=false;
+
+  const call=session[index];
+
+  $("levelPill").textContent=`📚 ${call.level}`;
+  $("progress").textContent=`Call ${index+1} of ${session.length}`;
+
+  $("caller").textContent=call.caller;
+  $("situation").textContent=call.situation;
+
+  $("audioStatus").textContent="Tap Play Call";
+
+  $("feedback").className="feedback";
+  $("transcript").className="transcript";
+  $("useful").className="useful";
+  $("next").classList.add("hidden");
+
+  const root=$("answers");
+  root.innerHTML="";
+
+  call.answers.forEach((text,i)=>{
+
+    const b=document.createElement("button");
+
+    b.type="button";
+    b.className="answer";
+    b.textContent=text;
+
+    b.addEventListener("click",()=>answer(i,b));
+
+    root.appendChild(b);
+  });
+
+  // Transcript deliberately remains hidden.
+}
+
+function track(call,selected,correct){
+
+  const data={
+    activityId:"real-life-phone-calls",
+    activityTitle:"Real-Life Phone Calls",
+    questionId:
+      call.level+"-"+
+      call.category+"-"+
+      index,
+    prompt:
+      "Listen to the phone call and choose the best response.",
+    selectedAnswer:call.answers[selected],
+    correctAnswer:call.answers[call.correct],
+    category:
+      call.level+" · "+call.category
+  };
+
+  if(correct){
+    window.LCEActivityTracker?.correct?.(data);
+  }else{
+    if(window.LCEActivityTracker?.wrong){
+      window.LCEActivityTracker.wrong(data);
+    }else{
+      window.LCEMistakes?.record?.({
+        ...data,
+        isCorrect:false
+      });
+    }
+  }
+}
+
+function answer(choice,button){
+
+  if(answered)return;
+
+  answered=true;
+
+  speechSynthesis.cancel();
+
+  const call=session[index];
+
+  const buttons=[...document.querySelectorAll(".answer")];
+
+  buttons.forEach(b=>b.disabled=true);
+
+  buttons[call.correct].classList.add("correct");
+
+  const correct=choice===call.correct;
+
+  if(correct){
+    score++;
+    button.classList.add("correct");
+
+    $("feedback").className="feedback show good";
+    $("feedback").innerHTML=
+      `<strong>✅ Good response.</strong> ${call.feedback}`;
+  }else{
+    button.classList.add("wrong");
+
+    $("feedback").className="feedback show bad";
+    $("feedback").innerHTML=
+      `<strong>❌ Not the best response.</strong> ${call.feedback}`;
+  }
+
+  track(call,choice,correct);
+
+  // Only now reveal transcript.
+  $("transcriptText").textContent=call.audio;
+  $("transcript").className="transcript show";
+
+  $("usefulText").textContent=call.useful;
+  $("useful").className="useful show";
+
+  $("next").textContent=
+    index===session.length-1
+      ? "See Results →"
+      : "Next Call →";
+
+  $("next").classList.remove("hidden");
+}
+
+function next(){
+
+  if(index<session.length-1){
+    index++;
+    render();
+
+    window.scrollTo({
+      top:$("activity").offsetTop-10,
+      behavior:"smooth"
+    });
+
+  }else{
+    finish();
+  }
+}
+
+function finish(){
+
+  speechSynthesis.cancel();
+
+  $("activity").classList.add("hidden");
+  $("summary").classList.remove("hidden");
+
+  const percent=Math.round(
+    score/session.length*100
+  );
+
+  $("finalScore").textContent=percent+"%";
+
+  $("summaryText").textContent=
+    `You understood ${score} of ${session.length} phone calls correctly.`;
+
+  if(percent>best()){
+    localStorage.setItem(
+      BEST_KEY,
+      String(percent)
+    );
+  }
+
+  updateBest();
+
+  window.scrollTo({
+    top:$("summary").offsetTop-10,
+    behavior:"smooth"
+  });
+}
+
+$("start").addEventListener("click",start);
+
+$("play").addEventListener("click",()=>{
+  speak(session[index].audio,false);
+});
+
+$("replay").addEventListener("click",()=>{
+  speak(session[index].audio,false);
+});
+
+$("slow").addEventListener("click",()=>{
+  speak(session[index].audio,true);
+});
+
+$("next").addEventListener("click",next);
+
+$("again").addEventListener("click",()=>{
+  $("summary").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+});
+
+updateBest();
+</script>
+
+<script src="vocabulary-highlighter.js?v=20260826-7"></script>
+
+</body>
+</html>

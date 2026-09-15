@@ -39,3 +39,7 @@ yarn-error.log*
 /.wrangler/
 /outputs/
 /work/
+
+# local Cloudflare secrets
+.dev.vars
+.dev.vars.*

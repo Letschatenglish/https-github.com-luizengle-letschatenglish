@@ -21,5 +21,5 @@ interface D1Database {
 }
 
 declare module "cloudflare:workers" {
-  export const env: { DB: D1Database; DEEPGRAM_API_KEY?: string };
+  export const env: { DB: D1Database; DEEPGRAM_API_KEY?: string; ALEXA_SKILL_ID?: string };
 }

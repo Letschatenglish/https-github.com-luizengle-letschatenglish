@@ -40,6 +40,11 @@ async function ensureAwardSchema() {
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (player_key, game_id)
   )`).run();
+
+  const playerColumns = await env.DB.prepare(`PRAGMA table_info(nfl_pickem_players)`).all<{ name: string }>();
+  if (!playerColumns.results.some((column) => column.name === "avatar_data")) {
+    await env.DB.prepare(`ALTER TABLE nfl_pickem_players ADD COLUMN avatar_data TEXT`).run();
+  }
 }
 
 async function readJson(response: Response) {
@@ -59,9 +64,45 @@ async function loadGames() {
 
 export async function POST(request: Request) {
   try {
-    const payload = await request.json() as { playerName?: unknown; gameId?: unknown; selectedTeam?: unknown };
+    const payload = await request.json() as {
+      playerName?: unknown;
+      gameId?: unknown;
+      selectedTeam?: unknown;
+      avatarData?: unknown;
+    };
     const accountUser = await currentUser(request);
     const playerName = cleanName(accountUser?.username ?? payload.playerName);
+    const avatarData = typeof payload.avatarData === "string" ? payload.avatarData : undefined;
+
+    if (avatarData !== undefined) {
+      if (playerName.length < 2) {
+        return Response.json({ ok: false, error: "Player name is required." }, { status: 400 });
+      }
+      if (
+        avatarData &&
+        (!/^data:image\/(png|jpeg|webp);base64,/.test(avatarData) || avatarData.length > 150000)
+      ) {
+        return Response.json({ ok: false, error: "Avatar must be a small PNG, JPG, or WebP image." }, { status: 400 });
+      }
+
+      await ensureAwardSchema();
+      const key = nameKey(playerName);
+      await env.DB.prepare(`INSERT INTO nfl_pickem_players
+        (player_key, player_name, avatar_data, updated_at)
+        VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+        ON CONFLICT(player_key) DO UPDATE SET
+          player_name = excluded.player_name,
+          avatar_data = excluded.avatar_data,
+          updated_at = CURRENT_TIMESTAMP`)
+        .bind(key, playerName, avatarData || null)
+        .run();
+
+      return Response.json(
+        { ok: true, avatarSaved: true },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     const gameId = Number(payload.gameId);
     const selectedTeam = typeof payload.selectedTeam === "string" ? payload.selectedTeam : "";
     if (playerName.length < 2 || !Number.isInteger(gameId) || !selectedTeam) {
@@ -96,6 +137,26 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   try {
+    const url = new URL(request.url);
+
+    if (url.searchParams.get("avatars") === "1") {
+      await ensureAwardSchema();
+      const result = await env.DB.prepare(`
+        SELECT player_name, avatar_data
+        FROM nfl_pickem_players
+        WHERE avatar_data IS NOT NULL AND avatar_data <> ''
+      `).all<{ player_name: string; avatar_data: string }>();
+
+      return Response.json(
+        {
+          avatars: Object.fromEntries(
+            result.results.map((row) => [row.player_name, row.avatar_data])
+          ),
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     const accountUser = await currentUser(request);
     const playerName = cleanName(
       accountUser?.username ?? new URL(request.url).searchParams.get("playerName")
@@ -133,6 +194,16 @@ export async function GET(request: Request) {
     }
 
     const key = nameKey(playerName);
+
+    const savedPicks = Object.fromEntries(
+      pickResult.results
+        .filter((pick) => pick.player_key === key)
+        .map((pick) => [
+          Number(pick.game_id),
+          pick.selected_team
+        ])
+    );
+
     const weeklyWins = completedWeeks.filter((week) => weeklyWinners.get(week)?.includes(key));
     const seasonComplete = weeks.length === 18 && completedWeeks.length === 18;
     const seasonTotals = [...names.keys()].map((playerKey) => ({
@@ -144,6 +215,7 @@ export async function GET(request: Request) {
 
     return Response.json({
       playerName,
+      savedPicks,
       weeklyWins,
       weeklyWinner: weeklyWins.length > 0,
       seasonChampion,

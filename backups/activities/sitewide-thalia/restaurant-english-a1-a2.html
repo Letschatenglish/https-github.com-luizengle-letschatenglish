@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant English A1–A2 | Let's Chat English</title>
+<style>
+:root{
+  --navy:#082b67;--red:#e71946;--ink:#172b4d;--muted:#66758d;
+  --line:#d9e2ef;--paper:#fff;--soft:#f4f7fb;--cream:#faf7ef;
+  --good:#147a4a;--bad:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+button,select{font:inherit}
+button{cursor:pointer}
+.shell{width:min(980px,calc(100% - 24px));margin:auto}
+.topbar{padding:18px 0 8px}
+.back{color:var(--navy);font-weight:900;text-decoration:none}
+.hero{padding:22px 0 16px}
+.eyebrow{color:var(--red);font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+h1{color:var(--navy);font-size:clamp(2.1rem,8vw,4.6rem);margin:7px 0 10px;line-height:1}
+.hero p{max-width:820px;line-height:1.6;font-size:1.05rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:22px;margin-bottom:22px}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+label{color:var(--navy);font-weight:900}
+select{width:100%;min-height:48px;margin-top:7px;padding:10px 13px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink)}
+.primary,.secondary{border:0;border-radius:14px;min-height:48px;padding:12px 20px;font-weight:900}
+.primary{background:var(--red);color:white}
+.secondary{background:#eaf0f8;color:var(--navy)}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.pill{background:var(--soft);border-radius:999px;padding:8px 12px;font-size:.9rem;font-weight:800}
+.hidden{display:none!important}
+.menu{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0
+}
+.menu-item{
+  border:1px solid var(--line);border-radius:16px;padding:14px;background:#fbfcfe
+}
+.menu-item strong{color:var(--navy);font-size:1.08rem}
+.dialogue{display:grid;gap:12px;margin:18px 0}
+.bubble{max-width:82%;padding:15px 17px;border-radius:18px;line-height:1.5}
+.server{background:#eef4fb;justify-self:start;border-bottom-left-radius:6px}
+.you{background:#fff1f5;justify-self:end;border-bottom-right-radius:6px}
+.speaker{display:block;color:var(--red);font-size:.78rem;text-transform:uppercase;font-weight:900;margin-bottom:5px}
+.scene-title{color:var(--navy);font-size:1.45rem;font-weight:900;margin:12px 0 4px}
+.scene-note{color:var(--muted);line-height:1.5}
+.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.question{color:var(--navy);font-size:1.35rem;font-weight:900;margin:16px 0 12px}
+.answers{display:grid;gap:10px}
+.answer{width:100%;text-align:left;padding:15px 16px;border:2px solid var(--line);border-radius:14px;background:white;color:var(--ink);font-weight:800}
+.answer.correct{border-color:var(--good);background:#ecf8f1}
+.answer.wrong{border-color:var(--bad);background:#fff0ef}
+.feedback{display:none;margin-top:16px;padding:16px;border-radius:14px;line-height:1.55}
+.feedback.show{display:block}
+.feedback.good{background:#ecf8f1;color:#125f3b}
+.feedback.bad{background:#fff0ef;color:#8c2119}
+.coach{display:none;margin-top:16px;border:1px solid var(--line);border-radius:18px;padding:18px;background:#fbfcfe}
+.coach.show{display:block}
+.coach h3{color:var(--navy);margin:0 0 10px}
+.coach p{line-height:1.55;margin:8px 0}
+.next-row{display:flex;justify-content:flex-end;margin-top:16px}
+.summary{text-align:center}
+.big{font-size:clamp(3rem,10vw,6rem);font-weight:1000;color:var(--navy)}
+.flash-tip{margin-top:16px;background:#eef5ff;border-left:5px solid var(--navy);padding:13px 15px;border-radius:12px;line-height:1.5}
+footer{text-align:center;color:var(--muted);padding:20px 0 40px}
+@media(max-width:650px){
+  .controls{grid-template-columns:1fr}
+  .menu{grid-template-columns:1fr}
+  .panel{padding:16px}
+  .bubble{max-width:94%}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar"><a class="back" href="/exercises">← Return to Practice</a></div>
+
+  <section class="hero">
+    <div class="eyebrow">Let's Chat English · Beginner Zone</div>
+    <h1>🍔 Restaurant English</h1>
+    <p>
+      Practice real restaurant English: getting a table, reading a menu,
+      ordering food and drinks, asking questions, handling problems,
+      asking for the check, and paying.
+    </p>
+  </section>
+
+  <section class="panel" id="setup">
+    <div class="controls">
+      <label>
+        Level
+        <select id="level">
+          <option value="A1" selected>A1 · Beginner</option>
+          <option value="A2">A2 · Elementary</option>
+        </select>
+      </label>
+
+      <label>
+        Situation
+        <select id="category">
+          <option value="all">Mixed situations</option>
+          <option value="Table">Getting a Table</option>
+          <option value="Ordering">Ordering</option>
+          <option value="Questions">Menu Questions</option>
+          <option value="Problems">Problems</option>
+          <option value="Payment">Check & Payment</option>
+        </select>
+      </label>
+
+      <button class="primary" id="start" type="button">Start</button>
+    </div>
+
+    <div class="stats">
+      <span class="pill">A1–A2</span>
+      <span class="pill">🍽️ Real restaurant situations</span>
+      <span class="pill">🔊 Normal + slow audio</span>
+      <span class="pill">💳 Check & payment</span>
+      <span class="pill">➕ Flashcards ready</span>
+      <span class="pill" id="best">🏆 Best: 0%</span>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="game">
+    <div class="stats">
+      <span class="pill" id="progress"></span>
+      <span class="pill" id="score"></span>
+      <span class="pill" id="levelPill"></span>
+    </div>
+
+    <div class="scene-title" id="sceneTitle"></div>
+    <div class="scene-note" id="sceneNote"></div>
+
+    <div class="menu hidden" id="menu">
+      <div class="menu-item"><strong>Chicken Plate</strong><br>$14.00</div>
+      <div class="menu-item"><strong>House Salad</strong><br>$9.00</div>
+      <div class="menu-item"><strong>Cheeseburger</strong><br>$13.00</div>
+      <div class="menu-item"><strong>Grilled Fish</strong><br>$18.00</div>
+      <div class="menu-item"><strong>Water</strong><br>$2.00</div>
+      <div class="menu-item"><strong>Orange Juice</strong><br>$4.00</div>
+    </div>
+
+    <div class="dialogue" id="dialogue"></div>
+
+    <div class="audio-row">
+      <button class="secondary" id="hear" type="button">🔊 Hear Server</button>
+      <button class="secondary" id="slow" type="button">🐢 Slow</button>
+    </div>
+
+    <div class="question">What should you say?</div>
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="coach" id="coach">
+      <h3 id="coachPhrase"></h3>
+      <p><strong>Phonics:</strong> <span id="coachPhonics"></span></p>
+      <p><strong>Meaning:</strong> <span id="coachMeaning"></span></p>
+      <p><strong>Useful tip:</strong> <span id="coachTip"></span></p>
+
+      <div class="flash-tip">
+        💡 Highlight the useful phrase above and tap <strong>+</strong>
+        to save it to My Vocabulary Flashcards.
+      </div>
+    </div>
+
+    <div class="next-row">
+      <button class="primary hidden" id="next" type="button">Continue →</button>
+    </div>
+  </section>
+
+  <section class="panel summary hidden" id="summary">
+    <div class="eyebrow">Restaurant practice complete</div>
+    <h2>Great job!</h2>
+    <div class="big" id="finalScore"></div>
+    <p id="summaryText"></p>
+    <button class="primary" id="again" type="button">Practice Again</button>
+  </section>
+
+  <footer>Let's Chat English · Restaurant English A1–A2</footer>
+</div>
+
+<script src="mistake-store.js"></script>
+<script src="activity-account-tracker.js"></script>
+<script>
+const SCENES = [
+{
+level:"A1",category:"Table",title:"Getting a Table",note:"You arrive at a restaurant.",
+showMenu:false,
+turns:[
+{other:"Good evening. How many people?",options:["Two, please.","Chicken, please.","At seven."],correct:0,phonics:"TOO, PLEEZ",meaning:"A simple way to say how many people are in your group.",tip:"You can say the number + 'please'."},
+{other:"Inside or outside?",options:["Inside, please.","I am inside.","Water yesterday."],correct:0,phonics:"in-SYD, PLEEZ",meaning:"A polite way to choose where you want to sit.",tip:"Short answers are completely natural here."},
+{other:"Right this way.",options:["Thank you.","I need the check.","Medium, please."],correct:0,phonics:"THANK yoo",meaning:"A polite response when someone shows you to your table.",tip:"A simple thank-you works perfectly."}
+]},
+{
+level:"A1",category:"Ordering",title:"Ordering Food",note:"You are ready to order.",
+showMenu:true,
+turns:[
+{other:"Are you ready to order?",options:["Yes, I'd like the chicken plate, please.","I am chicken.","The table is blue."],correct:0,phonics:"YES, EYE'd LIKE thuh CHIK-in PLAYT, PLEEZ",meaning:"A polite way to order a meal.",tip:"'I'd like...' is one of the most useful restaurant phrases."},
+{other:"Would you like something to drink?",options:["Water, please.","I am thirsty yesterday.","No table."],correct:0,phonics:"WAW-tur, PLEEZ",meaning:"A simple polite drink order.",tip:"You can answer with the drink + 'please'."},
+{other:"Anything else?",options:["No, that's all. Thank you.","I live in Brazil.","At nine."],correct:0,phonics:"NOH, thats AWL. THANK yoo",meaning:"A polite way to say you are finished ordering.",tip:"'That's all' means you do not need anything else."}
+]},
+{
+level:"A1",category:"Questions",title:"Asking About the Menu",note:"You have a question about a dish.",
+showMenu:true,
+turns:[
+{other:"Can I help you with the menu?",options:["Yes. What comes with the chicken plate?","I am the menu.","Two waters yesterday."],correct:0,phonics:"YES. WUT KUMZ with thuh CHIK-in PLAYT",meaning:"A way to ask what side dishes or items are included.",tip:"'What comes with...?' is very common in restaurants."},
+{other:"It comes with rice and vegetables.",options:["Great, thank you.","I am rice.","At the station."],correct:0,phonics:"GRAYT, THANK yoo",meaning:"A friendly response after receiving information.",tip:"Keep it simple and polite."},
+{other:"Would you like to order it?",options:["Yes, please.","I am yes.","Tomorrow."],correct:0,phonics:"YES, PLEEZ",meaning:"A simple way to confirm your order.",tip:"Short answers are natural in fast restaurant conversations."}
+]},
+{
+level:"A1",category:"Payment",title:"Asking for the Check",note:"You finished your meal.",
+showMenu:false,
+turns:[
+{other:"Can I get you anything else?",options:["No, thank you. Can we have the check, please?","I am check.","A bus, please."],correct:0,phonics:"NOH, THANK yoo. KAN wee HAV thuh CHEK, PLEEZ",meaning:"A polite way to ask for the bill in American English.",tip:"In the U.S., 'check' is common in restaurants."},
+{other:"Of course. I'll bring it right over.",options:["Thank you.","I am paying.","At ten."],correct:0,phonics:"THANK yoo",meaning:"A polite response.",tip:"Simple is best."},
+{other:"How would you like to pay?",options:["By card, please.","I am credit.","Chicken."],correct:0,phonics:"BY KARD, PLEEZ",meaning:"A natural way to say you want to pay by card.",tip:"You can also say 'Card, please.'"}
+]},
+{
+level:"A2",category:"Questions",title:"Food Preferences",note:"You need more information before ordering.",
+showMenu:true,
+turns:[
+{other:"Do you have any questions about the menu?",options:["Yes. Is the grilled fish spicy?","I am fish.","The menu is tomorrow."],correct:0,phonics:"YES. iz thuh GRILD FISH SPY-see",meaning:"A question asking whether the dish has strong spicy flavor.",tip:"Use 'Is the...?' for simple food questions."},
+{other:"No, it's not spicy.",options:["Great. I'll have that, please.","I am not spicy.","Turn left."],correct:0,phonics:"GRAYT. EYE'l HAV that, PLEEZ",meaning:"A natural way to choose the dish after getting information.",tip:"'I'll have...' is another common way to order."},
+{other:"Would you like rice or vegetables?",options:["Vegetables, please.","I am vegetables.","By card."],correct:0,phonics:"VEJ-tuh-buhls, PLEEZ",meaning:"A polite way to choose a side dish.",tip:"Answer the choice directly."}
+]},
+{
+level:"A2",category:"Problems",title:"Wrong Order",note:"The server brought the wrong dish.",
+showMenu:false,
+turns:[
+{other:"Is everything okay?",options:["I'm sorry, but I ordered the chicken, not the fish.","Everything is fish.","I ordered yesterday."],correct:0,phonics:"EYE'm SOR-ee, but EYE OR-durd thuh CHIK-in, NOT thuh FISH",meaning:"A polite way to explain that your order is wrong.",tip:"Starting with 'I'm sorry, but...' sounds polite while clearly explaining the problem."},
+{other:"I'm sorry about that. I'll fix it right away.",options:["Thank you, I appreciate it.","I am right away.","No table."],correct:0,phonics:"THANK yoo, EYE uh-PREE-shee-ayt it",meaning:"A polite way to thank someone for fixing a problem.",tip:"'I appreciate it' is warm and polite."},
+{other:"Would you like to keep the fish while you wait?",options:["No, thank you.","I am chicken.","At five."],correct:0,phonics:"NOH, THANK yoo",meaning:"A polite way to decline.",tip:"'No, thank you' is simple and respectful."}
+]},
+{
+level:"A2",category:"Problems",title:"Food Is Cold",note:"Your meal arrived cold.",
+showMenu:false,
+turns:[
+{other:"How is everything?",options:["The food is a little cold. Could you warm it up, please?","The food is yesterday.","I am cold food."],correct:0,phonics:"thuh FOOD iz uh LIT-uhl KOHLD. KOOD yoo WORM it UP, PLEEZ",meaning:"A polite request to have the food reheated.",tip:"'Could you... please?' is polite and useful for restaurant problems."},
+{other:"Of course. I'll take care of that.",options:["Thank you very much.","I take care too.","Medium."],correct:0,phonics:"THANK yoo VER-ee much",meaning:"A warm way to thank the server.",tip:"Polite language helps keep complaints calm and clear."},
+{other:"I'll bring it back in a few minutes.",options:["Okay, thank you.","I am minutes.","The check is blue."],correct:0,phonics:"oh-KAY, THANK yoo",meaning:"A natural response when the server explains what will happen.",tip:"Short responses are fine."}
+]},
+{
+level:"A2",category:"Payment",title:"Splitting the Check",note:"You are eating with a friend.",
+showMenu:false,
+turns:[
+{other:"Would you like one check or separate checks?",options:["Separate checks, please.","I am separate.","Two chickens."],correct:0,phonics:"SEP-uh-rit CHEKS, PLEEZ",meaning:"A request for each person to pay separately.",tip:"'Separate checks' is common American restaurant English."},
+{other:"No problem. Are you paying by card?",options:["Yes, I am.","At card.","The bill is yesterday."],correct:0,phonics:"YES, EYE AM",meaning:"A normal short answer to the payment question.",tip:"Use 'Yes, I am' because the question uses 'Are you...?'"},
+{other:"Here is your receipt.",options:["Thank you. Have a good evening.","I am receipt.","Rice, please."],correct:0,phonics:"THANK yoo. HAV uh GOOD EEV-ning",meaning:"A friendly way to finish the interaction.",tip:"A short friendly goodbye ends the conversation naturally."}
+]}
+];
+
+const BEST_KEY="lceRestaurantBestV1";
+const $=id=>document.getElementById(id);
+
+let session=[],sceneIndex=0,turnIndex=0,points=0,total=0,history=[],answered=false,currentVoice=null;
+
+function best(){return Number(localStorage.getItem(BEST_KEY)||0)}
+function updateBest(){$("best").textContent=`🏆 Best: ${best()}%`}
+
+function chooseVoice(){
+  const voices=speechSynthesis.getVoices();
+  currentVoice=
+    voices.find(v=>/google us english/i.test(v.name))||
+    voices.find(v=>/^en-US$/i.test(v.lang))||
+    voices.find(v=>/^en/i.test(v.lang))||null;
+}
+speechSynthesis.onvoiceschanged=chooseVoice;
+chooseVoice();
+
+function speak(text,slow=false){
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US";
+  u.rate=slow?.64:.84;
+  if(currentVoice)u.voice=currentVoice;
+  speechSynthesis.speak(u);
+}
+
+function pickSession(){
+  const level=$("level").value;
+  const cat=$("category").value;
+  let pool=SCENES.filter(s=>s.level===level&&(cat==="all"||s.category===cat));
+
+  if(pool.length<2){
+    $("category").value="all";
+    pool=SCENES.filter(s=>s.level===level);
+  }
+
+  session=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(5,pool.length));
+  total=session.reduce((sum,s)=>sum+s.turns.length,0);
+}
+
+function start(){
+  pickSession();
+  sceneIndex=0;turnIndex=0;points=0;history=[];
+  $("setup").classList.add("hidden");
+  $("summary").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  render();
+}
+
+function renderDialogue(scene){
+  const root=$("dialogue");
+  root.innerHTML="";
+
+  history.filter(h=>h.sceneIndex===sceneIndex).forEach(h=>{
+    const a=document.createElement("div");
+    a.className="bubble server";
+    a.innerHTML=`<span class="speaker">Server</span>${h.other}`;
+    root.appendChild(a);
+
+    const b=document.createElement("div");
+    b.className="bubble you";
+    b.innerHTML=`<span class="speaker">You</span>${h.you}`;
+    root.appendChild(b);
+  });
+
+  const current=scene.turns[turnIndex];
+  const c=document.createElement("div");
+  c.className="bubble server";
+  c.innerHTML=`<span class="speaker">Server</span>${current.other}`;
+  root.appendChild(c);
+}
+
+
+// LCE_HARD_ANSWERS_SCENE_V1
+function lceHardenSceneTurn(scene,turn){
+  try{
+    if(!scene||!turn||turn.__lceHard)return;
+    const correct=turn.options[turn.correct];
+    const candidates=scene.turns
+      .filter(t=>t!==turn)
+      .map(t=>t.options[t.correct])
+      .filter((text,i,arr)=>text&&text!==correct&&arr.indexOf(text)===i);
+    if(candidates.length>=2){
+      turn.options=[correct,candidates[0],candidates[1]];
+      turn.correct=0;
+      turn.__lceHard=true;
+    }
+  }catch(e){console.warn('Hard-answer scene upgrade skipped',e)}
+}
+
+function render(){
+  answered=false;
+
+  const scene=session[sceneIndex];
+  const turn=scene.turns[turnIndex];
+  lceHardenSceneTurn(scene,turn);
+
+  const before=session.slice(0,sceneIndex).reduce((n,s)=>n+s.turns.length,0)+turnIndex;
+
+  $("progress").textContent=`Question ${before+1} of ${total}`;
+  $("score").textContent=`Score: ${points}`;
+  $("levelPill").textContent=`${scene.level} · ${scene.category}`;
+  $("sceneTitle").textContent=scene.title;
+  $("sceneNote").textContent=scene.note;
+  $("menu").classList.toggle("hidden",!scene.showMenu);
+
+  renderDialogue(scene);
+
+  $("feedback").className="feedback";
+  $("coach").className="coach";
+  $("next").classList.add("hidden");
+
+  const order=turn.options.map((text,i)=>({text,i})).sort(()=>Math.random()-.5);
+  const root=$("answers");
+  root.innerHTML="";
+
+  order.forEach(opt=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="answer";
+    b.textContent=opt.text;
+    b.addEventListener("click",()=>answer(opt.i,b,order));
+    root.appendChild(b);
+  });
+
+  setTimeout(()=>speak(turn.other,false),350);
+}
+
+function answer(originalIndex,button,order){
+  if(answered)return;
+  answered=true;
+
+  const scene=session[sceneIndex];
+  const turn=scene.turns[turnIndex];
+  const correct=turn.correct;
+
+  const buttons=[...$("answers").querySelectorAll(".answer")];
+  buttons.forEach(b=>b.disabled=true);
+
+  const correctPos=order.findIndex(x=>x.i===correct);
+  if(correctPos>=0)buttons[correctPos].classList.add("correct");
+
+  const ok=originalIndex===correct;
+  const fb=$("feedback");
+
+  if(ok){
+    points++;
+    button.classList.add("correct");
+    fb.className="feedback show good";
+    fb.innerHTML="<strong>✅ Great choice.</strong> That sounds natural in a restaurant.";
+  }else{
+    button.classList.add("wrong");
+    fb.className="feedback show bad";
+    fb.innerHTML=`<strong>❌ Close, but not the best response here.</strong> The best answer is <strong>${turn.options[correct]}</strong>.`;
+
+    const data={
+      activityId:"restaurant-english-a1-a2",
+      activityTitle:"Restaurant English A1–A2",
+      questionId:`${scene.level}-${scene.title}-${turnIndex}`.toLowerCase().replace(/[^a-z0-9]+/g,"-"),
+      prompt:turn.other,
+      selectedAnswer:turn.options[originalIndex],
+      correctAnswer:turn.options[correct],
+      category:`${scene.level} · ${scene.category}`
+    };
+
+    if(window.LCEActivityTracker?.wrong)window.LCEActivityTracker.wrong(data);
+    else window.LCEMistakes?.record?.({...data,isCorrect:false});
+  }
+
+  const phrase=turn.options[correct];
+
+  $("score").textContent=`Score: ${points}`;
+  $("coachPhrase").textContent=phrase;
+  $("coachPhonics").textContent=turn.phonics;
+  $("coachMeaning").textContent=turn.meaning;
+  $("coachTip").textContent=turn.tip;
+  $("coach").className="coach show";
+
+  history.push({sceneIndex,other:turn.other,you:phrase});
+
+  const lastTurn=turnIndex===scene.turns.length-1;
+  const lastScene=sceneIndex===session.length-1;
+
+  $("next").textContent=lastTurn&&lastScene?"See Results →":"Continue →";
+  $("next").classList.remove("hidden");
+
+  setTimeout(()=>speak(phrase,false),250);
+}
+
+function next(){
+  const scene=session[sceneIndex];
+
+  if(turnIndex<scene.turns.length-1){
+    turnIndex++;
+    render();
+    return;
+  }
+
+  if(sceneIndex<session.length-1){
+    sceneIndex++;
+    turnIndex=0;
+    render();
+    return;
+  }
+
+  finish();
+}
+
+function finish(){
+  speechSynthesis.cancel();
+  $("game").classList.add("hidden");
+  $("summary").classList.remove("hidden");
+
+  const percent=Math.round(points/total*100);
+  $("finalScore").textContent=percent+"%";
+  $("summaryText").textContent=`You chose ${points} of ${total} natural restaurant responses correctly.`;
+
+  if(percent>best())localStorage.setItem(BEST_KEY,String(percent));
+  updateBest();
+}
+
+$("start").addEventListener("click",start);
+
+$("hear").addEventListener("click",()=>{
+  const scene=session[sceneIndex];
+  speak(scene.turns[turnIndex].other,false);
+});
+
+$("slow").addEventListener("click",()=>{
+  const scene=session[sceneIndex];
+  speak(scene.turns[turnIndex].other,true);
+});
+
+$("next").addEventListener("click",next);
+
+$("again").addEventListener("click",()=>{
+  $("summary").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+});
+
+updateBest();
+</script>
+
+<script src="vocabulary-highlighter.js?v=20260826-16"></script>
+</body>
+</html>

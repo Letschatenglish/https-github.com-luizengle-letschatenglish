@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Subject–Verb Agreement A2 | Let’s Chat English</title>
+  <meta name="description" content="Interactive A2 subject–verb agreement lesson with explanations, reading, quizzes, error correction, speaking, and review." />
+  <style>
+    :root{
+      --navy:#061f55;--blue:#123a7a;--red:#d62839;--yellow:#ffcb16;--green:#07883e;
+      --ink:#14253f;--muted:#5c6f89;--line:#dce4ef;--soft:#f5f8fc;--white:#fff;
+      --shadow:0 18px 50px rgba(6,31,85,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#f5f8fc 0,#fff 48%,#f5f8fc 100%);color:var(--ink)}
+    a{color:inherit}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(6,31,85,.96);backdrop-filter:blur(10px);color:#fff;border-bottom:3px solid var(--yellow)}
+    .topbar-inner{max-width:1180px;margin:auto;min-height:72px;display:flex;align-items:center;gap:16px;padding:10px 18px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900}
+    .brand img{width:54px;height:40px;object-fit:cover;border-radius:8px}
+    .brand span{font-size:18px}
+    .top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+    .top-actions a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;text-decoration:none;font-weight:800;font-size:13px}
+    .shell{max-width:1180px;margin:auto;padding:22px 18px 180px}
+    .hero{position:relative;overflow:hidden;border-radius:28px;padding:38px;background:linear-gradient(135deg,#071d49,#0d3775 70%,#0a663d);color:#fff;box-shadow:var(--shadow)}
+    .hero:after{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-130px;border-radius:50%;background:rgba(255,203,22,.16)}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#ffe56f}
+    .hero h1{max-width:760px;margin:10px 0 10px;font-size:clamp(34px,6vw,62px);line-height:.98;letter-spacing:-.04em}
+    .hero p{max-width:760px;font-size:17px;line-height:1.65;color:#e3ecff}
+    .hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:end}
+    .hero-card{position:relative;z-index:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:20px;border-radius:20px}
+    .hero-card strong{display:block;font-size:28px;color:#fff}
+    .hero-card span{font-size:13px;color:#d8e6ff}
+    .progress-wrap{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+    .progress{height:12px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+    .progress > div{height:100%;width:0;background:var(--yellow);transition:width .25s ease}
+    .section{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 10px 34px rgba(30,60,100,.06)}
+    .section h2{margin:0 0 8px;color:var(--navy);font-size:30px;letter-spacing:-.03em}
+    .section-lead{margin:0 0 18px;color:var(--muted);line-height:1.6}
+    .goal-grid,.rule-grid,.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .goal,.rule-card,.stat{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--soft)}
+    .goal b,.rule-card b{display:block;color:var(--navy);margin-bottom:6px}
+    .rule-card .big{font-size:24px;font-weight:950}
+    .rule-card .example{margin-top:8px;font-size:14px;color:var(--muted)}
+    .tip{border-left:5px solid var(--yellow);background:#fff9dc;border-radius:12px;padding:14px 16px;margin:14px 0}
+    .question{border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;background:#fff}
+    .question.correct{border-color:#9fdcb8;background:#f1fbf5}
+    .question.wrong{border-color:#f0abb4;background:#fff5f6}
+    .qhead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+    .qnum{font-size:11px;font-weight:900;color:#fff;background:var(--navy);border-radius:999px;padding:5px 9px;white-space:nowrap}
+    .prompt{font-weight:800;line-height:1.45}
+    .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+    .choice{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:750;padding:10px 12px;text-align:left}
+    .choice:hover{border-color:#9fb6dc;background:#f7faff}
+    .choice.selected{border-color:var(--navy);background:#eef4ff}
+    .choice.good{border-color:var(--green);background:#eaf8f0}
+    .choice.bad{border-color:var(--red);background:#fff0f2}
+    .feedback{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5}
+    .feedback.show{display:block}
+    .feedback.good{background:#eaf8f0;color:#145b32}
+    .feedback.bad{background:#fff0f2;color:#8c2030}
+    .input-row{display:flex;gap:8px;margin-top:12px}
+    .input-row input,.input-row textarea{flex:1;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+    .btn{min-height:44px;border:0;border-radius:12px;padding:9px 15px;font-weight:900;background:var(--navy);color:#fff}
+    .btn:hover{filter:brightness(1.08)}
+    .btn.secondary{background:#eef3fb;color:var(--navy);border:1px solid #cad7ea}
+    .btn.green{background:var(--green)}
+    .btn.red{background:var(--red)}
+    .listen{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:7px 11px;font-weight:850;font-size:12px}
+    .reading{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+    .reading-text{border-radius:18px;padding:22px;background:linear-gradient(145deg,#071f50,#0e326d);color:#fff;line-height:1.85}
+    .reading-text strong{color:#ffe46b}
+    .match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .match-col{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--soft)}
+    .draggable,.dropzone{padding:11px 12px;border:1px solid #cbd6e6;border-radius:10px;background:#fff;margin:8px 0;font-weight:750}
+    .draggable{cursor:grab}
+    .dropzone{min-height:48px}
+    .dropzone.over{outline:3px solid #ffe46b}
+    .dropzone.good{border-color:var(--green);background:#eaf8f0}
+    .speaking-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .speak-card{border:1px solid var(--line);border-radius:16px;padding:16px}
+    .speak-card textarea{width:100%;min-height:82px;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px}
+    .scoreboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .stat{text-align:center}
+    .stat strong{display:block;font-size:26px;color:var(--navy)}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .hidden{display:none!important}
+    .completion{padding:28px;text-align:center;background:linear-gradient(145deg,#eaf8f0,#fff8d6);border:1px solid #cfe8d9;border-radius:22px}
+    .completion h2{font-size:36px}
+    .mini{font-size:12px;color:var(--muted)}
+    @media(max-width:850px){
+      .hero-grid,.reading{grid-template-columns:1fr}
+      .goal-grid,.rule-grid,.stat-grid,.scoreboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .choices,.speaking-grid{grid-template-columns:1fr}
+      .top-actions a span{display:none}
+    }
+    @media(max-width:520px){
+      .hero,.section{padding:20px;border-radius:18px}
+      .goal-grid,.rule-grid,.stat-grid,.scoreboard{grid-template-columns:1fr}
+      .brand span{display:none}
+      .progress-wrap{grid-template-columns:1fr}
+      .progress-wrap > span{display:none}
+      .input-row{flex-direction:column}
+      .match-grid{grid-template-columns:1fr}
+      .draggable,.dropzone{max-width:100%;overflow-wrap:anywhere}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <img src="/lets-chat-english-logo.jpg" alt="Let’s Chat English" onerror="this.style.display='none'">
+        <span>Let’s Chat English</span>
+      </a>
+      <div class="top-actions">
+        <a href="/exercises"><span>Practice</span> 📚</a>
+        <a href="/my-progress"><span>My Progress</span> 📈</a>
+        <a href="/"><span>Home</span> 🏠</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">A2 Grammar Lab · Subject–Verb Agreement</div>
+          <h1>Make the subject and verb fit together.</h1>
+          <p>Find the subject, decide whether it is singular or plural, choose the correct verb, then use the pattern in your own English.</p>
+        </div>
+        <div class="hero-card">
+          <strong id="heroScore">0 / 0</strong>
+          <span>Questions answered correctly</span>
+          <div class="progress-wrap">
+            <span>Progress</span>
+            <div class="progress"><div id="progressBar"></div></div>
+            <span id="progressText">0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="warmup">
+      <h2>1. Warm-up</h2>
+      <p class="section-lead">Which sentence sounds right?</p>
+      <div id="warmupQ"></div>
+    </section>
+
+    <section class="section" id="toolkit">
+      <h2>2. Grammar toolkit</h2>
+      <p class="section-lead">Use this four-step check whenever the verb feels uncertain.</p>
+      <div class="goal-grid">
+        <div class="goal"><b>1. Find the subject</b>Who or what is the sentence about?</div>
+        <div class="goal"><b>2. Singular or plural?</b>One person/thing, or more than one?</div>
+        <div class="goal"><b>3. Choose the verb</b>Make the verb agree with the subject.</div>
+        <div class="goal"><b>4. Use it</b>Say or write a complete sentence.</div>
+      </div>
+
+      <div class="rule-grid" style="margin-top:16px">
+        <div class="rule-card">
+          <b>Present simple</b>
+          <div class="big">I / you / we / they → work</div>
+          <div class="example">They work every day.</div>
+        </div>
+        <div class="rule-card">
+          <b>Present simple</b>
+          <div class="big">he / she / it → works</div>
+          <div class="example">She works every day.</div>
+        </div>
+        <div class="rule-card">
+          <b>Verb “be”</b>
+          <div class="big">I am · he/she/it is</div>
+          <div class="example">I am ready. She is ready.</div>
+        </div>
+        <div class="rule-card">
+          <b>Verb “be”</b>
+          <div class="big">you/we/they are</div>
+          <div class="example">They are ready.</div>
+        </div>
+      </div>
+      <div class="tip"><strong>Important:</strong> In the present simple, the <em>-s</em> usually goes on the verb with <strong>he, she, it</strong> or another singular subject: <strong>The dog plays</strong>. With plural subjects: <strong>The dogs play</strong>.</div>
+    </section>
+
+    <section class="section">
+      <h2>3. Quick Check</h2>
+      <p class="section-lead">Choose the correct verb. You will get immediate feedback and a short explanation.</p>
+      <div id="quickCheck"></div>
+    </section>
+
+    <section class="section">
+      <h2>4. Special subject patterns</h2>
+      <div class="rule-grid">
+        <div class="rule-card"><b>Two subjects with “and”</b><div class="big">plural</div><div class="example">Anna and Ben work.</div></div>
+        <div class="rule-card"><b>everyone / someone / nobody</b><div class="big">singular</div><div class="example">Everyone needs a break.</div></div>
+        <div class="rule-card"><b>Main subject</b><div class="big">ignore extra words</div><div class="example">The bag of oranges looks fresh.</div></div>
+        <div class="rule-card"><b>One amount</b><div class="big">singular</div><div class="example">Two hours is enough.</div></div>
+      </div>
+      <div id="patternCheck"></div>
+    </section>
+
+    <section class="section">
+      <h2>5. Reading: A Busy Saturday</h2>
+      <div class="reading">
+        <div class="reading-text">
+          <p>Every Saturday, <strong>Mia works</strong> at a small café. Her brother <strong>Leo helps</strong> at a sports shop. <strong>Mia and Leo leave</strong> home at 8:00. The café <strong>opens</strong> early, and the first customers <strong>arrive</strong> at 8:30. <strong>Everyone</strong> in the café <strong>is</strong> busy. At 6:00, Mia <strong>meets</strong> Leo, and they <strong>eat</strong> dinner together.</p>
+          <button class="listen" type="button" data-speak="Every Saturday, Mia works at a small café. Her brother Leo helps at a sports shop. Mia and Leo leave home at eight o'clock. The café opens early, and the first customers arrive at eight thirty. Everyone in the café is busy. At six o'clock, Mia meets Leo, and they eat dinner together.">🔊 Listen to the reading</button>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Comprehension</h3>
+          <div id="readingQs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>6. Grammar Hunt</h2>
+      <p class="section-lead">Use the reading again. Choose the verb that agrees with each subject.</p>
+      <div id="grammarHunt"></div>
+    </section>
+
+    <section class="section">
+      <h2>7. Multiple-choice challenge</h2>
+      <p class="section-lead">These mix normal rules with “and,” amounts, and tricky singular/plural subjects.</p>
+      <div id="mcChallenge"></div>
+    </section>
+
+    <section class="section">
+      <h2>8. Gap Fill</h2>
+      <p class="section-lead">Type the missing verb. Spelling matters, but capitalization does not.</p>
+      <div id="gapFill"></div>
+    </section>
+
+    <section class="section">
+      <h2>9. Error Detective</h2>
+      <p class="section-lead">Rewrite each sentence correctly.</p>
+      <div id="errorDetective"></div>
+    </section>
+
+    <section class="section">
+      <h2>10. Tricky subjects</h2>
+      <div class="rule-grid">
+        <div class="rule-card"><b>news</b><div class="big">singular</div><div class="example">The news is on at five.</div></div>
+        <div class="rule-card"><b>trousers</b><div class="big">plural</div><div class="example">My trousers are wet.</div></div>
+        <div class="rule-card"><b>police</b><div class="big">plural</div><div class="example">The police are outside.</div></div>
+        <div class="rule-card"><b>physics</b><div class="big">singular</div><div class="example">Physics is difficult.</div></div>
+      </div>
+      <div id="trickyQs"></div>
+    </section>
+
+    <section class="section">
+      <h2>11. Sentence Builder</h2>
+      <p class="section-lead">Match each subject to a verb phrase that creates a correct sentence. Tap a subject, then tap its matching verb phrase.</p>
+      <div class="match-grid">
+        <div class="match-col">
+          <b>Subjects</b>
+          <div id="subjectList"></div>
+        </div>
+        <div class="match-col">
+          <b>Verb phrases</b>
+          <div id="verbList"></div>
+        </div>
+      </div>
+      <p id="matchStatus" class="mini">0 of 5 matched</p>
+    </section>
+
+    <section class="section">
+      <h2>12. Speaking: Find someone who…</h2>
+      <p class="section-lead">In class, ask a partner. Studying alone? Invent a name and answer with a complete sentence.</p>
+      <div class="speaking-grid" id="speakingCards"></div>
+    </section>
+
+    <section class="section">
+      <h2>13. Final Check</h2>
+      <p class="section-lead">Five final questions. Then you will see your lesson score.</p>
+      <div id="finalCheck"></div>
+      <div class="controls">
+        <button class="btn green" id="finishBtn" type="button">Finish lesson</button>
+        <button class="btn secondary" id="newRoundBtn" type="button">New practice round</button>
+      </div>
+    </section>
+
+    <section class="section hidden" id="results">
+      <div class="completion">
+        <h2>Lesson complete 🎉</h2>
+        <p id="resultText"></p>
+        <div class="scoreboard">
+          <div class="stat"><strong id="rCorrect">0</strong><span>Correct</span></div>
+          <div class="stat"><strong id="rAnswered">0</strong><span>Answered</span></div>
+          <div class="stat"><strong id="rAccuracy">0%</strong><span>Accuracy</span></div>
+          <div class="stat"><strong id="rMatches">0/5</strong><span>Builder</span></div>
+        </div>
+        <div class="tip" style="text-align:left;margin-top:18px"><strong>Remember:</strong> singular subjects use singular verbs; plural subjects use plural verbs; with <strong>he, she, it</strong>, present-simple verbs usually take <strong>-s</strong> or <strong>-es</strong>.</div>
+      </div>
+    </section>
+  </main>
+
+<script>
+(function(){
+  const state = { answered:0, correct:0, matched:0, tracked:new Set() };
+  const $ = (s)=>document.querySelector(s);
+
+  const pools = {
+    warmup: [
+      q("The puppy ___ with the ball.",["plays","play"],0,"One puppy is singular, so use plays."),
+      q("The students ___ every morning.",["studies","study"],1,"Students is plural, so use study."),
+      q("My sister ___ at a bank.",["work","works"],1,"My sister is singular, so use works.")
+    ],
+    quick: [
+      q("My sister ___ at a bank.",["work","works"],1,"Sister is singular."),
+      q("The children ___ in the park.",["play","plays"],0,"Children is plural."),
+      q("I ___ tired today.",["am","is"],0,"Use am with I."),
+      q("The coffee ___ good.",["smell","smells"],1,"Coffee is treated as singular here."),
+      q("We ___ ready.",["is","are"],1,"Use are with we."),
+      q("My father ___ dinner at 7:00.",["eat","eats"],1,"Father is singular."),
+      q("My friends ___ nearby.",["lives","live"],1,"Friends is plural.")
+    ],
+    patterns: [
+      q("Anna and Ben ___ together.",["works","work"],1,"Two subjects joined by and are normally plural."),
+      q("Everyone ___ a break.",["need","needs"],1,"Everyone is singular."),
+      q("Nobody ___ the answer.",["know","knows"],1,"Nobody is singular."),
+      q("The bag of oranges ___ fresh.",["look","looks"],1,"The main subject is bag, not oranges."),
+      q("Two hours ___ enough.",["is","are"],0,"A single amount of time can be treated as one thing."),
+      q("Twenty dollars ___ a lot for lunch.",["is","are"],0,"The amount is treated as one total."),
+      q("Ten kilometres ___ far to walk.",["is","are"],0,"The distance is treated as one amount.")
+    ],
+    reading: [
+      q("Where does Mia work?",["At a small café.","At a sports shop."],0,"The reading says Mia works at a small café."),
+      q("Where does Leo work?",["At a café.","At a sports shop."],1,"Leo helps at a sports shop."),
+      q("What time do Mia and Leo leave home?",["8:00","8:30"],0,"They leave home at 8:00."),
+      q("When do the first customers arrive?",["8:00","8:30"],1,"The first customers arrive at 8:30."),
+      q("What do Mia and Leo do at 6:00?",["They meet and eat dinner.","They start work."],0,"Mia meets Leo and they eat dinner.")
+    ],
+    hunt: [
+      q("Mia ___ at a small café.",["work","works"],1,"Mia is singular."),
+      q("Her brother Leo ___ at a sports shop.",["help","helps"],1,"Leo is singular."),
+      q("Mia and Leo ___ home at 8:00.",["leave","leaves"],0,"Mia and Leo is a plural subject."),
+      q("The first customers ___ at 8:30.",["arrive","arrives"],0,"Customers is plural."),
+      q("Everyone in the café ___ busy.",["is","are"],0,"Everyone is singular."),
+      q("They ___ dinner together.",["eat","eats"],0,"They is plural.")
+    ],
+    mc: [
+      q("Six miles ___ a long way to walk.",["is","are"],0,"The distance is treated as one amount."),
+      q("Louis ___ two jobs.",["has","have"],0,"Louis is singular."),
+      q("Giovanni and Maria ___ a small apartment.",["has","have"],1,"Two people joined by and form a plural subject."),
+      q("My cousin ___ in Ankara.",["live","lives"],1,"Cousin is singular."),
+      q("Her jacket and gloves ___ on the table.",["is","are"],1,"Jacket and gloves form a plural subject."),
+      q("Mrs Izaguerra ___ early every day.",["arrive","arrives"],1,"Mrs Izaguerra is singular."),
+      q("My brother and I ___ a lot of time together.",["spend","spends"],0,"My brother and I = we."),
+      q("Two hours ___ the perfect length for a film.",["is","are"],0,"The amount of time is one total."),
+      q("Roberto and his sister ___ from Venezuela.",["come","comes"],0,"Two people joined by and are plural."),
+      q("My mother's advice ___ useful.",["is","are"],0,"Advice is an uncountable singular noun.")
+    ],
+    tricky: [
+      q("The news ___ on at five.",["is","are"],0,"News is singular."),
+      q("My trousers ___ to be cleaned.",["needs","need"],1,"Trousers is plural."),
+      q("The police ___ many arrests.",["makes","make"],1,"Police is plural."),
+      q("Physics ___ difficult for me.",["is","are"],0,"Physics is singular."),
+      q("One of my friends ___ at the mall.",["work","works"],1,"The main subject is one, which is singular.")
+    ],
+    final: [
+      q("Every student ___ a notebook.",["has","have"],0,"Every student is singular."),
+      q("My parents ___ near the city centre.",["lives","live"],1,"Parents is plural."),
+      q("The news ___ at six.",["is","are"],0,"News is singular."),
+      q("Sara and her brother ___ football on Sundays.",["plays","play"],1,"Sara and her brother is plural."),
+      q("One of my teachers ___ from Canada.",["come","comes"],1,"The main subject is one.")
+    ]
+  };
+
+  const gapItems = [
+    ["Most of the workers ___ from the Chicago area.","come"],
+    ["Shara ___ six brothers.","has"],
+    ["My brother and I ___ time at the mall.","spend"],
+    ["That football stadium ___ very large.","is"],
+    ["Six people ___ in that small house.","live"],
+    ["One of my friends ___ at the mall.","works"],
+    ["That bag of oranges ___ fresh.","looks"],
+    ["Everyone ___ time to relax.","needs"],
+    ["Some of the books on the shelf ___ dusty.","are"],
+    ["My parents ___ dinner every Saturday.","make"]
+  ];
+
+  const errorItems = [
+    ["John work too much.","John works too much."],
+    ["My sister never have time to talk to me.","My sister never has time to talk to me."],
+    ["Eight miles are too far to walk.","Eight miles is too far to walk."],
+    ["She never cry when she is upset.","She never cries when she is upset."],
+    ["His sisters comes home late every night.","His sisters come home late every night."],
+    ["One of my friends are from India.","One of my friends is from India."],
+    ["His hair are short and blond.","His hair is short and blond."],
+    ["The cheese are from France.","The cheese is from France."],
+    ["My brother and sister lives in a big house.","My brother and sister live in a big house."],
+    ["A lot of people in the class is from Thailand.","A lot of people in the class are from Thailand."]
+  ];
+
+  const speakPrompts = [
+    ["works or studies on Saturdays","Do you work or study on Saturdays?","___ works or studies on Saturdays."],
+    ["lives with family","Do you live with your family?","___ lives with family."],
+    ["has a pet","Do you have a pet?","___ has a pet."],
+    ["watches films every week","Do you watch films every week?","___ watches films every week."],
+    ["plays a sport","Do you play a sport?","___ plays a sport."]
+  ];
+
+  function q(prompt,choices,answer,explanation){ return {prompt,choices,answer,explanation}; }
+  function shuffled(a){ return [...a].sort(()=>Math.random()-.5); }
+
+  function score(id,correct){
+    if(state.tracked.has(id)) return;
+    state.tracked.add(id);
+    state.answered++;
+    if(correct) state.correct++;
+    updateProgress();
+  }
+  function updateProgress(){
+    const target = 55;
+    const pct = Math.min(100,Math.round((state.answered/target)*100));
+    $("#progressBar").style.width=pct+"%";
+    $("#progressText").textContent=pct+"%";
+    $("#heroScore").textContent=state.correct+" / "+state.answered;
+  }
+
+  function renderChoiceSet(containerId, items, prefix){
+    const root=document.getElementById(containerId);
+    root.innerHTML="";
+    items.forEach((item,index)=>{
+      const id=prefix+"-"+index;
+      const box=document.createElement("div");
+      box.className="question";
+      box.innerHTML=`<div class="qhead"><div class="prompt">${item.prompt}</div><span class="qnum">${index+1}</span></div>
+        <div class="choices"></div><div class="feedback"></div>`;
+      const choices=box.querySelector(".choices");
+      item.choices.forEach((text,ci)=>{
+        const b=document.createElement("button");
+        b.className="choice"; b.type="button"; b.textContent=text;
+        b.onclick=()=>{
+          if(box.dataset.done) return;
+          box.dataset.done="1";
+          [...choices.children].forEach((el,j)=>{
+            el.disabled=true;
+            if(j===item.answer) el.classList.add("good");
+          });
+          const ok=ci===item.answer;
+          if(!ok) b.classList.add("bad");
+          box.classList.add(ok?"correct":"wrong");
+          const fb=box.querySelector(".feedback");
+          fb.className="feedback show "+(ok?"good":"bad");
+          fb.innerHTML=(ok?"✅ Correct. ":"❌ Try to remember the rule. ")+item.explanation;
+          score(id,ok);
+        };
+        choices.appendChild(b);
+      });
+      root.appendChild(box);
+    });
+  }
+
+  function renderTyped(containerId, items, prefix, normalizer=(s)=>s.trim().toLowerCase().replace(/[.!?]+$/,"")){
+    const root=document.getElementById(containerId); root.innerHTML="";
+    items.forEach((item,index)=>{
+      const [prompt,answer]=item; const id=prefix+"-"+index;
+      const box=document.createElement("div"); box.className="question";
+      box.innerHTML=`<div class="qhead"><div class="prompt">${prompt}</div><span class="qnum">${index+1}</span></div>
+        <div class="input-row"><input autocomplete="off" aria-label="Type your answer"><button class="btn" type="button">Check</button></div><div class="feedback"></div>`;
+      const input=box.querySelector("input"), btn=box.querySelector("button"), fb=box.querySelector(".feedback");
+      const check=()=>{
+        if(box.dataset.done) return;
+        const ok=normalizer(input.value)===normalizer(answer);
+        box.dataset.done="1"; input.disabled=true; btn.disabled=true; box.classList.add(ok?"correct":"wrong");
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.textContent=ok?"✅ Correct.":"❌ Correct answer: "+answer;
+        score(id,ok);
+      };
+      btn.onclick=check; input.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+      root.appendChild(box);
+    });
+  }
+
+  function renderErrorDetective(){
+    const root=$("#errorDetective"); root.innerHTML="";
+    errorItems.forEach((item,index)=>{
+      const id="err-"+index, [wrong,correct]=item;
+      const box=document.createElement("div"); box.className="question";
+      box.innerHTML=`<div class="qhead"><div class="prompt">${wrong}</div><span class="qnum">${index+1}</span></div>
+      <div class="input-row"><input autocomplete="off" placeholder="Rewrite the complete sentence"><button class="btn" type="button">Check</button></div><div class="feedback"></div>`;
+      const input=box.querySelector("input"),btn=box.querySelector("button"),fb=box.querySelector(".feedback");
+      btn.onclick=()=>{
+        if(box.dataset.done)return;
+        const norm=s=>s.toLowerCase().replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+        const ok=norm(input.value)===norm(correct);
+        box.dataset.done="1"; input.disabled=true;btn.disabled=true;box.classList.add(ok?"correct":"wrong");
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.textContent=ok?"✅ Correct correction.":"❌ Model answer: "+correct;
+        score(id,ok);
+      };
+      root.appendChild(box);
+    });
+  }
+
+  function renderMatch(){
+    const subjects=[
+      ["My sister","works at a bank"],
+      ["The students","need more time"],
+      ["Everyone","is ready"],
+      ["Mia and Leo","leave home at 8:00"],
+      ["That bag of oranges","looks fresh"]
+    ];
+    $("#matchStatus").textContent="0 of 5 matched";
+    let selected=null;
+    const sRoot=$("#subjectList"),vRoot=$("#verbList"); sRoot.innerHTML="";vRoot.innerHTML="";
+    subjects.forEach(([s,v],i)=>{
+      const b=document.createElement("button"); b.type="button"; b.className="draggable";b.textContent=s;b.dataset.i=i;
+      b.onclick=()=>{[...sRoot.children].forEach(x=>x.style.outline=""); selected=i;b.style.outline="3px solid #ffcb16";};
+      sRoot.appendChild(b);
+    });
+    shuffled(subjects.map((x,i)=>[x[1],i])).forEach(([v,i])=>{
+      const b=document.createElement("button");b.type="button";b.className="dropzone";b.textContent=v;b.dataset.i=i;
+      b.onclick=()=>{
+        if(selected===null||b.disabled)return;
+        if(Number(b.dataset.i)===selected){
+          b.classList.add("good");b.disabled=true;sRoot.children[selected].disabled=true;sRoot.children[selected].style.opacity=.55;
+          state.matched++;$("#matchStatus").textContent=state.matched+" of 5 matched";
+          selected=null;
+        } else {
+          b.animate([{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(0)"}],{duration:260});
+        }
+      };
+      vRoot.appendChild(b);
+    });
+  }
+
+  function renderSpeaking(){
+    const root=$("#speakingCards");root.innerHTML="";
+    speakPrompts.forEach(([label,question,report],i)=>{
+      const card=document.createElement("div");card.className="speak-card";
+      card.innerHTML=`<b>${i+1}. Find someone who ${label}</b><p class="mini">${question}</p>
+        <input style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:9px" placeholder="Name">
+        <textarea placeholder="Report back with a complete sentence"></textarea>
+        <div class="controls"><button class="listen" type="button">🔊 Hear model</button></div>`;
+      const input=card.querySelector("input"),ta=card.querySelector("textarea");
+      card.querySelector("button").onclick=()=>{
+        const name=input.value.trim()||"Alex";
+        const model=report.replace("___",name);
+        speak(model);
+        if(!ta.value.trim()) ta.value=model;
+      };
+      root.appendChild(card);
+    });
+  }
+
+  async function speak(text){
+    try{
+      const res=await fetch("/api/pronunciation",{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,voice:"aura-2-thalia-en",speed:.92})});
+      if(!res.ok) throw new Error();
+      const blob=await res.blob();
+      const url=URL.createObjectURL(blob); const audio=new Audio(url);
+      audio.onended=()=>URL.revokeObjectURL(url); await audio.play();
+    }catch{
+      if("speechSynthesis" in window){
+        speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u);
+      }
+    }
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-speak]"); if(b)speak(b.dataset.speak);
+  });
+
+  function newRound(){
+    state.answered=0;state.correct=0;state.matched=0;state.tracked.clear();updateProgress();
+    $("#results").classList.add("hidden");
+    renderChoiceSet("warmupQ",shuffled(pools.warmup).slice(0,1),"warm");
+    renderChoiceSet("quickCheck",shuffled(pools.quick).slice(0,5),"quick");
+    renderChoiceSet("patternCheck",shuffled(pools.patterns).slice(0,5),"pattern");
+    renderChoiceSet("readingQs",pools.reading,"read");
+    renderChoiceSet("grammarHunt",pools.hunt,"hunt");
+    renderChoiceSet("mcChallenge",shuffled(pools.mc).slice(0,7),"mc");
+    renderTyped("gapFill",shuffled(gapItems).slice(0,6),"gap");
+    renderErrorDetective();
+    renderChoiceSet("trickyQs",pools.tricky,"tricky");
+    renderChoiceSet("finalCheck",pools.final,"final");
+    renderMatch(); renderSpeaking();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  $("#finishBtn").onclick=()=>{
+    const accuracy=state.answered?Math.round(state.correct/state.answered*100):0;
+    $("#rCorrect").textContent=state.correct;
+    $("#rAnswered").textContent=state.answered;
+    $("#rAccuracy").textContent=accuracy+"%";
+    $("#rMatches").textContent=state.matched+"/5";
+    $("#resultText").textContent=accuracy>=90
+      ?"Excellent control of subject–verb agreement."
+      : accuracy>=75
+      ?"Good work. Review the rules that gave you trouble, then try a new round."
+      :"Keep practicing. Focus on the main subject, singular/plural nouns, and the -s with he/she/it.";
+    $("#results").classList.remove("hidden");
+    $("#results").scrollIntoView({behavior:"smooth"});
+    try{
+      localStorage.setItem("lceSubjectVerbAgreementA2",JSON.stringify({date:new Date().toISOString(),correct:state.correct,answered:state.answered,accuracy,matched:state.matched}));
+    }catch{}
+  };
+  $("#newRoundBtn").onclick=newRound;
+  newRound();
+})();
+</script>
+<script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1" defer></script>
+<script src="/activities/activity-back.js" defer></script>
+<script src="/app-device-tracker.js" defer></script>
+</body>
+</html>

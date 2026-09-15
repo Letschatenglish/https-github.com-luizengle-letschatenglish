@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Conversations | English Starter Path</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#10233f}.wrap{max-width:900px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.back{color:#123a68;text-decoration:none;font-weight:700}.pill{background:#e7f0fb;padding:8px 12px;border-radius:999px;font-weight:700}.hero{background:linear-gradient(135deg,#123a68,#2874ad);color:white;border-radius:24px;padding:28px}.hero h1{font-size:clamp(30px,7vw,48px);margin:0 0 8px}.section{background:white;margin-top:18px;border-radius:20px;padding:22px;box-shadow:0 7px 20px rgba(16,35,63,.07)}.conversation{border:1px solid #dde5ef;border-radius:16px;padding:17px;margin:13px 0;line-height:1.7}.pt{color:#596879}.speak{margin-top:10px;border:0;background:#e7f0fb;color:#123a68;padding:9px 12px;border-radius:10px;font-weight:700;cursor:pointer}.tip{background:#fff7dc;border-radius:14px;padding:16px;line-height:1.6}.q{border-top:1px solid #e5eaf0;padding:20px 0}.answers{display:grid;gap:9px}.answer{border:2px solid #dce4ed;background:white;border-radius:13px;padding:13px;text-align:left;font-size:16px;cursor:pointer}.correct{background:#e7f7ed;border-color:#35a25b}.wrong{background:#fff0ef;border-color:#d9534f}.feedback{font-weight:700;margin-top:9px;min-height:22px}.finish{display:none;text-align:center;background:#eaf7ef;border-radius:18px;padding:24px;margin-top:20px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;background:#123a68;color:white;text-decoration:none;font-weight:700;cursor:pointer}.restart{background:#eef2f6;color:#123a68;margin-left:7px}.progress{height:10px;background:#dfe6ee;border-radius:20px;overflow:hidden;margin-top:14px}.progress span{display:block;height:100%;width:0;background:#2c7a4b}.footer{text-align:center;color:#76818f;margin:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top"><a class="back" href="index.html">← Starter Path</a><span class="pill">Activity 10 of 12</span></div>
+
+<section class="hero">
+<div>🇧🇷 → 🇺🇸</div>
+<h1>💬 Mini Conversations</h1>
+<p>Use o inglês básico em situações reais e curtas.</p>
+<div class="progress"><span id="progressBar"></span></div>
+</section>
+
+<section class="section">
+<h2>1. Meeting someone · Conhecendo alguém</h2>
+<div class="conversation">
+<b>A:</b> Hello! What is your name?<br>
+<b>B:</b> My name is Camila.<br>
+<b>A:</b> Nice to meet you.<br>
+<b>B:</b> Nice to meet you too.
+</div>
+<p class="pt">Olá! Qual é seu nome? · Meu nome é Camila. · Prazer em conhecer você.</p>
+<button class="speak" data-say="Hello. What is your name? My name is Camila. Nice to meet you. Nice to meet you too.">🔊 Hear conversation</button>
+</section>
+
+<section class="section">
+<h2>2. At a café · Em um café</h2>
+<div class="conversation">
+<b>A:</b> Do you want coffee?<br>
+<b>B:</b> Yes, please.<br>
+<b>A:</b> Do you need sugar?<br>
+<b>B:</b> No, thank you.
+</div>
+<p class="pt">Você quer café? · Sim, por favor. · Você precisa de açúcar? · Não, obrigado/obrigada.</p>
+<button class="speak" data-say="Do you want coffee? Yes please. Do you need sugar? No thank you.">🔊 Hear conversation</button>
+</section>
+
+<section class="section">
+<h2>3. At work · No trabalho</h2>
+<div class="conversation">
+<b>A:</b> Where do you work?<br>
+<b>B:</b> I work in an office.<br>
+<b>A:</b> What time do you start?<br>
+<b>B:</b> I start at eight.
+</div>
+<p class="pt">Onde você trabalha? · Eu trabalho em um escritório. · Que horas você começa? · Eu começo às oito.</p>
+<button class="speak" data-say="Where do you work? I work in an office. What time do you start? I start at eight.">🔊 Hear conversation</button>
+</section>
+
+<section class="section">
+<h2>4. Asking for help · Pedindo ajuda</h2>
+<div class="conversation">
+<b>A:</b> Excuse me. I need help.<br>
+<b>B:</b> Of course.<br>
+<b>A:</b> Where is the bathroom?<br>
+<b>B:</b> It is over there.
+</div>
+<p class="pt">Com licença. Eu preciso de ajuda. · Claro. · Onde fica o banheiro? · Fica ali.</p>
+<button class="speak" data-say="Excuse me. I need help. Of course. Where is the bathroom? It is over there.">🔊 Hear conversation</button>
+</section>
+
+<section class="section">
+<h2>5. Talking about your day · Falando do seu dia</h2>
+<div class="conversation">
+<b>A:</b> What time do you wake up?<br>
+<b>B:</b> I wake up at seven.<br>
+<b>A:</b> What time do you go to work?<br>
+<b>B:</b> I go to work at eight.
+</div>
+<p class="pt">Que horas você acorda? · Eu acordo às sete. · Que horas você vai trabalhar? · Eu vou trabalhar às oito.</p>
+<button class="speak" data-say="What time do you wake up? I wake up at seven. What time do you go to work? I go to work at eight.">🔊 Hear conversation</button>
+</section>
+
+<section class="section">
+<div class="tip">
+<b>💡 Objetivo:</b> você não precisa falar frases longas. Respostas simples e corretas já permitem uma conversa real.
+</div>
+</section>
+
+<section class="section">
+<h2>Practice · Pratique</h2>
+<p>Escolha a resposta mais natural. Você precisa de <b>8 de 10</b>.</p>
+<div id="quiz"></div>
+
+<div class="finish" id="finish">
+<h2 id="resultTitle">🎉 Great job!</h2>
+<p id="resultText"></p>
+<a class="btn" href="index.html">Continue Starter Path →</a>
+<button class="btn restart" onclick="location.reload()">Try again</button>
+</div>
+</section>
+
+<div class="footer">Let&#39;s Chat English · Beginner Bridge</div>
+</div>
+
+<script>
+const questions=[
+{q:"Hello! What is your name?",pt:"Escolha a resposta natural.",a:["My name is Lucas.","I am bathroom.","Monday coffee."],c:0},
+{q:"Nice to meet you.",pt:"Qual é uma boa resposta?",a:["Nice to meet you too.","I have 30 years.","Where coffee?"],c:0},
+{q:"Do you want coffee?",pt:"Você quer café?",a:["Yes, please.","I am Monday.","She are coffee."],c:0},
+{q:"Do you need sugar?",pt:"Você precisa de açúcar?",a:["No, thank you.","I live tomorrow.","Who is seven?"],c:0},
+{q:"Where do you work?",pt:"Onde você trabalha?",a:["I work in an office.","I am 25 years old.","My name is Friday."],c:0},
+{q:"What time do you start?",pt:"Que horas você começa?",a:["I start at eight.","I am from Brazil.","My mother is coffee."],c:0},
+{q:"You need assistance. What can you say?",pt:"Você precisa de ajuda.",a:["I need help.","I like bathroom.","I have help years."],c:0},
+{q:"Where is the bathroom?",pt:"Qual resposta pode fazer sentido?",a:["It is over there.","I am from Brazil.","My name is bathroom."],c:0},
+{q:"What time do you wake up?",pt:"Que horas você acorda?",a:["I wake up at seven.","I am seven years work.","I want Monday."],c:0},
+{q:"Which conversation sounds natural?",pt:"Qual conversa soa natural?",a:["Hello. / Hi!","Bathroom. / Monday.","I have 30 years. / Coffee."],c:0}
+];
+
+let answered=0,score=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach((x,i)=>{
+ const d=document.createElement("div");
+ d.className="q";
+ d.innerHTML="<h3>"+(i+1)+". "+x.q+"</h3><p class=pt>"+x.pt+"</p><div class=answers>"+x.a.map((a,j)=>"<button class=answer data-i="+i+" data-j="+j+">"+a+"</button>").join("")+"</div><div class=feedback id=f"+i+"></div>";
+ quiz.appendChild(d);
+});
+
+document.querySelectorAll("[data-say]").forEach(b=>{
+ b.onclick=()=>{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(b.dataset.say);
+  u.lang="en-US";
+  u.rate=.8;
+  speechSynthesis.speak(u);
+ };
+});
+
+document.querySelectorAll(".answer").forEach(btn=>{
+ btn.onclick=()=>{
+  const i=Number(btn.dataset.i),j=Number(btn.dataset.j);
+  const parent=btn.parentElement;
+  if(parent.dataset.done)return;
+  parent.dataset.done="1";
+  answered++;
+
+  const feedback=document.getElementById("f"+i);
+
+  if(j===questions[i].c){
+   score++;
+   btn.classList.add("correct");
+   feedback.textContent="✅ Correct! Muito bem!";
+  }else{
+   btn.classList.add("wrong");
+   parent.children[questions[i].c].classList.add("correct");
+   feedback.textContent="❌ Not quite. Veja a resposta correta.";
+  }
+
+  document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+
+  if(answered===questions.length)finishQuiz();
+ };
+});
+
+function finishQuiz(){
+ const box=document.getElementById("finish");
+ box.style.display="block";
+
+ if(score>=8){
+  document.getElementById("resultTitle").textContent="🎉 Activity completed!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Excelente! Você concluiu Mini Conversations.";
+  const current=Number(localStorage.getItem("lceBeginnerCompleted")||0);
+  if(current<10)localStorage.setItem("lceBeginnerCompleted","10");
+ }else{
+  document.getElementById("resultTitle").textContent="🌱 Keep practicing!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Tente novamente e chegue a 8 respostas corretas.";
+ }
+
+ box.scrollIntoView({behavior:"smooth"});
+}
+</script>
+<script src="/activities/voice-selector.js"></script>
+</body>
+</html>

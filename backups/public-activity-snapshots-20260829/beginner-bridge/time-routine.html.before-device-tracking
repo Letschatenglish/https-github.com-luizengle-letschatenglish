@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Days, Time & Routine | English Starter Path</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#10233f}.wrap{max-width:900px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.back{color:#123a68;text-decoration:none;font-weight:700}.pill{background:#e7f0fb;padding:8px 12px;border-radius:999px;font-weight:700}.hero{background:linear-gradient(135deg,#123a68,#2874ad);color:white;border-radius:24px;padding:28px}.hero h1{font-size:clamp(30px,7vw,48px);margin:0 0 8px}.section{background:white;margin-top:18px;border-radius:20px;padding:22px;box-shadow:0 7px 20px rgba(16,35,63,.07)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.card{border:1px solid #dde5ef;border-radius:16px;padding:15px}.card strong{font-size:20px;display:block;margin-bottom:5px}.pt{color:#596879}.speak{margin-top:9px;border:0;background:#e7f0fb;color:#123a68;padding:8px 11px;border-radius:9px;font-weight:700;cursor:pointer}.tip{background:#fff7dc;border-radius:14px;padding:16px;line-height:1.6}.example{background:#eaf7ef;border-radius:14px;padding:16px;line-height:1.7}.q{border-top:1px solid #e5eaf0;padding:20px 0}.answers{display:grid;gap:9px}.answer{border:2px solid #dce4ed;background:white;border-radius:13px;padding:13px;text-align:left;font-size:16px;cursor:pointer}.correct{background:#e7f7ed;border-color:#35a25b}.wrong{background:#fff0ef;border-color:#d9534f}.feedback{font-weight:700;margin-top:9px;min-height:22px}.finish{display:none;text-align:center;background:#eaf7ef;border-radius:18px;padding:24px;margin-top:20px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;background:#123a68;color:white;text-decoration:none;font-weight:700;cursor:pointer}.restart{background:#eef2f6;color:#123a68;margin-left:7px}.progress{height:10px;background:#dfe6ee;border-radius:20px;overflow:hidden;margin-top:14px}.progress span{display:block;height:100%;width:0;background:#2c7a4b}.footer{text-align:center;color:#76818f;margin:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top"><a class="back" href="index.html">← Starter Path</a><span class="pill">Activity 9 of 12</span></div>
+
+<section class="hero">
+<div>🇧🇷 → 🇺🇸</div>
+<h1>🕐 Days, Time & Routine</h1>
+<p>Aprenda dias da semana, horários básicos e como falar sobre sua rotina.</p>
+<div class="progress"><span id="progressBar"></span></div>
+</section>
+
+<section class="section">
+<h2>Days of the week · Dias da semana</h2>
+<div class="grid">
+<div class="card"><strong>Monday</strong><span class="pt">segunda-feira</span><br><button class="speak" data-say="Monday">🔊 Hear</button></div>
+<div class="card"><strong>Tuesday</strong><span class="pt">terça-feira</span><br><button class="speak" data-say="Tuesday">🔊 Hear</button></div>
+<div class="card"><strong>Wednesday</strong><span class="pt">quarta-feira</span><br><button class="speak" data-say="Wednesday">🔊 Hear</button></div>
+<div class="card"><strong>Thursday</strong><span class="pt">quinta-feira</span><br><button class="speak" data-say="Thursday">🔊 Hear</button></div>
+<div class="card"><strong>Friday</strong><span class="pt">sexta-feira</span><br><button class="speak" data-say="Friday">🔊 Hear</button></div>
+<div class="card"><strong>Saturday</strong><span class="pt">sábado</span><br><button class="speak" data-say="Saturday">🔊 Hear</button></div>
+<div class="card"><strong>Sunday</strong><span class="pt">domingo</span><br><button class="speak" data-say="Sunday">🔊 Hear</button></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Basic time · Horários</h2>
+<div class="grid">
+<div class="card"><strong>7:00</strong><span class="pt">seven o&#39;clock</span><br><button class="speak" data-say="seven o clock">🔊 Hear</button></div>
+<div class="card"><strong>8:30</strong><span class="pt">eight thirty</span><br><button class="speak" data-say="eight thirty">🔊 Hear</button></div>
+<div class="card"><strong>12:00</strong><span class="pt">twelve o&#39;clock</span><br><button class="speak" data-say="twelve o clock">🔊 Hear</button></div>
+<div class="card"><strong>6:15</strong><span class="pt">six fifteen</span><br><button class="speak" data-say="six fifteen">🔊 Hear</button></div>
+</div>
+
+<div class="tip" style="margin-top:16px">
+<b>💡 Frase importante:</b><br>
+<b>What time is it?</b> = Que horas são?<br>
+<b>It is seven o&#39;clock.</b> = São sete horas.
+</div>
+</section>
+
+<section class="section">
+<h2>Daily routine · Rotina diária</h2>
+<div class="grid">
+<div class="card"><strong>wake up</strong><span class="pt">acordar</span><br><button class="speak" data-say="I wake up at seven.">🔊 Hear</button></div>
+<div class="card"><strong>eat breakfast</strong><span class="pt">tomar café da manhã</span><br><button class="speak" data-say="I eat breakfast at seven thirty.">🔊 Hear</button></div>
+<div class="card"><strong>go to work</strong><span class="pt">ir ao trabalho</span><br><button class="speak" data-say="I go to work at eight.">🔊 Hear</button></div>
+<div class="card"><strong>eat lunch</strong><span class="pt">almoçar</span><br><button class="speak" data-say="I eat lunch at twelve.">🔊 Hear</button></div>
+<div class="card"><strong>go home</strong><span class="pt">ir para casa</span><br><button class="speak" data-say="I go home at six.">🔊 Hear</button></div>
+<div class="card"><strong>sleep</strong><span class="pt">dormir</span><br><button class="speak" data-say="I sleep at eleven.">🔊 Hear</button></div>
+</div>
+</section>
+
+<section class="section">
+<h2>My day · Meu dia</h2>
+<div class="example">
+<b>I wake up at 7:00.</b><br>
+<span class="pt">Eu acordo às 7:00.</span><br><br>
+
+<b>I go to work at 8:00.</b><br>
+<span class="pt">Eu vou ao trabalho às 8:00.</span><br><br>
+
+<b>I eat lunch at 12:00.</b><br>
+<span class="pt">Eu almoço às 12:00.</span><br><br>
+
+<b>I go home at 6:00.</b><br>
+<span class="pt">Eu vou para casa às 18:00.</span><br><br>
+
+<b>I sleep at 11:00.</b><br>
+<span class="pt">Eu durmo às 23:00.</span>
+</div>
+<button class="speak" data-say="I wake up at seven. I go to work at eight. I eat lunch at twelve. I go home at six. I sleep at eleven.">🔊 Hear my day</button>
+</section>
+
+<section class="section">
+<h2>Practice · Pratique</h2>
+<p>Escolha a melhor resposta. Você precisa de <b>8 de 10</b>.</p>
+<div id="quiz"></div>
+
+<div class="finish" id="finish">
+<h2 id="resultTitle">🎉 Great job!</h2>
+<p id="resultText"></p>
+<a class="btn" href="index.html">Continue Starter Path →</a>
+<button class="btn restart" onclick="location.reload()">Try again</button>
+</div>
+</section>
+
+<div class="footer">Let&#39;s Chat English · Beginner Bridge</div>
+</div>
+
+<script>
+const questions=[
+{q:"What day is Monday?",pt:"Qual dia é Monday?",a:["segunda-feira","sábado","sexta-feira"],c:0},
+{q:"What day is Friday?",pt:"Qual dia é Friday?",a:["domingo","sexta-feira","terça-feira"],c:1},
+{q:"How do you say 7:00?",pt:"Como você fala 7:00?",a:["seven o clock","seventy","seven thirty"],c:0},
+{q:"How do you say 8:30?",pt:"Como você fala 8:30?",a:["eight thirteen","eight thirty","eighty three"],c:1},
+{q:"What does wake up mean?",pt:"O que significa wake up?",a:["dormir","acordar","trabalhar"],c:1},
+{q:"What does go to work mean?",pt:"O que significa go to work?",a:["ir ao trabalho","ir dormir","ir ao restaurante"],c:0},
+{q:"How do you say Eu almoço às 12?",pt:"Escolha a frase correta.",a:["I eat lunch at twelve.","I sleep at twelve.","I am lunch twelve."],c:0},
+{q:"What does I go home at six mean?",pt:"Escolha o significado.",a:["Eu vou trabalhar às seis.","Eu vou para casa às seis.","Eu acordo às seis."],c:1},
+{q:"What question asks the time?",pt:"Qual pergunta pede o horário?",a:["What is your name?","What time is it?","Where do you live?"],c:1},
+{q:"Which is a normal daily routine sentence?",pt:"Escolha uma frase correta.",a:["I wake up at seven.","I have seven years work.","I Monday coffee."],c:0}
+];
+
+let answered=0,score=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach((x,i)=>{
+ const d=document.createElement("div");
+ d.className="q";
+ d.innerHTML="<h3>"+(i+1)+". "+x.q+"</h3><p class=pt>"+x.pt+"</p><div class=answers>"+x.a.map((a,j)=>"<button class=answer data-i="+i+" data-j="+j+">"+a+"</button>").join("")+"</div><div class=feedback id=f"+i+"></div>";
+ quiz.appendChild(d);
+});
+
+document.querySelectorAll("[data-say]").forEach(b=>{
+ b.onclick=()=>{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(b.dataset.say);
+  u.lang="en-US";
+  u.rate=.8;
+  speechSynthesis.speak(u);
+ };
+});
+
+document.querySelectorAll(".answer").forEach(btn=>{
+ btn.onclick=()=>{
+  const i=Number(btn.dataset.i),j=Number(btn.dataset.j);
+  const parent=btn.parentElement;
+
+  if(parent.dataset.done)return;
+  parent.dataset.done="1";
+  answered++;
+
+  const feedback=document.getElementById("f"+i);
+
+  if(j===questions[i].c){
+   score++;
+   btn.classList.add("correct");
+   feedback.textContent="✅ Correct! Muito bem!";
+  }else{
+   btn.classList.add("wrong");
+   parent.children[questions[i].c].classList.add("correct");
+   feedback.textContent="❌ Not quite. Veja a resposta correta.";
+  }
+
+  document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+
+  if(answered===questions.length)finishQuiz();
+ };
+});
+
+function finishQuiz(){
+ const box=document.getElementById("finish");
+ box.style.display="block";
+
+ if(score>=8){
+  document.getElementById("resultTitle").textContent="🎉 Activity completed!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Excelente! Você concluiu Days, Time & Routine.";
+  const current=Number(localStorage.getItem("lceBeginnerCompleted")||0);
+  if(current<9)localStorage.setItem("lceBeginnerCompleted","9");
+ }else{
+  document.getElementById("resultTitle").textContent="🌱 Keep practicing!";
+  document.getElementById("resultText").textContent="You scored "+score+"/10. Tente novamente e chegue a 8 respostas corretas.";
+ }
+
+ box.scrollIntoView({behavior:"smooth"});
+}
+</script>
+<script src="/activities/voice-selector.js"></script>
+</body>
+</html>

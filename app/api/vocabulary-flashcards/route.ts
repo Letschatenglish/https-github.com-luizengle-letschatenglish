@@ -1,5 +1,10 @@
 import { env } from "cloudflare:workers";
 import { currentUser } from "../auth/_lib";
+import {
+  cleanVocabularyTerm,
+  mergeVocabularyCard,
+  normalizeVocabularyCard,
+} from "../../../lib/vocabulary-card";
 
 type SaveCard = {
   id?: unknown;
@@ -8,6 +13,7 @@ type SaveCard = {
   meaning?: unknown;
   sentence?: unknown;
   source?: unknown;
+  partOfSpeech?: unknown;
 };
 
 type ReviewPayload = {
@@ -53,6 +59,7 @@ export async function GET(request: Request) {
         f.meaning,
         f.sentence,
         f.source,
+        f.part_of_speech AS partOfSpeech,
         f.created_at,
         f.updated_at,
 
@@ -124,13 +131,16 @@ export async function POST(request: Request) {
 
     const payload = (await request.json()) as SaveCard;
 
-    const term = text(payload.term, 100);
-    const phonics = text(payload.phonics, 120);
-    const meaning = text(payload.meaning, 1000);
-    const sentence = text(payload.sentence, 1500);
-    const source = text(payload.source, 300);
+    const incoming = normalizeVocabularyCard({
+      term: cleanVocabularyTerm(payload.term),
+      phonics: text(payload.phonics, 120),
+      meaning: text(payload.meaning, 1000),
+      sentence: text(payload.sentence, 1500),
+      source: text(payload.source, 300),
+      partOfSpeech: text(payload.partOfSpeech, 80),
+    });
 
-    if (!term || !meaning) {
+    if (!incoming.term || !incoming.meaning) {
       return Response.json(
         {
           ok: false,
@@ -141,19 +151,41 @@ export async function POST(request: Request) {
     }
 
     const existing = await env.DB.prepare(`
-      SELECT id
+      SELECT id, term, phonics, meaning, sentence, source, part_of_speech
       FROM vocabulary_flashcards
       WHERE user_id = ?
         AND term = ? COLLATE NOCASE
       LIMIT 1
     `)
-      .bind(user.id, term)
-      .first<{ id: string }>();
+      .bind(user.id, incoming.term)
+      .first<{
+        id: string;
+        term: string;
+        phonics: string;
+        meaning: string;
+        sentence: string;
+        source: string;
+        part_of_speech: string;
+      }>();
 
     const id =
       existing?.id ||
       text(payload.id, 100) ||
       crypto.randomUUID();
+
+    const card = mergeVocabularyCard(
+      existing
+        ? {
+            term: existing.term,
+            phonics: existing.phonics,
+            meaning: existing.meaning,
+            sentence: existing.sentence,
+            source: existing.source,
+            partOfSpeech: existing.part_of_speech,
+          }
+        : {},
+      incoming,
+    );
 
     if (existing) {
       await env.DB.prepare(`
@@ -163,15 +195,17 @@ export async function POST(request: Request) {
           meaning = ?,
           sentence = ?,
           source = ?,
+          part_of_speech = ?,
           updated_at = CURRENT_TIMESTAMP
         WHERE id = ?
           AND user_id = ?
       `)
         .bind(
-          phonics,
-          meaning,
-          sentence,
-          source,
+          card.phonics,
+          card.meaning,
+          card.sentence,
+          card.source,
+          card.partOfSpeech,
           id,
           user.id
         )
@@ -185,18 +219,20 @@ export async function POST(request: Request) {
           phonics,
           meaning,
           sentence,
-          source
+          source,
+          part_of_speech
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
       `)
         .bind(
           id,
           user.id,
-          term,
-          phonics,
-          meaning,
-          sentence,
-          source
+          card.term,
+          card.phonics,
+          card.meaning,
+          card.sentence,
+          card.source,
+          card.partOfSpeech
         )
         .run();
     }
@@ -205,7 +241,8 @@ export async function POST(request: Request) {
       ok: true,
       signedIn: true,
       nickname: user.username,
-      id
+      id,
+      card: { id, ...card }
     });
   } catch (error) {
     console.error("Vocabulary save failed:", error);

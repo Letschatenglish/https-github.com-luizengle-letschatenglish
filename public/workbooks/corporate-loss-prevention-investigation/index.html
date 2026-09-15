@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Corporate Loss Prevention & Crime Investigation English | Let's Chat English</title>
+  <meta name="description" content="A 12-unit professional English workbook for corporate loss prevention, asset protection and crime investigation with readings, dialogues, calculations, speaking, writing and 300 connected simulator scenarios." />
+
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#18202a;
+      --muted:#5d6875;
+      --line:#d9e0e8;
+      --accent:#173b62;
+      --accent2:#2d5f8e;
+      --soft:#eaf1f8;
+      --good:#1f6d4c;
+      --warn:#8b5a12;
+      --shadow:0 12px 34px rgba(0,0,0,.08);
+    }
+
+    [data-theme="dark"]{
+      --bg:#10151c;
+      --card:#171e27;
+      --text:#edf2f7;
+      --muted:#a9b5c2;
+      --line:#2c3744;
+      --accent:#79aee3;
+      --accent2:#a7c9ed;
+      --soft:#1d2a38;
+      --good:#7dd3a7;
+      --warn:#ffd28b;
+      --shadow:0 12px 34px rgba(0,0,0,.28);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{color:var(--accent)}
+    button,a.button{font:inherit}
+
+    .shell{
+      width:min(1180px,calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:color-mix(in srgb,var(--card) 92%,transparent);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .topbar-inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:12px 0;
+      flex-wrap:wrap;
+    }
+
+    .top-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:10px 16px;
+      background:var(--card);
+      color:var(--text);
+      text-decoration:none;
+      cursor:pointer;
+      font-weight:700;
+    }
+
+    .button.primary{
+      background:var(--accent);
+      border-color:var(--accent);
+      color:white;
+    }
+
+    .hero{
+      margin:28px 0 22px;
+      background:linear-gradient(135deg,var(--accent),#102a46);
+      color:white;
+      border-radius:28px;
+      padding:42px;
+      box-shadow:var(--shadow);
+    }
+
+    .eyebrow{
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      font-weight:800;
+      font-size:.82rem;
+      opacity:.85;
+    }
+
+    .hero h1{
+      margin:.35rem 0 .4rem;
+      font-size:clamp(2.2rem,5vw,4.6rem);
+      line-height:1;
+    }
+
+    .hero p{
+      max-width:760px;
+      font-size:1.1rem;
+      margin:.7rem 0 0;
+      opacity:.95;
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:12px;
+      margin-top:28px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:18px;
+      padding:16px;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:1.7rem;
+      line-height:1;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:280px minmax(0,1fr);
+      gap:24px;
+      align-items:start;
+    }
+
+    .toc{
+      position:sticky;
+      top:86px;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      max-height:calc(100vh - 110px);
+      overflow:auto;
+    }
+
+    .toc h2{
+      margin-top:0;
+      font-size:1.1rem;
+    }
+
+    .toc a{
+      display:block;
+      padding:8px 0;
+      color:var(--text);
+      text-decoration:none;
+      border-bottom:1px solid var(--line);
+      font-size:.95rem;
+    }
+
+    .toc a:last-child{border-bottom:0}
+
+    .intro,
+    .unit{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      margin-bottom:24px;
+    }
+
+    .intro h2,.unit h2{margin-top:0}
+
+    .sequence{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .sequence div{
+      background:var(--soft);
+      border-radius:14px;
+      padding:12px;
+      font-weight:700;
+      text-align:center;
+    }
+
+    .unit-header{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+      border-bottom:1px solid var(--line);
+      padding-bottom:18px;
+      margin-bottom:22px;
+    }
+
+    .unit-number{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:48px;
+      height:48px;
+      border-radius:14px;
+      background:var(--soft);
+      color:var(--accent);
+      font-weight:900;
+      font-size:1.15rem;
+    }
+
+    .unit-title-wrap{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+    }
+
+    .unit-title-wrap h2{
+      margin:0;
+      font-size:clamp(1.55rem,3vw,2.3rem);
+    }
+
+    .unit-title-wrap p{
+      margin:.25rem 0 0;
+      color:var(--muted);
+    }
+
+    .section{
+      margin-top:28px;
+    }
+
+    .section h3{
+      margin:0 0 12px;
+      color:var(--accent);
+      font-size:1.25rem;
+    }
+
+    .objectives{
+      background:var(--soft);
+      border-radius:18px;
+      padding:18px 22px;
+    }
+
+    .vocab-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+
+    .vocab-card{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      background:var(--card);
+    }
+
+    .vocab-card strong{
+      display:block;
+      font-size:1.05rem;
+    }
+
+    .pron{
+      display:block;
+      color:var(--accent2);
+      font-weight:700;
+      margin:.15rem 0 .5rem;
+    }
+
+    .meaning{margin:0 0 .5rem}
+    .example{
+      margin:0;
+      color:var(--muted);
+      font-style:italic;
+    }
+
+    .reading{
+      background:var(--soft);
+      border-radius:18px;
+      padding:20px;
+    }
+
+    .question-list li{margin-bottom:10px}
+
+    .answer-line{
+      border-bottom:1px solid var(--line);
+      height:34px;
+      margin:8px 0;
+    }
+
+    .dialogue{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:16px;
+    }
+
+    .dialogue td{
+      border-bottom:1px solid var(--line);
+      padding:12px 10px;
+      vertical-align:top;
+    }
+
+    .dialogue tr:last-child td{border-bottom:0}
+    .speaker{
+      width:170px;
+      font-weight:800;
+      color:var(--accent);
+    }
+
+    .task-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+    }
+
+    .task{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .calculation{
+      border-left:5px solid var(--warn);
+    }
+
+    .simulator{
+      border-left:5px solid var(--good);
+    }
+
+    .principle{
+      margin:34px 0;
+      background:var(--soft);
+      border-radius:20px;
+      padding:22px;
+      text-align:center;
+      font-weight:900;
+      font-size:clamp(1rem,2vw,1.35rem);
+      letter-spacing:.02em;
+    }
+
+    .answer-key{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      margin:24px 0 44px;
+    }
+
+    .answer-key ol{
+      columns:2;
+      column-gap:40px;
+    }
+
+    footer{
+      text-align:center;
+      color:var(--muted);
+      padding:0 0 40px;
+    }
+
+    @media(max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .toc{position:relative;top:auto;max-height:none}
+      .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .sequence{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+
+    @media(max-width:640px){
+      .shell{width:min(100% - 20px,1180px)}
+      .hero{padding:28px 22px;border-radius:20px}
+      .hero-stats,
+      .vocab-grid,
+      .task-grid,
+      .sequence{grid-template-columns:1fr}
+      .intro,.unit,.answer-key{padding:20px;border-radius:18px}
+      .speaker{width:110px}
+      .answer-key ol{columns:1}
+    }
+
+    @media print{
+      .topbar,.toc,.screen-only{display:none!important}
+      body{background:white;color:#111}
+      .shell{width:100%;max-width:none}
+      .grid{display:block}
+      .hero{
+        box-shadow:none;
+        border-radius:0;
+        min-height:90vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        page-break-after:always;
+      }
+      .intro,.unit,.answer-key{
+        box-shadow:none;
+        border:0;
+        border-radius:0;
+      }
+      .unit{
+        page-break-before:always;
+      }
+      .vocab-card,.task,.reading,.objectives{
+        break-inside:avoid;
+      }
+      a{color:inherit;text-decoration:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar screen-only">
+    <div class="shell topbar-inner">
+      <a class="button" href="/pdfs">← Learning Library</a>
+
+      <div class="top-actions">
+        <button class="button" id="themeToggle" type="button">🌙 Theme</button>
+        <button class="button" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <a class="button primary" href="/activities/corporate-loss-prevention-investigation-simulator.html">🔎 Open Simulator</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">Let's Chat English · Professional English</div>
+      <h1>Corporate Loss Prevention & Crime Investigation English</h1>
+      <p>
+        Workplace Security, Internal Investigations & Asset Protection · B1–C1
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>12</strong>Workbook units</div>
+        <div class="stat"><strong>96</strong>Core terms</div>
+        <div class="stat"><strong>300</strong>Investigation scenarios</div>
+        <div class="stat"><strong>B1–C1</strong>Professional level</div>
+      </div>
+    </section>
+
+    <div class="principle">
+      Observation → Evidence → Verification → Analysis → Conclusion → Escalation
+    </div>
+
+    <div class="grid">
+      <aside class="toc">
+        <h2>Workbook Units</h2>
+        <div id="toc"></div>
+        <a href="#answer-key"><strong>Calculation Answer Key</strong></a>
+      </aside>
+
+      <div>
+        <section class="intro">
+          <h2>How to Use This Workbook</h2>
+          <p>
+            Each unit develops the English used in real corporate loss-prevention
+            and investigation work. The goal is not simply to learn security vocabulary.
+            Students practice describing evidence, asking neutral questions, explaining
+            risk, disagreeing professionally and writing conclusions that do not go
+            beyond what the evidence supports.
+          </p>
+
+          <div class="sequence">
+            <div>1 · Vocabulary</div>
+            <div>2 · Reading</div>
+            <div>3 · Comprehension</div>
+            <div>4 · Dialogue</div>
+            <div>5 · Calculation</div>
+            <div>6 · Writing</div>
+            <div>7 · Speaking</div>
+            <div>8 · Simulator</div>
+          </div>
+        </section>
+
+        <div id="units"></div>
+
+        <section class="answer-key" id="answer-key">
+          <h2>Calculation Answer Key</h2>
+          <ol id="answers"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="shell">
+    Let's Chat English · Corporate Loss Prevention & Crime Investigation English
+  </footer>
+
+  <script src="/workbooks/corporate-loss-prevention-investigation/workbook-data.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const workbook = window.LCECorporateInvestigationWorkbook;
+      const toc = document.getElementById("toc");
+      const unitsEl = document.getElementById("units");
+      const answersEl = document.getElementById("answers");
+
+      function escapeHtml(value){
+        return String(value)
+          .replaceAll("&","&amp;")
+          .replaceAll("<","&lt;")
+          .replaceAll(">","&gt;")
+          .replaceAll('"',"&quot;")
+          .replaceAll("'","&#039;");
+      }
+
+      workbook.units.forEach(unit => {
+        const tocLink = document.createElement("a");
+        tocLink.href = `#unit-${unit.number}`;
+        tocLink.textContent = `${unit.number}. ${unit.title}`;
+        toc.appendChild(tocLink);
+
+        const vocab = unit.vocabulary.map(item => `
+          <article class="vocab-card">
+            <strong>${escapeHtml(item.term)}</strong>
+            <span class="pron">${escapeHtml(item.pron)}</span>
+            <p class="meaning">${escapeHtml(item.meaning)}</p>
+            <p class="example">Example: ${escapeHtml(item.example)}</p>
+          </article>
+        `).join("");
+
+        const questions = unit.comprehension.map((question,index) => `
+          <li>
+            <strong>${escapeHtml(question)}</strong>
+            <div class="answer-line"></div>
+            <div class="answer-line"></div>
+          </li>
+        `).join("");
+
+        const dialogue = unit.dialogue.map(row => `
+          <tr>
+            <td class="speaker">${escapeHtml(row[0])}</td>
+            <td>${escapeHtml(row[1])}</td>
+          </tr>
+        `).join("");
+
+        const objectives = unit.objectives.map(item => `
+          <li>${escapeHtml(item)}</li>
+        `).join("");
+
+        const section = document.createElement("section");
+        section.className = "unit";
+        section.id = `unit-${unit.number}`;
+
+        section.innerHTML = `
+          <div class="unit-header">
+            <div class="unit-title-wrap">
+              <div class="unit-number">${unit.number}</div>
+              <div>
+                <h2>${escapeHtml(unit.title)}</h2>
+                <p>25 connected investigation scenarios</p>
+              </div>
+            </div>
+
+            <a
+              class="button primary screen-only"
+              href="${workbook.simulator}?area=${encodeURIComponent(unit.simulatorArea)}"
+            >
+              🔎 Practice This Unit Online
+            </a>
+          </div>
+
+          <div class="section objectives">
+            <h3>Learning Objectives</h3>
+            <ul>${objectives}</ul>
+          </div>
+
+          <div class="section">
+            <h3>Core Vocabulary</h3>
+            <div class="vocab-grid">${vocab}</div>
+          </div>
+
+          <div class="section">
+            <h3>Workplace Reading · ${escapeHtml(unit.reading.title)}</h3>
+            <div class="reading">
+              ${escapeHtml(unit.reading.text)}
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Reading Comprehension</h3>
+            <ol class="question-list">${questions}</ol>
+          </div>
+
+          <div class="section">
+            <h3>Professional Dialogue</h3>
+            <table class="dialogue">
+              <tbody>${dialogue}</tbody>
+            </table>
+          </div>
+
+          <div class="section">
+            <div class="task-grid">
+              <div class="task calculation">
+                <h3>Investigation Calculation</h3>
+                <p>${escapeHtml(unit.calculation.prompt)}</p>
+                <div class="answer-line"></div>
+              </div>
+
+              <div class="task">
+                <h3>Writing Task</h3>
+                <p>${escapeHtml(unit.writing)}</p>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+              </div>
+
+              <div class="task">
+                <h3>Speaking Task</h3>
+                <p>${escapeHtml(unit.speaking)}</p>
+              </div>
+
+              <div class="task simulator screen-only">
+                <h3>Online Investigation Practice</h3>
+                <p>
+                  Continue with 25 real-world scenarios from this exact investigation area.
+                </p>
+                <a
+                  class="button primary"
+                  href="${workbook.simulator}?area=${encodeURIComponent(unit.simulatorArea)}"
+                >
+                  Start Unit ${unit.number} Simulator →
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+
+        unitsEl.appendChild(section);
+
+        const answer = document.createElement("li");
+        answer.innerHTML =
+          `<strong>${unit.number}. ${escapeHtml(unit.title)}</strong>: ${escapeHtml(unit.calculation.answer)}`;
+        answersEl.appendChild(answer);
+      });
+
+      const themeToggle = document.getElementById("themeToggle");
+      const themeKey = "lce-theme-v1";
+
+      function applyTheme(theme){
+        document.documentElement.dataset.theme = theme;
+        themeToggle.textContent = theme === "dark" ? "☀️ Theme" : "🌙 Theme";
+      }
+
+      const savedTheme = localStorage.getItem(themeKey);
+      applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+      themeToggle.addEventListener("click", () => {
+        const next =
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+
+        localStorage.setItem(themeKey,next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+
+  <script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+  <script src="/app-device-tracker.js"></script>
+</body>
+</html>

@@ -5,23 +5,23 @@
   "description": "Personalised English practice for teens and adults.",
   "lang": "en",
   "start_url": "/academy/",
-  "scope": "/academy/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f7f8fc",
   "theme_color": "#061f55",
   "icons": [
     {
-      "src": "/academy/icons/icon-192.png",
+      "src": "/academy/icons/new-logo/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "/academy/icons/icon-512.png",
+      "src": "/academy/icons/new-logo/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

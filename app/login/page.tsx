@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AuthPanel from "../account/AuthPanel";
+import { PageBackButton } from "../page-back-button";
 
 export const metadata: Metadata = {
   title: "Student Login | Let's Chat English",
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function LoginPage() {
-  return <AuthPanel mode="login" />;
+  return (
+    <>
+      <PageBackButton label="Previous page" />
+      <AuthPanel mode="login" />
+    </>
+  );
 }

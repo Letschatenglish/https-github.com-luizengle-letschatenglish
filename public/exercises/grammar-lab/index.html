@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10213d">
+<title>Grammar Lab | Let’s Chat English</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7fb;--panel:#fff;--navy:#10213d;--blue:#2868d7;--text:#162033;--muted:#657083;--line:#dfe5ef;--good:#157347;--bad:#b42318;--soft:#eef4ff;--progress-track:#e8edf4;--hover:#f7faff;--feedback:#f8fafc;--correct-bg:#edf9f2;--correct-line:#59a978;--wrong-bg:#fff1ef;--wrong-line:#df7b72}
+html[data-theme="dark"]{color-scheme:dark;--bg:#07101f;--panel:#111d31;--navy:#07162e;--blue:#6ea8ff;--text:#f4f7fc;--muted:#b8c4d8;--line:#33435d;--good:#69d69c;--bad:#ff958c;--soft:#172845;--progress-track:#283851;--hover:#182945;--feedback:#17243a;--correct-bg:#123b2a;--correct-line:#4fbd82;--wrong-bg:#481f25;--wrong-line:#e97972}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);transition:background .2s,color .2s}
+a{color:inherit}
+.shell{max-width:1080px;margin:auto;padding:18px}
+.top{background:var(--navy);color:#fff;border-radius:22px;padding:22px;margin-bottom:18px}
+.brand{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.8}
+h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.04;margin:8px 0}
+.top p{max-width:740px;margin:8px 0 0;color:#dce7fb}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn,.filter,.choice{font:inherit;min-height:46px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 15px;cursor:pointer}
+.btn.primary{background:#fff;color:#10213d;border-color:#fff;font-weight:800}
+.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:800}
+.theme-toggle[aria-pressed="true"]{background:#ffd43b;color:#10213d;border-color:#ffd43b}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:17px;cursor:pointer;text-align:left;min-height:160px;transition:.16s transform,.16s box-shadow}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(24,38,63,.08)}
+.eyebrow{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.card h3{margin:8px 0 4px;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.start{margin-top:15px;font-weight:800;color:var(--blue)}
+.hidden{display:none!important}
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.quiz-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.score{min-width:90px;text-align:center;border:1px solid var(--line);border-radius:13px;padding:10px}
+.score small{display:block;color:var(--muted)}
+.rule{color:var(--muted);line-height:1.5}
+.progress{height:9px;background:var(--progress-track);border-radius:999px;overflow:hidden;margin-top:18px}
+.bar{height:100%;background:var(--blue);width:0;transition:width .2s}
+.question{font-size:1.35rem;font-weight:800;line-height:1.4;margin:18px 0}
+.choices{display:grid;gap:10px}
+.choice{text-align:left;font-weight:700}
+.choice:hover{border-color:#9ab7ee;background:var(--hover)}
+.choice.correct{border-color:var(--correct-line);background:var(--correct-bg)}
+.choice.wrong{border-color:var(--wrong-line);background:var(--wrong-bg)}
+.feedback{margin-top:15px;border-radius:13px;padding:14px;border:1px solid var(--line);background:var(--feedback);line-height:1.5}
+.result{text-align:center;padding:24px}
+.best{margin-top:12px;color:var(--muted)}
+.footer{margin:24px 0 8px;color:var(--muted);font-size:.86rem;text-align:center}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.shell{padding:10px}.top{border-radius:16px;padding:18px}.grid{grid-template-columns:1fr}.quiz-head{display:block}.score{margin-top:12px;width:100%}.question{font-size:1.17rem}}
+</style>
+<script>
+try{
+  const savedTheme=localStorage.getItem("lce-theme-v1");
+  const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme=savedTheme||(prefersDark?"dark":"light");
+}catch(e){document.documentElement.dataset.theme="light"}
+</script>
+</head>
+<body>
+<main class="shell">
+<section class="top">
+<div class="brand">Let’s Chat English • Grammar Lab</div>
+<h1>Master the tenses. Unlock the conditionals.</h1>
+<p>Seventeen separate activities: all 12 main English tenses, four focused conditional activities, and one final mixed conditional review. The conditionals use a 300-question unseen-first bank with instant feedback.</p>
+<div class="actions">
+<a class="btn primary" href="/exercises">← Practice Library</a>
+<a class="btn primary" href="/academy/">Academy</a>
+<button id="homeBtn" class="btn primary hidden" type="button">All activities</button>
+<button id="themeBtn" class="btn primary theme-toggle" type="button" aria-pressed="false">🌙 Dark mode</button>
+</div>
+</section>
+
+<section id="menu">
+<div class="filters" id="filters">
+<button class="filter active" data-filter="All" type="button">All 17</button>
+<button class="filter" data-filter="Present" type="button">Present</button>
+<button class="filter" data-filter="Past" type="button">Past</button>
+<button class="filter" data-filter="Future" type="button">Future</button>
+<button class="filter" data-filter="Conditionals" type="button">Conditionals</button>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="quizWrap" class="hidden">
+<div class="quiz">
+<div class="quiz-head">
+<div>
+<div class="eyebrow" id="cat"></div>
+<h2 id="title" style="margin:5px 0 7px"></h2>
+<div class="rule" id="rule"></div>
+</div>
+<div class="score"><small>Score</small><strong id="score">0 / 0</strong></div>
+</div>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="progressText" class="rule" style="margin-top:7px"></div>
+<div id="questionArea">
+<div class="eyebrow" style="margin-top:20px">Complete the sentence</div>
+<div class="question" id="question"></div>
+<div class="choices" id="choices"></div>
+<div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<div class="actions">
+<button id="nextBtn" class="btn dark hidden" type="button">Next question →</button>
+<button id="restartBtn" class="btn" type="button">Restart activity</button>
+</div>
+</div>
+<div id="result" class="result hidden">
+<div style="font-size:3.2rem">🏆</div>
+<h2>Activity complete!</h2>
+<p id="finalScore" style="font-size:1.15rem;font-weight:800"></p>
+<p id="message" class="rule"></p>
+<p id="best" class="best"></p>
+<div class="actions" style="justify-content:center">
+<button id="againBtn" class="btn dark" type="button">Play again</button>
+<button id="anotherBtn" class="btn" type="button">Choose another activity</button>
+</div>
+</div>
+</div>
+</section>
+
+<div class="footer">Let’s Chat English • Practical English for real life and professional success.</div>
+</main>
+<script src="/activities/non-repeating-pool.js?v=20260831-1"></script>
+<script src="/exercises/grammar-lab/conditional-bank-300.js?v=20260831-1"></script>
+<script>
+const activities=[{"id": "present-simple", "category": "Present", "icon": "🟢", "title": "Present Simple", "subtitle": "Habits, routines & facts", "rule": "Use the present simple for habits, routines, repeated actions, facts, and general truths.", "q": [["Maria ___ coffee every morning.", ["drink", "drinks", "is drinking", "has drunk"], 1, "With he/she/it, the present simple normally takes -s: “Maria drinks.”"], ["I usually ___ to work at 8:00.", ["go", "goes", "am going", "went"], 0, "With “I,” use the base form: “I go.”"], ["The sun ___ in the east.", ["rise", "rises", "is rising", "rose"], 1, "General truths use the present simple: “The sun rises.”"], ["They ___ English twice a week.", ["study", "studies", "are studying now", "studied"], 0, "Plural subjects take the base form: “They study.”"], ["My brother ___ TV after dinner.", ["watch", "watches", "is watch", "watching"], 1, "“My brother” is third-person singular, so use “watches.”"], ["We ___ not work on Sundays.", ["do", "does", "are", "have"], 0, "Present simple negatives with we/you/they use “do not + base verb.”"]]}, {"id": "present-continuous", "category": "Present", "icon": "🟩", "title": "Present Continuous", "subtitle": "Happening now & temporary actions", "rule": "Use am/is/are + verb-ing for actions happening now or around the present time.", "q": [["She ___ a report right now.", ["writes", "is writing", "wrote", "has written"], 1, "“Right now” signals present continuous: “is writing.”"], ["We ___ dinner at the moment.", ["cook", "are cooking", "cooked", "have cooked"], 1, "Use “are + cooking” with “we.”"], ["I ___ for my keys.", ["am looking", "look", "looked", "have looked"], 0, "An action happening now uses “am looking.”"], ["The children ___ outside now.", ["play", "plays", "are playing", "played"], 2, "Use “are playing” for a plural subject doing something now."], ["Why ___ you laughing?", ["do", "are", "have", "did"], 1, "Present continuous questions use “are you + verb-ing.”"], ["He ___ at home this week.", ["works", "is working", "worked", "has worked"], 1, "A temporary situation around now can use present continuous."]]}, {"id": "present-perfect", "category": "Present", "icon": "✅", "title": "Present Perfect", "subtitle": "Experience & present results", "rule": "Use have/has + past participle for past actions connected to the present, experiences, or unfinished time.", "q": [["I ___ that movie three times.", ["saw", "have seen", "am seeing", "see"], 1, "Life experience without a finished past time uses present perfect."], ["She ___ her homework already.", ["finished", "has finished", "finishes", "is finishing"], 1, "“Already” commonly appears with present perfect: “has finished.”"], ["We ___ here since 2022.", ["live", "lived", "have lived", "are living"], 2, "“Since 2022” describes a situation continuing to the present."], ["___ you ever visited Canada?", ["Did", "Have", "Are", "Do"], 1, "Experience questions use “Have you ever + past participle?”"], ["Tom ___ his phone, so he cannot call us.", ["lost", "has lost", "loses", "is losing"], 1, "The past action has a present result: he does not have his phone now."], ["They ___ the project yet.", ["did not finish", "have not finished", "are not finishing", "do not finish"], 1, "“Yet” in an unfinished present situation commonly takes present perfect."]]}, {"id": "present-perfect-continuous", "category": "Present", "icon": "⏳", "title": "Present Perfect Continuous", "subtitle": "Duration until now", "rule": "Use have/has been + verb-ing for activities that started in the past and continue now or have a recent visible result.", "q": [["I ___ English for two hours.", ["study", "have been studying", "studied", "am study"], 1, "A continuing activity with duration uses “have been studying.”"], ["She ___ all morning.", ["has been working", "worked", "works", "is worked"], 0, "“All morning” emphasizes the duration of an activity."], ["They ___ for the bus since 7:00.", ["wait", "have waited", "have been waiting", "are waited"], 2, "Use present perfect continuous for an ongoing action since a starting point."], ["Why are you tired? I ___ all day.", ["ran", "have been running", "run", "am run"], 1, "A recent continuing activity explains the present result: being tired."], ["He ___ too much lately.", ["has been traveling", "travels", "traveled yesterday", "is traveled"], 0, "“Lately” often works with present perfect continuous for repeated recent activity."], ["We ___ on this problem for weeks.", ["have been working", "worked", "work", "are work"], 0, "The action began earlier and is still continuing."]]}, {"id": "past-simple", "category": "Past", "icon": "🔵", "title": "Past Simple", "subtitle": "Finished past actions", "rule": "Use the past simple for completed actions at a finished time in the past.", "q": [["We ___ the client yesterday.", ["meet", "met", "have met", "are meeting"], 1, "“Yesterday” is a finished past time, so use past simple."], ["She ___ to Brazil last year.", ["travels", "traveled", "has traveled", "is traveling"], 1, "“Last year” calls for past simple."], ["I ___ breakfast at 7:00 this morning.", ["eat", "ate", "have eaten", "am eating"], 1, "A completed action at a specific past time uses “ate.”"], ["They ___ not attend the meeting.", ["do", "did", "have", "were"], 1, "Past simple negatives use “did not + base verb.”"], ["___ you call John last night?", ["Do", "Did", "Have", "Are"], 1, "Past simple questions use “Did + subject + base verb.”"], ["My phone ___ during class.", ["rings", "rang", "has rung", "is ringing"], 1, "A completed event in the past takes “rang.”"]]}, {"id": "past-continuous", "category": "Past", "icon": "🌊", "title": "Past Continuous", "subtitle": "Actions in progress in the past", "rule": "Use was/were + verb-ing for an action that was in progress at a particular past time.", "q": [["I ___ when you called.", ["slept", "was sleeping", "have slept", "sleep"], 1, "The longer action was in progress when another event happened."], ["They ___ dinner at 8:00 last night.", ["were having", "had", "have", "are having"], 0, "At that specific past time, the action was in progress."], ["She ___ while he was driving.", ["was reading", "read", "has read", "reads"], 0, "Two simultaneous ongoing past actions can both use past continuous."], ["What ___ you doing when the lights went out?", ["did", "were", "have", "are"], 1, "Past continuous questions use “were you doing.”"], ["It ___ heavily all evening.", ["rained", "was raining", "has rained", "rains"], 1, "The sentence emphasizes an ongoing background activity."], ["We ___ attention when the teacher asked us.", ["were not paying", "did not pay", "have not paid", "are not paying"], 0, "An ongoing action at the moment of another past event uses past continuous."]]}, {"id": "past-perfect", "category": "Past", "icon": "⏮️", "title": "Past Perfect", "subtitle": "The earlier of two past actions", "rule": "Use had + past participle for an action completed before another past action or past time.", "q": [["By the time I arrived, they ___ dinner.", ["finished", "had finished", "have finished", "were finishing"], 1, "Dinner finished before the later past event: my arrival."], ["She was tired because she ___ well.", ["did not sleep", "had not slept", "has not slept", "was not sleeping"], 1, "The lack of sleep happened before she felt tired."], ["After we ___ the work, we went home.", ["had completed", "complete", "have completed", "are completing"], 0, "The completion came before going home."], ["He knew the city because he ___ there before.", ["lived", "had lived", "has lived", "lives"], 1, "Living there happened before the later past state of knowing the city."], ["The train ___ before we reached the station.", ["left", "had left", "has left", "leaves"], 1, "The train left first, then we reached the station."], ["I realized I ___ my wallet at home.", ["leave", "had left", "have left", "was leaving"], 1, "Leaving the wallet happened before the realization."]]}, {"id": "past-perfect-continuous", "category": "Past", "icon": "⌛", "title": "Past Perfect Continuous", "subtitle": "Duration before a past point", "rule": "Use had been + verb-ing for an activity continuing for a period before another past event.", "q": [["They ___ for an hour before the bus arrived.", ["waited", "had been waiting", "have been waiting", "were wait"], 1, "The waiting continued for a duration before the bus arrived."], ["She was exhausted because she ___ all day.", ["had been working", "worked", "has worked", "works"], 0, "The earlier continuous activity explains her later past condition."], ["I ___ there for five years before I moved.", ["had been living", "lived", "have lived", "am living"], 0, "It emphasizes the duration before the later move."], ["The ground was wet because it ___.", ["had been raining", "rained tomorrow", "has been raining", "rains"], 0, "The earlier ongoing rain explains the past result."], ["He ___ for months before he got the promotion.", ["had been trying", "tries", "has tried", "is trying"], 0, "The effort continued over a period before the promotion."], ["We ___ long when the manager finally arrived.", ["had not been waiting", "did not wait", "have not waited", "are not waiting"], 0, "This describes the duration before another past event."]]}, {"id": "future-simple", "category": "Future", "icon": "🟠", "title": "Future Simple", "subtitle": "Will, predictions & quick decisions", "rule": "Use will + base verb for predictions, promises, offers, and decisions made at the moment of speaking.", "q": [["I think it ___ tomorrow.", ["rains", "will rain", "is raining yesterday", "rained"], 1, "A prediction about the future can use “will.”"], ["Do not worry. I ___ you.", ["help", "will help", "helped", "have helped"], 1, "A spontaneous offer uses “will help.”"], ["She ___ probably arrive around 9:00.", ["will", "does", "has", "was"], 0, "“Probably” often accompanies a future prediction with will."], ["I promise I ___ you later.", ["call", "will call", "called", "have called"], 1, "Promises commonly use “will.”"], ["Maybe they ___ the contract.", ["sign", "will sign", "signed yesterday", "have signing"], 1, "“Maybe” signals an uncertain future prediction."], ["___ you open the window, please?", ["Will", "Did", "Have", "Are"], 0, "“Will you...?” can be used for a request."]]}, {"id": "future-continuous", "category": "Future", "icon": "🛫", "title": "Future Continuous", "subtitle": "In progress at a future time", "rule": "Use will be + verb-ing for an action that will be in progress at a specific future time.", "q": [["At 10:00 tomorrow, I ___ a class.", ["teach", "will be teaching", "taught", "have taught"], 1, "The action will be in progress at a specific future time."], ["This time next week, we ___ in New York.", ["will be staying", "stayed", "stay yesterday", "have stayed"], 0, "“This time next week” points to an ongoing future situation."], ["Do not call at 8:00. She ___.", ["will be sleeping", "slept", "sleeps yesterday", "has slept"], 0, "The action is expected to be in progress at 8:00."], ["They ___ with the client all afternoon.", ["will be meeting", "met", "have met", "meet last week"], 0, "It describes an activity occupying a future period."], ["What ___ you be doing tonight?", ["will", "did", "have", "are"], 0, "Future continuous questions use “will + subject + be + verb-ing.”"], ["We ___ through São Paulo around noon.", ["will be driving", "drove", "have driven", "drive yesterday"], 0, "The driving will be in progress around a future time."]]}, {"id": "future-perfect", "category": "Future", "icon": "🎯", "title": "Future Perfect", "subtitle": "Completed before a future deadline", "rule": "Use will have + past participle for an action that will be complete before a particular future time.", "q": [["By Friday, we ___ the project.", ["will finish", "will have finished", "finished", "are finishing yesterday"], 1, "“By Friday” sets a future deadline before which the action will be complete."], ["By next year, she ___ her degree.", ["will have completed", "completes yesterday", "completed tomorrow", "has completing"], 0, "The degree will be completed before the future reference point."], ["They ___ the new office by December.", ["will have opened", "opened yesterday", "are open last year", "have opening"], 0, "Future perfect focuses on completion by a future deadline."], ["By 6:00, I ___ all my classes.", ["will have taught", "teach yesterday", "am taught", "have teaching"], 0, "All the classes will be completed before 6:00."], ["How many countries ___ you have visited by then?", ["will", "did", "are", "have"], 0, "Future perfect questions use “will + subject + have + past participle.”"], ["The team ___ the report before the meeting starts.", ["will have prepared", "prepared tomorrow yesterday", "has prepare", "is preparing last year"], 0, "The preparation will be finished before another future event."]]}, {"id": "future-perfect-continuous", "category": "Future", "icon": "🕰️", "title": "Future Perfect Continuous", "subtitle": "Duration up to a future point", "rule": "Use will have been + verb-ing to emphasize how long an activity will have continued by a future time.", "q": [["By June, I ___ here for five years.", ["will have been working", "worked", "will work yesterday", "have worked tomorrow"], 0, "This emphasizes five years of continuous activity up to a future point."], ["At midnight, they ___ for twelve hours.", ["will have been traveling", "traveled tomorrow", "travel yesterday", "are traveled"], 0, "The sentence emphasizes duration up to midnight."], ["Next month, she ___ English for a year.", ["will have been studying", "studied", "has study", "is studied"], 0, "The activity continues until a future milestone."], ["By 5:00, we ___ for eight hours.", ["will have been driving", "drove tomorrow", "have drive", "drive yesterday"], 0, "The focus is the duration of driving by 5:00."], ["In December, he ___ at the company for ten years.", ["will have been working", "worked next year", "is work", "has working"], 0, "Ten years is the duration continuing up to a future point."], ["By the end of the race, she ___ for more than three hours.", ["will have been running", "ran tomorrow", "runs yesterday", "has running"], 0, "The duration of the action is measured up to a future endpoint."]]}, {"id": "zero-conditional", "category": "Conditionals", "icon": "0️⃣", "title": "Zero Conditional", "subtitle": "Facts, rules & automatic results", "rule": "Use if + present simple, present simple for facts, routines, rules, and results that are generally always true.", "q": [["If you heat water to 100°C, it ___.", ["boils", "will boil", "would boil", "would have boiled"], 0, "Zero conditional describes a general scientific fact: present + present."], ["If I drink coffee at night, I ___ badly.", ["sleep", "will sleep", "would sleep", "slept"], 0, "This describes a habitual result, so both clauses use present simple."], ["Plants die if they ___ enough water.", ["do not get", "will not get", "would not get", "had not got"], 0, "A general truth uses present simple in both clauses."], ["If you press this button, the machine ___.", ["starts", "will start tomorrow", "would start", "started"], 0, "Instructions and automatic results can use zero conditional."], ["If people ___ too little, they feel tired.", ["sleep", "will sleep", "would sleep", "had slept"], 0, "This is a general cause-and-effect relationship."], ["Ice ___ if the temperature rises above 0°C.", ["melts", "will melt only tomorrow", "would melt", "had melted"], 0, "A scientific/general fact uses present simple."]]}, {"id": "first-conditional", "category": "Conditionals", "icon": "1️⃣", "title": "First Conditional", "subtitle": "Real possible future situations", "rule": "Use if + present simple, will + base verb for a realistic future possibility and its likely result.", "q": [["If it rains tomorrow, we ___ home.", ["stay", "will stay", "would stay", "would have stayed"], 1, "The condition is realistically possible in the future: if + present, will + verb."], ["If she studies, she ___ the exam.", ["passes yesterday", "will pass", "would pass", "would have passed"], 1, "This is a possible future result."], ["I will call you if I ___ any news.", ["get", "will get", "would get", "got yesterday"], 0, "After “if” in the first conditional, use present simple, not will."], ["If we leave now, we ___ on time.", ["arrive yesterday", "will arrive", "would arrive", "had arrived"], 1, "Leaving now makes a future result realistically possible."], ["If you do not hurry, you ___ the bus.", ["miss yesterday", "will miss", "would miss", "would have missed"], 1, "The likely future consequence uses “will miss.”"], ["What will you do if the client ___ no?", ["says", "will say", "would say", "said yesterday"], 0, "The if-clause uses present simple: “if the client says no.”"]]}, {"id": "second-conditional", "category": "Conditionals", "icon": "2️⃣", "title": "Second Conditional", "subtitle": "Imaginary or unlikely situations", "rule": "Use if + past simple, would + base verb for unreal, hypothetical, or unlikely present/future situations.", "q": [["If I won the lottery, I ___ around the world.", ["will travel", "would travel", "travel", "would have traveled"], 1, "Winning is hypothetical, so use “would travel.”"], ["If she ___ more time, she would learn Spanish.", ["has", "had", "will have", "had had"], 1, "The if-clause of the second conditional uses past simple."], ["I would buy that house if it ___ cheaper.", ["is", "were", "will be", "has been"], 1, "“Were” is traditionally preferred for unreal hypothetical conditions."], ["If I were you, I ___ to the manager.", ["will talk", "would talk", "talked yesterday", "would have talked"], 1, "“If I were you” introduces hypothetical advice with “would.”"], ["What ___ you do if you could live anywhere?", ["will", "would", "did", "have"], 1, "A hypothetical question uses “would you do.”"], ["If they knew the answer, they ___ us.", ["will tell", "would tell", "tell yesterday", "would have told"], 1, "The unreal present condition takes “would + base verb” in the result."]]}, {"id": "third-conditional", "category": "Conditionals", "icon": "3️⃣", "title": "Third Conditional", "subtitle": "Imaginary past & regrets", "rule": "Use if + had + past participle, would have + past participle for an unreal past situation and imagined past result.", "q": [["If I had known, I ___ you.", ["would tell", "would have told", "will tell", "told"], 1, "The situation is impossible to change now, so use third conditional."], ["If she ___ earlier, she would have caught the train.", ["left", "had left", "would leave", "has left"], 1, "The if-clause needs past perfect: “had left.”"], ["They would have won if they ___ better.", ["played", "had played", "would play", "have played"], 1, "The unreal past condition takes “had played.”"], ["If we had taken a taxi, we ___ late.", ["would not be", "would not have been", "will not be", "were not"], 1, "The imagined past result uses “would not have been.”"], ["What would you have done if you ___ the message?", ["saw", "had seen", "would see", "have seen"], 1, "The unreal past condition uses past perfect."], ["If he had studied medicine, he ___ a doctor.", ["would become", "would have become", "will become", "became tomorrow"], 1, "The imagined alternative past result uses “would have become.”"]]}];
+activities.push({id:"conditional-final-review",category:"Conditionals",icon:"🏁",title:"Final Conditional Review",subtitle:"Zero, first, second & third together",rule:"Complete a balanced mixed review of all four conditionals. Each round draws unseen questions from the same 300-question bank.",q:[]});
+
+const conditionalTypes={"zero-conditional":"zero","first-conditional":"first","second-conditional":"second","third-conditional":"third"};
+const conditionalBank=Array.isArray(window.LCEConditionalBank300)?window.LCEConditionalBank300:[];
+const conditionalCycles={};
+const $=s=>document.querySelector(s);
+const grid=$("#grid"), menu=$("#menu"), quizWrap=$("#quizWrap"), homeBtn=$("#homeBtn");
+let active=null, questions=[], index=0, points=0, answered=false;
+
+function syncThemeButton(){
+  const dark=document.documentElement.dataset.theme==="dark";
+  $("#themeBtn").setAttribute("aria-pressed",String(dark));
+  $("#themeBtn").textContent=dark?"☀️ Light mode":"🌙 Dark mode";
+}
+function toggleTheme(){
+  const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=next;
+  try{localStorage.setItem("lce-theme-v1",next)}catch(e){}
+  syncThemeButton();
+}
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function cycleFor(type){
+  if(conditionalCycles[type])return conditionalCycles[type];
+  const pool=conditionalBank.filter(item=>item.type===type);
+  const cycle=window.LCEQuestionCycle&&window.LCEQuestionCycle.create({storageKey:`lce-grammar-lab-conditionals-v1-${type}`,poolSize:pool.length,shuffle});
+  conditionalCycles[type]={pool,cycle};
+  return conditionalCycles[type];
+}
+function takeConditional(type,count){
+  const {pool,cycle}=cycleFor(type);
+  const indexes=cycle?cycle.select(count):shuffle(pool.map((_,i)=>i)).slice(0,count);
+  return indexes.map(localIndex=>{
+    const item=pool[localIndex], q=[...item.q];
+    q[1]=[...item.q[1]];
+    q[4]={type,localIndex,id:item.id};
+    return q;
+  });
+}
+function conditionalRound(id){
+  if(id==="conditional-final-review")return shuffle(["zero","first","second","third"].flatMap(type=>takeConditional(type,5)));
+  return conditionalTypes[id]?shuffle(takeConditional(conditionalTypes[id],10)):null;
+}
+function render(filter="All"){
+  grid.innerHTML="";
+  activities.filter(a=>filter==="All"||a.category===filter).forEach(a=>{
+    const b=document.createElement("button");
+    b.className="card"; b.type="button";
+    b.innerHTML=`<div style="font-size:2rem">${a.icon}</div><div class="eyebrow">${a.category}</div><h3>${a.title}</h3><p>${a.subtitle}</p><div class="start">Start activity →</div>`;
+    b.addEventListener("click",()=>start(a.id)); grid.appendChild(b);
+  });
+}
+function start(id){
+  active=activities.find(a=>a.id===id); if(!active)return;
+  questions=conditionalRound(id)||shuffle(active.q); index=0; points=0; answered=false;
+  menu.classList.add("hidden"); quizWrap.classList.remove("hidden"); homeBtn.classList.remove("hidden");
+  $("#cat").textContent=active.category; $("#title").textContent=active.icon+" "+active.title; $("#rule").textContent=active.rule;
+  $("#result").classList.add("hidden"); $("#questionArea").classList.remove("hidden"); draw();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function draw(){
+  answered=false; const q=questions[index];
+  $("#question").textContent=q[0]; $("#score").textContent=`${points} / ${index}`;
+  $("#progressText").textContent=`Question ${index+1} of ${questions.length}`;
+  $("#bar").style.width=`${(index/questions.length)*100}%`;
+  $("#choices").innerHTML=""; $("#feedback").classList.add("hidden"); $("#nextBtn").classList.add("hidden");
+  q[1].forEach((c,i)=>{
+    const b=document.createElement("button"); b.className="choice"; b.type="button"; b.textContent=c;
+    b.addEventListener("click",()=>answer(i,b)); $("#choices").appendChild(b);
+  });
+}
+function answer(i,btn){
+  if(answered)return; answered=true; const q=questions[index], correct=i===q[2]; if(correct)points++;
+  if(q[4]&&conditionalCycles[q[4].type]&&conditionalCycles[q[4].type].cycle){conditionalCycles[q[4].type].cycle.mark(q[4].localIndex,correct)}
+  [...$("#choices").children].forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add("correct")});
+  if(!correct)btn.classList.add("wrong");
+  $("#feedback").classList.remove("hidden");
+  $("#feedback").innerHTML=`<strong>${correct?"✅ Correct!":"❌ Not quite."}</strong><br><b>Correct answer:</b> ${q[1][q[2]]}<br><span style="color:var(--muted)">${q[3]}</span>`;
+  $("#score").textContent=`${points} / ${index+1}`; $("#nextBtn").classList.remove("hidden");
+  $("#nextBtn").textContent=index===questions.length-1?"See my score 🏆":"Next question →";
+}
+function finish(){
+  $("#bar").style.width="100%"; $("#progressText").textContent="Complete"; $("#questionArea").classList.add("hidden"); $("#result").classList.remove("hidden");
+  const pct=Math.round(points/questions.length*100);
+  $("#finalScore").textContent=`${points} / ${questions.length} correct • ${pct}%`;
+  $("#message").textContent=pct===100?"Perfect score. Grammar unlocked. 🔓":pct>=80?"Excellent work. One more round can make this automatic.":pct>=60?"Good progress. Review the explanations and try again.":"This one needs another round. Use the explanations as your map.";
+  try{
+    const key="lce-best-"+active.id, old=Number(localStorage.getItem(key)||0), best=Math.max(old,pct);
+    localStorage.setItem(key,String(best)); $("#best").textContent=`Best score on this device: ${best}%`;
+  }catch(e){$("#best").textContent="";}
+}
+function next(){if(!answered)return;if(index<questions.length-1){index++;draw()}else finish()}
+function home(){quizWrap.classList.add("hidden");menu.classList.remove("hidden");homeBtn.classList.add("hidden");active=null;window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.filter);
+}));
+$("#nextBtn").addEventListener("click",next); $("#restartBtn").addEventListener("click",()=>active&&start(active.id));
+$("#againBtn").addEventListener("click",()=>active&&start(active.id)); $("#anotherBtn").addEventListener("click",home); homeBtn.addEventListener("click",home);
+$("#themeBtn").addEventListener("click",toggleTheme); syncThemeButton();
+render();
+</script>
+<script src="/activities/vocabulary-highlighter.js?v=20260910-hubs-1"></script>
+</body>
+</html>

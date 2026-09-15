@@ -4,7 +4,7 @@ import hostingConfig from "./.openai/hosting.json";
 import { sites } from "./build/sites-vite-plugin";
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
-  "00000000-0000-4000-8000-000000000000";
+  "c73a7fb5-714d-4ac4-8064-fe9e9330eb12";
 
 const { d1, r2 } = hostingConfig;
 

@@ -40,6 +40,8 @@ const worker = {
       "/activities/grammar-speed-challenge.html",
       "/activities/conversation-roulette.html",
       "/activities/us-visa-interview-practice.html",
+      "/activities/patient-history-taking-class-activity.html",
+      "/activities/portuguese-spirits-business-english-voice-lab.html",
     ]);
 
     if (staticGamePaths.has(url.pathname)) {
