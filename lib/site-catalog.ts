@@ -8,6 +8,7 @@ export type SiteCatalogItem = {
 };
 
 export const PRACTICE_CATALOG = [
+  { title: "TO or FOR?", topic: "Grammar · Prepositions", level: "A2–B2", minutes: "10–30", href: "/practice/to-for/", description: "Practice TO and FOR with 120 questions, bilingual hints, immediate corrections, and scoring." },
   { title: "Airline Pilot Interviews", topic: "Aviation · Pilot · Interview · CRM · STAR · Flydubai · Dubai", level: "B1–C1", minutes: "15–45", href: "/learning-hubs/interview/pilot/", description: "A dedicated pilot pathway: 70 supplied questions, First Officer and Captain panels, STAR/CAR/PAR coaching, airline-specific wording, voice rehearsal, safety-minded practice feedback and weak-answer review." },
   { title: "Interview Learning Hub", topic: "Professional English · Interview · STAR · CAR · PAR · Speaking", level: "A2–C1", minutes: "10–30", href: "/learning-hubs/interview/", description: "Follow a complete interview pathway with guided STAR answers, 108 themed prompts, introductions, follow-ups, professional language, self-checks and the existing AI Interview Simulator." },
   { title: "Exam Prep Training Command Center", topic: "Exam preparation · IELTS · TOEFL · TOEIC · Cambridge · Diagnostic · Progress", level: "Developing–Advanced", minutes: "5–30", href: "/learning-hubs/exam-prep/", description: "Choose an exam and practice target, continue saved work, use progress-driven recommendations, take a short academic diagnostic, and review mistakes across existing skill labs and mini mocks." },
